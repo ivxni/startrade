@@ -1,0 +1,85 @@
+# AI Trading Bot Configuration
+# Copy this file to config.yaml and fill in your API keys
+
+# Trading Settings
+trading:
+  mode: demo  # demo or live (ALWAYS start with demo!)
+  symbols:
+    - EURUSD
+    - GBPUSD
+    - USDJPY
+  timeframe: H1  # M1, M5, M15, H1, H4, D1
+  initial_capital: 10000.0
+  max_positions: 3  # Maximum concurrent positions
+
+# Risk Management
+risk:
+  max_risk_per_trade: 0.02  # 2% of capital per trade
+  stop_loss_pips: 20
+  take_profit_pips: 40
+  risk_reward_ratio: 2.0
+  max_daily_loss: 0.05  # 5% maximum daily loss
+  max_drawdown: 0.15  # 15% maximum drawdown
+
+# Machine Learning
+ml:
+  model_type: random_forest  # random_forest, xgboost, neural_network
+  lookback_period: 100  # bars to look back for features
+  prediction_threshold: 0.6  # confidence threshold for trade signals
+  retrain_frequency: weekly  # daily, weekly, monthly
+  train_test_split: 0.8
+  use_walk_forward: true
+
+# Technical Indicators
+indicators:
+  use_rsi: true
+  rsi_period: 14
+  use_macd: true
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  use_bollinger: true
+  bollinger_period: 20
+  bollinger_std: 2
+  use_ema: true
+  ema_periods: [9, 21, 50, 200]
+  use_stochastic: true
+  use_atr: true
+  atr_period: 14
+
+# Data Sources
+data_sources:
+  primary: yfinance  # yfinance, alpha_vantage, mt5, binance
+  backup: alpha_vantage
+  
+# API Keys (KEEP SECURE!)
+api_keys:
+  alpha_vantage: YOUR_API_KEY_HERE
+  mt5_login: YOUR_MT5_LOGIN
+  mt5_password: YOUR_MT5_PASSWORD
+  mt5_server: YOUR_MT5_SERVER
+  binance_api_key: YOUR_BINANCE_API_KEY
+  binance_secret: YOUR_BINANCE_SECRET
+
+# Backtesting
+backtest:
+  start_date: 2020-01-01
+  end_date: 2024-12-31
+  commission: 0.0002  # 0.02% per trade
+  slippage: 0.0001  # 0.01% slippage
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_trades: true
+  performance_tracking: true
+
+# Notifications (optional)
+notifications:
+  enabled: false
+  email: your_email@example.com
+  discord_webhook: YOUR_DISCORD_WEBHOOK
+  telegram_bot_token: YOUR_TELEGRAM_TOKEN
+  telegram_chat_id: YOUR_CHAT_ID
+
