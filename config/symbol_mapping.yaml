@@ -1,0 +1,57 @@
+# SYMBOL MAPPING for different brokers
+# If your broker uses different symbol names, configure here
+
+# Standard symbols (most brokers)
+standard:
+  EURUSD: "EURUSD"
+  GBPUSD: "GBPUSD"
+  USDJPY: "USDJPY"
+  XAUUSD: "XAUUSD"
+  AUDUSD: "AUDUSD"
+
+# BlackBull Markets (should be standard)
+blackbull:
+  EURUSD: "EURUSD"
+  GBPUSD: "GBPUSD"
+  USDJPY: "USDJPY"
+  XAUUSD: "XAUUSD"  # Check your MT5!
+  AUDUSD: "AUDUSD"
+
+# Alternative gold names (some brokers)
+gold_alternatives:
+  - "XAUUSD"    # Standard
+  - "XAU/USD"   # Alternative 1
+  - "GOLD"      # Alternative 2
+  - "XAUUSD.a"  # Alternative 3 (some ECN)
+
+# Suffix handling (some brokers add suffixes)
+# Example: "EURUSD.a" or "EURUSD-PRO"
+broker_suffixes:
+  enabled: false  # Set to true if your broker uses suffixes
+  suffix: ""      # e.g., ".a" or "-PRO"
+
+# Point sizes (for profit calculation)
+# 1 pip = X points
+point_sizes:
+  EURUSD: 0.0001  # 4 decimals
+  GBPUSD: 0.0001  # 4 decimals
+  USDJPY: 0.01    # 2 decimals
+  XAUUSD: 0.01    # 2 decimals (gold)
+  AUDUSD: 0.0001  # 4 decimals
+
+# Lot sizes (contract size)
+contract_sizes:
+  EURUSD: 100000  # Standard lot = 100k
+  GBPUSD: 100000
+  USDJPY: 100000
+  XAUUSD: 100     # Gold: 100 oz
+  AUDUSD: 100000
+
+# Typical spreads (for filtering)
+typical_spreads:
+  EURUSD: 1.5     # 1.5 pips
+  GBPUSD: 2.0     # 2.0 pips
+  USDJPY: 1.5     # 1.5 pips
+  XAUUSD: 20.0    # 20 cents (0.20 USD)
+  AUDUSD: 2.0     # 2.0 pips
+

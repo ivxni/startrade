@@ -1,0 +1,133 @@
+/**
+ * API Service
+ * Centralized API calls for StarTrade Dashboard
+ */
+
+import axios from 'axios';
+
+const API_BASE_URL = 'http://localhost:8000';
+
+// Create axios instance with default config
+const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Add response interceptor for error handling
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error('API Error:', error);
+    return Promise.reject(error);
+  }
+);
+
+/**
+ * Account API
+ */
+export const AccountAPI = {
+  /**
+   * Get MT5 account information
+   * @returns {Promise} Account data (balance, equity, leverage, etc.)
+   */
+  getAccountInfo: () => apiClient.get('/api/account'),
+};
+
+/**
+ * Trades API
+ */
+export const TradesAPI = {
+  /**
+   * Get recent trades
+   * @param {number} limit - Number of trades to fetch
+   * @returns {Promise} Array of recent trades
+   */
+  getRecentTrades: (limit = 50) => apiClient.get(`/api/trades/recent?limit=${limit}`),
+
+  /**
+   * Get trades for specific symbol
+   * @param {string} symbol - Trading symbol (EURUSD, GBPUSD, USDJPY)
+   * @param {number} limit - Number of trades to fetch
+   * @returns {Promise} Array of trades for symbol
+   */
+  getTradesBySymbol: (symbol, limit = 50) => 
+    apiClient.get(`/api/trades/${symbol}?limit=${limit}`),
+};
+
+/**
+ * Performance API
+ */
+export const PerformanceAPI = {
+  /**
+   * Get performance stats for symbol
+   * @param {string} symbol - Trading symbol
+   * @param {number} days - Number of days to look back
+   * @returns {Promise} Performance stats (win rate, profit factor, etc.)
+   */
+  getPerformanceStats: (symbol, days = 7) => 
+    apiClient.get(`/api/performance/${symbol}?days=${days}`),
+};
+
+/**
+ * Bot Control API
+ */
+export const BotAPI = {
+  /**
+   * Get bot status
+   * @returns {Promise} Bot status (running/stopped)
+   */
+  getStatus: () => apiClient.get('/api/bot/status'),
+
+  /**
+   * Start trading bot
+   * @param {Object} config - Bot configuration
+   * @param {string[]} config.symbols - Symbols to trade
+   * @param {number} config.hours - Hours to run
+   * @returns {Promise} Start response
+   */
+  start: (config) => apiClient.post('/api/bot/start', config),
+
+  /**
+   * Stop trading bot
+   * @returns {Promise} Stop response
+   */
+  stop: () => apiClient.post('/api/bot/stop'),
+};
+
+/**
+ * Adaptive Parameters API
+ */
+export const AdaptiveAPI = {
+  /**
+   * Get adaptive parameters for all symbols
+   * @returns {Promise} Object with parameters for each symbol
+   */
+  getAllParams: () => apiClient.get('/api/adaptive-params'),
+
+  /**
+   * Get adaptive parameters for specific symbol
+   * @param {string} symbol - Trading symbol
+   * @returns {Promise} Symbol parameters
+   */
+  getParamsBySymbol: (symbol) => apiClient.get(`/api/adaptive-params/${symbol}`),
+
+  /**
+   * Manually update adaptive parameters
+   * @returns {Promise} Updated parameters
+   */
+  updateParams: () => apiClient.post('/api/adaptive-params/update'),
+};
+
+const API = {
+  Account: AccountAPI,
+  Trades: TradesAPI,
+  Performance: PerformanceAPI,
+  Bot: BotAPI,
+  Adaptive: AdaptiveAPI,
+};
+
+export default API;
+

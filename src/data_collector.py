@@ -76,7 +76,9 @@ class DataCollector:
             self.logger.info(f"Downloaded {len(df)} bars for {symbol}")
             
             # Save to file
-            filename = f"{symbol.replace('=X', '')}_{start_date}_{end_date}_{interval}.csv"
+            # Remove suffix (=X for forex, =F for futures like gold)
+            clean_symbol = symbol.replace('=X', '').replace('=F', '')
+            filename = f"{clean_symbol}_{start_date}_{end_date}_{interval}.csv"
             filepath = os.path.join(self.data_dir, filename)
             df.to_csv(filepath)
             self.logger.info(f"Data saved to {filepath}")
@@ -126,7 +128,14 @@ class DataCollector:
             DataFrame with market data (timezone-naive)
         """
         try:
-            df = pd.read_csv(filepath, index_col='timestamp', parse_dates=True)
+            # Try to load with 'timestamp' column
+            try:
+                df = pd.read_csv(filepath, index_col='timestamp', parse_dates=True)
+            except KeyError:
+                # Fallback: Try with first column (often 'Date' or 'Datetime' from yfinance)
+                df = pd.read_csv(filepath, index_col=0, parse_dates=True)
+                # Rename index to 'timestamp' for consistency
+                df.index.name = 'timestamp'
             
             # Convert to timezone-naive for easier merging with other features
             if isinstance(df.index, pd.DatetimeIndex) and df.index.tz is not None:

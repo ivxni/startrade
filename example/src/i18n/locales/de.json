@@ -1,0 +1,1032 @@
+{
+  "header": {
+    "logo": "WebLabs",
+    "nav": {
+      "services": "Leistungen",
+      "process": "Prozess",
+      "techStack": "Technologien",
+      "pricing": "Preise",
+      "contact": "Kontakt"
+    },
+    "cta": "Angebot anfordern"
+  },
+  "hero": {
+    "badge": "Web-Entwickler-Experten seit 2020",
+    "title": "WebLabs",
+    "subtitle": "Professionelle Websites für Ihren digitalen Erfolg",
+    "description": "Wir bauen blitzschnelle, conversion-optimierte Websites und E-Commerce Shops für echte Resultate. Von Konzept bis Launch in nur 1-4 Wochen",
+    "cta": {
+      "primary": "Projekt planen",
+      "secondary": "Unsere Leistungen entdecken"
+    },
+    "clients": {
+      "count": "60+ Zufriedene Kunden",
+      "subtitle": "Projekte seit 2022"
+    },
+    "rating": {
+      "score": "4,9/5",
+      "text": "Bewertung"
+    },
+    "stats": {
+      "delivery": {
+        "number": "1-4",
+        "text": "Wochen Lieferzeit"
+      },
+      "guarantee": {
+        "number": "100%",
+        "text": "Zufriedenheitsgarantie"
+      },
+      "support": {
+        "number": "24/7",
+        "text": "Support"
+      }
+    },
+    "features": {
+      "techStack": {
+        "title": "Moderner Tech Stack",
+        "description": "Gebaut mit neuesten Technologien wie React, Next.js und TypeScript für maximale Performance"
+      },
+      "design": {
+        "title": "Individuelles Design",
+        "description": "Einzigartige Designs für Ihre Marke mit pixelgenauer Liebe zum Detail"
+      },
+      "responsive": {
+        "title": "Voll Responsiv",
+        "description": "Nahtlose Erfahrung auf allen Geräten von Smartphones bis Desktop-Bildschirmen"
+      },
+      "security": {
+        "title": "SEO & Sicherheit",
+        "description": "Suchmaschinen-optimiert mit Enterprise-Security und SSL-Verschlüsselung"
+      },
+      "maintenance": {
+        "title": "Leicht zu warten",
+        "description": "Sauberer Code mit modularem Aufbau für Updates und Skalierung"
+      }
+    }
+  },
+  "recentWork": {
+    "subtitle": "Aktuelle Arbeiten",
+    "title": "Unsere neuesten Projekte aus 2025",
+    "description": "Vertraut von innovativen Unternehmen und Privatpersonen für ihren digitalen Auftritt",
+    "projects": {
+      "diconium": {
+        "name": "diconium",
+        "description": "Interne Scrum Poker App"
+      },
+      "snapocr": {
+        "name": "SnapOCR",
+        "description": "OCR-Bilderkennungs-App"
+      },
+      "ipekten": {
+        "name": "Ipekten Dienstleistungen",
+        "description": "Basis-Website für ein Reinigungsunternehmen"
+      }
+    },
+    "cta": {
+      "text": "Möchtest du dein Projekt hier sehen?",
+      "link": "Lass uns loslegen"
+    }
+  },
+  "services": {
+    "subtitle": "Unsere Leistungen",
+    "title": "Alles, was Sie für Online-Erfolg brauchen",
+    "description": "Von der ersten Idee bis zum laufenden Support bieten wir umfassende Web-Entwicklungsleistungen, die Ihrem Unternehmen helfen, in der digitalen Welt erfolgreich zu sein",
+    "items": {
+      "website": {
+        "title": "Individuelle Website-Entwicklung",
+        "description": "Beeindruckende, responsive Websites mit modernen Frameworks. SEO-optimiert, blitzschnell und darauf ausgelegt, Besucher in Kunden zu verwandeln.",
+        "bullets": ["Responsive Design", "SEO-Optimierung", "Benutzerfreundliche Oberfläche"]
+      },
+      "ecommerce": {
+        "title": "E-Commerce-Lösungen",
+        "description": "Komplette Online-Shops mit sicheren Zahlungen, Lagerverwaltung und Analysen. Gebaut, um mit Ihrem wachsenden Geschäft zu skalieren.",
+        "bullets": ["Sichere Zahlungen", "Lagerverwaltung", "Analyse-Dashboard"]
+      },
+      "webapp": {
+        "title": "Web-Anwendungen",
+        "description": "Maßgeschneiderte Web-Apps mit leistungsstarken Backends, Benutzer-Authentifizierung und intuitiven Oberflächen. Perfekt für SaaS-Produkte und Business-Tools.",
+        "bullets": ["Benutzer-Authentifizierung", "Datenbank-Integration", "API-Entwicklung"]
+      },
+      "maintenance": {
+        "title": "Website-Wartung",
+        "description": "Halten Sie Ihre Website sicher, aktuell und auf höchstem Leistungsniveau. Regelmäßige Backups, Sicherheits-Patches und Performance-Optimierung.",
+        "bullets": ["Sicherheits-Updates", "Performance-Optimierung", "Content-Management"]
+      },
+      "cloud": {
+        "title": "Cloud-Deployment",
+        "description": "Zuverlässiges Hosting mit CI/CD-Pipelines, automatischer Skalierung und 99,9% Verfügbarkeit. Ihre Website wird schnell und immer verfügbar sein.",
+        "bullets": ["99,9% Verfügbarkeit", "Automatische Skalierung", "CI/CD-Pipelines"]
+      },
+      "support": {
+        "title": "24/7 Support & Monitoring",
+        "description": "Rund-um-die-Uhr-Überwachung, sofortige Benachrichtigungen und Experten-Support. Wir sind da, wenn Sie uns am meisten brauchen.",
+        "bullets": ["24/7-Überwachung", "Sofortige Benachrichtigungen", "Experten-Support"]
+      }
+    },
+    "cta": {
+      "button": "Starten Sie Ihr Projekt heute",
+      "text": "Kostenlose Beratung inklusive"
+    }
+  },
+  "process": {
+    "subtitle": "Unser Prozess",
+    "title": "Wie wir Ihren Erfolg aufbauen",
+    "description": "Ein strukturierter, bewährter Ansatz, um außergewöhnliche Web-Lösungen von der Konzeption bis zur Fertigstellung zu liefern",
+    "steps": {
+      "discovery": {
+        "number": "1",
+        "title": "Analyse & Planung",
+        "description": "Wir beginnen damit, Ihre Geschäftsziele, Zielgruppe und Projektanforderungen durch ausführliche Beratungen zu verstehen.",
+        "bullets": [
+          "Erstberatung zum Verständnis Ihrer Geschäftsanforderungen",
+          "Recherche Ihrer Branche und Konkurrenz",
+          "Definition von Projektumfang, Zeitplan und Budget",
+          "Erstellung einer detaillierten Projekt-Roadmap",
+          "Festlegung wichtiger Leistungsindikatoren"
+        ]
+      },
+      "design": {
+        "number": "2",
+        "title": "UI/UX Design",
+        "description": "Unsere Designer erstellen intuitive Benutzererlebnisse und visuell ansprechende Oberflächen, die auf Ihre Markenidentität zugeschnitten sind.",
+        "bullets": [
+          "Wireframing wichtiger Seiten und Benutzerflüsse",
+          "Erstellung responsiver Mockups für alle Geräte",
+          "Entwicklung markengerechter UI-Komponenten",
+          "Iterative Design-Reviews und Verfeinerungen",
+          "Finale Design-Umsetzung"
+        ]
+      },
+      "development": {
+        "number": "3",
+        "title": "Entwicklung",
+        "description": "Unsere Entwickler verwandeln Designs in responsive, hochperformante Code mit modernen Web-Technologien.",
+        "bullets": [
+          "Einrichtung der Entwicklungsumgebungen",
+          "Aufbau von Frontend-Komponenten mit React & Next.js",
+          "Implementierung von Backend-APIs und Services",
+          "Datenbank-Konfiguration und -Integration",
+          "Laufende Code-Reviews und Tests"
+        ]
+      },
+      "testing": {
+        "number": "4",
+        "title": "Testing & QA",
+        "description": "Wir testen Ihre Website rigoros über verschiedene Browser und Geräte, um sicherzustellen, dass sie für alle Benutzer einwandfrei funktioniert.",
+        "bullets": [
+          "Cross-Browser und Gerätekompatibilitätstests",
+          "Performance- und Ladegeschwindigkeitsoptimierung",
+          "Barrierefreiheitsprüfungen (WCAG)",
+          "Benutzerakzeptanztests",
+          "Sicherheitsschwachstellen-Bewertung"
+        ]
+      },
+      "deployment": {
+        "number": "5",
+        "title": "Deployment",
+        "description": "Wir starten Ihre Website sorgfältig mit ordnungsgemäßer Konfiguration, Überwachung und Analyse-Tracking.",
+        "bullets": [
+          "Einrichtung der Hosting-Infrastruktur",
+          "Konfiguration von CDN und Sicherheitsprotokollen",
+          "Implementierung von Analyse und Monitoring",
+          "Domain- und DNS-Konfiguration",
+          "Bereitstellung mit Zero-Downtime-Strategie"
+        ]
+      },
+      "maintenance": {
+        "number": "6",
+        "title": "Wartung & Support",
+        "description": "Wir bieten laufende Wartung, Updates und Support, um Ihre Website sicher und optimal zu halten.",
+        "bullets": [
+          "Regelmäßige Sicherheits-Patches und Updates",
+          "Performance-Überwachung und -Optimierung",
+          "Content-Updates und -Verwaltung",
+          "Technischer Support und Fehlerbehebung",
+          "Regelmäßige Backups und Disaster Recovery"
+        ]
+      }
+    },
+    "cta": "Starten Sie Ihr Projekt"
+  },
+  "pricing": {
+    "subtitle": "Preise",
+    "title": "Einfache, transparente Preise",
+    "description": "Keine versteckten Gebühren oder Überraschungen. Wählen Sie den Plan, der zu Ihren Geschäftsanforderungen passt.",
+    "websiteTitle": "Website-Entwicklung",
+    "maintenanceTitle": "Website-Wartung",
+    "development": {
+      "basic": {
+        "title": "Basis-Website",
+        "price": "€399",
+        "priceType": "einmalig",
+        "description": "Ideal für kleine Firmen und persönliche Websites mit schnellem Launch.",
+        "bullets": [
+          "Responsive Design",
+          "5 individuelle Seiten",
+          "SEO-Optimierung",
+          "Kontaktformular",
+          "Google Analytics",
+          "Social-Media-Integration",
+          "1-2 Wochen Lieferzeit"
+        ]
+      },
+      "webapp": {
+        "title": "Web-Anwendung",
+        "price": "€999",
+        "priceType": "einmalig",
+        "description": "Für Firmen mit interaktiven Funktionen und Benutzerkonten.",
+        "bullets": [
+          "Alles in Basis-Website +",
+          "Benutzer-Authentifizierung",
+          "Datenbank-Integration",
+          "Content-Management",
+          "Admin-Dashboard",
+          "Benachrichtigungen",
+          "1-3 Wochen Lieferzeit"
+        ]
+      },
+      "ecommerce": {
+        "title": "E-Commerce-Shop",
+        "price": "€1.999",
+        "priceType": "einmalig",
+        "description": "Vollständiger Online-Shop für den Produktverkauf.",
+        "bullets": [
+          "Alles in Web-Anwendung +",
+          "Produktverwaltung",
+          "Sichere Zahlung",
+          "Lagerverwaltung",
+          "Kundenkonten",
+          "Bestellverfolgung",
+          "2-4 Wochen Lieferzeit"
+        ]
+      }
+    },
+    "maintenance": {
+      "essential": {
+        "title": "Essential Wartung",
+        "price": "€49",
+        "priceType": "/ Monat",
+        "description": "Basis-Wartung für Sicherheit und Funktionalität.",
+        "bullets": [
+          "Sicherheits-Updates",
+          "Wöchentliche Backups",
+          "Verfügbarkeitscheck",
+          "Performance-Bericht",
+          "Technischer Support",
+          "Reaktion: 48 Stunden",
+          "Jederzeit kündbar"
+        ]
+      },
+      "business": {
+        "title": "Business Wartung",
+        "price": "€99",
+        "priceType": "/ Monat",
+        "description": "Erweitert mit Updates für optimale Performance.",
+        "bullets": [
+          "Alles in Essential +",
+          "Content-Updates (2h/Monat)",
+          "SEO-Optimierung",
+          "Performance-Boost",
+          "Prioritäts-Support",
+          "Reaktion: 24 Stunden",
+          "Jederzeit kündbar"
+        ]
+      },
+      "enterprise": {
+        "title": "Enterprise Wartung",
+        "price": "€199",
+        "priceType": "/ Monat",
+        "description": "Vollständiges Management mit Priority-Support.",
+        "bullets": [
+          "Alles in Business +",
+          "Content-Updates (5h/Monat)",
+          "Strategieberatung",
+          "Conversion-Optimierung",
+          "24/7 Notfall-Support",
+          "Reaktion: 4 Stunden",
+          "Jederzeit kündbar"
+        ]
+      }
+    },
+    "custom": {
+      "text": "Benötigen Sie eine individuelle Lösung für Ihre spezifischen Anforderungen?",
+      "button": "Individuelles Angebot anfordern"
+    }
+  },
+  "priceCard": {
+    "cta": "Jetzt starten"
+  },
+  "faq": {
+    "subtitle": "FAQ",
+    "title": "Häufig gestellte Fragen",
+    "description": "Erhalten Sie Antworten auf häufige Fragen zu unseren Web-Entwicklungsleistungen und unserem Prozess",
+    "questions": {
+      "who": {
+        "question": "Mit wem arbeiten Sie zusammen?",
+        "answer": "Wir arbeiten mit Unternehmen aller Größen zusammen - von Startups und kleinen Unternehmen bis hin zu etablierten Konzernen. Unsere Kunden umfassen E-Commerce-Shops, Dienstleister, SaaS-Unternehmen, Restaurants, Arztpraxen und mehr. Egal ob Sie Einzelunternehmer oder ein großes Unternehmen sind, wir passen unsere Dienstleistungen an Ihre spezifischen Bedürfnisse und Ihr Budget an."
+      },
+      "refunds": {
+        "question": "Bieten Sie Rückerstattungen an?",
+        "answer": "Aufgrund der Qualität unserer Arbeit bieten wir keine Rückerstattungen an. Wir bieten jedoch eine 100%ige Zufriedenheitsgarantie und arbeiten mit Ihnen zusammen, um sicherzustellen, dass Sie mit dem Endergebnis zufrieden sind."
+      },
+      "start": {
+        "question": "Wann können Sie anfangen?",
+        "answer": "Wir beginnen neue Projekte normalerweise innerhalb von 1-2 Wochen nach Vertragsunterzeichnung, abhängig von unserer aktuellen Auslastung und der Projektkomplexität. Für dringende Projekte bieten wir beschleunigte Zeitpläne an. Während unserer Erstberatung geben wir Ihnen einen detaillierten Zeitplan und halten Sie während des gesamten Prozesses auf dem Laufenden."
+      },
+      "communication": {
+        "question": "Wie kommunizieren wir?",
+        "answer": "Wir glauben an transparente, regelmäßige Kommunikation. Wir nutzen eine Kombination aus E-Mail-Updates, Videoanrufen (Zoom, Google Meet oder Teams) und Projektmanagement-Tools. Sie erhalten wöchentliche Fortschrittsberichte und haben direkten Zugang zu Ihrem Projektmanager. Wir sind auch für schnelle Fragen per E-Mail oder geplante Anrufe verfügbar."
+      },
+      "support": {
+        "question": "Bieten Sie laufenden Support an?",
+        "answer": "Absolut! Wir bieten umfassende Wartungspläne ab 49€/Monat an, die Sicherheitsupdates, Backups, Überwachung und technischen Support umfassen. Wir bieten auch Content-Updates, SEO-Optimierung und Performance-Verbesserungen an. Unser Ziel ist es, Ihr langfristiger Technologie-Partner zu sein, nicht nur ein einmaliger Dienstleister."
+      }
+    },
+    "cta": {
+      "text": "Haben Sie noch Fragen? Wir helfen gerne!",
+      "email": "contact@web-labs.io"
+    }
+  },
+  "testimonials": {
+    "subtitle": "Kundenstimmen",
+    "title": "Hören Sie es direkt von unseren Kunden",
+    "description": "Echtes Feedback von Unternehmen, denen wir geholfen haben, ihre digitale Präsenz zu transformieren",
+    "items": {
+      "diconium": {
+        "company": "diconium",
+        "role": "Digitale Lösungen",
+        "testimonial": "WebLabs eignete sich innerhalb kürzester Zeit gutes Fachwissen an. Sie wurden von unserem Unternehmen aufgrund ihrer sorgfältigen und verantwortungsbewussten Arbeitsweise sehr geschätzt.",
+        "rating": "Interne Zufriedenheit"
+      },
+      "fashion": {
+        "name": "Privater Kunde",
+        "company": "Vertraulicher Fashion-Kunde",
+        "role": "Luxus-Retail-Marke",
+        "testimonial": "Unsere Mobile-App wurde perfekt umgesetzt. Die Kunden lieben, wie flüssig alles läuft und der Checkout ist jetzt deutlich schneller geworden.",
+        "rating": "+35% Mobile-Verkäufe"
+      },
+      "snapocr": {
+        "company": "SnapOCR",
+        "role": "OCR-Bilderkennungs-App",
+        "testimonial": "WebLabs hat unsere OCR-Genauigkeit komplett transformiert. Die implementierten Algorithmen erhöhten die Präzision um 40% und Benutzer lieben die schnellere Verarbeitung.",
+        "rating": "+40% Genauigkeit"
+      },
+      "saas": {
+        "company": "Geschwärzte SaaS-Firma",
+        "role": "B2B-Software-Plattform",
+        "testimonial": "Die Zusammenarbeit mit WebLabs war eine echte Wohltat. Sie bauten unser Kundenportal komplett neu auf und das Feedback war unglaublich. Eine Freude, mit dem Team zu arbeiten.",
+        "rating": "+45% Nutzerzufriedenheit"
+      },
+      "ipekten": {
+        "name": "Ipekten Dienstleistungen",
+        "company": "Ipekten Dienstleistungen",
+        "role": "Professionelle Dienstleistungen",
+        "testimonial": "Ausgezeichnete Zusammenarbeit bei unserem digitalen Transformationsprojekt. Sie modernisierten unser Kundenmanagement-System und die Effizienzgewinne waren bemerkenswert.",
+        "rating": "+45% Nutzervertrauen"
+      },
+      "retail": {
+        "company": "Einzelhandelskette",
+        "role": "Enterprise E-Commerce",
+        "testimonial": "Sie lieferten genau das, was wir brauchten - eine vollständige mobile Erfahrung, die unsere Kunden wirklich nutzen wollen. Die Zahlen sprechen für sich.",
+        "rating": "+22% Umsatz"
+      }
+    },
+    "rating": {
+      "score": "4,9/5",
+      "text": "60+ Kundenbewertungen"
+    }
+  },
+  "contact": {
+    "subtitle": "Lass uns zusammenarbeiten",
+    "title": "Bereit, Ihr Geschäft zu transformieren?",
+    "description": "Erhalten Sie eine kostenlose Beratung und erfahren Sie, wie wir Ihnen helfen können, eine Website zu erstellen, die echte Ergebnisse liefert. Lassen Sie uns über Ihr Projekt sprechen und gemeinsam etwas Großartiges schaffen.",
+    "info": {
+      "email": {
+        "title": "Kontaktieren Sie uns direkt",
+        "email": "contact@web-labs.io",
+        "subtitle": "Antwort innerhalb von 24 Stunden"
+      },
+      "response": {
+        "title": "Schnelle Antwort",
+        "time": "6-24 Stunden Reaktionszeit",
+        "subtitle": "Wir schätzen Ihre Zeit"
+      },
+      "consultation": {
+        "title": "Online-Beratungen verfügbar",
+        "description": "Wir bieten Online-Beratungen via Zoom, Google Meet, Discord oder Microsoft Teams an",
+        "subtitle": "Perfekt, um Ihre Projektanforderungen zu besprechen und fachkundigen Rat zu erhalten."
+      }
+    },
+    "form": {
+      "title": "Schreiben Sie uns",
+      "description": "Erzählen Sie uns von Ihrem Projekt und wir melden uns mit einem detaillierten Angebot zurück.",
+      "fields": {
+        "name": "Name *",
+        "email": "E-Mail *",
+        "subject": "Betreff *",
+        "message": "Projektdetails *"
+      },
+      "placeholders": {
+        "name": "Name",
+        "email": "E-Mail",
+        "subject": "Worum geht es in Ihrem Projekt?",
+        "message": "Erzählen Sie uns von Ihren Projektzielen, Zeitplan, Budget und spezifischen Anforderungen..."
+      },
+      "button": "Nachricht senden"
+    },
+    "cta": "Kostenloses Angebot erhalten",
+    "tip": {
+      "icon": "💡",
+      "title": "Profi-Tipp:",
+      "text": "Je mehr Details Sie angeben, desto genauer wird Ihr Angebot!"
+    }
+  },
+  "quote": {
+    "subtitle": "Projekt starten",
+    "title": "Erzählen Sie uns von Ihrem geplanten Projekt.",
+    "description": "Teilen Sie uns Ihre Ziele, Zeitrahmen und grobes Budget mit. Wir antworten innerhalb eines Tages mit einem schriftlichen Projektplan—Anrufe nur auf Wunsch.",
+    "process": {
+      "title": "Was passiert als nächstes",
+      "steps": [
+        "Wir prüfen Ihre Anfrage und melden uns bei Rückfragen.",
+        "Sie erhalten ein detailliertes Angebot mit Zeitplan, Meilensteinen und Preisen.",
+        "Der Projektstart erfolgt, sobald wir uns über Umfang und Zuständigkeiten einig sind."
+      ]
+    },
+    "contact": {
+      "title": "Lieber per E-Mail oder Chat?",
+      "description": "Erreichen Sie uns unter contact@web-labs.io oder schreiben Sie uns direkt. In jedem Fall antwortet das gleiche Team innerhalb von 24 Stunden."
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Ihr Name",
+      "email": "E-Mail",
+      "emailPlaceholder": "ihre@email.de",
+      "company": "Unternehmen",
+      "companyPlaceholder": "Ihr Unternehmen (optional)",
+      "projectType": "Projekttyp",
+      "projectTypePlaceholder": "Projekttyp auswählen",
+      "projectTypes": [
+        "Website-Entwicklung",
+        "E-Commerce-Shop",
+        "Web-Anwendung",
+        "Website-Wartung",
+        "Website-Deployment"
+      ],
+      "budgetRange": "Budgetrahmen",
+      "budgetRangePlaceholder": "Budgetrahmen auswählen",
+      "budgetRanges": [
+        "Unter 1.000 €",
+        "1.000 € - 5.000 €",
+        "5.000 € - 10.000 €",
+        "10.000 € - 20.000 €",
+        "20.000 € - 50.000 €",
+        "50.000 € +"
+      ],
+      "timeline": "Zeitrahmen",
+      "timelinePlaceholder": "Zeitrahmen auswählen",
+      "timelines": [
+        "So schnell wie möglich",
+        "Innerhalb 1 Monat",
+        "Innerhalb 3 Monate",
+        "Innerhalb 6 Monate",
+        "Flexibel"
+      ],
+      "description": "Projektbeschreibung",
+      "descriptionPlaceholder": "Beschreiben Sie das gewünschte Ergebnis, Hauptfunktionen, vorhandene Assets und Anforderungen der Stakeholder.",
+      "submit": "Anfrage absenden",
+      "projectTypeRequired": "Bitte wählen Sie einen Projekttyp aus",
+      "successMessage": "Vielen Dank! Wir antworten von contact@web-labs.io innerhalb von 24 Stunden.",
+      "infoMessage": "Wir antworten von contact@web-labs.io - Speichern Sie diese Adresse, damit das Angebot in Ihrem Posteingang landet."
+    }
+  },
+  "footer": {
+    "logo": "WebLabs",
+    "tagline": "Professionelle Web-Entwicklungsleistungen für moderne Unternehmen.",
+    "language": "Sprache",
+    "services": {
+      "title": "Leistungen",
+      "items": [
+        "Website-Entwicklung",
+        "E-Commerce-Lösungen",
+        "Web-Anwendungen",
+        "Website-Wartung"
+      ]
+    },
+    "about": {
+      "title": "Über uns",
+      "items": [
+        { "label": "Tech-Stack", "path": "tech-stack" },
+        { "label": "Prozess", "path": "process" },
+        { "label": "Preise", "path": "pricing" },
+        { "label": "FAQ", "path": "faq" }
+      ]
+    },
+    "legal": {
+      "title": "Rechtliches",
+      "items": [
+        { "label": "Impressum", "path": "imprint" },
+        { "label": "Nutzungsbedingungen", "path": "terms-of-service" },
+        { "label": "Datenschutz", "path": "privacy-policy" },
+        { "label": "Widerrufsbelehrung", "path": "refund-policy" }
+      ]
+    },
+    "contact": {
+      "title": "Kontakt aufnehmen",
+      "items": [
+        { "label": "Kontaktieren Sie uns", "path": "contact" },
+        { "label": "Angebot erhalten", "path": "quote" },
+        { "label": "contact@web-labs.io", "path": null },
+        { "label": "Online-Beratungen weltweit verfügbar", "path": null }
+      ]
+    },
+    "copyright": "© 2025 WebLabs. Alle Rechte vorbehalten.",
+    "designed": "Designed by WebLabs"
+  },
+  "termsOfService": {
+    "title": "Nutzungsbedingungen",
+    "lastUpdated": "Letzte Aktualisierung: Januar 2025",
+    "sections": {
+      "introduction": {
+        "title": "1. Einleitung",
+        "content": "Diese Nutzungsbedingungen ('Bedingungen') regeln die Nutzung der Web-Entwicklungsdienstleistungen von WebLabs ('wir', 'uns', 'unser'). Durch die Beauftragung unserer Dienstleistungen erklären Sie ('Kunde', 'Sie') sich mit diesen Bedingungen einverstanden."
+      },
+      "services": {
+        "title": "2. Angebotene Dienstleistungen",
+        "content": "Wir bieten professionelle Web-Entwicklungsdienstleistungen an, darunter:",
+        "items": [
+          "Individuelle Website-Entwicklung",
+          "E-Commerce-Lösungen",
+          "Web-Anwendungen",
+          "Website-Wartung und Support",
+          "Cloud-Deployment-Services",
+          "24/7 Überwachung und technischer Support"
+        ]
+      },
+      "projectScope": {
+        "title": "3. Projektumfang & Zeitplan",
+        "content": "3.1 Der Projektumfang wird in einem separaten Projektvorschlag oder Leistungsbeschreibung definiert.\n\n3.2 Zeitschätzungen werden nach bestem Wissen angegeben, sind jedoch nicht garantiert. Verzögerungen können durch Faktoren außerhalb unserer Kontrolle auftreten.\n\n3.3 Die Mitarbeit des Kunden ist wesentlich. Verzögerungen bei der Bereitstellung erforderlicher Materialien, Feedback oder Genehmigungen können den Projektzeitplan verlängern.\n\n3.4 Änderungen am vereinbarten Umfang können zu zusätzlichen Kosten und Zeitanpassungen führen."
+      },
+      "payment": {
+        "title": "4. Zahlungsbedingungen",
+        "content": "4.1 Preise werden in Euro (€) angegeben und sind 30 Tage ab Angebotsdatum gültig.\n\n4.2 Für Entwicklungsprojekte: 50% Anzahlung vor Arbeitsbeginn, 50% bei Projektabschluss.\n\n4.3 Für Wartungsdienstleistungen: Monatliche Gebühren werden im Voraus berechnet und sind innerhalb von 14 Tagen nach Rechnungsdatum fällig.\n\n4.4 Verspätete Zahlungen können mit 5% monatlichen Zinsen belastet werden.\n\n4.5 Alle Preise verstehen sich zuzüglich der geltenden Mehrwertsteuer, sofern nicht anders angegeben."
+      },
+      "clientResponsibilities": {
+        "title": "5. Pflichten des Kunden",
+        "content": "5.1 Rechtzeitiger Zugang zu notwendigen Ressourcen, Materialien und Informationen.\n\n5.2 Konstruktives Feedback innerhalb vereinbarter Zeitrahmen.\n\n5.3 Sicherstellung, dass alle bereitgestellten Inhalte (Text, Bilder, Videos) rechtmäßig besessen oder lizenziert sind.\n\n5.4 Pflege von Backups Ihrer Website-Daten.\n\n5.5 Sicherheit und Vertraulichkeit von Anmeldedaten."
+      },
+      "intellectualProperty": {
+        "title": "6. Geistiges Eigentum",
+        "content": "6.1 Nach vollständiger Zahlung besitzen Sie die Endprodukte und den speziell für Ihr Projekt erstellten Code.\n\n6.2 Wir behalten Rechte an wiederverwendbaren Komponenten, Frameworks, Bibliotheken und allgemeinen Methoden.\n\n6.3 Software, Plugins und Frameworks von Drittanbietern bleiben Eigentum ihrer jeweiligen Besitzer.\n\n6.4 Wir behalten uns das Recht vor, Ihr Projekt in unserem Portfolio zu präsentieren, sofern nicht schriftlich anders vereinbart."
+      },
+      "warranty": {
+        "title": "7. Gewährleistung & Support",
+        "content": "7.1 Wir garantieren, dass unsere Dienstleistungen mit angemessener Sorgfalt und Sachkenntnis ausgeführt werden.\n\n7.2 Wir bieten 30 Tage Fehlerbehebung für Probleme, die direkt mit unserer Entwicklungsarbeit zusammenhängen.\n\n7.3 Diese Gewährleistung deckt keine Probleme ab, die durch Änderungen Dritter, Hosting-Probleme oder Missbrauch verursacht wurden.\n\n7.4 Erweiterter Support und Wartung erfordern eine separate Wartungsvereinbarung."
+      },
+      "confidentiality": {
+        "title": "8. Vertraulichkeit",
+        "content": "8.1 Beide Parteien verpflichten sich, während des Projekts offengelegte vertrauliche Informationen vertraulich zu behandeln.\n\n8.2 Diese Verpflichtung besteht 2 Jahre nach Projektabschluss fort.\n\n8.3 Vertrauliche Informationen umfassen nicht öffentlich verfügbare Informationen oder unabhängig entwickelte Informationen."
+      },
+      "liability": {
+        "title": "9. Haftungsbeschränkung",
+        "content": "9.1 Unsere Gesamthaftung für Ansprüche aus unseren Dienstleistungen ist auf die für diese Dienstleistungen gezahlten Gebühren beschränkt.\n\n9.2 Wir haften nicht für indirekte, zufällige, Folge- oder Strafschäden.\n\n9.3 Wir sind nicht verantwortlich für Verluste durch Hosting-Anbieter, Drittanbieter-Services oder höhere Gewalt.\n\n9.4 Diese Bedingungen schließen die Haftung für Tod, Körperverletzung oder Betrug nicht aus."
+      },
+      "termination": {
+        "title": "10. Kündigung",
+        "content": "10.1 Beide Parteien können mit 30-tägiger schriftlicher Kündigungsfrist kündigen.\n\n10.2 Wir können sofort kündigen, wenn Sie gegen diese Bedingungen verstoßen oder nicht zahlen.\n\n10.3 Bei Kündigung müssen Sie für alle bis zum Kündigungsdatum abgeschlossenen Arbeiten bezahlen.\n\n10.4 Wir liefern alle abgeschlossenen Ergebnisse nach Erhalt der Schlusszahlung."
+      },
+      "refunds": {
+        "title": "11. Rückerstattungsrichtlinie",
+        "content": "11.1 Aufgrund der Art unserer individuellen Entwicklungsdienstleistungen werden keine Rückerstattungen gewährt, sobald die Arbeit begonnen hat.\n\n11.2 Wir bieten eine 100%ige Zufriedenheitsgarantie und arbeiten mit Ihnen zusammen, um Bedenken zu lösen.\n\n11.3 Anzahlungen sind nicht erstattungsfähig, werden aber den Projektkosten gutgeschrieben."
+      },
+      "dataProtection": {
+        "title": "12. Datenschutz",
+        "content": "12.1 Wir verarbeiten personenbezogene Daten gemäß DSGVO und geltenden Datenschutzgesetzen.\n\n12.2 Ihre Daten werden nur für die Leistungserbringung und Kommunikation verwendet.\n\n12.3 Wir setzen angemessene Sicherheitsmaßnahmen zum Schutz Ihrer Daten um.\n\n12.4 Weitere Informationen zur Datenverarbeitung finden Sie in unserer Datenschutzerklärung."
+      },
+      "governingLaw": {
+        "title": "13. Anwendbares Recht",
+        "content": "13.1 Diese Bedingungen unterliegen dem Recht der Bundesrepublik Deutschland.\n\n13.2 Alle Streitigkeiten unterliegen der ausschließlichen Zuständigkeit deutscher Gerichte.\n\n13.3 Sollte eine Bestimmung nicht durchsetzbar sein, bleiben die übrigen Bedingungen in vollem Umfang gültig."
+      },
+      "changes": {
+        "title": "14. Änderungen der Bedingungen",
+        "content": "14.1 Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu aktualisieren.\n\n14.2 Die fortgesetzte Nutzung unserer Dienstleistungen nach Änderungen gilt als Annahme der aktualisierten Bedingungen.\n\n14.3 Wesentliche Änderungen werden per E-Mail mitgeteilt."
+      },
+      "contact": {
+        "title": "15. Kontaktinformationen",
+        "content": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte:",
+        "email": "contact@web-labs.io",
+        "phone": "+49 152 21549784",
+        "address": "Kastanienallee 17, 71638 Ludwigsburg, Deutschland"
+      }
+    }
+  },
+  "privacyPolicy": {
+    "title": "Datenschutzerklärung",
+    "lastUpdated": "Letzte Aktualisierung: Januar 2025",
+    "sections": {
+      "introduction": {
+        "title": "1. Einleitung",
+        "content": "WebLabs ('wir', 'uns', 'unser') verpflichtet sich zum Schutz Ihrer Privatsphäre. Diese Datenschutzerklärung erläutert, wie wir Ihre Informationen erfassen, verwenden, offenlegen und schützen, wenn Sie unsere Website besuchen und unsere Dienstleistungen nutzen.\n\nDurch die Nutzung unserer Dienstleistungen stimmen Sie den in dieser Erklärung beschriebenen Datenpraktiken zu."
+      },
+      "dataController": {
+        "title": "2. Verantwortliche Stelle",
+        "content": "Die verantwortliche Stelle für Ihre personenbezogenen Daten ist:",
+        "company": "WebLabs",
+        "address": "Kastanienallee 17, 71638 Ludwigsburg, Deutschland",
+        "email": "contact@web-labs.io",
+        "phone": "+49 152 21549784"
+      },
+      "dataCollection": {
+        "title": "3. Erfasste Informationen",
+        "content": "Wir erfassen Informationen, die Sie uns direkt zur Verfügung stellen:",
+        "personal": {
+          "title": "3.1 Personenbezogene Daten",
+          "items": [
+            "Name und Kontaktdaten (E-Mail, Telefonnummer)",
+            "Firmenname und Geschäftsinformationen",
+            "Projektdetails und Anforderungen",
+            "Zahlungs- und Rechnungsinformationen",
+            "Kommunikationsaufzeichnungen und Korrespondenz"
+          ]
+        },
+        "technical": {
+          "title": "3.2 Technische Daten",
+          "items": [
+            "IP-Adresse und Browsertyp",
+            "Geräteinformationen und Betriebssystem",
+            "Besuchte Seiten und Verweildauer auf unserer Website",
+            "Referrer-Quelle und Navigationsmuster",
+            "Cookies und ähnliche Tracking-Technologien"
+          ]
+        }
+      },
+      "legalBasis": {
+        "title": "4. Rechtsgrundlage für die Verarbeitung (DSGVO)",
+        "content": "Wir verarbeiten Ihre personenbezogenen Daten auf folgenden Rechtsgrundlagen:",
+        "items": [
+          "Vertragserfüllung: Zur Erbringung unserer Web-Entwicklungsdienstleistungen",
+          "Berechtigtes Interesse: Zur Verbesserung unserer Dienstleistungen und Kommunikation",
+          "Einwilligung: Für Marketing-Kommunikation (jederzeit widerrufbar)",
+          "Gesetzliche Verpflichtung: Zur Einhaltung steuer- und buchhalterischer Vorschriften"
+        ]
+      },
+      "howWeUse": {
+        "title": "5. Verwendung Ihrer Daten",
+        "content": "Wir verwenden die erfassten Informationen für:",
+        "items": [
+          "Bereitstellung, Wartung und Verbesserung unserer Dienstleistungen",
+          "Zahlungsabwicklung und Rechnungsverwaltung",
+          "Kommunikation über Projekte und Dienstleistungen",
+          "Versand administrativer Informationen und Updates",
+          "Beantwortung von Anfragen und Kundensupport",
+          "Analyse der Website-Nutzung zur Verbesserung der Benutzererfahrung",
+          "Einhaltung gesetzlicher Verpflichtungen",
+          "Betrugsvorbeugung und Sicherheitsgewährleistung"
+        ]
+      },
+      "dataSharing": {
+        "title": "6. Datenweitergabe und Offenlegung",
+        "content": "Wir verkaufen Ihre personenbezogenen Daten nicht. Wir können Ihre Daten weitergeben an:",
+        "serviceProviders": {
+          "title": "6.1 Dienstleister",
+          "content": "Wir arbeiten mit vertrauenswürdigen Drittanbietern zusammen:",
+          "items": [
+            "Hosting-Anbieter (z.B. Vercel, AWS, DigitalOcean)",
+            "Zahlungsdienstleister (z.B. Stripe, PayPal)",
+            "E-Mail-Dienstleister (z.B. SendGrid, Mailchimp)",
+            "Analyse-Dienste (z.B. Google Analytics)",
+            "Cloud-Speicher-Anbieter"
+          ]
+        },
+        "legal": {
+          "title": "6.2 Gesetzliche Anforderungen",
+          "content": "Wir können Ihre Daten offenlegen, wenn gesetzlich erforderlich oder um:",
+          "items": [
+            "Rechtliche Verfahren oder behördliche Anfragen zu erfüllen",
+            "Unsere Nutzungsbedingungen durchzusetzen",
+            "Unsere Rechte, Privatsphäre, Sicherheit oder Eigentum zu schützen",
+            "Betrug oder illegale Aktivitäten zu verhindern"
+          ]
+        }
+      },
+      "dataRetention": {
+        "title": "7. Datenspeicherung",
+        "content": "Wir speichern Ihre personenbezogenen Daten nur so lange wie nötig:\n\n• Aktive Projekte: Projektdauer plus 6 Monate\n• Abgeschlossene Projekte: Bis zu 3 Jahre für Gewährleistung und Support\n• Finanzunterlagen: 10 Jahre gemäß deutschem Steuerrecht\n• Marketing-Daten: Bis zum Widerruf der Einwilligung oder Löschungsantrag\n\nNach Ablauf der Speicherfrist löschen oder anonymisieren wir Ihre Daten sicher."
+      },
+      "yourRights": {
+        "title": "8. Ihre Rechte (DSGVO)",
+        "content": "Gemäß DSGVO haben Sie folgende Rechte:",
+        "items": [
+          "Auskunftsrecht: Kopie Ihrer personenbezogenen Daten anfordern",
+          "Recht auf Berichtigung: Unrichtige oder unvollständige Daten korrigieren",
+          "Recht auf Löschung: Löschung Ihrer Daten beantragen ('Recht auf Vergessenwerden')",
+          "Recht auf Einschränkung: Einschränkung der Datenverarbeitung",
+          "Recht auf Datenübertragbarkeit: Daten in strukturiertem Format erhalten",
+          "Widerspruchsrecht: Widerspruch gegen Verarbeitung aufgrund berechtigter Interessen",
+          "Recht auf Widerruf: Widerruf erteilter Einwilligungen",
+          "Beschwerderecht: Beschwerde bei einer Datenschutzbehörde einreichen"
+        ],
+        "footer": "Zur Ausübung dieser Rechte kontaktieren Sie uns unter contact@web-labs.io"
+      },
+      "cookies": {
+        "title": "9. Cookies und Tracking-Technologien",
+        "content": "Wir verwenden Cookies zur Verbesserung Ihrer Erfahrung:",
+        "essential": {
+          "title": "9.1 Notwendige Cookies",
+          "content": "Erforderlich für Website-Funktionalität (Sitzungsverwaltung, Sicherheit)"
+        },
+        "analytics": {
+          "title": "9.2 Analyse-Cookies",
+          "content": "Helfen uns zu verstehen, wie Besucher unsere Website nutzen (Google Analytics)"
+        },
+        "preferences": {
+          "title": "9.3 Präferenz-Cookies",
+          "content": "Speichern Ihre Einstellungen und Präferenzen (Sprachauswahl)"
+        },
+        "footer": "Sie können Cookies über Ihre Browser-Einstellungen steuern. Beachten Sie, dass das Deaktivieren von Cookies die Website-Funktionalität beeinträchtigen kann."
+      },
+      "security": {
+        "title": "10. Datensicherheit",
+        "content": "Wir setzen angemessene technische und organisatorische Maßnahmen zum Schutz Ihrer Daten um:",
+        "items": [
+          "SSL/TLS-Verschlüsselung für Datenübertragung",
+          "Sichere Hosting-Infrastruktur mit regelmäßigen Backups",
+          "Zugangskontrollen und Authentifizierungsmechanismen",
+          "Regelmäßige Sicherheitsaudits und Updates",
+          "Vertraulichkeitsvereinbarungen mit Mitarbeitern",
+          "Vorfallreaktionsverfahren"
+        ],
+        "footer": "Obwohl wir uns bemühen, Ihre Daten zu schützen, ist keine Übertragungsmethode über das Internet 100% sicher."
+      },
+      "internationalTransfers": {
+        "title": "11. Internationale Datenübermittlung",
+        "content": "Ihre Daten werden hauptsächlich innerhalb des Europäischen Wirtschaftsraums (EWR) gespeichert. Falls wir Daten außerhalb des EWR übermitteln, gewährleisten wir angemessenen Schutz durch:\n\n• Standardvertragsklauseln (SCCs) der EU-Kommission\n• Angemessenheitsbeschlüsse der EU-Kommission\n• Andere geeignete Garantien gemäß DSGVO\n\nWir überprüfen regelmäßig unsere Datenverarbeitungspartner auf Compliance."
+      },
+      "childrenPrivacy": {
+        "title": "12. Datenschutz für Kinder",
+        "content": "Unsere Dienstleistungen richten sich nicht an Personen unter 16 Jahren. Wir erfassen wissentlich keine personenbezogenen Daten von Kindern. Wenn Sie glauben, dass wir Daten eines Kindes erfasst haben, kontaktieren Sie uns bitte umgehend."
+      },
+      "thirdPartyLinks": {
+        "title": "13. Drittanbieter-Websites",
+        "content": "Unsere Website kann Links zu Drittanbieter-Websites enthalten. Wir sind nicht verantwortlich für deren Datenschutzpraktiken. Wir empfehlen, deren Datenschutzerklärungen zu lesen."
+      },
+      "changes": {
+        "title": "14. Änderungen dieser Datenschutzerklärung",
+        "content": "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Über wesentliche Änderungen informieren wir Sie durch:\n\n• Veröffentlichung der aktualisierten Erklärung auf unserer Website\n• Aktualisierung des Datums 'Letzte Aktualisierung'\n• E-Mail-Benachrichtigungen bei bedeutenden Änderungen\n\nDie fortgesetzte Nutzung unserer Dienstleistungen nach Änderungen gilt als Annahme der aktualisierten Erklärung."
+      },
+      "contact": {
+        "title": "15. Kontakt",
+        "content": "Bei Fragen zu dieser Datenschutzerklärung oder zur Ausübung Ihrer Rechte kontaktieren Sie uns:",
+        "email": "contact@web-labs.io",
+        "phone": "+49 152 21549784",
+        "address": "Kastanienallee 17, 71638 Ludwigsburg, Deutschland",
+        "dpo": "Datenschutzbeauftragter: contact@web-labs.io"
+      },
+      "supervisoryAuthority": {
+        "title": "16. Aufsichtsbehörde",
+        "content": "Sie haben das Recht, Beschwerde bei Ihrer lokalen Datenschutzbehörde einzureichen:",
+        "name": "Der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit (BfDI)",
+        "address": "Graurheindorfer Str. 153, 53117 Bonn, Deutschland",
+        "website": "www.bfdi.bund.de"
+      }
+    }
+  },
+  "imprint": {
+    "title": "Impressum",
+    "sections": {
+      "legal": {
+        "title": "Angaben gemäß § 5 TMG"
+      },
+      "company": {
+        "name": "WebLabs",
+        "address": "Kastanienallee 17",
+        "city": "71638 Ludwigsburg",
+        "country": "Deutschland"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "email": "contact@web-labs.io",
+        "phone": "+49 152 21549784"
+      },
+      "vat": {
+        "title": "Umsatzsteuer-ID",
+        "content": "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:",
+        "number": "DE345678901"
+      },
+      "responsible": {
+        "title": "Verantwortlich für den Inhalt",
+        "content": "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:"
+      },
+      "dispute": {
+        "title": "EU-Streitschlichtung",
+        "content": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
+        "link": "https://ec.europa.eu/consumers/odr",
+        "footer": "Unsere E-Mail-Adresse finden Sie oben im Impressum."
+      },
+      "consumerDispute": {
+        "title": "Verbraucherstreitbeilegung/Universalschlichtungsstelle",
+        "content": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+      }
+    }
+  },
+  "refundPolicy": {
+    "title": "Rückerstattungs- und Kündigungsbedingungen",
+    "lastUpdated": "Zuletzt aktualisiert: Januar 2025",
+    "refund": {
+      "title": "Rückerstattungsrichtlinie",
+      "commitment": {
+        "title": "1. Unser Qualitätsversprechen",
+        "content": "Bei WebLabs sind wir der Bereitstellung hochwertiger Webentwicklungsdienste verpflichtet, die Ihre Erwartungen erfüllen und übertreffen. Wir stehen mit einer 100%igen Zufriedenheitsgarantie hinter unserer Arbeit."
+      },
+      "noRefund": {
+        "title": "2. Keine Rückerstattung nach Projektbeginn",
+        "content": "Aufgrund der individuellen Natur unserer digitalen Dienstleistungen und der Qualität unserer Arbeit bieten wir keine Rückerstattungen an, sobald die Arbeit begonnen hat. Diese Richtlinie besteht aus folgenden Gründen:",
+        "reasons": [
+          "Unsere Dienstleistungen werden individuell entwickelt und können nicht weiterverkauft werden",
+          "Bereits ab dem ersten Tag werden erhebliche Zeit und Ressourcen in jedes Projekt investiert",
+          "Digitale Leistungen können nach Entwicklungsbeginn nicht 'zurückgegeben' werden",
+          "Jedes Projekt wird speziell auf Ihre Anforderungen zugeschnitten",
+          "Fertiggestellte Arbeit bietet Mehrwert, auch wenn sich die Projektrichtung ändert"
+        ]
+      },
+      "satisfaction": {
+        "title": "3. 100% Zufriedenheitsgarantie",
+        "content": "Anstelle von Rückerstattungen bieten wir eine umfassende Zufriedenheitsgarantie:",
+        "items": [
+          "Wir arbeiten mit Ihnen, bis Sie mit dem Endprodukt vollständig zufrieden sind",
+          "Überarbeitungen innerhalb des vereinbarten Projektumfangs ohne zusätzliche Kosten",
+          "30 Tage kostenlose Fehlerbehebung und Problemlösung nach Projektabschluss",
+          "Klare und transparente Kommunikation während des gesamten Entwicklungsprozesses",
+          "Regelmäßige Fortschrittsupdates und Meilenstein-Reviews",
+          "Direkter Zugang zu Ihrem Projektmanager"
+        ]
+      },
+      "projectCancellation": {
+        "title": "4. Projektkündigung",
+        "content": "Wenn Sie Ihr Entwicklungsprojekt kündigen möchten:",
+        "items": [
+          "Sie können jederzeit mit einer schriftlichen Frist von 7 Tagen kündigen",
+          "Vollständige Zahlung für alle bis zum Kündigungsdatum abgeschlossenen Arbeiten",
+          "Sie erhalten alle fertiggestellten Arbeiten, Code und Projekt-Assets",
+          "Anzahlungen sind nicht erstattungsfähig, werden aber auf fertiggestellte Arbeiten angerechnet",
+          "Wir stellen eine detaillierte Aufschlüsselung der abgeschlossenen Arbeiten und Kosten bereit"
+        ]
+      },
+      "disputeResolution": {
+        "title": "5. Streitbeilegungsverfahren",
+        "content": "Sollten Sie mit unseren Dienstleistungen nicht zufrieden sein, folgen wir diesem strukturierten Prozess:",
+        "steps": [
+          "Kontaktieren Sie uns umgehend unter contact@web-labs.io, um Ihre Bedenken zu besprechen",
+          "Wir vereinbaren innerhalb von 48 Stunden einen Termin, um die Probleme detailliert zu verstehen",
+          "Wir erstellen einen detaillierten Aktionsplan zur Behebung Ihrer Anliegen",
+          "Wir setzen notwendige Änderungen ohne zusätzliche Kosten um (innerhalb des ursprünglichen Umfangs)",
+          "Wir arbeiten weiter, bis Sie mit dem Ergebnis zufrieden sind",
+          "Alle Kommunikationen werden zur Transparenz dokumentiert"
+        ]
+      },
+      "exceptional": {
+        "title": "6. Außergewöhnliche Umstände",
+        "content": "In seltenen Fällen können wir teilweise Rückerstattungen in Betracht ziehen für:",
+        "cases": [
+          "Nichtlieferung vereinbarter Kernfunktionalität aufgrund unseres Verschuldens",
+          "Erhebliche Verzögerungen, die ausschließlich durch WebLabs verursacht wurden (nicht kundenbezogen)",
+          "Wesentlicher Vertragsbruch unsererseits",
+          "Technische Unmöglichkeit, die zu Projektbeginn nicht vorhersehbar war"
+        ],
+        "footer": "Solche Fälle werden individuell bewertet und erfordern eine schriftliche Dokumentation der Probleme."
+      },
+      "paymentProtection": {
+        "title": "7. Zahlungsschutz",
+        "content": "Zum Schutz beider Parteien implementieren wir:",
+        "items": [
+          "Projekte werden in klare Meilensteine mit gestaffelten Zahlungen unterteilt",
+          "Sie zahlen nur für abgeschlossene und genehmigte Arbeiten an jedem Meilenstein",
+          "Umfassende Dokumentation aller Liefergegenstände und Anforderungen",
+          "Regelmäßige Check-ins zur Sicherstellung der Übereinstimmung mit Ihren Erwartungen",
+          "Transparente Abrechnung mit detaillierten Rechnungen"
+        ]
+      },
+      "maintenance": {
+        "title": "8. Wartungs- und Support-Dienste",
+        "content": "Für laufende Wartungs- und Support-Abonnements:",
+        "items": [
+          "Monatliche Abonnements können mit einer Frist von 30 Tagen schriftlich gekündigt werden",
+          "Keine Rückerstattung für bereits erbrachte Teile des Dienstleistungsmonats",
+          "Dienstleistungen werden bis zum Ende des aktuellen Abrechnungszeitraums fortgesetzt",
+          "Alle während des Abrechnungszeitraums erbrachten Arbeiten sind nicht erstattungsfähig",
+          "Sie behalten Zugriff auf Admin-Panels bis zum Dienstende"
+        ]
+      },
+      "thirdParty": {
+        "title": "9. Drittanbieter-Dienste",
+        "content": "Rückerstattungen für Drittanbieter-Dienste (Hosting-Provider, Domain-Registrare, Softwarelizenzen, Zahlungsabwickler) unterliegen den jeweiligen Rückerstattungsrichtlinien der Anbieter. WebLabs unterstützt bei der Vermittlung solcher Anfragen, kann jedoch keine Rückerstattungen von Drittanbietern garantieren.",
+        "note": "Alle Drittanbieterkosten werden in unseren Rechnungen klar getrennt ausgewiesen."
+      },
+      "rightOfWithdrawal": {
+        "title": "10. Widerrufsrecht (Verbraucherrechte)",
+        "content": "Für Verbraucher in der EU besteht ein gesetzliches 14-tägiges Widerrufsrecht. Dieses Recht erlischt jedoch vorzeitig, wenn:",
+        "items": [
+          "Wir mit Ihrer ausdrücklichen Zustimmung mit der Arbeit an Ihrem Projekt beginnen",
+          "Sie anerkennen, dass Sie Ihr Widerrufsrecht verlieren, sobald wir beginnen",
+          "Die Dienstleistung mit Ihrer vorherigen Zustimmung vollständig erbracht wurde"
+        ],
+        "footer": "Dies entspricht dem Bürgerlichen Gesetzbuch (BGB) § 356 Abs. 4."
+      }
+    },
+    "cancellation": {
+      "title": "Kündigungsbedingungen",
+      "overview": {
+        "title": "1. Übersicht",
+        "content": "Diese Kündigungsrichtlinie beschreibt die Bedingungen und Verfahren zur Kündigung verschiedener WebLabs-Dienste, einschließlich einmaliger Entwicklungsprojekte, laufender Wartungsdienste und Support-Abonnements."
+      },
+      "development": {
+        "title": "2. Kündigung von Entwicklungsprojekten",
+        "content": "Für individuelle Website- und Anwendungsentwicklungsprojekte:",
+        "items": [
+          "Kündigungsfrist: 7 Werktage schriftliche Kündigungsfrist erforderlich",
+          "Zahlung: Vollständige Zahlung für alle abgeschlossenen Arbeiten und genutzten Ressourcen",
+          "Liefergegenstände: Sie erhalten alle bis zum Kündigungsdatum fertiggestellten Arbeiten",
+          "Anzahlungen: Nicht erstattungsfähig, aber auf den Wert der fertiggestellten Arbeit angerechnet",
+          "Zeitplan: Kann zu jedem Projektzeitpunkt gekündigt werden",
+          "Code-Eigentum: Übertragung des fertiggestellten Codes nach Zahlung"
+        ]
+      },
+      "maintenanceService": {
+        "title": "3. Kündigung von Wartungsdiensten",
+        "content": "Für laufende Website-Wartung, Updates und Support-Dienste:",
+        "items": [
+          "Kündigungsfrist: 30 Tage schriftliche Kündigungsfrist erforderlich",
+          "Abrechnung: Dienste werden bis zum Ende des aktuellen Abrechnungszeitraums fortgesetzt",
+          "Keine Teilrückerstattung: Keine Rückerstattung für ungenutzten Teil des Abrechnungszeitraums",
+          "Datenzugriff: Fortgesetzter Zugriff auf Admin-Panels bis zum Dienstende",
+          "Übergang: Wir unterstützen bei Dienstübergang und Dokumentation bei Bedarf",
+          "Backups: Abschließendes Backup wird auf Anfrage bereitgestellt"
+        ]
+      },
+      "howToCancel": {
+        "title": "4. So kündigen Sie",
+        "content": "Um einen WebLabs-Dienst zu kündigen, folgen Sie diesen Schritten:",
+        "steps": [
+          "Senden Sie eine schriftliche Mitteilung an contact@web-labs.io mit Betreff 'Kündigung'",
+          "Geben Sie Ihren vollständigen Namen, Firmennamen und Kontodaten an",
+          "Spezifizieren Sie den zu kündigenden Dienst und Ihr gewünschtes Kündigungsdatum",
+          "Wir bestätigen den Eingang innerhalb von 1-2 Werktagen",
+          "Wir senden Ihnen eine Kündigungsbestätigung und Details zur Endabrechnung",
+          "Schließen Sie ausstehende Zahlungen oder Datenübertragungsprozesse ab"
+        ]
+      },
+      "cancellationFees": {
+        "title": "5. Kündigungsgebühren",
+        "content": "WebLabs erhebt keine separaten Kündigungsgebühren. Jedoch:",
+        "items": [
+          "Alle ausstehenden Rechnungen müssen vollständig bezahlt werden",
+          "Vorzeitige Beendigung von Jahresverträgen kann zu Verlust vereinbarter Rabatte führen",
+          "Kündigungen von Drittanbieter-Diensten können Gebühren dieser Anbieter verursachen",
+          "Datenmigration oder spezialisierte Export-Dienste können angemessene Gebühren verursachen"
+        ]
+      },
+      "afterCancellation": {
+        "title": "6. Was geschieht nach der Kündigung",
+        "content": "Nach Dienstkündigung:",
+        "items": [
+          "Zugang: Dienstzugang endet am festgelegten Kündigungsdatum",
+          "Daten: Konto- und Projektdaten werden 30 Tage für mögliche Wiederherstellung aufbewahrt",
+          "Abrechnung: Endrechnung wird für alle ausstehenden Gebühren ausgestellt",
+          "Support: Begrenzter Übergangssupport verfügbar für 30 Tage nach Kündigung",
+          "Löschung: Alle Daten werden nach 30-tägiger Aufbewahrungsfrist dauerhaft und sicher gelöscht",
+          "Compliance: Löschung erfolgt DSGVO-konform"
+        ]
+      },
+      "reactivation": {
+        "title": "7. Reaktivierung von Diensten",
+        "content": "Um gekündigte Dienste zu reaktivieren:",
+        "items": [
+          "Kontaktieren Sie uns innerhalb von 30 Tagen nach Kündigung für Datenwiederherstellung",
+          "Neue Dienstleistungsvereinbarungen können erforderlich sein",
+          "Aktuelle Preise gelten für reaktivierte Dienste",
+          "Setup- oder Reaktivierungsgebühren können je nach Diensttyp anfallen"
+        ]
+      },
+      "forceMajeure": {
+        "title": "8. Höhere Gewalt",
+        "content": "WebLabs behält sich das Recht vor, Dienste aufgrund von Umständen außerhalb unserer Kontrolle zu kündigen, einschließlich aber nicht beschränkt auf Naturkatastrophen, staatliche Vorschriften, technische Infrastrukturausfälle oder Cyberangriffe. In solchen Fällen:",
+        "items": [
+          "Wir geben größtmögliche Vorankündigung",
+          "Wir arbeiten daran, Störungen und Datenverlust zu minimieren",
+          "Anteilige Rückerstattungen können für vorausbezahlte ungenutzte Dienste angeboten werden",
+          "Wir unterstützen bei Migration zu alternativen Anbietern, falls erforderlich"
+        ]
+      }
+    },
+    "contact": {
+      "title": "Kontaktinformationen",
+      "content": "Bei Bedenken bezüglich Ihres Projekts, Rückerstattungen oder Kündigungen:",
+      "email": "contact@web-labs.io",
+      "phone": "+49 152 21549784",
+      "subject": "Betreff: 'Rückerstattungsanfrage' oder 'Kündigung'",
+      "responseTime": "Wir antworten auf alle Anfragen innerhalb von 1-2 Werktagen.",
+      "footer": "Wir sind bestrebt, mit Ihnen zusammenzuarbeiten, um Ihre vollständige Zufriedenheit mit unseren Dienstleistungen zu gewährleisten."
+    }
+  }
+}
+

@@ -1,0 +1,94 @@
+@use "../../styles/variables" as *;
+@use "sass:color";
+
+.FaqCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #171717;
+    border-radius: $radius-xl;
+    border: 2px solid $gray-800;
+    width: 50rem;
+    overflow: hidden;
+
+    @media (max-width: 767px) {
+        width: 100%;
+    }
+
+    @media (min-width: 768px) {
+        width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+        width: 50rem;
+    }
+
+    &__title {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-medium;
+        height: 100%;
+        border-radius: 0;
+        transition: background-color 0.200s ease-out;
+        padding: 1.2rem;
+
+        &:hover {
+            background-color: #1E1E1E;
+        }
+
+        &__icon {
+            font-size: $font-size-base;
+            color: $gray-400;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        &__icon.active {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 100%;
+        color: $gray-400;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+                    padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &__answer.active {
+        max-height: 500px; /* Mehr Platz für längere Texte */
+        padding: 0.5rem 1.2rem 1.2rem 1.2rem;
+    }
+
+    &__answer__text {
+        opacity: 0;
+        transform: translateY(-8px);
+        width: 100%;
+        font-size: $font-size-base;
+        line-height: 1.6;
+        transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
+                    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+
+        @media (max-width: 767px) {
+            font-size: $font-size-sm;
+        }
+
+    }
+
+    &__answer__text.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

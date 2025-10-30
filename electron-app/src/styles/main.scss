@@ -1,0 +1,196 @@
+/**
+ * Main Global Styles
+ * Minimalist, modern design inspired by your project
+ */
+
+@use "variables" as *;
+
+// Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: $black;
+  color: $white;
+  overflow: hidden;
+}
+
+// App Layout
+.app {
+  display: flex;
+  height: 100vh;
+  background: $black;
+  padding-top: 32px; // Space for custom title bar
+}
+
+// Sidebar
+.sidebar {
+  width: 220px;
+  background: $black;
+  border-right: 1px solid $gray-900;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  flex-shrink: 0;
+
+  .logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid $gray-900;
+    margin-bottom: 24px;
+    text-align: center;
+
+    .logo-img {
+      width: 120px;
+      height: auto;
+      object-fit: contain;
+      @include mobile-render-fix;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .nav {
+    flex: 1;
+    padding: 0 12px;
+
+    .nav-item {
+      width: 100%;
+      padding: 10px 16px;
+      margin-bottom: 4px;
+      background: transparent;
+      border: none;
+      border-radius: $radius-lg;
+      color: $gray-500;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .icon {
+        font-size: 16px;
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: all 0.2s ease;
+      }
+
+      &:hover {
+        background: $gray-900;
+        color: $white;
+
+        .icon {
+          filter: grayscale(0%);
+          opacity: 1;
+        }
+      }
+
+      &.active {
+        background: $white;
+        color: $black;
+        font-weight: $font-weight-semibold;
+
+        .icon {
+          filter: grayscale(0%);
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid $gray-900;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .version-badge,
+    .mode-badge {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-medium;
+      padding: 6px 12px;
+      border-radius: $radius-md;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .version-badge {
+      background: $gray-900;
+      color: $gray-500;
+    }
+
+    .mode-badge {
+      background: $gray-900;
+      color: $gray-500;
+
+      &.demo {
+        background: rgba($warning, 0.15);
+        color: $warning;
+        border: 1px solid rgba($warning, 0.3);
+      }
+
+      &.live {
+        background: rgba($success, 0.15);
+        color: $success;
+        border: 1px solid rgba($success, 0.3);
+      }
+    }
+  }
+}
+
+// Main Content Area
+.main-content {
+  flex: 1;
+  overflow: hidden;
+  background: $black;
+}
+
+// Custom Scrollbar (Global)
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $gray-800;
+  border-radius: $radius-sm;
+
+  &:hover {
+    background: $gray-700;
+  }
+}
+
+// Selection
+::selection {
+  background: $white;
+  color: $black;
+}
+
+// Focus Outline
+*:focus-visible {
+  outline: 2px solid $white;
+  outline-offset: 2px;
+}
+
+// Transitions
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

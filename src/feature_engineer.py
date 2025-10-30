@@ -492,13 +492,24 @@ class FeatureEngineer:
         self.logger.info("Adding market regime features...")
         df_features = self.add_market_regime_features(df_features)
         
-        # Drop NaN values created by indicators
+        # Handle NaN values more intelligently
         initial_rows = len(df_features)
-        df_features = df_features.dropna()
+        
+        # Use forward fill, then backward fill, then fill remaining NaNs with 0
+        # This is much better than dropping all rows with any NaN
+        df_features = df_features.ffill().bfill().fillna(0)
+        
+        # Only drop rows where critical OHLCV columns are still NaN/missing
+        critical_cols = ['open', 'high', 'low', 'close']
+        df_features = df_features.dropna(subset=critical_cols)
+        
         dropped_rows = initial_rows - len(df_features)
         
         self.logger.info(f"Added {len(df_features.columns) - len(df.columns)} features")
-        self.logger.info(f"Dropped {dropped_rows} rows with NaN values")
+        if dropped_rows > 0:
+            self.logger.info(f"Dropped {dropped_rows} rows with missing OHLCV data")
+        else:
+            self.logger.info(f"All rows retained after feature engineering!")
         
         return df_features
     

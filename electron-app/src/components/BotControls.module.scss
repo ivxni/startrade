@@ -1,0 +1,408 @@
+/**
+ * Bot Controls Component Styles (CSS Module)
+ */
+
+@use "../styles/variables.scss" as *;
+@use "sass:color";
+
+.botControls {
+  padding: 32px;
+  height: 100vh;
+  overflow-y: auto;
+  background: $black;
+  color: $white;
+
+  h1 {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $white;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $white;
+    margin-bottom: 16px;
+  }
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+// Status Card
+.statusCard {
+  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.statusHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  &.running {
+    background: rgba($success, 0.2);
+    color: $success;
+    border: 1px solid rgba($success, 0.3);
+
+    .dot {
+      background: $success;
+    }
+  }
+
+  &.stopped {
+    background: rgba($text-muted, 0.2);
+    color: $text-muted;
+    border: 1px solid rgba($text-muted, 0.3);
+
+    .dot {
+      background: $text-muted;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// Control Card
+.controlCard {
+  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(102, 126, 234, 0.3);
+  }
+
+  &.actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+.cardDescription {
+  font-size: 14px;
+  color: $text-muted;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+// Symbol Grid
+.symbolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.symbolChip {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+    border-color: $primary;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.symbolName {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.symbolStats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: $text-muted;
+
+  span {
+    display: block;
+  }
+}
+
+.symbolDisabledBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba($danger, 0.2);
+  color: $danger;
+  border: 1px solid rgba($danger, 0.3);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+// Duration Control
+.durationControl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+      }
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.durationValue {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  padding: 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 12px;
+}
+
+// Buttons
+.btn {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0);
+  }
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  color: white;
+
+  &:not(:disabled):hover {
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  }
+}
+
+.btnDanger {
+  background: linear-gradient(135deg, $danger 0%, darken($danger, 10%) 100%);
+  color: white;
+
+  &:not(:disabled):hover {
+    box-shadow: 0 8px 24px rgba($danger, 0.4);
+  }
+}
+
+.btnSecondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  &:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+// Params Grid
+.paramsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.paramCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+  }
+}
+
+.paramItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paramItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.paramLabel {
+  font-size: 14px;
+  color: $text-muted;
+}
+
+.paramValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+
+  &.enabled {
+    color: $success;
+  }
+
+  &.disabled {
+    color: $danger;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .botControls {
+    padding: 16px;
+  }
+
+  .symbolGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paramsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .controlCard.actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    min-width: 100%;
+  }
+}
+

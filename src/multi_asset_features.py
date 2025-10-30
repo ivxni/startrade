@@ -164,10 +164,11 @@ class MultiAssetFeatureEngineer:
                 )
         
         # Calculate average correlation with majors (portfolio diversification)
-        major_pairs = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF']
+        # ONLY use symbols that were actually loaded in all_data!
+        loaded_symbols = [sym for sym in all_data.keys() if sym != target_symbol]
         for window in windows:
-            corr_cols = [f'corr_{sym}_w{window}' for sym in major_pairs 
-                        if sym != target_symbol and sym in self.symbols]
+            corr_cols = [f'corr_{sym}_w{window}' for sym in loaded_symbols 
+                        if f'corr_{sym}_w{window}' in df.columns]  # Only use columns that exist!
             if corr_cols:
                 df[f'avg_corr_majors_w{window}'] = df[corr_cols].mean(axis=1)
         

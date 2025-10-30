@@ -1,0 +1,161 @@
+@use "../../styles/variables" as *;
+@use "sass:color";
+
+.AccordionCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background-color: transparent;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+    border-radius: $radius-5xl;
+    border: 1px solid $gray-800;
+    transition: all 0.200s ease-out;
+    padding: 1rem;
+    width: 65rem;
+
+    @media (max-width: 767px) {
+        width: 100%;
+        padding: 0.6rem;
+    }
+
+    @media (min-width: 1024px) {
+        width: 41rem;
+    }
+
+    @media (min-width: 1280px) {
+        width: 50rem;
+    }
+
+    @media (min-width: 1366px) {
+        width: 50rem;
+    }
+
+    @media (min-width: 1600px) {
+        width: 60rem;
+    }
+
+    @media (min-width: 1920px) {
+        width: 65rem;
+    }
+
+    &__background {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        background-color: #0A0A0A;
+        border-radius: $radius-3xl;
+        border: 1px solid $gray-800;
+        box-shadow: inset 0 0px 20px rgba(0, 0, 0, 0.5);
+        transition: all 0.200s ease-out;
+        padding: 1.5rem;
+        width: 100%;
+        height: 100%;
+
+        @media (max-width: 767px) {
+            gap: 0.75rem;
+            padding: 1.25rem;
+        }
+    }
+
+    &__icon__container {
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $gray-900;
+        font-size: 2rem;
+        border-radius: $radius-2xl;
+
+        @media (max-width: 767px) {
+            border-radius: $radius-lg;
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.5rem;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $primary;
+
+        @media (max-width: 767px) {
+            font-size: $font-size-xl;
+            margin: 0;
+        }
+    }
+
+    &__description {
+        font-size: $font-size-base;
+        font-weight: $font-weight-normal;
+        color: $gray-400;
+        white-space: nowrap;
+        white-space: normal;
+
+        @media (max-width: 767px) {
+            font-size: $font-size-sm;
+        }
+
+        @media (max-width: 1600px) {
+            white-space: normal;
+        }
+    }
+
+    &__bullets {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        &__phase {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-normal;
+            color: $primary;
+            margin-bottom: 0.5rem;
+
+            @media (max-width: 767px) {
+                font-size: $font-size-sm;
+            }
+        }
+
+        &__icon {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-normal;
+            color: $primary;
+
+            @media (max-width: 767px) {
+                font-size: $font-size-base;
+            }
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            list-style: none;
+            gap: 0.75rem;
+            width: 100%;
+
+            @media (max-width: 767px) {
+                gap: 0.5rem;
+            }
+
+            li {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                font-size: $font-size-base;
+                font-weight: $font-weight-normal;
+                color: $primary;
+                gap: 1rem;
+
+                @media (max-width: 767px) {
+                    font-size: 0.85rem;
+                }
+            }
+        }
+    }
+}

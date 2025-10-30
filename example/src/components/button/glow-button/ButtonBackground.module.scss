@@ -1,0 +1,64 @@
+@use "../../../styles/variables" as *;
+
+.wrapper {
+    position: relative;
+    border-radius: $radius-lg;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px;
+    flex-direction: column;
+    max-width: fit-content;
+}
+
+.gradient {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-lg;
+    /*background: linear-gradient(45deg,
+            #E0E0FF 0%,
+            #B8B8E6 25%,
+            #CCCCF5 50%,
+            #9999D6 75%,
+            #E0E0FF 100%);
+    background-size: 400% 400%;*/
+    z-index: 1;
+    will-change: opacity;
+    @include mobile-render-fix;
+}
+
+.gradientBlur {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, #4d7fff, #ff47c7, #42ffdd, #ff47c7, #4d7fff);
+    background-size: 400% 400%;
+    filter: blur(10px);
+    opacity: 0.8;
+    border-radius: $radius-lg;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+    will-change: opacity;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    @include mobile-render-fix;
+
+    @media (max-width: 1023px) {
+        opacity: 0.8;
+    }
+}
+
+.wrapper:hover .gradientBlur {
+    opacity: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(1.5rem - 4px);
+    display: flex;
+    flex: 1;
+}
