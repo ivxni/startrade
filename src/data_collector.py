@@ -68,6 +68,11 @@ class DataCollector:
             df.columns = ['open', 'high', 'low', 'close', 'volume']
             df.index.name = 'timestamp'
             
+            # Convert to timezone-naive for consistency
+            if isinstance(df.index, pd.DatetimeIndex) and df.index.tz is not None:
+                df.index = df.index.tz_localize(None)
+                self.logger.debug(f"Converted index to timezone-naive before saving")
+            
             self.logger.info(f"Downloaded {len(df)} bars for {symbol}")
             
             # Save to file
@@ -118,10 +123,16 @@ class DataCollector:
             filepath: Path to CSV file
             
         Returns:
-            DataFrame with market data
+            DataFrame with market data (timezone-naive)
         """
         try:
             df = pd.read_csv(filepath, index_col='timestamp', parse_dates=True)
+            
+            # Convert to timezone-naive for easier merging with other features
+            if isinstance(df.index, pd.DatetimeIndex) and df.index.tz is not None:
+                df.index = df.index.tz_localize(None)
+                self.logger.debug(f"Converted index to timezone-naive")
+            
             self.logger.info(f"Loaded {len(df)} bars from {filepath}")
             return df
         except Exception as e:

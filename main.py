@@ -7,6 +7,8 @@ import argparse
 import sys
 import os
 from datetime import datetime, timedelta
+import pandas as pd
+import numpy as np
 
 # Add src to path
 sys.path.append('src')
@@ -17,6 +19,9 @@ from ml_model import MLTradingModel
 from backtester import Backtester
 from trader import DemoTrader
 from utils import ConfigLoader, TradingLogger
+from multi_asset_features import MultiAssetFeatureEngineer
+from macro_data import MacroDataCollector, DummyMacroDataCollector
+from news_sentiment import NewsSentimentAnalyzer, DummyNewsSentimentAnalyzer
 
 
 def collect_data(args, config):
@@ -101,15 +106,63 @@ def train_model(args, config):
         return
     
     # Add features
-    logger.info("Calculating features...")
+    logger.info("Calculating technical features...")
     engineer = FeatureEngineer(config)
     df_features = engineer.add_all_features(df)
+    
+    # Add multi-asset correlation features
+    if config.get('features', {}).get('use_multi_asset', True):
+        logger.info("Adding multi-asset correlation features...")
+        try:
+            multi_asset_engineer = MultiAssetFeatureEngineer(config)
+            timeframe = config.get('trading', {}).get('timeframe', '1h')
+            df_features = multi_asset_engineer.process_symbol(symbol, df_features, timeframe)
+        except Exception as e:
+            logger.warning(f"Could not add multi-asset features: {e}")
+    
+    # Add macroeconomic features
+    if config.get('features', {}).get('use_macro', True):
+        logger.info("Adding macroeconomic features...")
+        try:
+            # Try real API first, fall back to dummy if no API key
+            if config.get('data', {}).get('fred_api_key'):
+                macro_collector = MacroDataCollector(config)
+            else:
+                logger.warning("No FRED API key found, using dummy macro data")
+                macro_collector = DummyMacroDataCollector(config)
+            
+            df_features = macro_collector.add_macro_features_to_symbol(symbol, df_features)
+        except Exception as e:
+            logger.warning(f"Could not add macro features: {e}")
+    
+    # Add news sentiment features
+    if config.get('features', {}).get('use_sentiment', True):
+        logger.info("Adding news sentiment features...")
+        try:
+            # Try real API first, fall back to dummy if no API key
+            if config.get('data', {}).get('newsapi_key'):
+                sentiment_analyzer = NewsSentimentAnalyzer(config)
+            else:
+                logger.warning("No NewsAPI key found, using dummy sentiment data")
+                sentiment_analyzer = DummyNewsSentimentAnalyzer(config)
+            
+            df_features = sentiment_analyzer.add_sentiment_features(symbol, df_features)
+        except Exception as e:
+            logger.warning(f"Could not add sentiment features: {e}")
     
     # Create target
     logger.info("Creating target variable...")
     forward_periods = args.forward_periods or 5
     df_features['target'] = engineer.create_target(df_features, forward_periods=forward_periods)
-    df_features = df_features.dropna()
+    
+    # Better NaN handling: Drop rows where target is NaN, forward-fill features
+    logger.info(f"Shape before NaN handling: {df_features.shape}")
+    df_features = df_features[df_features['target'].notna()]  # Keep only rows with valid target
+    logger.info(f"Shape after removing rows with NaN target: {df_features.shape}")
+    
+    # Forward-fill feature NaNs (common for macro/sentiment data)
+    df_features = df_features.fillna(method='ffill').fillna(method='bfill').fillna(0)
+    logger.info(f"Shape after filling NaNs: {df_features.shape}")
     
     logger.info(f"Training data shape: {df_features.shape}")
     logger.info(f"Target distribution:\n{df_features['target'].value_counts()}")
@@ -150,9 +203,62 @@ def run_backtest(args, config):
         logger.error("Failed to load data")
         return
     
-    # Add features
+    # Add features (SAME AS TRAINING!)
     engineer = FeatureEngineer(config)
     df_features = engineer.add_all_features(df)
+    
+    # Add multi-asset features if enabled
+    if config.get('features', {}).get('use_multi_asset', False):
+        try:
+            logger.info("Adding multi-asset correlation features...")
+            multi_asset_engineer = MultiAssetFeatureEngineer(config)
+            df_features = multi_asset_engineer.process_symbol(symbol, df_features)
+        except Exception as e:
+            logger.warning(f"Could not add multi-asset features: {e}")
+    
+    # Add macro features if enabled
+    if config.get('features', {}).get('use_macro', False):
+        try:
+            logger.info("Adding macroeconomic features...")
+            fred_api_key = config.get('data', {}).get('fred_api_key')
+            if fred_api_key and len(str(fred_api_key)) > 10:
+                macro_collector = MacroDataCollector(fred_api_key)
+                df_features = macro_collector.add_macro_features_to_symbol(symbol, df_features)
+            else:
+                logger.info("Using dummy macro data for backtest")
+                macro_collector = DummyMacroDataCollector()
+                df_features = macro_collector.add_macro_features(df_features)
+        except Exception as e:
+            logger.warning(f"Could not add macro features: {e}")
+            # Add dummy macro data as fallback
+            logger.info("Adding dummy macro data as fallback")
+            try:
+                macro_collector = DummyMacroDataCollector()
+                df_features = macro_collector.add_macro_features(df_features)
+            except:
+                pass
+    
+    # Add sentiment features if enabled
+    if config.get('features', {}).get('use_sentiment', False):
+        try:
+            logger.info("Adding news sentiment features...")
+            newsapi_key = config.get('data', {}).get('newsapi_key')
+            if newsapi_key and len(str(newsapi_key)) > 10:
+                sentiment_analyzer = NewsSentimentAnalyzer(newsapi_key)
+                df_features = sentiment_analyzer.add_sentiment_features(symbol, df_features)
+            else:
+                logger.info("Using dummy sentiment data for backtest")
+                sentiment_analyzer = DummyNewsSentimentAnalyzer()
+                df_features = sentiment_analyzer.add_sentiment_features(df_features)
+        except Exception as e:
+            logger.warning(f"Could not add sentiment features: {e}")
+            # Add dummy sentiment data as fallback
+            logger.info("Adding dummy sentiment data as fallback")
+            try:
+                sentiment_analyzer = DummyNewsSentimentAnalyzer()
+                df_features = sentiment_analyzer.add_sentiment_features(df_features)
+            except:
+                pass
     
     # Load or create signals
     if args.model_path:
@@ -163,11 +269,40 @@ def run_backtest(args, config):
         
         # Create target for training data
         df_features['target'] = engineer.create_target(df_features)
-        df_features = df_features.dropna()
         
-        # Generate predictions
-        signals = ml_model.predict(df_features)
-        signals = pd.Series(signals, index=df_features.index)
+        # Better NaN handling (SAME AS TRAINING!)
+        logger.info(f"Shape before NaN handling: {df_features.shape}")
+        df_features = df_features[df_features['target'].notna()]
+        logger.info(f"Shape after removing rows with NaN target: {df_features.shape}")
+        df_features = df_features.fillna(method='ffill').fillna(method='bfill').fillna(0)
+        logger.info(f"Shape after filling NaNs: {df_features.shape}")
+        
+        # Generate predictions with confidence filtering
+        logger.info("Generating predictions with confidence filtering...")
+        predictions = ml_model.predict(df_features)
+        
+        # Get prediction probabilities for confidence filtering
+        try:
+            probabilities = ml_model.predict_proba(df_features)
+            # Max probability for each prediction (confidence)
+            confidence = np.max(probabilities, axis=1)
+            
+            # Apply confidence threshold
+            min_confidence = config.get('ml', {}).get('min_confidence_for_trade', 0.70)
+            logger.info(f"Applying confidence filter: {min_confidence}")
+            
+            # Filter out low-confidence predictions
+            signals = pd.Series(predictions, index=df_features.index)
+            low_confidence_mask = confidence < min_confidence
+            signals[low_confidence_mask] = 0  # HOLD for low confidence
+            
+            logger.info(f"Filtered {low_confidence_mask.sum()} low-confidence signals")
+            logger.info(f"High-confidence BUY signals: {(signals == 1).sum()}")
+            logger.info(f"High-confidence SELL signals: {(signals == -1).sum()}")
+            logger.info(f"HOLD signals: {(signals == 0).sum()}")
+        except Exception as e:
+            logger.warning(f"Could not apply confidence filtering: {e}")
+            signals = pd.Series(predictions, index=df_features.index)
     else:
         # Use simple RSI strategy
         logger.info("Using RSI strategy (no model specified)")
@@ -175,15 +310,33 @@ def run_backtest(args, config):
         signals[df_features['rsi'] < 30] = 1  # Buy
         signals[df_features['rsi'] > 70] = -1  # Sell
     
-    # Run backtest
+    # Run backtest with optimized settings
     initial_capital = args.capital or config.get('trading', {}).get('initial_capital', 10000)
+    
+    # Get risk settings
+    use_dynamic_stops = config.get('risk', {}).get('use_dynamic_stops', False)
+    position_multiplier = config.get('risk', {}).get('position_size_multiplier', 1.0)
+    
+    # Calculate dynamic stops based on ATR if enabled
+    if use_dynamic_stops and 'atr' in df_features.columns:
+        # Use ATR for stop loss/take profit (more adaptive to volatility)
+        avg_atr = df_features['atr'].mean()
+        # Convert ATR to pips (ATR is in price units)
+        stop_loss_pips = (avg_atr * 2.5) / 0.0001  # 2.5x ATR for stop
+        take_profit_pips = (avg_atr * 7.5) / 0.0001  # 7.5x ATR for target (1:3 ratio)
+        logger.info(f"Using dynamic ATR-based stops: SL={stop_loss_pips:.1f} pips, TP={take_profit_pips:.1f} pips")
+    else:
+        stop_loss_pips = config.get('risk', {}).get('stop_loss_pips', 25)
+        take_profit_pips = config.get('risk', {}).get('take_profit_pips', 75)
+        logger.info(f"Using fixed stops: SL={stop_loss_pips} pips, TP={take_profit_pips} pips")
     
     backtester = Backtester(initial_capital=initial_capital, config=config)
     results = backtester.run_backtest(
         df=df_features,
         signals=signals,
-        stop_loss_pips=config.get('risk', {}).get('stop_loss_pips', 20),
-        take_profit_pips=config.get('risk', {}).get('take_profit_pips', 40)
+        stop_loss_pips=stop_loss_pips,
+        take_profit_pips=take_profit_pips,
+        position_size=1.0 * position_multiplier  # Apply multiplier for larger positions
     )
     
     # Save results
@@ -329,7 +482,7 @@ def main():
                        help='Path to trained model')
     
     parser.add_argument('--model-type', type=str,
-                       choices=['random_forest', 'gradient_boosting'],
+                       choices=['random_forest', 'gradient_boosting', 'xgboost'],
                        help='Type of ML model to train')
     
     parser.add_argument('--forward-periods', type=int,

@@ -28,5 +28,8 @@ tqdm>=4.66.1
 joblib>=1.3.2
 pyyaml>=6.0.1
 
+# Sentiment Analysis
+vaderSentiment>=3.3.2
+
 # Note: TensorFlow und Keras nicht verfügbar für Python 3.13
 # Falls du sie brauchst, installiere Python 3.10 oder 3.11

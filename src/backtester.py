@@ -146,8 +146,45 @@ class Backtester:
         """
         positions_to_close = []
         
+        # Get trailing stop settings from config
+        trailing_enabled = self.config.get('risk', {}).get('trailing_stop_enabled', False)
+        trailing_activation = self.config.get('risk', {}).get('trailing_stop_activation', 30) * 0.0001  # pips to price
+        trailing_distance = self.config.get('risk', {}).get('trailing_stop_distance', 15) * 0.0001  # pips to price
+        
         for position in self.positions:
             position['current_price'] = current_price
+            
+            # Initialize trailing stop if enabled
+            if trailing_enabled and 'trailing_active' not in position:
+                position['trailing_active'] = False
+                position['max_profit_price'] = position['entry_price']
+            
+            # Update trailing stop
+            if trailing_enabled:
+                profit = (current_price - position['entry_price']) * position['direction']
+                
+                # Activate trailing stop if profit threshold reached
+                if not position['trailing_active'] and profit >= trailing_activation:
+                    position['trailing_active'] = True
+                    self.logger.debug(f"Trailing stop activated at profit {profit:.5f}")
+                
+                # Update max profit price
+                if position['direction'] == 1:  # Long
+                    if current_price > position['max_profit_price']:
+                        position['max_profit_price'] = current_price
+                        # Move stop loss up
+                        new_sl = current_price - trailing_distance
+                        if position['stop_loss'] is None or new_sl > position['stop_loss']:
+                            position['stop_loss'] = new_sl
+                            self.logger.debug(f"Trailing stop moved to {new_sl:.5f}")
+                else:  # Short
+                    if current_price < position['max_profit_price']:
+                        position['max_profit_price'] = current_price
+                        # Move stop loss down
+                        new_sl = current_price + trailing_distance
+                        if position['stop_loss'] is None or new_sl < position['stop_loss']:
+                            position['stop_loss'] = new_sl
+                            self.logger.debug(f"Trailing stop moved to {new_sl:.5f}")
             
             # Check stop loss
             if position['stop_loss'] is not None:
