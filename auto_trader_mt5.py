@@ -124,8 +124,8 @@ class AutoTraderMT5:
             self.rl_trader = ReinforcementLearningTrader(base_capital=0)  # Will update with real balance
         
         # Trading settings
-        # Trade all 3 symbols with Adaptive Learning (weak ones will be auto-disabled!)
-        self.symbols = ['EURUSD', 'GBPUSD', 'USDJPY']  # Multi-Symbol Trading mit Auto-Disable
+        # Trade all 5 symbols with Adaptive Learning (weak ones will be auto-disabled!)
+        self.symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']  # 24/7 TRADING! Gold + Aussie
         self.auto_execute = self.config['mt5']['execution']['auto_execute']
         self.require_confirmation = self.config['mt5']['execution']['require_confirmation']
         self.min_confidence = self.config['mt5']['execution']['min_confidence']
@@ -231,8 +231,8 @@ class AutoTraderMT5:
         signals = []
         
         # For V3 models: Load ALL symbols data (needed for multi-asset features)
-        # Even if we only trade USDJPY, we need EUR/GBP data for correlations
-        all_symbols_for_features = ['EURUSD', 'GBPUSD', 'USDJPY']
+        # Load data for all trading symbols (needed for correlations)
+        all_symbols_for_features = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']
         multi_symbol_data = self.load_multi_symbol_data(all_symbols_for_features, bars=200)
         
         if len(multi_symbol_data) < len(all_symbols_for_features):

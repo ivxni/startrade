@@ -428,12 +428,9 @@ class HybridScalpingStrategy:
         Returns:
             (should_trade, reason)
         """
-        # Check time (only during active sessions)
-        if isinstance(df.index, pd.DatetimeIndex):
-            hour = df.index[-1].hour
-            # London: 7-16, NY: 12-21 UTC
-            if not ((hour >= 7 and hour < 16) or (hour >= 12 and hour < 21)):
-                return False, "OUTSIDE_TRADING_HOURS"
+        # 24/7 TRADING ENABLED - No time restrictions for Gold + Forex!
+        # (Market is open 24/5, only closes Fri 22:00 - Sun 22:00 UTC)
+        pass
         
         # Check volatility
         current_atr = metadata.get('atr', 0)

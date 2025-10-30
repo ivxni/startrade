@@ -193,7 +193,13 @@ if __name__ == "__main__":
     with open('config/config.yaml', 'r', encoding='utf-8') as f:
         config = yaml.safe_load(f)
     
-    symbols = ['EURUSD', 'GBPUSD', 'USDJPY']
+    # Check if symbol provided as argument
+    if len(sys.argv) > 1:
+        symbols = [sys.argv[1].upper()]  # Train only the specified symbol
+        print(f"\n  Training single symbol: {symbols[0]}")
+    else:
+        symbols = ['EURUSD', 'GBPUSD', 'USDJPY']  # Train all default symbols
+        print(f"\n  Training all default symbols: {', '.join(symbols)}")
     
     results = []
     
