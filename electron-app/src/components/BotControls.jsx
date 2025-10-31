@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import API from '../services/api';
+import GlowButton from './GlowButton';
 import styles from './BotControls.module.scss';
 
 /**
@@ -188,13 +189,12 @@ const BotControls = () => {
       {/* Actions */}
       <div className={`${styles.controlCard} ${styles.actions}`}>
         {!isRunning ? (
-          <button
-            className={`${styles.btn} ${styles.btnPrimary}`}
+          <GlowButton
+            label={loading ? 'Starting...' : 'Start Bot'}
+            icon="▶"
             onClick={startBot}
             disabled={loading || activeSymbols.length === 0}
-          >
-            {loading ? 'Starting...' : '▶ Start Bot'}
-          </button>
+          />
         ) : (
           <button
             className={`${styles.btn} ${styles.btnDanger}`}

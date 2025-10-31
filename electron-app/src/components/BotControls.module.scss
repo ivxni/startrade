@@ -184,19 +184,23 @@
   border-radius: 14px;
   padding: 20px;
   cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   will-change: border-color, box-shadow;
 
-  &:hover:not(.disabled) {
+  &:hover:not(.disabled):not(.active) {
     border-color: rgba(255, 255, 255, 0.15);
     box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   &.active {
-    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
-    border-color: $primary;
-    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.5);
+    background: rgba(10, 10, 10, 1);
+    border: 1px solid $primary;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    
+    .symbolName {
+      color: $primary;
+    }
   }
 
   &.disabled {
@@ -253,40 +257,59 @@
 
   input[type="range"] {
     width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.1);
+    height: 4px;
+    border-radius: 2px;
+    background: $gray-800;
     outline: none;
     transition: background 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: $gray-700;
     }
 
+    // WebKit (Chrome, Safari)
     &::-webkit-slider-thumb {
       appearance: none;
-      width: 20px;
-      height: 20px;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+      background: $primary;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
-      transition: all 0.3s ease;
+      box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.3);
+      transition: all 0.2s ease;
 
       &:hover {
-        transform: scale(1.1);
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+        transform: scale(1.15);
+        box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.15);
       }
     }
 
+    // Firefox
     &::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+      background: $primary;
       cursor: pointer;
       border: none;
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    // Track color for filled portion
+    &::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: $gray-800;
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background: $gray-800;
     }
 
     &:disabled {
@@ -298,11 +321,15 @@
 
 .durationValue {
   text-align: center;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
-  color: white;
-  padding: 12px;
-  background: rgba(102, 126, 234, 0.1);
+  color: $primary;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
   border-radius: 12px;
 }
 
