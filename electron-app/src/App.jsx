@@ -3,6 +3,7 @@ import TitleBar from './components/TitleBar';
 import Dashboard from './components/Dashboard';
 import BotControls from './components/BotControls';
 import Settings from './components/Settings';
+import CleanBackground from './components/CleanBackground';
 import logo from './assets/img/logotext.png';
 import './styles/main.scss';
 
@@ -11,6 +12,7 @@ function App() {
 
   return (
     <>
+      <CleanBackground />
       <TitleBar />
       <div className="app">
         {/* Sidebar Navigation */}

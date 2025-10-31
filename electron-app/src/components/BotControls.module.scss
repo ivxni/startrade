@@ -6,24 +6,32 @@
 @use "sass:color";
 
 .botControls {
-  padding: 32px;
+  padding: 40px 48px;
   height: 100vh;
   overflow-y: auto;
-  background: $black;
+  background: transparent;
   color: $white;
 
+  @media (min-width: 1400px) {
+    padding: 48px 64px;
+  }
+
   h1 {
-    font-size: $font-size-4xl;
+    font-size: 36px;
     font-weight: $font-weight-bold;
     color: $white;
-    margin-bottom: 32px;
+    margin-bottom: 40px;
+    letter-spacing: -0.03em;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   h2 {
-    font-size: $font-size-xl;
+    font-size: 22px;
     font-weight: $font-weight-semibold;
     color: $white;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
   }
 
   // Custom scrollbar
@@ -47,11 +55,24 @@
 
 // Status Card
 .statusCard {
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
 }
 
 .statusHeader {
@@ -110,20 +131,28 @@
 
 // Control Card
 .controlCard {
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
-  transition: all 0.3s ease;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
 
   &:hover {
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   &.actions {
     display: flex;
-    gap: 16px;
+    gap: 20px;
     flex-wrap: wrap;
   }
 }
@@ -131,35 +160,43 @@
 .cardDescription {
   font-size: 14px;
   color: $text-muted;
-  margin-bottom: 20px;
-  line-height: 1.6;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-weight: 500;
 }
 
 // Symbol Grid
 .symbolGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
 }
 
 .symbolChip {
   position: relative;
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 16px;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 20px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
 
   &:hover:not(.disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   &.active {
     background: linear-gradient(135deg, $primary 0%, $secondary 100%);
     border-color: $primary;
-    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.5);
   }
 
   &.disabled {
@@ -169,17 +206,23 @@
 }
 
 .symbolName {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: white;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
 }
 
 .symbolStats {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   font-size: 12px;
   color: $text-muted;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
 
   span {
     display: block;
@@ -188,16 +231,18 @@
 
 .symbolDisabledBadge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 10px;
+  right: 10px;
   background: rgba($danger, 0.2);
   color: $danger;
-  border: 1px solid rgba($danger, 0.3);
-  padding: 2px 8px;
-  border-radius: 8px;
+  border: 1px solid rgba($danger, 0.4);
+  padding: 4px 10px;
+  border-radius: 6px;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
 }
 
 // Duration Control
@@ -261,61 +306,61 @@
   border-radius: 12px;
 }
 
-// Buttons
+// Buttons (Homepage Style)
 .btn {
   flex: 1;
-  min-width: 200px;
-  padding: 14px 24px;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
+  min-width: 220px;
+  padding: 0.65rem 2.5rem;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
   cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  transition: 200ms ease-out;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.6;
     cursor: not-allowed;
-  }
-
-  &:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  }
-
-  &:not(:disabled):active {
-    transform: translateY(0);
   }
 }
 
 .btnPrimary {
-  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
-  color: white;
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: black;
 
-  &:not(:disabled):hover {
-    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  &:hover:not(:disabled) {
+    background-color: color.scale($primary, $lightness: -5%);
+    border-color: $primary;
   }
 }
 
 .btnDanger {
-  background: linear-gradient(135deg, $danger 0%, darken($danger, 10%) 100%);
+  background-color: $danger;
+  border: 1px solid $danger;
   color: white;
 
-  &:not(:disabled):hover {
-    box-shadow: 0 8px 24px rgba($danger, 0.4);
+  &:hover:not(:disabled) {
+    background-color: color.scale($danger, $lightness: -5%);
+    border-color: $danger;
   }
 }
 
 .btnSecondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(10, 10, 10, 0.5);
+  border: 1px solid $gray-700;
+  color: $primary;
+  transition: 200ms ease-out;
 
-  &:not(:disabled):hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.05);
   }
 }
 
@@ -327,15 +372,22 @@
 }
 
 .paramCard {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   padding: 20px;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
 
   &:hover {
-    border-color: rgba(102, 126, 234, 0.3);
-    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   h3 {

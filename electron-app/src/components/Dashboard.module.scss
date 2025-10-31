@@ -1,19 +1,20 @@
 /**
  * Dashboard Component Styles (CSS Module)
+ * REDESIGNED - Modern, clean, spacious layout
  */
 
 @use "../styles/variables.scss" as *;
 @use "sass:color";
 
 .dashboard {
-  padding: 24px;
+  padding: 40px 48px;
   height: 100vh;
   overflow-y: auto;
-  background: $black;
+  background: transparent;
   color: $white;
   
   @media (min-width: 1400px) {
-    padding: 32px 40px;
+    padding: 48px 64px;
   }
 
   // Custom scrollbar
@@ -40,22 +41,28 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
   h1 {
-    font-size: $font-size-3xl;
+    font-size: 36px;
     font-weight: $font-weight-bold;
     color: $white;
     margin: 0;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 }
 
 .lastUpdate {
-  font-size: $font-size-xs;
-  color: $gray-600;
-  font-weight: $font-weight-normal;
+  font-size: $font-size-sm;
+  color: $gray-500;
+  font-weight: $font-weight-medium;
   font-variant-numeric: tabular-nums;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 // Loading State
@@ -93,41 +100,52 @@
 // Stats Grid
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
 }
 
 .statCard {
-  background: $gray-900;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid $gray-800;
-  border-radius: $radius-xl;
-  padding: 20px;
-  transition: all 0.2s ease;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
   @include mobile-render-fix;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: $gray-700;
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 }
 
 .statLabel {
-  font-size: $font-size-xs;
+  font-size: 11px;
   color: $gray-500;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
   font-weight: $font-weight-semibold;
+  position: relative;
+  z-index: 1;
 }
 
 .statValue {
-  font-size: $font-size-2xl;
+  font-size: 32px;
   font-weight: $font-weight-bold;
   color: $white;
-  margin-bottom: 4px;
-  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
 
   &.profit {
     color: $success;
@@ -141,69 +159,81 @@
 .statSub {
   font-size: $font-size-sm;
   color: $gray-500;
+  font-weight: $font-weight-medium;
+  position: relative;
+  z-index: 1;
 
   &.profit {
-    color: $success;
+    color: color.adjust($success, $lightness: 10%);
   }
 
   &.loss {
-    color: $danger;
+    color: color.adjust($danger, $lightness: 10%);
   }
 }
 
 // Performance Section
 .performanceSection {
-  margin-bottom: 32px;
+  margin-bottom: 48px;
 
   h2 {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
     color: white;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
   }
 }
 
 .performanceGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
 }
 
 .performanceCard {
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 24px;
-  transition: all 0.3s ease;
+  padding: 28px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   h3 {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: white;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     display: flex;
     align-items: center;
     gap: 8px;
+    letter-spacing: -0.01em;
   }
 }
 
 .perfStats {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .perfItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
   &:last-child {
     border-bottom: none;
@@ -213,41 +243,55 @@
 .perfLabel {
   font-size: 14px;
   color: $text-muted;
+  font-weight: 500;
 }
 
 .perfValue {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: white;
+  font-variant-numeric: tabular-nums;
 }
 
 // Trades Section
 .tradesSection {
-  margin-bottom: 32px;
+  margin-bottom: 48px;
 
   h2 {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
     color: white;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
   }
 }
 
 .noTrades {
   text-align: center;
-  padding: 48px;
+  padding: 64px 32px;
   color: $text-muted;
   font-size: 16px;
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
+  font-weight: 500;
 }
 
 .tradesTable {
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 24px;
+  padding: 28px;
   overflow-x: auto;
 
   table {
@@ -259,24 +303,24 @@
         border-bottom: 2px solid rgba(255, 255, 255, 0.1);
 
         th {
-          padding: 12px 16px;
+          padding: 16px 20px;
           text-align: left;
-          font-size: 12px;
+          font-size: 11px;
           color: $text-muted;
           text-transform: uppercase;
-          letter-spacing: 1px;
-          font-weight: 600;
+          letter-spacing: 1.2px;
+          font-weight: 700;
         }
       }
     }
 
     tbody {
       tr {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        transition: background 0.2s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.2s ease;
 
         &:hover {
-          background: rgba(102, 126, 234, 0.1);
+          background: rgba(102, 126, 234, 0.08);
         }
 
         &:last-child {
@@ -284,18 +328,19 @@
         }
 
         td {
-          padding: 16px;
+          padding: 18px 20px;
           font-size: 14px;
           color: $text;
+          font-weight: 500;
 
           &.profit {
             color: $success;
-            font-weight: 600;
+            font-weight: 700;
           }
 
           &.loss {
             color: $danger;
-            font-weight: 600;
+            font-weight: 700;
           }
         }
       }
@@ -305,35 +350,35 @@
 
 .badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 
   &.buy {
-    background: rgba($success, 0.2);
+    background: rgba($success, 0.15);
     color: $success;
-    border: 1px solid rgba($success, 0.3);
+    border: 1px solid rgba($success, 0.4);
   }
 
   &.sell {
-    background: rgba($danger, 0.2);
+    background: rgba($danger, 0.15);
     color: $danger;
-    border: 1px solid rgba($danger, 0.3);
+    border: 1px solid rgba($danger, 0.4);
   }
 
   &.open {
-    background: rgba($primary, 0.2);
+    background: rgba($primary, 0.15);
     color: $primary;
-    border: 1px solid rgba($primary, 0.3);
+    border: 1px solid rgba($primary, 0.4);
   }
 
   &.closed {
-    background: rgba($text-muted, 0.2);
+    background: rgba($text-muted, 0.15);
     color: $text-muted;
-    border: 1px solid rgba($text-muted, 0.3);
+    border: 1px solid rgba($text-muted, 0.4);
   }
 }
 

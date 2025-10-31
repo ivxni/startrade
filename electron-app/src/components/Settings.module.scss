@@ -6,23 +6,31 @@
 @use "sass:color";
 
 .settings {
-  padding: 32px;
+  padding: 40px 48px;
   height: 100vh;
   overflow-y: auto;
-  background: $dark;
+  background: transparent;
+
+  @media (min-width: 1400px) {
+    padding: 48px 64px;
+  }
 
   h1 {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 700;
     color: white;
-    margin-bottom: 32px;
+    margin-bottom: 40px;
+    letter-spacing: -0.03em;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   h2 {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     color: white;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
   }
 
   // Custom scrollbar
@@ -46,60 +54,70 @@
 
 // Settings Card
 .settingsCard {
-  background: linear-gradient(135deg, $dark-light 0%, rgba($dark-light, 0.8) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
-  transition: all 0.3s ease;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
 
   &:hover {
-    border-color: rgba(102, 126, 234, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 }
 
 .cardDescription {
   font-size: 14px;
   color: $text-muted;
-  margin-bottom: 20px;
-  line-height: 1.6;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-weight: 500;
 }
 
 // Form
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .formLabel {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: $text;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .formInput {
-  padding: 12px 16px;
+  padding: 14px 18px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
   color: white;
-  font-size: 14px;
-  transition: all 0.3s ease;
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
 
   &:focus {
     outline: none;
     background: rgba(255, 255, 255, 0.08);
     border-color: $primary;
-    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    box-shadow: 0 0 0 4px rgba($primary, 0.15);
   }
 
   &:disabled {
@@ -109,6 +127,7 @@
 
   &::placeholder {
     color: $text-muted;
+    font-weight: 400;
   }
 }
 
@@ -147,68 +166,68 @@
   margin-top: 4px;
 }
 
-// Buttons
+// Buttons (Homepage Style)
 .btnGroup {
   display: flex;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 16px;
+  margin-top: 32px;
   flex-wrap: wrap;
 }
 
 .btn {
   flex: 1;
-  min-width: 140px;
-  padding: 14px 24px;
-  border: none;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  min-width: 180px;
+  padding: 0.65rem 2.5rem;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
   cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  transition: 200ms ease-out;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.6;
     cursor: not-allowed;
-  }
-
-  &:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  }
-
-  &:not(:disabled):active {
-    transform: translateY(0);
   }
 }
 
 .btnPrimary {
-  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
-  color: white;
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: black;
 
-  &:not(:disabled):hover {
-    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  &:hover:not(:disabled) {
+    background-color: color.scale($primary, $lightness: -5%);
+    border-color: $primary;
   }
 }
 
 .btnSecondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(10, 10, 10, 0.5);
+  border: 1px solid $gray-700;
+  color: $primary;
+  transition: 200ms ease-out;
 
-  &:not(:disabled):hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.05);
   }
 }
 
 .btnDanger {
-  background: linear-gradient(135deg, $danger 0%, darken($danger, 10%) 100%);
+  background-color: $danger;
+  border: 1px solid $danger;
   color: white;
 
-  &:not(:disabled):hover {
-    box-shadow: 0 8px 24px rgba($danger, 0.4);
+  &:hover:not(:disabled) {
+    background-color: color.scale($danger, $lightness: -5%);
+    border-color: $danger;
   }
 }
 

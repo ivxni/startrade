@@ -8,8 +8,8 @@ import styles from './BotControls.module.scss';
  */
 const BotControls = () => {
   const [isRunning, setIsRunning] = useState(false);
-  const [symbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY']);
-  const [activeSymbols, setActiveSymbols] = useState(['USDJPY']);
+  const [symbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']); // 24/7 TRADING! All 5 symbols
+  const [activeSymbols, setActiveSymbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']);
   const [hours, setHours] = useState(4);
   const [loading, setLoading] = useState(false);
   const [adaptiveParams, setAdaptiveParams] = useState({});

@@ -17,7 +17,7 @@ body {
     'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: $black;
+  background: linear-gradient(135deg, #0a0a0a 0%, #080808 25%, #080808 50%, #080808 75%, #0a0a0a 100%);
   color: $white;
   overflow: hidden;
 }
@@ -26,70 +26,89 @@ body {
 .app {
   display: flex;
   height: 100vh;
-  background: $black;
+  background: transparent;
   padding-top: 32px; // Space for custom title bar
+  position: relative;
+  z-index: 1;
 }
 
 // Sidebar
 .sidebar {
-  width: 220px;
-  background: $black;
-  border-right: 1px solid $gray-900;
+  width: 240px;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid $gray-800;
   display: flex;
   flex-direction: column;
-  padding: 24px 0;
+  padding: 28px 0;
   flex-shrink: 0;
 
   .logo {
-    padding: 0 20px 24px;
-    border-bottom: 1px solid $gray-900;
-    margin-bottom: 24px;
+    padding: 0 24px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 28px;
     text-align: center;
 
     .logo-img {
-      width: 120px;
+      width: 140px;
       height: auto;
       object-fit: contain;
       @include mobile-render-fix;
-      transition: opacity 0.2s ease;
+      transition: all 0.3s ease;
 
       &:hover {
-        opacity: 0.8;
+        opacity: 0.85;
+        transform: scale(1.02);
       }
     }
   }
 
   .nav {
     flex: 1;
-    padding: 0 12px;
+    padding: 0 16px;
 
     .nav-item {
       width: 100%;
-      padding: 10px 16px;
-      margin-bottom: 4px;
+      padding: 14px 18px;
+      margin-bottom: 6px;
       background: transparent;
       border: none;
-      border-radius: $radius-lg;
+      border-radius: 12px;
       color: $gray-500;
-      font-size: $font-size-sm;
-      font-weight: $font-weight-medium;
+      font-size: 15px;
+      font-weight: $font-weight-semibold;
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, $primary, $secondary);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
 
       .icon {
-        font-size: 16px;
+        font-size: 18px;
         filter: grayscale(100%);
         opacity: 0.7;
-        transition: all 0.2s ease;
+        transition: all 0.3s ease;
       }
 
       &:hover {
-        background: $gray-900;
+        background: rgba(255, 255, 255, 0.05);
         color: $white;
+        transform: translateX(2px);
 
         .icon {
           filter: grayscale(0%);
@@ -98,9 +117,14 @@ body {
       }
 
       &.active {
-        background: $white;
-        color: $black;
-        font-weight: $font-weight-semibold;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+        color: $white;
+        font-weight: $font-weight-bold;
+        border: 1px solid rgba(102, 126, 234, 0.3);
+
+        &::before {
+          opacity: 1;
+        }
 
         .icon {
           filter: grayscale(0%);
@@ -111,42 +135,45 @@ body {
   }
 
   .sidebar-footer {
-    padding: 16px 20px;
-    border-top: 1px solid $gray-900;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 
     .version-badge,
     .mode-badge {
-      font-size: $font-size-xs;
-      font-weight: $font-weight-medium;
-      padding: 6px 12px;
-      border-radius: $radius-md;
+      font-size: 11px;
+      font-weight: $font-weight-bold;
+      padding: 8px 14px;
+      border-radius: 8px;
       text-align: center;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
     }
 
     .version-badge {
-      background: $gray-900;
+      background: rgba(255, 255, 255, 0.05);
       color: $gray-500;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .mode-badge {
-      background: $gray-900;
+      background: rgba(255, 255, 255, 0.05);
       color: $gray-500;
 
       &.demo {
         background: rgba($warning, 0.15);
         color: $warning;
-        border: 1px solid rgba($warning, 0.3);
+        border: 1px solid rgba($warning, 0.4);
+        box-shadow: 0 0 12px rgba($warning, 0.2);
       }
 
       &.live {
         background: rgba($success, 0.15);
         color: $success;
-        border: 1px solid rgba($success, 0.3);
+        border: 1px solid rgba($success, 0.4);
+        box-shadow: 0 0 12px rgba($success, 0.2);
       }
     }
   }
@@ -156,7 +183,7 @@ body {
 .main-content {
   flex: 1;
   overflow: hidden;
-  background: $black;
+  background: transparent;
 }
 
 // Custom Scrollbar (Global)
