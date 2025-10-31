@@ -228,28 +228,37 @@ class AutoTraderMT5:
     
     def scan_for_signals(self) -> List[Dict]:
         """Scan all symbols for trading signals"""
+        self.logger.info("🔍 SCANNING FOR SIGNALS...")
         signals = []
         
         # For V3 models: Load ALL symbols data (needed for multi-asset features)
         # Load data for all trading symbols (needed for correlations)
         all_symbols_for_features = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']
+        self.logger.info(f"📊 Loading data for: {', '.join(all_symbols_for_features)}")
         multi_symbol_data = self.load_multi_symbol_data(all_symbols_for_features, bars=200)
+        self.logger.info(f"✅ Loaded data for {len(multi_symbol_data)} symbols: {list(multi_symbol_data.keys())}")
         
         if len(multi_symbol_data) < len(all_symbols_for_features):
             self.logger.warning(f"Could not load all required symbols for V3 features")
             self.logger.warning(f"Loaded: {list(multi_symbol_data.keys())}")
         
+        self.logger.info(f"🎯 Checking signals for: {', '.join(self.symbols)}")
+        
         for symbol in self.symbols:
+            self.logger.info(f"\n📈 [{symbol}] Analyzing...")
+            
             # Check if symbol is enabled (Adaptive Learning)
             if not self.adaptive_params.should_trade_symbol(symbol):
-                self.logger.info(f"[{symbol}] DISABLED by Adaptive Parameters (poor performance)")
+                self.logger.info(f"[{symbol}] ⛔ DISABLED by Adaptive Parameters (poor performance)")
                 continue
             
             # Get data for this symbol
             df = multi_symbol_data.get(symbol)
             if df is None or len(df) < 100:
-                self.logger.warning(f"No data for {symbol}, skipping")
+                self.logger.warning(f"[{symbol}] ❌ No data, skipping")
                 continue
+            
+            self.logger.info(f"[{symbol}] ✅ Got {len(df)} bars of data")
             
             try:
                 # Get signal from strategy (pass all symbol data for V3 features)
@@ -260,13 +269,16 @@ class AutoTraderMT5:
                     multi_symbol_data=multi_symbol_data  # Pass all data for V3 features!
                 )
                 
+                # LOG SIGNAL DETAILS FOR DEBUGGING
+                self.logger.info(f"[{symbol}] Signal: {signal} | Confidence: {metadata.get('model_confidence', 0):.2%} | Reason: {metadata.get('reason', 'N/A')}")
+                
                 if signal == 0:
                     continue
                 
                 # Check if should trade
                 should_trade, reason = self.strategy.should_trade(df, metadata)
                 if not should_trade:
-                    self.logger.debug(f"{symbol}: Filtered - {reason}")
+                    self.logger.info(f"[{symbol}] ⚠️ Signal FILTERED - {reason}")
                     continue
                 
                 # Calculate entry and stops
@@ -317,14 +329,16 @@ class AutoTraderMT5:
                 }
                 
                 signals.append(signal_data)
-                self.logger.info(f"[SIGNAL] {symbol} {signal_data['direction'].upper()} @ {current_price:.5f}")
+                self.logger.info(f"🚀 [SIGNAL FOUND!] {symbol} {signal_data['direction'].upper()} @ {current_price:.5f}")
+                self.logger.info(f"   💰 Confidence: {signal_data['confidence']:.1%} | SL: {sl_pips:.1f} pips | TP: {tp_pips:.1f} pips | R:R {signal_data['risk_reward']:.1f}")
                 
             except Exception as e:
-                self.logger.error(f"Error scanning {symbol}: {e}")
+                self.logger.error(f"❌ Error scanning {symbol}: {e}")
                 import traceback
                 traceback.print_exc()
                 continue
         
+        self.logger.info(f"\n✅ Scan complete: Found {len(signals)} signal(s)")
         return signals
     
     def execute_signal(self, signal: Dict) -> bool:
@@ -510,8 +524,8 @@ class AutoTraderMT5:
                               f"Trades: {self.daily_trades}", 
                               end='', flush=True)
                 
-                # Wait 60 seconds (check every minute)
-                time.sleep(60)
+                # Wait 30 seconds (check every 30 seconds for more trade opportunities)
+                time.sleep(30)
                 
         except KeyboardInterrupt:
             self.logger.warning("\n\nBot stopped by user (Ctrl+C)")

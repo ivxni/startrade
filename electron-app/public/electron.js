@@ -1,16 +1,19 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const isDev = require('electron-is-dev');
 
+let mainWindow;
+
 function createWindow() {
-  const win = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1400,
     height: 900,
     minWidth: 1200,
     minHeight: 700,
     webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false,
+      nodeIntegration: false,
+      contextIsolation: true,
+      preload: path.join(__dirname, 'preload.js'),
     },
     frame: false, // Remove default frame (header with File, Edit, etc.)
     backgroundColor: '#000000',
@@ -19,7 +22,7 @@ function createWindow() {
     transparent: false,
   });
 
-  win.loadURL(
+  mainWindow.loadURL(
     isDev
       ? 'http://localhost:3000'
       : `file://${path.join(__dirname, '../build/index.html')}`
@@ -27,17 +30,40 @@ function createWindow() {
 
   // Open DevTools in development
   if (isDev) {
-    // win.webContents.openDevTools(); // Disabled for clean UI
+    // mainWindow.webContents.openDevTools(); // Disabled for clean UI
   }
   
   // Remove menu bar completely
-  win.setMenuBarVisibility(false);
+  mainWindow.setMenuBarVisibility(false);
 
   // Window events
-  win.on('closed', () => {
-    // Dereference the window object
+  mainWindow.on('closed', () => {
+    mainWindow = null;
   });
 }
+
+// IPC Handlers for window controls
+ipcMain.on('window-minimize', () => {
+  if (mainWindow) mainWindow.minimize();
+});
+
+ipcMain.on('window-maximize', () => {
+  if (mainWindow) {
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
+      mainWindow.maximize();
+    }
+  }
+});
+
+ipcMain.on('window-close', () => {
+  if (mainWindow) mainWindow.close();
+});
+
+ipcMain.handle('window-is-maximized', () => {
+  return mainWindow ? mainWindow.isMaximized() : false;
+});
 
 app.whenReady().then(() => {
   createWindow();

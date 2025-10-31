@@ -7,28 +7,20 @@ import styles from './TitleBar.module.scss';
  */
 const TitleBar = () => {
   const handleMinimize = () => {
-    if (window.require) {
-      const { remote } = window.require('electron');
-      remote.getCurrentWindow().minimize();
+    if (window.electron) {
+      window.electron.minimizeWindow();
     }
   };
 
   const handleMaximize = () => {
-    if (window.require) {
-      const { remote } = window.require('electron');
-      const win = remote.getCurrentWindow();
-      if (win.isMaximized()) {
-        win.unmaximize();
-      } else {
-        win.maximize();
-      }
+    if (window.electron) {
+      window.electron.maximizeWindow();
     }
   };
 
   const handleClose = () => {
-    if (window.require) {
-      const { remote } = window.require('electron');
-      remote.getCurrentWindow().close();
+    if (window.electron) {
+      window.electron.closeWindow();
     }
   };
 

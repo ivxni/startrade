@@ -12,7 +12,7 @@ const Dashboard = () => {
   const [performance, setPerformance] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY'];
+  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']; // 24/7 TRADING!
   const UPDATE_INTERVAL = 5000; // 5 seconds
 
   useEffect(() => {

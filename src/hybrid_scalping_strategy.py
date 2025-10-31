@@ -340,10 +340,9 @@ class HybridScalpingStrategy:
         # Get technical signal
         tech_signal = self.get_technical_signal(df)
         
-        # Decision logic:
-        # 1. If model confidence is high AND agrees with technical -> TRADE
-        # 2. If model confidence is low -> NO TRADE
-        # 3. If they disagree -> NO TRADE (safer)
+        # Decision logic: AGGRESSIVE MODE - Model decides!
+        # 1. If model confidence >= threshold -> TRADE (ignore technical)
+        # 2. If model confidence < threshold -> NO TRADE
         
         final_signal = 0
         reason = "NO_SIGNAL"
@@ -352,19 +351,24 @@ class HybridScalpingStrategy:
         model_available = symbol in self.models_loaded and self.models_loaded[symbol]
         
         if model_available:
-            # Using model
+            # AGGRESSIVE: Model decides alone!
             if model_confidence >= min_model_confidence:
-                if model_signal == tech_signal and tech_signal != 0:
+                if model_signal != 0:
+                    # Model hat klare Meinung (BUY/SELL)
                     final_signal = model_signal
-                    reason = "MODEL_TECH_AGREEMENT"
-                elif model_signal != 0 and tech_signal == 0:
-                    final_signal = model_signal
-                    reason = "MODEL_ONLY"
-                elif tech_signal != 0 and model_signal == 0:
-                    # Technical says trade but model says hold -> skip
-                    reason = "MODEL_VETO"
+                    if model_signal == tech_signal and tech_signal != 0:
+                        reason = "MODEL_TECH_AGREEMENT"
+                    else:
+                        reason = "MODEL_ONLY" if tech_signal == 0 else "MODEL_OVERRIDE"
                 else:
-                    reason = "MODEL_TECH_DISAGREE"
+                    # Model sagt HOLD, aber ist sich sicher
+                    # → Nutze Technical als Fallback wenn Confidence hoch!
+                    if model_confidence >= 0.50 and tech_signal != 0:
+                        final_signal = tech_signal
+                        reason = "TECH_FALLBACK_ON_MODEL_HOLD"
+                    else:
+                        final_signal = 0
+                        reason = "MODEL_HOLD"
             else:
                 reason = "LOW_MODEL_CONFIDENCE"
         else:
@@ -437,17 +441,17 @@ class HybridScalpingStrategy:
         if current_atr == 0:
             return False, "NO_ATR_DATA"
         
-        # Check ATR availability
+        # Check ATR availability - LOOSENED for more trades
         if 'atr' in df.columns:
             avg_atr = df['atr'].rolling(50).mean().iloc[-1]
-            if current_atr < (0.3 * avg_atr):
+            if current_atr < (0.1 * avg_atr):  # Was 0.3, now 0.1 - allow lower volatility
                 return False, "TOO_LOW_VOLATILITY"
-            if current_atr > (3.0 * avg_atr):
+            if current_atr > (5.0 * avg_atr):  # Was 3.0, now 5.0 - allow higher volatility
                 return False, "TOO_HIGH_VOLATILITY"
         
-        # Check RSI extremes (avoid chasing)
+        # Check RSI extremes (avoid chasing) - LOOSENED for more trades
         rsi = metadata.get('rsi', 50)
-        if rsi < 20 or rsi > 80:
+        if rsi < 10 or rsi > 90:
             return False, "RSI_EXTREME"
         
         return True, "OK"

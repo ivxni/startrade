@@ -23,15 +23,15 @@ mt5:
     
   # Risk Management
   risk:
-    max_risk_per_trade_pct: 4.0    # AGGRESSIVE: 4% pro Trade (war 2%)
-    max_daily_loss_pct: 15.0       # AGGRESSIVE: Stop bei -15% daily (war 10%)
-    max_positions: 5               # AGGRESSIVE: Max 5 Positionen (war 3)
+    max_risk_per_trade_pct: 0.75   # 0.75% pro Trade (mehr Trades, weniger Risk!)
+    max_daily_loss_pct: 8.0        # Stop bei -8% daily
+    max_positions: 5               # Max 5 Positionen gleichzeitig (Diversifikation!)
     
   # Execution Settings
   execution:
     auto_execute: true      # true = Auto-Trading, false = Signals only
     require_confirmation: false  # true = Frag vor jedem Trade, false = Auto-Trade
-    min_confidence: 0.50    # AGGRESSIVE: 50% Confidence (war 55% - mehr Trades!)
+    min_confidence: 0.40    # ULTRA-AGGRESSIVE: 40% Confidence - VIELE TRADES!
 
 # Symbol Mapping (Yahoo Finance -> MT5)
 symbol_mapping:
