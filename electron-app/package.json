@@ -64,17 +64,36 @@
     ]
   },
   "build": {
-    "appId": "com.startrade.dashboard",
-    "productName": "StarTrade Dashboard",
+    "appId": "com.weblabs.startrade",
+    "productName": "StarTrade",
+    "copyright": "Copyright © 2025 WebLabs",
     "files": [
       "build/**/*",
       "node_modules/**/*",
-      "public/electron.js"
+      "public/electron.js",
+      "public/preload.js",
+      "public/icon.*"
     ],
+    "directories": {
+      "buildResources": "public"
+    },
     "win": {
       "target": [
         "nsis"
-      ]
+      ],
+      "icon": "public/icon.ico"
+    },
+    "mac": {
+      "category": "public.app-category.finance",
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "public/icon.png",
+      "category": "Finance"
     }
   }
 }

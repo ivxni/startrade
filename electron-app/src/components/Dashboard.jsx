@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import API from '../services/api';
+import BalanceChart from './BalanceChart';
 import styles from './Dashboard.module.scss';
 
 /**
@@ -8,7 +9,7 @@ import styles from './Dashboard.module.scss';
  */
 const Dashboard = () => {
   const [accountInfo, setAccountInfo] = useState(null);
-  const [trades, setTrades] = useState([]);
+  const [mt5Trades, setMt5Trades] = useState([]);
   const [performance, setPerformance] = useState({});
   const [loading, setLoading] = useState(true);
 
@@ -35,9 +36,16 @@ const Dashboard = () => {
       const accountRes = await API.Account.getAccountInfo();
       setAccountInfo(accountRes.data);
 
-      // Fetch recent trades
-      const tradesRes = await API.Trades.getRecentTrades(10);
-      setTrades(tradesRes.data);
+      // Fetch MT5 history (ALL trades including manual)
+      try {
+        const mt5Res = await API.Trades.getMT5History(7); // Last 7 days
+        if (mt5Res.data.success) {
+          setMt5Trades(mt5Res.data.trades);
+        }
+      } catch (err) {
+        console.log('MT5 history not available:', err);
+        setMt5Trades([]);
+      }
 
       // Fetch performance for each symbol
       const perfData = {};
@@ -117,6 +125,17 @@ const Dashboard = () => {
         </div>
       </div>
 
+      {/* Balance Chart */}
+      <div className={styles.balanceChartSection}>
+        <h2>Account Balance History</h2>
+        <div className={styles.balanceChartCard}>
+          <BalanceChart 
+            trades={mt5Trades} 
+            currentBalance={accountInfo?.balance || 0} 
+          />
+        </div>
+      </div>
+
       {/* Performance by Symbol */}
       <div className={styles.performanceSection}>
         <h2>Performance by Symbol</h2>
@@ -143,11 +162,12 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Recent Trades */}
+      {/* Recent Trades - MT5 Account History */}
       <div className={styles.tradesSection}>
         <h2>Recent Trades</h2>
-        {trades.length === 0 ? (
-          <div className={styles.noTrades}>No trades yet. Start the bot to begin trading!</div>
+        
+        {mt5Trades.length === 0 ? (
+          <div className={styles.noTrades}>No trade history found.</div>
         ) : (
           <div className={styles.tradesTable}>
             <table>
@@ -155,33 +175,35 @@ const Dashboard = () => {
                 <tr>
                   <th>Time</th>
                   <th>Symbol</th>
+                  <th>Type</th>
                   <th>Direction</th>
-                  <th>Entry</th>
-                  <th>Exit</th>
+                  <th>Volume</th>
+                  <th>Price</th>
                   <th>P&L</th>
-                  <th>Status</th>
+                  <th>Comment</th>
                 </tr>
               </thead>
               <tbody>
-                {trades.map((trade, index) => (
+                {mt5Trades.map((trade, index) => (
                   <tr key={index}>
-                    <td>{new Date(trade.timestamp).toLocaleTimeString()}</td>
+                    <td>{new Date(trade.timestamp).toLocaleString()}</td>
                     <td>{trade.symbol}</td>
+                    <td>
+                      <span className={`${styles.badge} ${trade.entry_type === 'ENTRY' ? styles.entry : styles.exit}`}>
+                        {trade.entry_type}
+                      </span>
+                    </td>
                     <td>
                       <span className={`${styles.badge} ${trade.direction === 'BUY' ? styles.buy : styles.sell}`}>
                         {trade.direction}
                       </span>
                     </td>
-                    <td>{trade.entry_price?.toFixed(5) || '-'}</td>
-                    <td>{trade.exit_price?.toFixed(5) || '-'}</td>
-                    <td className={trade.profit_loss >= 0 ? styles.profit : styles.loss}>
-                      {trade.profit_loss ? `$${trade.profit_loss.toFixed(2)}` : '-'}
+                    <td>{trade.volume.toFixed(2)}</td>
+                    <td>{trade.price.toFixed(5)}</td>
+                    <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
+                      {trade.entry_type === 'ENTRY' ? '-' : `$${trade.profit.toFixed(2)}`}
                     </td>
-                    <td>
-                      <span className={`${styles.badge} ${trade.status === 'CLOSED' ? styles.closed : styles.open}`}>
-                        {trade.status}
-                      </span>
-                    </td>
+                    <td className={styles.comment}>{trade.comment || '-'}</td>
                   </tr>
                 ))}
               </tbody>

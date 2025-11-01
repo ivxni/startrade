@@ -96,20 +96,27 @@ export const AccountAPI = {
  */
 export const TradesAPI = {
   /**
-   * Get recent trades
+   * Get recent trades from database (bot trades only)
    * @param {number} limit - Number of trades to fetch
    * @returns {Promise} Array of recent trades
    */
   getRecentTrades: (limit = 50) => apiClient.get(`/api/trades/recent?limit=${limit}`),
 
   /**
-   * Get trades for specific symbol
+   * Get trades for specific symbol from database
    * @param {string} symbol - Trading symbol (EURUSD, GBPUSD, USDJPY)
    * @param {number} limit - Number of trades to fetch
    * @returns {Promise} Array of trades for symbol
    */
   getTradesBySymbol: (symbol, limit = 50) => 
     apiClient.get(`/api/trades/${symbol}?limit=${limit}`),
+
+  /**
+   * Get ALL trades directly from MT5 account (includes manual trades!)
+   * @param {number} days - Number of days to look back (default: 7)
+   * @returns {Promise} MT5 trade history with all deals
+   */
+  getMT5History: (days = 7) => apiClient.get(`/api/trades/mt5/history?days=${days}`),
 };
 
 /**

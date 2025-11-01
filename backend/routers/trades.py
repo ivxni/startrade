@@ -1,10 +1,13 @@
 """
 Trades Router
-Get trades history
+Get trades history from database AND MT5
 """
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, HTTPException
 from typing import List
+from datetime import datetime, timedelta
+import MetaTrader5 as mt5
+
 from auth import get_current_user
 from models.user import User
 from models.trade import Trade
@@ -78,4 +81,75 @@ async def get_trades_by_symbol(
         )
         for trade in trades
     ]
+
+
+@router.get("/mt5/history")
+async def get_mt5_trade_history(
+    days: int = Query(7, ge=1, le=90),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Get trade history directly from MT5 account (last N days)
+    Works for ALL trades, not just bot trades!
+    """
+    if not current_user.mt5_account or not current_user.mt5_password:
+        raise HTTPException(status_code=400, detail="MT5 credentials not configured")
+    
+    # Initialize MT5
+    if not mt5.initialize():
+        raise HTTPException(status_code=500, detail="Failed to initialize MT5")
+    
+    try:
+        # Login to MT5
+        authorized = mt5.login(
+            int(current_user.mt5_account),
+            password=current_user.mt5_password,
+            server=current_user.mt5_server
+        )
+        
+        if not authorized:
+            error = mt5.last_error()
+            raise HTTPException(status_code=401, detail=f"MT5 login failed: {error}")
+        
+        # Get deals history (closed positions)
+        from_date = datetime.now() - timedelta(days=days)
+        deals = mt5.history_deals_get(from_date, datetime.now())
+        
+        if deals is None:
+            return []
+        
+        # Convert to list of dicts
+        trades_list = []
+        for deal in deals:
+            # Only show entry/exit deals (not balance operations)
+            if deal.entry == mt5.DEAL_ENTRY_IN or deal.entry == mt5.DEAL_ENTRY_OUT:
+                trades_list.append({
+                    "ticket": deal.ticket,
+                    "order": deal.order,
+                    "symbol": deal.symbol,
+                    "direction": "BUY" if deal.type == mt5.DEAL_TYPE_BUY else "SELL",
+                    "volume": deal.volume,
+                    "price": deal.price,
+                    "profit": deal.profit,
+                    "commission": deal.commission,
+                    "swap": deal.swap,
+                    "timestamp": datetime.fromtimestamp(deal.time),
+                    "comment": deal.comment,
+                    "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
+                })
+        
+        # Sort by timestamp (newest first)
+        trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
+        
+        return {
+            "success": True,
+            "total_trades": len(trades_list),
+            "days": days,
+            "trades": trades_list
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error fetching MT5 history: {str(e)}")
+    finally:
+        mt5.shutdown()
 

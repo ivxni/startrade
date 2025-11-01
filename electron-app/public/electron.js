@@ -5,6 +5,16 @@ const isDev = require('electron-is-dev');
 let mainWindow;
 
 function createWindow() {
+  // Determine icon path based on platform
+  let iconPath;
+  if (process.platform === 'win32') {
+    iconPath = path.join(__dirname, 'icon.ico'); // Windows uses .ico
+  } else if (process.platform === 'darwin') {
+    iconPath = path.join(__dirname, 'icon.icns'); // macOS uses .icns
+  } else {
+    iconPath = path.join(__dirname, 'icon.png'); // Linux uses .png
+  }
+
   mainWindow = new BrowserWindow({
     width: 1400,
     height: 900,
@@ -17,7 +27,7 @@ function createWindow() {
     },
     frame: false, // Remove default frame (header with File, Edit, etc.)
     backgroundColor: '#000000',
-    icon: path.join(__dirname, 'icon.png'),
+    icon: iconPath,
     titleBarStyle: 'hidden',
     transparent: false,
   });

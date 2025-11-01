@@ -173,6 +173,38 @@
 }
 
 // Performance Section
+// Balance Chart Section
+.balanceChartSection {
+  margin-bottom: 48px;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+}
+
+.balanceChartCard {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
 .performanceSection {
   margin-bottom: 48px;
 
@@ -187,8 +219,8 @@
 
 .performanceGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); // Smaller: 240px statt 300px
+  gap: 20px; // Smaller gap: 20px statt 24px
 }
 
 .performanceCard {
@@ -200,7 +232,7 @@
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  padding: 28px;
+  padding: 22px; // Smaller: 22px statt 28px
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   will-change: border-color, box-shadow;
 
@@ -211,10 +243,10 @@
   }
 
   h3 {
-    font-size: 20px;
+    font-size: 18px; // Smaller: 18px statt 20px
     font-weight: 700;
     color: white;
-    margin-bottom: 20px;
+    margin-bottom: 16px; // Smaller: 16px statt 20px
     display: flex;
     align-items: center;
     gap: 8px;
@@ -263,6 +295,53 @@
     color: white;
     margin-bottom: 28px;
     letter-spacing: -0.02em;
+  }
+}
+
+.tradesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tradesTabs {
+  display: flex;
+  gap: 12px;
+}
+
+.tabBtn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid $gray-800;
+  background: rgba(0, 0, 0, 0.3);
+  color: $text-muted;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+    border-color: $gray-700;
+    color: white;
+  }
+
+  &.active {
+    background: $primary;
+    border-color: $primary;
+    color: white;
+    box-shadow: 0 4px 12px rgba($primary, 0.3);
   }
 }
 
@@ -342,6 +421,16 @@
             color: $danger;
             font-weight: 700;
           }
+
+          &.comment {
+            color: $text-muted;
+            font-size: 13px;
+            font-style: italic;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
         }
       }
     }
@@ -367,6 +456,18 @@
     background: rgba($danger, 0.15);
     color: $danger;
     border: 1px solid rgba($danger, 0.4);
+  }
+
+  &.entry {
+    background: rgba($primary, 0.15);
+    color: $primary;
+    border: 1px solid rgba($primary, 0.4);
+  }
+
+  &.exit {
+    background: rgba($warning, 0.15);
+    color: $warning;
+    border: 1px solid rgba($warning, 0.4);
   }
 
   &.open {
