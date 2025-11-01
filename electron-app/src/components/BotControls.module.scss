@@ -242,8 +242,8 @@
 .accuracyStat {
   font-weight: 700 !important;
   font-size: 13px !important;
-  text-shadow: 0 0 10px currentColor;
-  filter: brightness(1.1);
+  // Subtle glow only
+  text-shadow: 0 0 4px rgba(currentColor, 0.3);
 }
 
 .symbolDisabledBadge {
@@ -505,6 +505,139 @@
 
   .btn {
     min-width: 100%;
+  }
+}
+
+// New Layout Styles
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 0;
+  border-bottom: none !important;
+
+  h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(2px);
+  border: 1px solid;
+  transition: all 0.3s ease;
+
+  &.running {
+    background: rgba(16, 185, 129, 0.1);
+    color: $success;
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  &.stopped {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-muted;
+    border-color: $gray-800;
+  }
+}
+
+.mainControl {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+.section {
+  &:not(:last-child) {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid $gray-800;
+  }
+
+  h2 {
+    font-size: 20px !important;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.01em;
+  }
+}
+
+.sectionDescription {
+  color: $text-muted;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.actionButtons {
+  margin-top: 24px;
+}
+
+.controlRow {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.durationSection {
+  flex: 1;
+  
+  h2 {
+    font-size: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  
+  .durationControl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .durationValue {
+    // Simple text display, no background container
+    font-size: 18px !important;
+    font-weight: 700;
+    color: $primary;
+    letter-spacing: -0.02em;
+  }
+}
+
+.actionSection {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 60px;
+  
+  button {
+    width: 100%;
   }
 }
 

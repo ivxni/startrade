@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import API from '../services/api';
+import React from 'react';
+import { useData } from '../context/DataContext';
 import BalanceChart from './BalanceChart';
 import styles from './Dashboard.module.scss';
 
@@ -8,67 +8,9 @@ import styles from './Dashboard.module.scss';
  * Displays account info, performance stats, and recent trades
  */
 const Dashboard = () => {
-  const [accountInfo, setAccountInfo] = useState(null);
-  const [mt5Trades, setMt5Trades] = useState([]);
-  const [performance, setPerformance] = useState({});
-  const [loading, setLoading] = useState(true);
+  const { accountInfo, mt5Trades, performance, initialLoading } = useData();
 
-  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']; // 24/7 TRADING!
-  const UPDATE_INTERVAL = 5000; // 5 seconds
-
-  useEffect(() => {
-    fetchData();
-    
-    // Update data every 5 seconds
-    const interval = setInterval(fetchData, UPDATE_INTERVAL);
-    
-    // Cleanup on unmount
-    return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /**
-   * Fetch all dashboard data from API
-   */
-  const fetchData = async () => {
-    try {
-      // Fetch account info
-      const accountRes = await API.Account.getAccountInfo();
-      setAccountInfo(accountRes.data);
-
-      // Fetch MT5 history (ALL trades including manual)
-      try {
-        const mt5Res = await API.Trades.getMT5History(7); // Last 7 days
-        if (mt5Res.data.success) {
-          setMt5Trades(mt5Res.data.trades);
-        }
-      } catch (err) {
-        console.log('MT5 history not available:', err);
-        setMt5Trades([]);
-      }
-
-      // Fetch performance for each symbol
-      const perfData = {};
-
-      for (const symbol of TRADING_SYMBOLS) {
-        try {
-          const perfRes = await API.Performance.getPerformanceStats(symbol);
-          perfData[symbol] = perfRes.data;
-        } catch (err) {
-          // Use default values if fetch fails
-          perfData[symbol] = { total_trades: 0, win_rate: 0, profit_factor: 0 };
-        }
-      }
-
-      setPerformance(perfData);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-      setLoading(false);
-    }
-  };
-
-  if (loading) {
+  if (initialLoading) {
     return (
       <div className={styles.dashboard}>
         <div className={styles.loading}>Loading...</div>

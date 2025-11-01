@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 
 from config import settings
 from database import connect_to_mongo, close_mongo_connection
-from routers import auth, account, trades, performance, bot, license
+from routers import auth, account, trades, performance, bot, license, adaptive
 
 
 @asynccontextmanager
@@ -52,6 +52,7 @@ app.include_router(account.router)
 app.include_router(trades.router)
 app.include_router(performance.router)
 app.include_router(bot.router)
+app.include_router(adaptive.router)
 
 
 @app.get("/")
