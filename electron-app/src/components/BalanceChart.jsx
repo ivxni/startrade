@@ -109,6 +109,7 @@ const BalanceChart = ({ trades, currentBalance }) => {
     return () => {
       resizeObserver.disconnect();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trades, currentBalance]);
 
   const drawPlaceholder = (ctx, width, height) => {

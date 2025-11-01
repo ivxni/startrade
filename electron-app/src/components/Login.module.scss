@@ -107,7 +107,7 @@
 
   input {
     width: 100%;
-    padding: 14px 16px;
+    padding: 10px 12px;
     background: rgba(10, 10, 10, 0.6);
     border: 1px solid $gray-800;
     border-radius: 10px;
@@ -145,7 +145,7 @@
 
 .switchAuth {
   text-align: center;
-  padding-top: 24px;
+  padding-top: 14px;
   border-top: 1px solid $gray-800;
   display: flex;
   align-items: center;
@@ -177,8 +177,8 @@
 }
 
 .footer {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid $gray-800;
   text-align: center;
   font-size: $font-size-xs;
