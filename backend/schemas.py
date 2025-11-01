@@ -176,3 +176,18 @@ class LicenseCreateRequest(BaseModel):
     license_type: str
     price: float = 0.0
 
+
+# ============ Bot Control Schemas ============
+
+class BotStartRequest(BaseModel):
+    """Start bot request"""
+    symbols: Optional[List[str]] = None
+    hours: Optional[int] = None
+
+
+class BotStatusResponse(BaseModel):
+    """Bot status response"""
+    running: bool
+    symbols: List[str]
+    message: str
+

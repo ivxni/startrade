@@ -10,6 +10,36 @@
   height: 100vh;
   overflow-y: auto;
   background: transparent;
+}
+
+.messageBox {
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &.success {
+    background: rgba($success, 0.1);
+    border: 1px solid rgba($success, 0.3);
+    color: $success;
+  }
+
+  &.error {
+    background: rgba($danger, 0.1);
+    border: 1px solid rgba($danger, 0.3);
+    color: $danger;
+  }
+}
+
+.settings {
+  padding: 40px 48px;
+  height: 100vh;
+  overflow-y: auto;
+  background: transparent;
 
   @media (min-width: 1400px) {
     padding: 48px 64px;

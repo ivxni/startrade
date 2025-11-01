@@ -37,9 +37,10 @@ const BotControls = () => {
   const checkBotStatus = async () => {
     try {
       const res = await API.Bot.getStatus();
-      setIsRunning(res.data.is_running);
+      setIsRunning(res.data.running);
     } catch (error) {
       console.error('Error checking bot status:', error);
+      setIsRunning(false);
     }
   };
 
@@ -51,7 +52,8 @@ const BotControls = () => {
       const res = await API.Adaptive.getAllParams();
       setAdaptiveParams(res.data);
     } catch (error) {
-      console.error('Error fetching adaptive params:', error);
+      // Adaptive params not critical, just log
+      console.log('Adaptive params not available');
     }
   };
 
@@ -59,6 +61,11 @@ const BotControls = () => {
    * Start the trading bot
    */
   const startBot = async () => {
+    if (activeSymbols.length === 0) {
+      alert('Please select at least one symbol to trade');
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await API.Bot.start({
@@ -66,12 +73,13 @@ const BotControls = () => {
         hours: hours
       });
       
-      if (res.data.status === 'started') {
+      if (res.data.success) {
         setIsRunning(true);
-        alert(`Bot started! Trading ${activeSymbols.join(', ')} for ${hours} hours`);
+        alert(`✅ ${res.data.message}\nTrading ${activeSymbols.join(', ')}`);
       }
     } catch (error) {
-      alert(`Error starting bot: ${error.message}`);
+      const errorMsg = error.response?.data?.detail || error.message || 'Unknown error';
+      alert(`❌ Error starting bot: ${errorMsg}`);
     } finally {
       setLoading(false);
     }
@@ -83,11 +91,15 @@ const BotControls = () => {
   const stopBot = async () => {
     setLoading(true);
     try {
-      await API.Bot.stop();
-      setIsRunning(false);
-      alert('Bot stopped successfully');
+      const res = await API.Bot.stop();
+      
+      if (res.data.success) {
+        setIsRunning(false);
+        alert(`✅ ${res.data.message}`);
+      }
     } catch (error) {
-      alert(`Error stopping bot: ${error.message}`);
+      const errorMsg = error.response?.data?.detail || error.message || 'Unknown error';
+      alert(`❌ Error stopping bot: ${errorMsg}`);
     } finally {
       setLoading(false);
     }

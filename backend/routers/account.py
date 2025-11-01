@@ -102,28 +102,34 @@ async def get_mt5_settings(current_user: User = Depends(get_current_user)):
 
 
 @router.post("/settings/test-connection")
-async def test_mt5_connection(current_user: User = Depends(get_current_user)):
+async def test_mt5_connection(
+    settings: MT5SettingsUpdate,
+    current_user: User = Depends(get_current_user)
+):
     """
-    Test MT5 connection
+    Test MT5 connection with provided credentials
     """
-    if not current_user.mt5_account or not current_user.mt5_password:
-        raise HTTPException(status_code=400, detail="MT5 credentials not configured")
+    if not settings.mt5_account or not settings.mt5_password:
+        raise HTTPException(status_code=400, detail="Please provide MT5 credentials")
     
     if not mt5.initialize():
-        return {"success": False, "message": "Failed to initialize MT5"}
+        return {"success": False, "message": "Failed to initialize MT5. Please ensure MetaTrader 5 is installed."}
     
     try:
         authorized = mt5.login(
-            int(current_user.mt5_account),
-            password=current_user.mt5_password,
-            server=current_user.mt5_server
+            int(settings.mt5_account),
+            password=settings.mt5_password,
+            server=settings.mt5_server
         )
         
         if not authorized:
-            return {"success": False, "message": "Invalid credentials"}
+            error = mt5.last_error()
+            return {"success": False, "message": f"Invalid credentials or server. Error: {error}"}
         
         return {"success": True, "message": "Connection successful"}
         
+    except Exception as e:
+        return {"success": False, "message": f"Connection error: {str(e)}"}
     finally:
         mt5.shutdown()
 

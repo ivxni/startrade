@@ -56,6 +56,39 @@ export const AccountAPI = {
    * @returns {Promise} Account data (balance, equity, leverage, etc.)
    */
   getAccountInfo: () => apiClient.get('/api/account'),
+
+  /**
+   * Get MT5 settings
+   * @returns {Promise} MT5 connection settings
+   */
+  getMT5Settings: () => apiClient.get('/api/settings/mt5'),
+
+  /**
+   * Update MT5 settings
+   * @param {Object} settings - MT5 settings (mt5_account, mt5_password, mt5_server)
+   * @returns {Promise} Updated settings
+   */
+  updateMT5Settings: (settings) => apiClient.post('/api/settings/mt5', settings),
+
+  /**
+   * Test MT5 connection
+   * @param {Object} credentials - MT5 credentials (mt5_account, mt5_password, mt5_server)
+   * @returns {Promise} Connection test result
+   */
+  testMT5Connection: (credentials) => apiClient.post('/api/settings/test-connection', credentials),
+
+  /**
+   * Get risk management settings
+   * @returns {Promise} Risk settings
+   */
+  getRiskSettings: () => apiClient.get('/api/settings/risk'),
+
+  /**
+   * Update risk management settings
+   * @param {Object} settings - Risk settings (max_risk_per_trade, max_daily_loss, etc.)
+   * @returns {Promise} Updated settings
+   */
+  updateRiskSettings: (settings) => apiClient.post('/api/settings/risk', settings),
 };
 
 /**

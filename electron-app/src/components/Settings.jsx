@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faCheckCircle, 
@@ -12,6 +12,7 @@ import {
   faMicrochip
 } from '@fortawesome/free-solid-svg-icons';
 import GlowButton from './GlowButton';
+import API from '../services/api';
 import styles from './Settings.module.scss';
 
 /**
@@ -28,15 +29,97 @@ const Settings = () => {
   const [maxPositions, setMaxPositions] = useState('5');
   const [minConfidence, setMinConfidence] = useState('40');
   const [connectionStatus, setConnectionStatus] = useState('disconnected'); // disconnected, connected, error
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
   
-  const handleTestConnection = () => {
-    // TODO: Test MT5 connection
-    setConnectionStatus('connected');
+  // Load settings on component mount
+  useEffect(() => {
+    loadSettings();
+  }, []);
+
+  const loadSettings = async () => {
+    try {
+      // Load MT5 settings
+      const mt5Response = await API.Account.getMT5Settings();
+      if (mt5Response.data) {
+        setMt5Account(mt5Response.data.mt5_account || '');
+        setMt5Server(mt5Response.data.mt5_server || '');
+        // Password is not returned for security
+      }
+
+      // Load risk settings
+      const riskResponse = await API.Account.getRiskSettings();
+      if (riskResponse.data) {
+        setMaxRiskPerTrade(riskResponse.data.max_risk_per_trade.toString());
+        setMaxDailyLoss(riskResponse.data.max_daily_loss.toString());
+        setMaxPositions(riskResponse.data.max_positions.toString());
+        setMinConfidence(riskResponse.data.min_confidence.toString());
+      }
+    } catch (error) {
+      console.error('Failed to load settings:', error);
+    }
+  };
+  
+  const handleTestConnection = async () => {
+    if (!mt5Account || !mt5Password || !mt5Server) {
+      setMessage('❌ Please fill in all MT5 credentials');
+      return;
+    }
+
+    setLoading(true);
+    setMessage('');
+    
+    try {
+      const response = await API.Account.testMT5Connection({
+        mt5_account: mt5Account,
+        mt5_password: mt5Password,
+        mt5_server: mt5Server,
+      });
+      
+      if (response.data.success) {
+        setConnectionStatus('connected');
+        setMessage('✅ Connection successful!');
+      } else {
+        setConnectionStatus('error');
+        setMessage(`❌ ${response.data.message}`);
+      }
+    } catch (error) {
+      setConnectionStatus('error');
+      const errorMsg = error.response?.data?.detail || 'Connection failed';
+      setMessage(`❌ ${errorMsg}`);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleSave = () => {
-    // TODO: Save settings to server
-    alert('Settings saved successfully!');
+  const handleSave = async () => {
+    setLoading(true);
+    setMessage('');
+    
+    try {
+      // Save MT5 settings
+      await API.Account.updateMT5Settings({
+        mt5_account: mt5Account,
+        mt5_password: mt5Password,
+        mt5_server: mt5Server,
+      });
+
+      // Save risk settings
+      await API.Account.updateRiskSettings({
+        max_risk_per_trade: parseFloat(maxRiskPerTrade),
+        max_daily_loss: parseFloat(maxDailyLoss),
+        max_positions: parseInt(maxPositions),
+        min_confidence: parseFloat(minConfidence),
+      });
+
+      setMessage('✅ Settings saved successfully!');
+      setMt5Password(''); // Clear password after save
+    } catch (error) {
+      console.error('Failed to save settings:', error);
+      setMessage('❌ Failed to save settings');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
@@ -45,6 +128,7 @@ const Settings = () => {
     setMaxDailyLoss('8.0');
     setMaxPositions('5');
     setMinConfidence('40');
+    setMessage('Reset to default values');
   };
 
   return (
@@ -53,6 +137,13 @@ const Settings = () => {
         <h1>Settings</h1>
         <p className={styles.subtitle}>Configure your trading bot</p>
       </div>
+
+      {/* Success/Error Message (only for Save, not for Connection) */}
+      {message && !message.includes('Connection') && (
+        <div className={`${styles.messageBox} ${message.includes('❌') ? styles.error : styles.success}`}>
+          <span>{message}</span>
+        </div>
+      )}
 
       {/* MT5 Connection */}
       <div className={styles.settingsCard}>
@@ -65,6 +156,12 @@ const Settings = () => {
             <div className={styles.statusBadge}>
               <FontAwesomeIcon icon={faCheckCircle} />
               <span>Connected</span>
+            </div>
+          )}
+          {connectionStatus === 'error' && message && (
+            <div className={styles.statusBadge} style={{background: 'rgba(216, 59, 1, 0.15)', color: '#d83b01', borderColor: 'rgba(216, 59, 1, 0.4)'}}>
+              <FontAwesomeIcon icon={faExclamationTriangle} />
+              <span>{message.replace('❌ ', '')}</span>
             </div>
           )}
         </div>
@@ -113,8 +210,12 @@ const Settings = () => {
           </div>
         </div>
 
-        <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={handleTestConnection}>
-          Test Connection
+        <button 
+          className={`${styles.btn} ${styles.btnSecondary}`} 
+          onClick={handleTestConnection}
+          disabled={loading}
+        >
+          {loading ? 'Testing...' : 'Test Connection'}
         </button>
       </div>
 
@@ -255,8 +356,16 @@ const Settings = () => {
 
       {/* Actions */}
       <div className={styles.actionButtons}>
-        <GlowButton label="Save Settings" onClick={handleSave} />
-        <button className={`${styles.btn} ${styles.btnSecondary}`} onClick={handleReset}>
+        <GlowButton 
+          label={loading ? "Saving..." : "Save Settings"} 
+          onClick={handleSave}
+          disabled={loading}
+        />
+        <button 
+          className={`${styles.btn} ${styles.btnSecondary}`} 
+          onClick={handleReset}
+          disabled={loading}
+        >
           Reset to Defaults
         </button>
       </div>
