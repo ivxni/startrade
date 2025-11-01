@@ -191,7 +191,6 @@ const BotControls = () => {
         {!isRunning ? (
           <GlowButton
             label={loading ? 'Starting...' : 'Start Bot'}
-            icon="▶"
             onClick={startBot}
             disabled={loading || activeSymbols.length === 0}
           />

@@ -1,0 +1,56 @@
+"""
+User Model for MongoDB
+"""
+
+from beanie import Document
+from pydantic import EmailStr, Field
+from typing import Optional
+from datetime import datetime
+
+
+class User(Document):
+    """User document for MongoDB"""
+    
+    email: EmailStr = Field(..., unique=True, index=True)
+    username: str = Field(..., unique=True, index=True)
+    hashed_password: str
+    full_name: Optional[str] = None
+    is_active: bool = True
+    is_admin: bool = False
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    
+    # MT5 Settings (encrypted in production!)
+    mt5_account: Optional[str] = None
+    mt5_server: Optional[str] = None
+    mt5_password: Optional[str] = None  # Should be encrypted!
+    
+    # Trading Settings
+    max_risk_per_trade: float = 0.75  # %
+    max_daily_loss: float = 8.0  # %
+    max_positions: int = 5
+    min_confidence: float = 40.0  # %
+    
+    # License System (NEW)
+    license_active: bool = False
+    license_expires_at: Optional[datetime] = None
+    license_type: str = "none"  # "trial", "weekly", "monthly", "quarterly", "yearly"
+    
+    class Settings:
+        name = "users"
+        indexes = [
+            "email",
+            "username",
+        ]
+    
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "email": "user@weblabs.com",
+                "username": "trader123",
+                "full_name": "John Doe",
+                "mt5_account": "702816",
+                "mt5_server": "BlackBullMarkets-Demo",
+            }
+        }
+

@@ -1,0 +1,95 @@
+"""
+StarTrade Backend API
+FastAPI + MongoDB + JWT Authentication
+"""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+
+from config import settings
+from database import connect_to_mongo, close_mongo_connection
+from routers import auth, account, trades, performance, bot, license
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Lifespan context manager for startup and shutdown events
+    """
+    # Startup
+    print("🚀 Starting StarTrade Backend API...")
+    await connect_to_mongo()
+    yield
+    # Shutdown
+    print("🛑 Shutting down...")
+    await close_mongo_connection()
+
+
+# Create FastAPI app
+app = FastAPI(
+    title="StarTrade API",
+    description="AI-Powered Trading Bot Backend by WebLabs",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+
+# CORS Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Include routers
+app.include_router(auth.router)
+app.include_router(license.router)
+app.include_router(account.router)
+app.include_router(trades.router)
+app.include_router(performance.router)
+app.include_router(bot.router)
+
+
+@app.get("/")
+async def root():
+    """Root endpoint"""
+    return {
+        "app": "StarTrade API",
+        "version": "1.0.0",
+        "company": "WebLabs",
+        "docs": "/docs",
+    }
+
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint"""
+    return {"status": "healthy"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    
+    print(f"""
+    ============================================
+       StarTrade API - WebLabs
+       AI-Powered Trading Bot Backend
+    ============================================
+    
+    Server: http://{settings.api_host}:{settings.api_port}
+    Docs: http://{settings.api_host}:{settings.api_port}/docs
+    Auth: JWT Token Based
+    Database: MongoDB ({settings.mongodb_db_name})
+    """)
+    
+    uvicorn.run(
+        "main:app",
+        host=settings.api_host,
+        port=settings.api_port,
+        reload=True,  # Auto-reload on code changes
+    )
+

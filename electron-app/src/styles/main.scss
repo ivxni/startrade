@@ -55,11 +55,6 @@ body {
       object-fit: contain;
       @include mobile-render-fix;
       transition: all 0.3s ease;
-
-      &:hover {
-        opacity: 0.85;
-        transform: scale(1.02);
-      }
     }
   }
 
@@ -72,7 +67,7 @@ body {
       padding: 14px 18px;
       margin-bottom: 6px;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;  // Transparent border to prevent layout shift!
       border-radius: 12px;
       color: $gray-500;
       font-size: 15px;
@@ -84,51 +79,51 @@ body {
       align-items: center;
       gap: 12px;
       position: relative;
-      overflow: hidden;
 
       &::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 0;
-        bottom: 0;
+        top: 50%;
+        transform: translateY(-50%);
         width: 3px;
-        background: linear-gradient(180deg, $primary, $secondary);
+        height: 60%;
+        background: $primary;
+        border-radius: 0 2px 2px 0;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.3s ease, height 0.3s ease;
       }
 
       .icon {
-        font-size: 18px;
-        filter: grayscale(100%);
-        opacity: 0.7;
+        font-size: 16px;
+        color: $gray-500;
         transition: all 0.3s ease;
       }
 
-      &:hover {
+      &:hover:not(.active) {
         background: rgba(255, 255, 255, 0.05);
         color: $white;
         transform: translateX(2px);
 
         .icon {
-          filter: grayscale(0%);
-          opacity: 1;
+          color: $white;
         }
       }
 
       &.active {
-        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
-        color: $white;
+        // Clean dark background, no gradient
+        background: rgba(10, 10, 10, 0.8);
+        color: $primary;
         font-weight: $font-weight-bold;
-        border: 1px solid rgba(102, 126, 234, 0.3);
+        border: 1px solid $gray-800;
 
         &::before {
           opacity: 1;
+          height: 70%;
         }
 
         .icon {
-          filter: grayscale(0%);
-          opacity: 1;
+          color: $primary;
         }
       }
     }
@@ -140,6 +135,40 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+
+    .user-info {
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      text-align: center;
+
+      .username {
+        font-size: 13px;
+        font-weight: $font-weight-semibold;
+        color: $primary;
+      }
+    }
+
+    .logout-btn {
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      color: $gray-500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: rgba($danger, 0.1);
+        border-color: rgba($danger, 0.3);
+        color: $danger;
+      }
+    }
 
     .version-badge,
     .mode-badge {
@@ -220,4 +249,36 @@ body {
 // Transitions
 * {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+
+  p {
+    color: $text-muted;
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// Loading Spinner
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba($primary, 0.1);
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -35,6 +35,7 @@ $gray-900: #171717;
 // Legacy aliases (for compatibility)
 // -------------------
 $text: $white;
+$text-secondary: $gray-400;
 $text-muted: $gray-500;
 $dark-light: $gray-900;
 $dark: $black;
@@ -63,6 +64,11 @@ $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
 $font-weight-extrabold: 800;
+
+// Font Families
+// -------------------
+$font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+$font-family-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
 
 // ==============================================
 // BORDER RADIUS VARIABLES ONLY

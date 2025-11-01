@@ -194,12 +194,18 @@
   }
 
   &.active {
-    background: rgba(10, 10, 10, 1);
-    border: 1px solid $primary;
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    // Clean dark background, no heavy glow
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid $success;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(102, 126, 234, 0.15);
     
     .symbolName {
       color: $primary;
+    }
+    
+    .symbolStats {
+      color: rgba(255, 255, 255, 0.7);
     }
   }
 
@@ -253,7 +259,7 @@
 .durationControl {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 25px;
 
   input[type="range"] {
     width: 100%;
@@ -264,6 +270,7 @@
     transition: background 0.3s ease;
     appearance: none;
     -webkit-appearance: none;
+    cursor: pointer;
 
     &:hover {
       background: $gray-700;
@@ -280,6 +287,7 @@
       cursor: pointer;
       box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.3);
       transition: all 0.2s ease;
+      margin-top: -7px; // (18px - 4px) / 2 = 7px to center
 
       &:hover {
         transform: scale(1.15);
@@ -299,11 +307,11 @@
       transition: all 0.2s ease;
     }
 
-    // Track color for filled portion
+    // Track
     &::-webkit-slider-runnable-track {
       height: 4px;
       border-radius: 2px;
-      background: $gray-800;
+      background: transparent; // Background is on input itself
     }
 
     &::-moz-range-track {
@@ -315,6 +323,14 @@
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+
+      &::-webkit-slider-thumb {
+        background: rgba($primary, 0.5);
+      }
+
+      &::-moz-range-thumb {
+        background: rgba($primary, 0.5);
+      }
     }
   }
 }

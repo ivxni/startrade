@@ -1,4 +1,6 @@
 import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import styles from './GlowButton.module.scss';
 
 /**
@@ -8,9 +10,8 @@ import styles from './GlowButton.module.scss';
  * @param {string} label - Button text
  * @param {function} onClick - Click handler
  * @param {boolean} disabled - Disabled state
- * @param {string} icon - Optional icon (emoji or text)
  */
-const GlowButton = ({ label, onClick, disabled, icon }) => {
+const GlowButton = ({ label, onClick, disabled }) => {
   return (
     <div className={styles.wrapper}>
       <div className={styles.gradient}></div>
@@ -22,7 +23,7 @@ const GlowButton = ({ label, onClick, disabled, icon }) => {
           disabled={disabled}
         >
           {label}
-          {icon && <span className={styles.GlowButton__icon}>{icon}</span>}
+          <FontAwesomeIcon className={styles.GlowButton__icon} icon={faChevronRight} />
         </button>
       </div>
     </div>
