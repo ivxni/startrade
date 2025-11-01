@@ -55,7 +55,7 @@ async def activate_license(
     
     # Mark license as used
     license_doc.is_used = True
-    license_doc.used_by_user_id = current_user.id
+    license_doc.used_by_user_id = str(current_user.id)  # Convert ObjectId to string
     license_doc.used_at = datetime.utcnow()
     await license_doc.save()
     
