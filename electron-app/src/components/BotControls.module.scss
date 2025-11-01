@@ -371,6 +371,14 @@
   }
 }
 
+.btnIcon {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+}
+
 .btnSecondary {
   background-color: rgba(10, 10, 10, 0.5);
   border: 1px solid $gray-700;

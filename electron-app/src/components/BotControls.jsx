@@ -3,7 +3,7 @@ import { useData } from '../context/DataContext';
 import API from '../services/api';
 import GlowButton from './GlowButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGem, faRobot, faChartLine, faFileLines, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop } from '@fortawesome/free-solid-svg-icons';
 import styles from './BotControls.module.scss';
 
 /**
@@ -245,7 +245,8 @@ const BotControls = () => {
                   onClick={stopBot}
                   disabled={loading}
                 >
-                  {loading ? 'Stopping...' : '■ Stop Bot'}
+                  <FontAwesomeIcon icon={faStop} className={styles.btnIcon} />
+                  {loading ? 'Stopping...' : 'Stop Bot'}
                 </button>
               )}
             </div>
