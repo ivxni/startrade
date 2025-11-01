@@ -59,45 +59,84 @@ const BalanceChart = ({ trades, currentBalance }) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
 
-    const ctx = canvas.getContext('2d');
-    const history = calculateBalanceHistory();
+    const drawCanvasChart = () => {
+      const ctx = canvas.getContext('2d');
+      const history = calculateBalanceHistory();
 
-    if (history.length < 2) {
-      // Not enough data - show placeholder
-      drawPlaceholder(ctx, canvas);
-      return;
-    }
+      // Get device pixel ratio for crisp rendering
+      const dpr = window.devicePixelRatio || 1;
+      
+      // Use container size instead of canvas size
+      const rect = container.getBoundingClientRect();
 
-    // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Set actual size in memory (scaled to account for extra pixel density)
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
 
-    drawChart(ctx, canvas, history);
+      // Scale context to match DPI
+      ctx.scale(dpr, dpr);
+
+      // Use logical size for drawing
+      const width = rect.width;
+      const height = rect.height;
+
+      if (history.length < 2) {
+        // Not enough data - show placeholder
+        drawPlaceholder(ctx, width, height);
+        return;
+      }
+
+      // Clear canvas
+      ctx.clearRect(0, 0, width, height);
+
+      drawChart(ctx, width, height, history);
+    };
+
+    // Initial draw
+    drawCanvasChart();
+
+    // Observe the CONTAINER (not the canvas)
+    const resizeObserver = new ResizeObserver(() => {
+      drawCanvasChart();
+    });
+
+    resizeObserver.observe(container);
+
+    // Cleanup
+    return () => {
+      resizeObserver.disconnect();
+    };
   }, [trades, currentBalance]);
 
-  const drawPlaceholder = (ctx, canvas) => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const drawPlaceholder = (ctx, width, height) => {
+    ctx.clearRect(0, 0, width, height);
     
     // Draw simple line
     ctx.strokeStyle = 'rgba(102, 126, 234, 0.3)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(50, canvas.height / 2);
-    ctx.lineTo(canvas.width - 50, canvas.height / 2);
+    ctx.moveTo(50, height / 2);
+    ctx.lineTo(width - 50, height / 2);
     ctx.stroke();
 
     // Draw text
     ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.font = '14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Start trading to see your balance history', canvas.width / 2, canvas.height / 2 + 30);
+    ctx.fillText('Start trading to see your balance history', width / 2, height / 2 + 30);
   };
 
-  const drawChart = (ctx, canvas, history) => {
-    const width = canvas.width;
-    const height = canvas.height;
-    const padding = { top: 40, right: 60, bottom: 40, left: 60 };
+  const drawChart = (ctx, width, height, history) => {
+    // Responsive padding based on width (percentage-based)
+    const padding = {
+      top: 50,
+      right: Math.max(width * 0.01, 20), // 4% of width, min 20px (reduced from 8%)
+      bottom: 40,
+      left: Math.max(width * 0.01, 50) // 5% of width, min 50px (reduced from 8%)
+    };
     const chartWidth = width - padding.left - padding.right;
     const chartHeight = height - padding.top - padding.bottom;
 
@@ -107,8 +146,8 @@ const BalanceChart = ({ trades, currentBalance }) => {
     const maxBalance = Math.max(...balances);
     const balanceRange = maxBalance - minBalance || 100; // Fallback if range is 0
 
-    // Add 10% padding to y-axis
-    const yPadding = balanceRange * 0.1;
+    // Add 20% padding to y-axis for better visibility of small changes
+    const yPadding = Math.max(balanceRange * 0.2, 10); // At least $10 padding
     const yMin = minBalance - yPadding;
     const yMax = maxBalance + yPadding;
     const yRange = yMax - yMin;
@@ -178,16 +217,21 @@ const BalanceChart = ({ trades, currentBalance }) => {
       const x = xScale(index);
       const y = yScale(point.balance);
       
+      // Make the last point larger for emphasis
+      const isLastPoint = index === history.length - 1;
+      const outerRadius = isLastPoint ? 9 : 6;
+      const innerRadius = isLastPoint ? 5 : 3;
+      
       // Outer circle (glow)
       ctx.fillStyle = isProfit ? 'rgba(102, 126, 234, 0.3)' : 'rgba(216, 59, 1, 0.3)';
       ctx.beginPath();
-      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.arc(x, y, outerRadius, 0, Math.PI * 2);
       ctx.fill();
 
       // Inner circle
       ctx.fillStyle = isProfit ? 'rgba(102, 126, 234, 1)' : 'rgba(216, 59, 1, 1)';
       ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.arc(x, y, innerRadius, 0, Math.PI * 2);
       ctx.fill();
     });
 
@@ -206,28 +250,28 @@ const BalanceChart = ({ trades, currentBalance }) => {
       }
     });
 
-    // Draw current balance indicator (top right)
-    const currentBal = history[history.length - 1].balance;
-    const startBal = history[0].balance;
-    const change = currentBal - startBal;
-    const changePercent = ((change / startBal) * 100).toFixed(2);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.font = 'bold 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(`$${currentBal.toFixed(2)}`, width - padding.right, padding.top - 10);
-
-    ctx.fillStyle = change >= 0 ? 'rgba(102, 126, 234, 1)' : 'rgba(216, 59, 1, 1)';
-    ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText(`${change >= 0 ? '+' : ''}${changePercent}%`, width - padding.right, padding.top + 5);
   };
 
+  // Calculate balance info for overlay
+  const history = calculateBalanceHistory();
+  const currentBal = history.length > 0 ? history[history.length - 1].balance : currentBalance;
+  const startBal = history.length > 0 ? history[0].balance : currentBalance;
+  const change = currentBal - startBal;
+  const changePercent = startBal !== 0 ? ((change / startBal) * 100).toFixed(2) : '0.00';
+  const isProfit = change >= 0;
+
+  const containerRef = useRef(null);
+
   return (
-    <div className={styles.balanceChart}>
+    <div ref={containerRef} className={styles.balanceChart}>
+      <div className={styles.balanceOverlay}>
+        <div className={styles.balanceValue}>${currentBal.toFixed(2)}</div>
+        <div className={`${styles.balanceChange} ${isProfit ? styles.profit : styles.loss}`}>
+          {change >= 0 ? '+' : ''}{changePercent}%
+        </div>
+      </div>
       <canvas
         ref={canvasRef}
-        width={1200}
-        height={300}
         className={styles.canvas}
       />
     </div>

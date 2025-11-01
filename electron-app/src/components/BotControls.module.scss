@@ -239,6 +239,13 @@
   }
 }
 
+.accuracyStat {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  text-shadow: 0 0 10px currentColor;
+  filter: brightness(1.1);
+}
+
 .symbolDisabledBadge {
   position: absolute;
   top: 10px;

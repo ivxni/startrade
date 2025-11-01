@@ -159,6 +159,16 @@ const BotControls = () => {
             const isEnabled = params?.enabled !== false;
             const isActive = activeSymbols.includes(symbol);
             
+            // Calculate color based on accuracy
+            const accuracy = params?.accuracy || 50;
+            const getAccuracyColor = (acc) => {
+              if (acc < 50) return '#d83b01'; // Red
+              if (acc < 55) return '#ff8c00'; // Orange
+              if (acc < 65) return '#ffd700'; // Yellow-Gold
+              if (acc < 75) return '#90ee90'; // Light Green
+              return '#10b981'; // Full Green (success)
+            };
+            
             return (
               <button
                 key={symbol}
@@ -169,8 +179,13 @@ const BotControls = () => {
                 <div className={styles.symbolName}>{symbol}</div>
                 {params && (
                   <div className={styles.symbolStats}>
-                    <span>Conf: {(params.min_confidence * 100).toFixed(0)}%</span>
-                    <span>Size: {params.position_size_multiplier.toFixed(1)}x</span>
+                    <span>Trades: {params.total_trades || 0}</span>
+                    <span 
+                      className={styles.accuracyStat}
+                      style={{ color: getAccuracyColor(accuracy) }}
+                    >
+                      {accuracy.toFixed(0)}% Acc
+                    </span>
                   </div>
                 )}
                 {!isEnabled && <div className={styles.symbolDisabledBadge}>DISABLED</div>}
