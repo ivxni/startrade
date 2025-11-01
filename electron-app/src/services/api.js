@@ -53,26 +53,16 @@ apiClient.interceptors.response.use(
 export const AccountAPI = {
   /**
    * Get MT5 account information
+   * NOTE: Now requires MT5 credentials (from localStorage)
+   * @param {Object} credentials - MT5 credentials (account, password, server)
    * @returns {Promise} Account data (balance, equity, leverage, etc.)
    */
-  getAccountInfo: () => apiClient.get('/api/account'),
-
-  /**
-   * Get MT5 settings
-   * @returns {Promise} MT5 connection settings
-   */
-  getMT5Settings: () => apiClient.get('/api/settings/mt5'),
-
-  /**
-   * Update MT5 settings
-   * @param {Object} settings - MT5 settings (mt5_account, mt5_password, mt5_server)
-   * @returns {Promise} Updated settings
-   */
-  updateMT5Settings: (settings) => apiClient.post('/api/settings/mt5', settings),
+  getAccountInfo: (credentials) => apiClient.post('/api/account', credentials),
 
   /**
    * Test MT5 connection
-   * @param {Object} credentials - MT5 credentials (mt5_account, mt5_password, mt5_server)
+   * NOTE: Credentials come from frontend, never stored in DB
+   * @param {Object} credentials - MT5 credentials (account, password, server)
    * @returns {Promise} Connection test result
    */
   testMT5Connection: (credentials) => apiClient.post('/api/settings/test-connection', credentials),
@@ -113,10 +103,12 @@ export const TradesAPI = {
 
   /**
    * Get ALL trades directly from MT5 account (includes manual trades!)
+   * NOTE: Now requires MT5 credentials (from localStorage)
+   * @param {Object} credentials - MT5 credentials (account, password, server)
    * @param {number} days - Number of days to look back (default: 7)
    * @returns {Promise} MT5 trade history with all deals
    */
-  getMT5History: (days = 7) => apiClient.get(`/api/trades/mt5/history?days=${days}`),
+  getMT5History: (credentials, days = 7) => apiClient.post(`/api/trades/mt5/history?days=${days}`, credentials),
 };
 
 /**

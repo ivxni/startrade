@@ -13,6 +13,12 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import GlowButton from './GlowButton';
 import API from '../services/api';
+import { 
+  storeMT5Credentials, 
+  getMT5Credentials, 
+  storeRiskSettings, 
+  getRiskSettings 
+} from '../services/encryption';
 import styles from './Settings.module.scss';
 
 /**
@@ -39,21 +45,35 @@ const Settings = () => {
 
   const loadSettings = async () => {
     try {
-      // Load MT5 settings
-      const mt5Response = await API.Account.getMT5Settings();
-      if (mt5Response.data) {
-        setMt5Account(mt5Response.data.mt5_account || '');
-        setMt5Server(mt5Response.data.mt5_server || '');
-        // Password is not returned for security
+      // Load MT5 credentials from encrypted localStorage
+      const mt5Creds = getMT5Credentials();
+      if (mt5Creds) {
+        setMt5Account(mt5Creds.account || '');
+        setMt5Server(mt5Creds.server || '');
+        setMt5Password(mt5Creds.password || ''); // Only in memory, never sent to DB
+        setConnectionStatus('connected');
       }
 
-      // Load risk settings
-      const riskResponse = await API.Account.getRiskSettings();
-      if (riskResponse.data) {
-        setMaxRiskPerTrade(riskResponse.data.max_risk_per_trade.toString());
-        setMaxDailyLoss(riskResponse.data.max_daily_loss.toString());
-        setMaxPositions(riskResponse.data.max_positions.toString());
-        setMinConfidence(riskResponse.data.min_confidence.toString());
+      // Load risk settings from encrypted localStorage
+      const riskSettings = getRiskSettings();
+      if (riskSettings) {
+        setMaxRiskPerTrade(riskSettings.max_risk_per_trade?.toString() || '0.75');
+        setMaxDailyLoss(riskSettings.max_daily_loss?.toString() || '8.0');
+        setMaxPositions(riskSettings.max_positions?.toString() || '5');
+        setMinConfidence(riskSettings.min_confidence?.toString() || '40');
+      } else {
+        // Load from backend if not in localStorage
+        try {
+          const riskResponse = await API.Account.getRiskSettings();
+          if (riskResponse.data) {
+            setMaxRiskPerTrade(riskResponse.data.max_risk_per_trade.toString());
+            setMaxDailyLoss(riskResponse.data.max_daily_loss.toString());
+            setMaxPositions(riskResponse.data.max_positions.toString());
+            setMinConfidence(riskResponse.data.min_confidence.toString());
+          }
+        } catch (error) {
+          console.log('Using default risk settings');
+        }
       }
     } catch (error) {
       console.error('Failed to load settings:', error);
@@ -70,22 +90,42 @@ const Settings = () => {
     setMessage('');
     
     try {
-      const response = await API.Account.testMT5Connection({
-        mt5_account: mt5Account,
-        mt5_password: mt5Password,
-        mt5_server: mt5Server,
-      });
+      const credentials = {
+        account: String(mt5Account).trim(),
+        password: String(mt5Password).trim(),
+        server: String(mt5Server).trim(),
+      };
+      
+      const response = await API.Account.testMT5Connection(credentials);
       
       if (response.data.success) {
         setConnectionStatus('connected');
-        setMessage('✅ Connection successful!');
+        setMessage(`✅ Connection successful! Account: ${response.data.account_number || mt5Account}`);
       } else {
         setConnectionStatus('error');
-        setMessage(`❌ ${response.data.message}`);
+        const msg = response.data?.message || 'Connection failed';
+        setMessage(`❌ ${msg}`);
       }
     } catch (error) {
       setConnectionStatus('error');
-      const errorMsg = error.response?.data?.detail || 'Connection failed';
+      let errorMsg = 'Connection failed';
+      
+      // Handle different error formats
+      if (error.response?.data?.detail) {
+        const detail = error.response.data.detail;
+        if (Array.isArray(detail)) {
+          // Pydantic validation errors (array of objects)
+          errorMsg = detail.map(err => err.msg || JSON.stringify(err)).join(', ');
+        } else if (typeof detail === 'string') {
+          errorMsg = detail;
+        } else {
+          errorMsg = JSON.stringify(detail);
+        }
+      } else if (error?.message) {
+        errorMsg = error.message;
+      }
+      
+      console.error('Connection Error:', errorMsg);
       setMessage(`❌ ${errorMsg}`);
     } finally {
       setLoading(false);
@@ -97,26 +137,74 @@ const Settings = () => {
     setMessage('');
     
     try {
-      // Save MT5 settings
-      await API.Account.updateMT5Settings({
-        mt5_account: mt5Account,
-        mt5_password: mt5Password,
-        mt5_server: mt5Server,
+      // Save MT5 credentials LOCALLY (encrypted in localStorage)
+      const mt5CredsResult = storeMT5Credentials({
+        account: mt5Account,
+        server: mt5Server,
+        password: mt5Password,
       });
 
-      // Save risk settings
-      await API.Account.updateRiskSettings({
+      console.log('MT5 Creds Result:', mt5CredsResult);
+
+      if (!mt5CredsResult.success) {
+        let errorMsg = 'Failed to save MT5 credentials';
+        if (mt5CredsResult.error) {
+          if (typeof mt5CredsResult.error === 'string') {
+            errorMsg = mt5CredsResult.error;
+          } else {
+            errorMsg = JSON.stringify(mt5CredsResult.error);
+          }
+        }
+        console.error('MT5 Save Error:', errorMsg);
+        setMessage(`❌ ${errorMsg}`);
+        setLoading(false);
+        return;
+      }
+
+      // Save risk settings LOCALLY (encrypted)
+      const riskSettingsResult = storeRiskSettings({
         max_risk_per_trade: parseFloat(maxRiskPerTrade),
         max_daily_loss: parseFloat(maxDailyLoss),
         max_positions: parseInt(maxPositions),
         min_confidence: parseFloat(minConfidence),
       });
 
-      setMessage('✅ Settings saved successfully!');
-      setMt5Password(''); // Clear password after save
+      console.log('Risk Settings Result:', riskSettingsResult);
+
+      if (!riskSettingsResult.success) {
+        let errorMsg = 'Failed to save risk settings';
+        if (riskSettingsResult.error) {
+          if (typeof riskSettingsResult.error === 'string') {
+            errorMsg = riskSettingsResult.error;
+          } else {
+            errorMsg = JSON.stringify(riskSettingsResult.error);
+          }
+        }
+        console.error('Risk Save Error:', errorMsg);
+        setMessage(`❌ ${errorMsg}`);
+        setLoading(false);
+        return;
+      }
+
+      // Also sync risk settings to backend (for statistics)
+      try {
+        await API.Account.updateRiskSettings({
+          max_risk_per_trade: parseFloat(maxRiskPerTrade),
+          max_daily_loss: parseFloat(maxDailyLoss),
+          max_positions: parseInt(maxPositions),
+          min_confidence: parseFloat(minConfidence),
+        });
+      } catch (error) {
+        console.log('Could not sync risk settings to backend:', error);
+        // Non-critical, continue
+      }
+
+      setMessage('✅ Settings saved locally (encrypted)!');
+      setConnectionStatus('connected');
     } catch (error) {
       console.error('Failed to save settings:', error);
-      setMessage('❌ Failed to save settings');
+      const errorMsg = error?.message || String(error) || 'Unknown error';
+      setMessage(`❌ Failed to save settings: ${errorMsg}`);
     } finally {
       setLoading(false);
     }
@@ -131,19 +219,21 @@ const Settings = () => {
     setMessage('Reset to default values');
   };
 
+  // Format message for display (ensure it's always a string)
+  const getMessageText = () => {
+    if (!message) return '';
+    if (typeof message === 'string') return message;
+    return String(message);
+  };
+
+  const messageText = getMessageText();
+
   return (
     <div className={styles.settings}>
       <div className={styles.settingsHeader}>
         <h1>Settings</h1>
         <p className={styles.subtitle}>Configure your trading bot</p>
       </div>
-
-      {/* Success/Error Message (only for Save, not for Connection) */}
-      {message && !message.includes('Connection') && (
-        <div className={`${styles.messageBox} ${message.includes('❌') ? styles.error : styles.success}`}>
-          <span>{message}</span>
-        </div>
-      )}
 
       {/* MT5 Connection */}
       <div className={styles.settingsCard}>
@@ -152,16 +242,23 @@ const Settings = () => {
             <h2>MT5 Connection</h2>
             <p className={styles.cardDescription}>Connect your MetaTrader 5 account</p>
           </div>
-          {connectionStatus === 'connected' && (
+          {/* Status Badge - nur hier anzeigen */}
+          {messageText && messageText.includes('✅') && (
             <div className={styles.statusBadge}>
               <FontAwesomeIcon icon={faCheckCircle} />
               <span>Connected</span>
             </div>
           )}
-          {connectionStatus === 'error' && message && (
+          {messageText && messageText.includes('❌') && (
             <div className={styles.statusBadge} style={{background: 'rgba(216, 59, 1, 0.15)', color: '#d83b01', borderColor: 'rgba(216, 59, 1, 0.4)'}}>
               <FontAwesomeIcon icon={faExclamationTriangle} />
-              <span>{message.replace('❌ ', '')}</span>
+              <span>{String(messageText).replace('❌ ', '').substring(0, 50)}</span>
+            </div>
+          )}
+          {!messageText && connectionStatus === 'connected' && (
+            <div className={styles.statusBadge}>
+              <FontAwesomeIcon icon={faCheckCircle} />
+              <span>Connected</span>
             </div>
           )}
         </div>

@@ -11,7 +11,7 @@ import MetaTrader5 as mt5
 from auth import get_current_user
 from models.user import User
 from models.trade import Trade
-from schemas import TradeResponse
+from schemas import TradeResponse, MT5ConnectionRequest
 
 
 router = APIRouter(prefix="/api/trades", tags=["Trades"])
@@ -83,17 +83,19 @@ async def get_trades_by_symbol(
     ]
 
 
-@router.get("/mt5/history")
+@router.post("/mt5/history")
 async def get_mt5_trade_history(
+    credentials: MT5ConnectionRequest,
     days: int = Query(7, ge=1, le=90),
     current_user: User = Depends(get_current_user)
 ):
     """
     Get trade history directly from MT5 account (last N days)
     Works for ALL trades, not just bot trades!
+    NOTE: Credentials come from frontend (localStorage), not stored in DB!
     """
-    if not current_user.mt5_account or not current_user.mt5_password:
-        raise HTTPException(status_code=400, detail="MT5 credentials not configured")
+    if not credentials.account or not credentials.password:
+        raise HTTPException(status_code=400, detail="MT5 credentials required")
     
     # Initialize MT5
     if not mt5.initialize():
@@ -102,9 +104,9 @@ async def get_mt5_trade_history(
     try:
         # Login to MT5
         authorized = mt5.login(
-            int(current_user.mt5_account),
-            password=current_user.mt5_password,
-            server=current_user.mt5_server
+            int(credentials.account),
+            password=credentials.password,
+            server=credentials.server
         )
         
         if not authorized:

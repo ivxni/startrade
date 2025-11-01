@@ -43,20 +43,15 @@ class UserResponse(BaseModel):
     license_type: str
 
 
-# ============ MT5 Settings Schemas ============
+# ============ MT5 Connection Schemas ============
+# MT5 Credentials are NEVER stored in database!
+# They are sent from frontend (localStorage) for each API call
 
-class MT5SettingsUpdate(BaseModel):
-    """Update MT5 connection settings"""
-    mt5_account: str
-    mt5_server: str
-    mt5_password: str
-
-
-class MT5SettingsResponse(BaseModel):
-    """MT5 settings response (without password)"""
-    mt5_account: Optional[str]
-    mt5_server: Optional[str]
-    has_password: bool
+class MT5ConnectionRequest(BaseModel):
+    """MT5 connection credentials (sent from frontend, not stored in DB)"""
+    account: str = Field(..., min_length=1, description="MT5 account number")
+    server: str = Field(..., min_length=1, description="MT5 server name")
+    password: str = Field(..., min_length=1, description="MT5 account password")
 
 
 # ============ Risk Settings Schemas ============
@@ -129,18 +124,21 @@ class PerformanceStatsResponse(BaseModel):
 
 
 # ============ Bot Control Schemas ============
+# Bot now receives MT5 credentials from frontend for each session
 
 class BotStartRequest(BaseModel):
     """Start bot request"""
-    symbols: List[str] = Field(..., min_items=1)
-    hours: int = Field(..., ge=1, le=168)  # Max 1 week
+    mt5_credentials: MT5ConnectionRequest  # NEW: Credentials from frontend
+    symbols: Optional[List[str]] = None
+    hours: Optional[int] = None
+    auto_execute: bool = True  # NEW: Auto-trade or signals only
 
 
 class BotStatusResponse(BaseModel):
     """Bot status response"""
-    is_running: bool
-    started_at: Optional[datetime]
-    active_symbols: Optional[List[str]]
+    running: bool
+    symbols: List[str]
+    message: str
     hours_remaining: Optional[float]
 
 
@@ -175,19 +173,4 @@ class LicenseCreateRequest(BaseModel):
     duration_days: int = Field(..., ge=1)
     license_type: str
     price: float = 0.0
-
-
-# ============ Bot Control Schemas ============
-
-class BotStartRequest(BaseModel):
-    """Start bot request"""
-    symbols: Optional[List[str]] = None
-    hours: Optional[int] = None
-
-
-class BotStatusResponse(BaseModel):
-    """Bot status response"""
-    running: bool
-    symbols: List[str]
-    message: str
 

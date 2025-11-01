@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import API from '../services/api';
+import { getMT5Credentials } from '../services/encryption';
 
 const DataContext = createContext();
 
@@ -35,13 +36,27 @@ export const DataProvider = ({ children }) => {
 
   const fetchAllData = async () => {
     try {
-      // Fetch account info
-      const accountRes = await API.Account.getAccountInfo();
-      setAccountInfo(accountRes.data);
+      // Get MT5 credentials from localStorage
+      const mt5Creds = getMT5Credentials();
+      
+      if (!mt5Creds) {
+        console.log('No MT5 credentials found in localStorage');
+        setInitialLoading(false);
+        return;
+      }
 
-      // Fetch MT5 history
+      // Fetch account info (with credentials from localStorage)
       try {
-        const mt5Res = await API.Trades.getMT5History(7);
+        const accountRes = await API.Account.getAccountInfo(mt5Creds);
+        setAccountInfo(accountRes.data);
+      } catch (err) {
+        console.log('Could not fetch account info:', err);
+        setAccountInfo(null);
+      }
+
+      // Fetch MT5 history (with credentials from localStorage)
+      try {
+        const mt5Res = await API.Trades.getMT5History(mt5Creds, 7);
         if (mt5Res.data.success) {
           setMt5Trades(mt5Res.data.trades);
         }

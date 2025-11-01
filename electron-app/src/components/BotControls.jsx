@@ -4,6 +4,7 @@ import API from '../services/api';
 import GlowButton from './GlowButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop } from '@fortawesome/free-solid-svg-icons';
+import { getMT5Credentials } from '../services/encryption';
 import styles from './BotControls.module.scss';
 
 /**
@@ -68,12 +69,20 @@ const BotControls = () => {
       return;
     }
 
+    // Get MT5 credentials from localStorage
+    const mt5Creds = getMT5Credentials();
+    if (!mt5Creds) {
+      addLog('Please configure MT5 credentials in Settings first', 'error');
+      return;
+    }
+
     setLoading(true);
     addLog(`Starting bot in ${autoTrade ? 'AUTO-TRADE' : 'SIGNALS ONLY'} mode...`, 'info');
     addLog(`Trading symbols: ${activeSymbols.join(', ')}`, 'info');
     
     try {
       const res = await API.Bot.start({
+        mt5_credentials: mt5Creds, // Send credentials from localStorage
         symbols: activeSymbols,
         hours: hours,
         auto_execute: autoTrade

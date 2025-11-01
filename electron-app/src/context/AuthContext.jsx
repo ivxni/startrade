@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { clearAllEncryptedData } from '../services/encryption';
 
 const AuthContext = createContext(null);
 
@@ -95,6 +96,7 @@ export const AuthProvider = ({ children }) => {
   // Logout function
   const logout = () => {
     localStorage.removeItem('auth_token');
+    clearAllEncryptedData(); // Clear MT5 credentials and risk settings
     setToken(null);
     setUser(null);
     setLicenseStatus(null);

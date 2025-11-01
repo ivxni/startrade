@@ -14,12 +14,15 @@ from trading_bot import TradingBot
 class BotInstance:
     """Single bot instance for a user"""
     
-    def __init__(self, user_id: str, user: User):
+    def __init__(self, user_id: str, user: User, mt5_credentials: dict, symbols: list, hours: int, auto_execute: bool):
         self.user_id = user_id
         self.user = user
         self.is_running = False
         self.task: Optional[asyncio.Task] = None
-        self.symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']
+        self.symbols = symbols
+        self.hours = hours
+        self.auto_execute = auto_execute
+        self.mt5_credentials = mt5_credentials
         
         # Initialize trading bot with user settings
         risk_settings = {
@@ -31,9 +34,9 @@ class BotInstance:
         
         self.trading_bot = TradingBot(
             user_id=user_id,
-            mt5_account=user.mt5_account,
-            mt5_password=user.mt5_password,
-            mt5_server=user.mt5_server,
+            mt5_account=mt5_credentials.account,
+            mt5_password=mt5_credentials.password,
+            mt5_server=mt5_credentials.server,
             risk_settings=risk_settings
         )
         
@@ -46,12 +49,12 @@ class BotInstance:
         if not mt5.initialize():
             return {"success": False, "message": "Failed to initialize MT5"}
         
-        # Login to MT5
+        # Login to MT5 with credentials from frontend
         try:
             authorized = mt5.login(
-                int(self.user.mt5_account),
-                password=self.user.mt5_password,
-                server=self.user.mt5_server
+                int(self.mt5_credentials.account),
+                password=self.mt5_credentials.password,
+                server=self.mt5_credentials.server
             )
             
             if not authorized:
@@ -148,8 +151,11 @@ class BotManager:
     def __init__(self):
         self.bots: Dict[str, BotInstance] = {}
     
-    async def start_bot(self, user: User) -> dict:
-        """Start bot for user"""
+    async def start_bot(self, user: User, mt5_credentials: dict, symbols: list, hours: int, auto_execute: bool) -> dict:
+        """
+        Start bot for user
+        NOTE: MT5 credentials come from frontend (localStorage), not stored in DB!
+        """
         user_id = str(user.id)
         
         # Check if bot already exists
@@ -161,8 +167,8 @@ class BotManager:
                 # Remove old bot instance
                 del self.bots[user_id]
         
-        # Create new bot instance
-        bot = BotInstance(user_id, user)
+        # Create new bot instance with credentials from frontend
+        bot = BotInstance(user_id, user, mt5_credentials, symbols, hours, auto_execute)
         self.bots[user_id] = bot
         
         # Start bot

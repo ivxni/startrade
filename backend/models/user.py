@@ -20,12 +20,10 @@ class User(Document):
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
     
-    # MT5 Settings (encrypted in production!)
-    mt5_account: Optional[str] = None
-    mt5_server: Optional[str] = None
-    mt5_password: Optional[str] = None  # Should be encrypted!
+    # MT5 Credentials are NEVER stored in database!
+    # They are stored encrypted in client's localStorage only.
     
-    # Trading Settings
+    # Trading Settings (stored in DB for statistics)
     max_risk_per_trade: float = 0.75  # %
     max_daily_loss: float = 8.0  # %
     max_positions: int = 5
@@ -49,8 +47,9 @@ class User(Document):
                 "email": "user@weblabs.com",
                 "username": "trader123",
                 "full_name": "John Doe",
-                "mt5_account": "702816",
-                "mt5_server": "BlackBullMarkets-Demo",
+                "max_risk_per_trade": 0.75,
+                "max_daily_loss": 8.0,
+                "max_positions": 5,
             }
         }
 

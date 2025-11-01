@@ -9,8 +9,7 @@ from auth import get_current_user
 from models.user import User
 from schemas import (
     AccountInfoResponse,
-    MT5SettingsUpdate,
-    MT5SettingsResponse,
+    MT5ConnectionRequest,
     RiskSettingsUpdate,
     RiskSettingsResponse,
 )
@@ -19,30 +18,30 @@ from schemas import (
 router = APIRouter(prefix="/api", tags=["Account"])
 
 
-@router.get("/account", response_model=AccountInfoResponse)
-async def get_account_info(current_user: User = Depends(get_current_user)):
+@router.post("/account", response_model=AccountInfoResponse)
+async def get_account_info(
+    credentials: MT5ConnectionRequest,
+    current_user: User = Depends(get_current_user)
+):
     """
     Get MT5 account information
+    IMPORTANT: Credentials are sent from frontend (localStorage), never stored in DB!
     """
-    # Check if user has MT5 credentials
-    if not current_user.mt5_account or not current_user.mt5_password:
-        raise HTTPException(status_code=400, detail="MT5 credentials not configured")
-    
     # Initialize MT5
     if not mt5.initialize():
         raise HTTPException(status_code=500, detail="Failed to initialize MT5")
     
     try:
-        # Login to MT5
+        # Login to MT5 with credentials from frontend
         authorized = mt5.login(
-            int(current_user.mt5_account),
-            password=current_user.mt5_password,
-            server=current_user.mt5_server
+            int(credentials.account),
+            password=credentials.password,
+            server=credentials.server
         )
         
         if not authorized:
             mt5.shutdown()
-            raise HTTPException(status_code=401, detail="Failed to login to MT5")
+            raise HTTPException(status_code=401, detail="Failed to login to MT5. Check your credentials.")
         
         # Get account info
         account_info = mt5.account_info()
@@ -67,49 +66,18 @@ async def get_account_info(current_user: User = Depends(get_current_user)):
         mt5.shutdown()
 
 
-@router.post("/settings/mt5", response_model=MT5SettingsResponse)
-async def update_mt5_settings(
-    settings: MT5SettingsUpdate,
-    current_user: User = Depends(get_current_user)
-):
-    """
-    Update MT5 connection settings
-    """
-    # Update user MT5 settings
-    current_user.mt5_account = settings.mt5_account
-    current_user.mt5_server = settings.mt5_server
-    current_user.mt5_password = settings.mt5_password  # TODO: Encrypt in production!
-    
-    await current_user.save()
-    
-    return MT5SettingsResponse(
-        mt5_account=current_user.mt5_account,
-        mt5_server=current_user.mt5_server,
-        has_password=bool(current_user.mt5_password),
-    )
-
-
-@router.get("/settings/mt5", response_model=MT5SettingsResponse)
-async def get_mt5_settings(current_user: User = Depends(get_current_user)):
-    """
-    Get MT5 connection settings
-    """
-    return MT5SettingsResponse(
-        mt5_account=current_user.mt5_account,
-        mt5_server=current_user.mt5_server,
-        has_password=bool(current_user.mt5_password),
-    )
-
-
 @router.post("/settings/test-connection")
 async def test_mt5_connection(
-    settings: MT5SettingsUpdate,
+    credentials: MT5ConnectionRequest,
     current_user: User = Depends(get_current_user)
 ):
     """
     Test MT5 connection with provided credentials
+    IMPORTANT: Credentials come from frontend, are not stored!
     """
-    if not settings.mt5_account or not settings.mt5_password:
+    print(f"[TEST CONNECTION] Received credentials: account={credentials.account}, server={credentials.server}")
+    
+    if not credentials.account or not credentials.password:
         raise HTTPException(status_code=400, detail="Please provide MT5 credentials")
     
     if not mt5.initialize():
@@ -117,16 +85,23 @@ async def test_mt5_connection(
     
     try:
         authorized = mt5.login(
-            int(settings.mt5_account),
-            password=settings.mt5_password,
-            server=settings.mt5_server
+            int(credentials.account),
+            password=credentials.password,
+            server=credentials.server
         )
         
         if not authorized:
             error = mt5.last_error()
             return {"success": False, "message": f"Invalid credentials or server. Error: {error}"}
         
-        return {"success": True, "message": "Connection successful"}
+        # Get account info to confirm connection
+        account_info = mt5.account_info()
+        return {
+            "success": True, 
+            "message": "Connection successful",
+            "account_number": account_info.login if account_info else None,
+            "server": account_info.server if account_info else None
+        }
         
     except Exception as e:
         return {"success": False, "message": f"Connection error: {str(e)}"}
