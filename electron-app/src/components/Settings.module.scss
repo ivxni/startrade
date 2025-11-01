@@ -568,8 +568,17 @@
   margin: 28px 0 24px 0;
   align-items: center;
 
+  // Limit button width
+  > * {
+    max-width: 280px;
+  }
+
   @media (max-width: 768px) {
     flex-direction: column;
+    
+    > * {
+      max-width: 100%;
+    }
   }
 }
 

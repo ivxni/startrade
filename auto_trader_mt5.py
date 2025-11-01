@@ -81,7 +81,7 @@ class AutoTraderMT5:
         
         # Load models for all trading symbols
         models_dict = {}
-        symbols_to_trade = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']  # 24/7 TRADING! Gold + Aussie
+        symbols_to_trade = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']  # 24/7 TRADING! All 7 symbols
         
         for symbol in symbols_to_trade:
             # Find model for this symbol (prefer V3 Ultimate > OPTIMIZED > Scalping)
@@ -125,7 +125,7 @@ class AutoTraderMT5:
         
         # Trading settings
         # Trade all 5 symbols with Adaptive Learning (weak ones will be auto-disabled!)
-        self.symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']  # 24/7 TRADING! Gold + Aussie
+        self.symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']  # 24/7 TRADING! All 7 symbols
         self.auto_execute = self.config['mt5']['execution']['auto_execute']
         self.require_confirmation = self.config['mt5']['execution']['require_confirmation']
         self.min_confidence = self.config['mt5']['execution']['min_confidence']
@@ -233,7 +233,7 @@ class AutoTraderMT5:
         
         # For V3 models: Load ALL symbols data (needed for multi-asset features)
         # Load data for all trading symbols (needed for correlations)
-        all_symbols_for_features = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']
+        all_symbols_for_features = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
         self.logger.info(f"📊 Loading data for: {', '.join(all_symbols_for_features)}")
         multi_symbol_data = self.load_multi_symbol_data(all_symbols_for_features, bars=200)
         self.logger.info(f"✅ Loaded data for {len(multi_symbol_data)} symbols: {list(multi_symbol_data.keys())}")

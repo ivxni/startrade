@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import API from '../services/api';
 import GlowButton from './GlowButton';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGem, faRobot, faChartLine, faFileLines, faTrash } from '@fortawesome/free-solid-svg-icons';
 import styles from './BotControls.module.scss';
 
 /**
@@ -10,36 +12,80 @@ import styles from './BotControls.module.scss';
  */
 const BotControls = () => {
   const { adaptiveParams, botStatus, refreshData } = useData();
-  const [symbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']); // 24/7 TRADING! All 5 symbols
-  const [activeSymbols, setActiveSymbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD']);
+  const [symbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']); // 24/7 TRADING! All 7 symbols
+  
+  // Load saved symbols from localStorage or use default
+  const [activeSymbols, setActiveSymbols] = useState(() => {
+    const saved = localStorage.getItem('activeSymbols');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+      }
+    }
+    return ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+  });
+  
   const [hours, setHours] = useState(4);
   const [loading, setLoading] = useState(false);
+  const [autoTrade, setAutoTrade] = useState(() => {
+    const saved = localStorage.getItem('autoTrade');
+    return saved ? JSON.parse(saved) : true; // Default: Auto-Trade enabled
+  });
+  const [consoleLogs, setConsoleLogs] = useState([]);
+  const consoleEndRef = React.useRef(null);
 
   const isRunning = botStatus.running;
+
+  // Auto-scroll to bottom when new logs arrive
+  React.useEffect(() => {
+    if (consoleEndRef.current) {
+      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [consoleLogs]);
+
+  // Save auto-trade preference
+  const toggleAutoTrade = () => {
+    const newValue = !autoTrade;
+    setAutoTrade(newValue);
+    localStorage.setItem('autoTrade', JSON.stringify(newValue));
+    addLog(`${newValue ? 'Auto-Trade ENABLED' : 'Signals Only Mode'}`, 'info');
+  };
+
+  // Add log to console
+  const addLog = (message, type = 'info') => {
+    const timestamp = new Date().toLocaleTimeString();
+    setConsoleLogs(prev => [...prev, { timestamp, message, type }].slice(-50)); // Keep last 50 logs
+  };
 
   /**
    * Start the trading bot
    */
   const startBot = async () => {
     if (activeSymbols.length === 0) {
-      alert('Please select at least one symbol to trade');
+      addLog('Please select at least one symbol to trade', 'error');
       return;
     }
 
     setLoading(true);
+    addLog(`Starting bot in ${autoTrade ? 'AUTO-TRADE' : 'SIGNALS ONLY'} mode...`, 'info');
+    addLog(`Trading symbols: ${activeSymbols.join(', ')}`, 'info');
+    
     try {
       const res = await API.Bot.start({
         symbols: activeSymbols,
-        hours: hours
+        hours: hours,
+        auto_execute: autoTrade
       });
       
       if (res.data.success) {
-        alert(`✅ ${res.data.message}\nTrading ${activeSymbols.join(', ')}`);
-        refreshData(); // Refresh all data after starting
+        addLog(`Bot started successfully - Running for ${hours}h`, 'success');
+        refreshData();
       }
     } catch (error) {
       const errorMsg = error.response?.data?.detail || error.message || 'Unknown error';
-      alert(`❌ Error starting bot: ${errorMsg}`);
+      addLog(`Error: ${errorMsg}`, 'error');
     } finally {
       setLoading(false);
     }
@@ -50,16 +96,18 @@ const BotControls = () => {
    */
   const stopBot = async () => {
     setLoading(true);
+    addLog('Stopping bot...', 'info');
+    
     try {
       const res = await API.Bot.stop();
       
       if (res.data.success) {
-        alert(`✅ ${res.data.message}`);
-        refreshData(); // Refresh all data after stopping
+        addLog('Bot stopped successfully', 'success');
+        refreshData();
       }
     } catch (error) {
       const errorMsg = error.response?.data?.detail || error.message || 'Unknown error';
-      alert(`❌ Error stopping bot: ${errorMsg}`);
+      addLog(`Error: ${errorMsg}`, 'error');
     } finally {
       setLoading(false);
     }
@@ -70,11 +118,15 @@ const BotControls = () => {
    * @param {string} symbol - Symbol to toggle
    */
   const toggleSymbol = (symbol) => {
+    let newSymbols;
     if (activeSymbols.includes(symbol)) {
-      setActiveSymbols(activeSymbols.filter(s => s !== symbol));
+      newSymbols = activeSymbols.filter(s => s !== symbol);
     } else {
-      setActiveSymbols([...activeSymbols, symbol]);
+      newSymbols = [...activeSymbols, symbol];
     }
+    setActiveSymbols(newSymbols);
+    // Save to localStorage
+    localStorage.setItem('activeSymbols', JSON.stringify(newSymbols));
   };
 
 
@@ -85,6 +137,23 @@ const BotControls = () => {
     if (acc < 65) return '#ffd700'; // Yellow-Gold
     if (acc < 75) return '#90ee90'; // Light Green
     return '#10b981'; // Full Green (success)
+  };
+
+  // Helper function to get symbol icon
+  const getSymbolIcon = (symbol) => {
+    if (symbol === 'XAUUSD') {
+      return <FontAwesomeIcon icon={faGem} />;
+    }
+    
+    const icons = {
+      'EURUSD': '€',
+      'GBPUSD': '£',
+      'USDJPY': '¥',
+      'AUDUSD': 'A$',
+      'USDCAD': 'C$',
+      'NZDUSD': 'NZ$'
+    };
+    return icons[symbol] || '$';
   };
 
   return (
@@ -112,9 +181,6 @@ const BotControls = () => {
               const trades = params?.total_trades || 0;
               const accuracy = params?.accuracy || params?.win_rate || 0;
               
-              // Show stats if we have params data
-              const hasStats = params && (trades > 0 || accuracy > 0);
-              
               return (
                 <button
                   key={symbol}
@@ -122,20 +188,25 @@ const BotControls = () => {
                   onClick={() => toggleSymbol(symbol)}
                   disabled={!isEnabled}
                 >
-                  <div className={styles.symbolName}>{symbol}</div>
-                  {hasStats && (
-                    <div className={styles.symbolStats}>
-                      {trades > 0 && <span>{trades} trades</span>}
-                      {accuracy > 0 && (
+                  <div className={styles.symbolName}>
+                    <span className={styles.symbolIcon}>{getSymbolIcon(symbol)}</span>
+                    {symbol}
+                  </div>
+                  <div className={styles.symbolStats}>
+                    <span>{trades > 0 ? `${trades} trades` : 'No trades'}</span>
+                    {accuracy > 0 && (
+                      <span className={styles.accuracyContainer}>
+                        <span className={styles.accuracyLabel}>Accuracy:</span>{' '}
                         <span 
                           className={styles.accuracyStat}
                           style={{ color: getAccuracyColor(accuracy) }}
+                          title={trades > 0 ? 'Live accuracy from trades' : 'Model accuracy from training'}
                         >
-                          {accuracy.toFixed(0)}%
+                          {accuracy.toFixed(1)}%
                         </span>
-                      )}
-                    </div>
-                  )}
+                      </span>
+                    )}
+                  </div>
                   {!isEnabled && <div className={styles.symbolDisabledBadge}>DISABLED</div>}
                 </button>
               );
@@ -179,6 +250,78 @@ const BotControls = () => {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Auto-Trade Toggle */}
+        <div className={styles.section}>
+          <h2>Trading Mode</h2>
+          <p className={styles.sectionDescription}>
+            Choose between automatic trading or signals only
+          </p>
+          
+          <div className={styles.modeToggle}>
+            <button
+              className={`${styles.modeButton} ${autoTrade ? styles.active : ''}`}
+              onClick={() => !autoTrade && toggleAutoTrade()}
+              disabled={isRunning}
+            >
+              <span className={styles.modeIcon}>
+                <FontAwesomeIcon icon={faRobot} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>Auto-Trade</span>
+                <span className={styles.modeDesc}>Execute trades automatically</span>
+              </div>
+            </button>
+            
+            <button
+              className={`${styles.modeButton} ${!autoTrade ? styles.active : ''}`}
+              onClick={() => autoTrade && toggleAutoTrade()}
+              disabled={isRunning}
+            >
+              <span className={styles.modeIcon}>
+                <FontAwesomeIcon icon={faChartLine} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>Signals Only</span>
+                <span className={styles.modeDesc}>Show signals without trading</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Trading Console */}
+      <div className={styles.consoleSection}>
+        <div className={styles.consoleHeader}>
+          <h2>Trading Console</h2>
+          <button 
+            className={styles.clearButton}
+            onClick={() => setConsoleLogs([])}
+            disabled={consoleLogs.length === 0}
+          >
+            <FontAwesomeIcon icon={faTrash} />
+            Clear
+          </button>
+        </div>
+        
+        <div className={styles.consoleOutput}>
+          {consoleLogs.length === 0 ? (
+            <div className={styles.consoleEmpty}>
+              <FontAwesomeIcon icon={faFileLines} className={styles.consoleEmptyIcon} />
+              <span>No logs yet. Start the bot to see activity...</span>
+            </div>
+          ) : (
+            <>
+              {consoleLogs.map((log, index) => (
+                <div key={index} className={`${styles.consoleLog} ${styles[log.type]}`}>
+                  <span className={styles.consoleTimestamp}>{log.timestamp}</span>
+                  <span className={styles.consoleMessage}>{log.message}</span>
+                </div>
+              ))}
+              <div ref={consoleEndRef} />
+            </>
+          )}
         </div>
       </div>
     </div>

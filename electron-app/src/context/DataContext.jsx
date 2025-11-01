@@ -19,7 +19,7 @@ export const DataProvider = ({ children }) => {
   const [botStatus, setBotStatus] = useState({ running: false, symbols: [], message: '' });
   const [initialLoading, setInitialLoading] = useState(true);
 
-  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD'];
+  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']; // 24/7 TRADING! All 7 symbols
   const UPDATE_INTERVAL = 5000; // 5 seconds
 
   useEffect(() => {

@@ -9,6 +9,9 @@ import styles from './Dashboard.module.scss';
  */
 const Dashboard = () => {
   const { accountInfo, mt5Trades, performance, initialLoading } = useData();
+  
+  // 24/7 TRADING! All 7 symbols
+  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
 
   if (initialLoading) {
     return (
@@ -20,6 +23,23 @@ const Dashboard = () => {
 
   const pnl = accountInfo ? accountInfo.equity - accountInfo.balance : 0;
   const pnlPercent = accountInfo ? (pnl / accountInfo.balance) * 100 : 0;
+  
+  // Get currency symbol based on account currency
+  const getCurrencySymbol = (currency) => {
+    const symbols = {
+      'USD': '$',
+      'EUR': '€',
+      'GBP': '£',
+      'JPY': '¥',
+      'CHF': 'CHF',
+      'AUD': 'A$',
+      'CAD': 'C$',
+      'NZD': 'NZ$'
+    };
+    return symbols[currency] || currency || '$';
+  };
+  
+  const currencySymbol = getCurrencySymbol(accountInfo?.currency);
 
   return (
     <div className={styles.dashboard}>
@@ -35,7 +55,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Balance</div>
           <div className={styles.statValue}>
-            ${accountInfo?.balance.toFixed(2) || '0.00'}
+            {currencySymbol}{accountInfo?.balance.toFixed(2) || '0.00'}
           </div>
           <div className={styles.statSub}>{accountInfo?.currency || 'EUR'}</div>
         </div>
@@ -43,7 +63,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Equity</div>
           <div className={styles.statValue}>
-            ${accountInfo?.equity.toFixed(2) || '0.00'}
+            {currencySymbol}{accountInfo?.equity.toFixed(2) || '0.00'}
           </div>
           <div className={styles.statSub}>Leverage: 1:{accountInfo?.leverage || 50}</div>
         </div>
@@ -51,7 +71,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>P&L</div>
           <div className={`${styles.statValue} ${pnl >= 0 ? styles.profit : styles.loss}`}>
-            ${pnl.toFixed(2)}
+            {currencySymbol}{pnl.toFixed(2)}
           </div>
           <div className={`${styles.statSub} ${pnl >= 0 ? styles.profit : styles.loss}`}>
             {pnlPercent >= 0 ? '+' : ''}{pnlPercent.toFixed(2)}%
@@ -61,7 +81,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Free Margin</div>
           <div className={styles.statValue}>
-            ${accountInfo?.free_margin?.toFixed(2) || '0.00'}
+            {currencySymbol}{accountInfo?.free_margin?.toFixed(2) || '0.00'}
           </div>
           <div className={styles.statSub}>Available</div>
         </div>
@@ -82,7 +102,9 @@ const Dashboard = () => {
       <div className={styles.performanceSection}>
         <h2>Performance by Symbol</h2>
         <div className={styles.performanceGrid}>
-          {Object.entries(performance).map(([symbol, data]) => (
+          {TRADING_SYMBOLS.map(symbol => {
+            const data = performance[symbol] || { total_trades: 0, win_rate: 0, profit_factor: 0 };
+            return (
             <div key={symbol} className={styles.performanceCard}>
               <h3>{symbol}</h3>
               <div className={styles.perfStats}>
@@ -100,7 +122,8 @@ const Dashboard = () => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -143,7 +166,7 @@ const Dashboard = () => {
                     <td>{trade.volume.toFixed(2)}</td>
                     <td>{trade.price.toFixed(5)}</td>
                     <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
-                      {trade.entry_type === 'ENTRY' ? '-' : `$${trade.profit.toFixed(2)}`}
+                      {trade.entry_type === 'ENTRY' ? '-' : `${currencySymbol}${trade.profit.toFixed(2)}`}
                     </td>
                     <td className={styles.comment}>{trade.comment || '-'}</td>
                   </tr>
