@@ -83,6 +83,49 @@ async def get_trades_by_symbol(
     ]
 
 
+@router.get("/recent/dashboard")
+async def get_recent_trades_for_dashboard(
+    limit: int = Query(100, ge=1, le=500),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Get recent trades from MongoDB for Dashboard (bot trades + updated from MT5)
+    This is MUCH FASTER and works even when bot is running!
+    Returns MT5-compatible format for frontend display
+    """
+    from models import Trade
+    from beanie import PydanticObjectId
+    
+    # Get recent trades from MongoDB
+    trades = await Trade.find(
+        Trade.user_id == PydanticObjectId(str(current_user.id))
+    ).sort("-timestamp").limit(limit).to_list()
+    
+    # Convert to dict format for frontend
+    trades_list = []
+    for trade in trades:
+        trades_list.append({
+            "ticket": trade.mt5_ticket or 0,
+            "order": trade.mt5_ticket or 0,
+            "symbol": trade.symbol,
+            "direction": trade.direction,
+            "volume": trade.lot_size,  # Use lot_size from database
+            "price": trade.entry_price,
+            "profit": trade.profit_loss or 0.0,
+            "commission": 0,
+            "swap": 0,
+            "timestamp": trade.timestamp.isoformat() if trade.timestamp else "",
+            "comment": f"AI Bot {int(trade.model_confidence * 100)}%" if trade.model_confidence else "AI Bot",
+            "entry_type": "EXIT" if trade.status == "CLOSED" else "ENTRY",
+            "status": trade.status
+        })
+    
+    return {
+        "success": True,
+        "total_trades": len(trades_list),
+        "trades": trades_list
+    }
+
 @router.post("/mt5/history")
 async def get_mt5_trade_history(
     credentials: MT5ConnectionRequest,
@@ -93,11 +136,14 @@ async def get_mt5_trade_history(
     Get trade history directly from MT5 account (last N days)
     Works for ALL trades, not just bot trades!
     NOTE: Credentials come from frontend (localStorage), not stored in DB!
+    WARNING: This endpoint may fail if bot is running (MT5 connection conflict)!
     """
     if not credentials.account or not credentials.password:
         raise HTTPException(status_code=400, detail="MT5 credentials required")
     
-    # Initialize MT5
+    # Initialize MT5 (shutdown first to ensure clean state)
+    mt5.shutdown()  # Clean any existing connections
+    
     if not mt5.initialize():
         raise HTTPException(status_code=500, detail="Failed to initialize MT5")
     
@@ -111,37 +157,77 @@ async def get_mt5_trade_history(
         
         if not authorized:
             error = mt5.last_error()
+            mt5.shutdown()
             raise HTTPException(status_code=401, detail=f"MT5 login failed: {error}")
         
-        # Get deals history (closed positions)
+        # Get deals history (CLOSED trades) + OPEN positions
+        # MT5 uses server time, not UTC!
+        # Add 1 day to end date to ensure we catch all recent trades (timezone issues)
         from_date = datetime.now() - timedelta(days=days)
-        deals = mt5.history_deals_get(from_date, datetime.now())
+        to_date = datetime.now() + timedelta(days=1)
         
-        if deals is None:
-            return []
+        print(f"[MT5 History] Fetching closed deals from {from_date} to {to_date}")
+        deals = mt5.history_deals_get(from_date, to_date)
+        print(f"[MT5 History] Found {len(deals) if deals else 0} closed deals")
+        
+        # Also get OPEN positions!
+        positions = mt5.positions_get()
+        print(f"[MT5 History] Found {len(positions) if positions else 0} open positions")
         
         # Convert to list of dicts
         trades_list = []
-        for deal in deals:
-            # Only show entry/exit deals (not balance operations)
-            if deal.entry == mt5.DEAL_ENTRY_IN or deal.entry == mt5.DEAL_ENTRY_OUT:
+        
+        # First, add OPEN positions
+        if positions:
+            for pos in positions:
+                pos_time = datetime.fromtimestamp(pos.time)
                 trades_list.append({
-                    "ticket": deal.ticket,
-                    "order": deal.order,
-                    "symbol": deal.symbol,
-                    "direction": "BUY" if deal.type == mt5.DEAL_TYPE_BUY else "SELL",
-                    "volume": deal.volume,
-                    "price": deal.price,
-                    "profit": deal.profit,
-                    "commission": deal.commission,
-                    "swap": deal.swap,
-                    "timestamp": datetime.fromtimestamp(deal.time),
-                    "comment": deal.comment,
-                    "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
+                    "ticket": pos.ticket,
+                    "order": pos.ticket,
+                    "symbol": pos.symbol,
+                    "direction": "BUY" if pos.type == mt5.POSITION_TYPE_BUY else "SELL",
+                    "volume": pos.volume,
+                    "price": pos.price_open,
+                    "profit": pos.profit,
+                    "commission": 0,
+                    "swap": pos.swap,
+                    "timestamp": pos_time.isoformat(),
+                    "comment": pos.comment,
+                    "entry_type": "ENTRY"  # Open positions are always ENTRY
                 })
+        
+        # Then add CLOSED deals
+        if deals:
+            for deal in deals:
+                # Only show entry/exit deals (not balance operations)
+                if deal.entry == mt5.DEAL_ENTRY_IN or deal.entry == mt5.DEAL_ENTRY_OUT:
+                    deal_time = datetime.fromtimestamp(deal.time)
+                    trades_list.append({
+                        "ticket": deal.ticket,
+                        "order": deal.order,
+                        "symbol": deal.symbol,
+                        "direction": "BUY" if deal.type == mt5.DEAL_TYPE_BUY else "SELL",
+                        "volume": deal.volume,
+                        "price": deal.price,
+                        "profit": deal.profit,
+                        "commission": deal.commission,
+                        "swap": deal.swap,
+                        "timestamp": deal_time.isoformat(),  # ISO format for frontend
+                        "comment": deal.comment,
+                        "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
+                    })
+        
+        print(f"[MT5 History] Converted {len(trades_list)} entry/exit deals")
         
         # Sort by timestamp (newest first)
         trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
+        
+        if len(trades_list) > 0:
+            print(f"[MT5 History] Newest trade: {trades_list[0]['timestamp']} - {trades_list[0]['symbol']}")
+            print(f"[MT5 History] Oldest trade: {trades_list[-1]['timestamp']} - {trades_list[-1]['symbol']}")
+        
+        # Limit to most recent 100 trades for performance
+        trades_list = trades_list[:100]
         
         return {
             "success": True,

@@ -102,8 +102,17 @@ export const TradesAPI = {
     apiClient.get(`/api/trades/${symbol}?limit=${limit}`),
 
   /**
+   * Get recent trades from MongoDB (bot trades + closed trades)
+   * FAST & works even when bot is running!
+   * @param {number} limit - Max number of trades to return (default: 100)
+   * @returns {Promise} Recent trades from database
+   */
+  getRecent: (limit = 100) => apiClient.get(`/api/trades/recent/dashboard?limit=${limit}`),
+
+  /**
    * Get ALL trades directly from MT5 account (includes manual trades!)
    * NOTE: Now requires MT5 credentials (from localStorage)
+   * WARNING: May fail if bot is running (MT5 connection conflict)
    * @param {Object} credentials - MT5 credentials (account, password, server)
    * @param {number} days - Number of days to look back (default: 7)
    * @returns {Promise} MT5 trade history with all deals
@@ -149,6 +158,21 @@ export const BotAPI = {
    * @returns {Promise} Stop response
    */
   stop: () => apiClient.post('/api/bot/stop'),
+
+  /**
+   * Get MT5 trade history from bot's connection (NO CONFLICT!)
+   * Works even while bot is running
+   * @param {number} days - Number of days to look back (default: 7)
+   * @returns {Promise} MT5 trade history
+   */
+  getMT5History: (days = 7) => apiClient.get(`/api/bot/mt5/history?days=${days}`),
+
+  /**
+   * Get bot console logs for live monitoring
+   * @param {number} limit - Max number of logs to return (default: 50)
+   * @returns {Promise} Bot console logs
+   */
+  getLogs: (limit = 50) => apiClient.get(`/api/bot/logs?limit=${limit}`),
 };
 
 /**

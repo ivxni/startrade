@@ -3,7 +3,7 @@ Bot Control Router
 Start/Stop/Status for trading bot
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from auth import get_current_user
 from models import User
 from bot_manager import bot_manager
@@ -61,6 +61,38 @@ async def start_bot(
         "message": result['message']
     }
 
+
+@router.get("/mt5/history")
+async def get_bot_mt5_history(
+    days: int = Query(7, ge=1, le=90),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Get MT5 trade history from bot's connection
+    Works even while bot is running - NO MT5 CONFLICT!
+    """
+    from bot_manager import bot_manager
+    
+    result = bot_manager.get_mt5_history(current_user, days)
+    
+    if not result.get("success"):
+        raise HTTPException(status_code=404, detail=result.get("message", "Bot not running"))
+    
+    return result
+
+@router.get("/logs")
+async def get_bot_logs(
+    limit: int = Query(50, ge=1, le=200),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Get bot console logs for live monitoring
+    """
+    from bot_manager import bot_manager
+    
+    result = bot_manager.get_bot_logs(current_user, limit)
+    
+    return result
 
 @router.post("/stop")
 async def stop_bot(current_user: User = Depends(get_current_user)):

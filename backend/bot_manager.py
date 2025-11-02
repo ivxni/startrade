@@ -23,6 +23,8 @@ class BotInstance:
         self.hours = hours
         self.auto_execute = auto_execute
         self.mt5_credentials = mt5_credentials
+        self.logs = []  # Store bot logs for frontend
+        self.max_logs = 100  # Keep last 100 logs
         
         # Initialize trading bot with user settings
         risk_settings = {
@@ -39,6 +41,24 @@ class BotInstance:
             mt5_server=mt5_credentials.server,
             risk_settings=risk_settings
         )
+    
+    def add_log(self, message: str, level: str = "info"):
+        """Add a log entry for frontend console"""
+        from datetime import datetime
+        log_entry = {
+            "timestamp": datetime.utcnow().isoformat(),
+            "level": level,
+            "message": message
+        }
+        self.logs.append(log_entry)
+        
+        # Keep only last max_logs entries
+        if len(self.logs) > self.max_logs:
+            self.logs = self.logs[-self.max_logs:]
+    
+    def get_logs(self, limit: int = 50) -> list:
+        """Get recent logs for frontend"""
+        return self.logs[-limit:]
         
     async def start(self):
         """Start the trading bot"""
@@ -89,27 +109,144 @@ class BotInstance:
         
         return {"success": True, "message": "Bot stopped successfully"}
     
-    async def _run_bot(self):
-        """Main bot loop"""
-        print(f"🤖 Bot started for user {self.user.username}")
+    def get_mt5_history(self, days: int = 7) -> list:
+        """
+        Get trade history from MT5 (using bot's existing connection)
+        This works even while bot is running - NO MT5 CONFLICT!
+        """
+        from datetime import datetime, timedelta
         
         try:
+            # Check if MT5 is initialized
+            if not mt5.terminal_info():
+                print("⚠️ MT5 not connected in bot instance")
+                return []
+            
+            # Get deals history (CLOSED trades only!)
+            # Add 1 day to end date to ensure we catch all recent trades (timezone issues)
+            from_date = datetime.now() - timedelta(days=days)
+            to_date = datetime.now() + timedelta(days=1)
+            
+            print(f"[Bot MT5] Fetching closed deals from {from_date} to {to_date}")
+            deals = mt5.history_deals_get(from_date, to_date)
+            print(f"[Bot MT5] Found {len(deals) if deals else 0} closed deals")
+            
+            # Also get OPEN positions!
+            positions = mt5.positions_get()
+            print(f"[Bot MT5] Found {len(positions) if positions else 0} open positions")
+            
+            # Convert to list of dicts
+            trades_list = []
+            
+            # First, add OPEN positions
+            if positions:
+                for pos in positions:
+                    pos_time = datetime.fromtimestamp(pos.time)
+                    trades_list.append({
+                        "ticket": pos.ticket,
+                        "order": pos.ticket,
+                        "symbol": pos.symbol,
+                        "direction": "BUY" if pos.type == mt5.POSITION_TYPE_BUY else "SELL",
+                        "volume": pos.volume,
+                        "price": pos.price_open,
+                        "profit": pos.profit,
+                        "commission": 0,
+                        "swap": pos.swap,
+                        "timestamp": pos_time.isoformat(),
+                        "comment": pos.comment,
+                        "entry_type": "ENTRY"  # Open positions are always ENTRY
+                    })
+            
+            # Then add CLOSED deals
+            if deals:
+                for deal in deals:
+                    # Only show entry/exit deals (not balance operations)
+                    if deal.entry == mt5.DEAL_ENTRY_IN or deal.entry == mt5.DEAL_ENTRY_OUT:
+                        deal_time = datetime.fromtimestamp(deal.time)
+                        trades_list.append({
+                            "ticket": deal.ticket,
+                            "order": deal.order,
+                            "symbol": deal.symbol,
+                            "direction": "BUY" if deal.type == mt5.DEAL_TYPE_BUY else "SELL",
+                            "volume": deal.volume,
+                            "price": deal.price,
+                            "profit": deal.profit,
+                            "commission": deal.commission,
+                            "swap": deal.swap,
+                            "timestamp": deal_time.isoformat(),
+                            "comment": deal.comment,
+                            "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
+                        })
+            
+            # Sort by timestamp (newest first)
+            trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
+            
+            print(f"[Bot MT5] Converted {len(trades_list)} entry/exit deals")
+            if len(trades_list) > 0:
+                print(f"[Bot MT5] Newest: {trades_list[0]['timestamp']} - {trades_list[0]['symbol']}")
+            
+            # Limit to most recent 100 trades
+            return trades_list[:100]
+            
+        except Exception as e:
+            print(f"❌ Error fetching MT5 history from bot: {e}")
+            import traceback
+            traceback.print_exc()
+            return []
+    
+    async def _run_bot(self):
+        """Main bot loop"""
+        start_msg = f"🤖 Bot started for user {self.user.username}"
+        print(start_msg)
+        self.add_log(start_msg, "success")
+        self.add_log(f"📊 Trading {len(self.symbols)} symbols: {', '.join(self.symbols)}", "info")
+        self.add_log(f"⏱️ Running for {self.hours} hours", "info")
+        
+        scan_count = 0
+        try:
             while self.is_running:
-                # Scan for signals
+                scan_count += 1
+                self.add_log(f"🔍 Scan #{scan_count} - Checking markets...", "info")
+                
+                # 1. Update closed trades (AI LEARNING!)
+                await self._update_closed_trades()
+                
+                # 2. Scan for signals
                 signals = await self._scan_for_signals()
                 
                 if signals:
-                    print(f"📊 Found {len(signals)} signal(s)")
+                    msg = f"📊 Found {len(signals)} trading signal(s)!"
+                    print(msg)
+                    self.add_log(msg, "success")
                     
                     for signal in signals:
+                        symbol = signal['symbol']
+                        direction = signal['direction']
+                        confidence = signal.get('confidence', 0) * 100
+                        
+                        signal_msg = f"💡 Signal: {symbol} {direction} (Confidence: {confidence:.1f}%)"
+                        print(signal_msg)
+                        self.add_log(signal_msg, "info")
+                        
                         # Place trade
                         trade_result = await self._place_trade(signal)
                         
                         if trade_result:
                             # Save trade to database
                             await self._save_trade(trade_result)
+                            success_msg = f"✅ Trade placed: {symbol} {direction} @ {trade_result['entry_price']:.5f}"
+                            print(success_msg)
+                            self.add_log(success_msg, "success")
+                        else:
+                            skip_msg = f"⚠️ Trade skipped (risk management)"
+                            print(skip_msg)
+                            self.add_log(skip_msg, "warning")
+                else:
+                    no_signal_msg = f"✓ No signals found (markets not optimal)"
+                    self.add_log(no_signal_msg, "info")
                 
                 # Wait 30 seconds before next scan
+                self.add_log("⏳ Waiting 30s for next scan...", "info")
                 await asyncio.sleep(30)
                 
         except asyncio.CancelledError:
@@ -134,15 +271,71 @@ class BotInstance:
             symbol=trade_data['symbol'],
             direction=trade_data['direction'],
             volume=trade_data['volume'],
+            lot_size=trade_data['volume'],  # Add lot_size field
             entry_price=trade_data['entry_price'],
             stop_loss=trade_data.get('stop_loss'),
             take_profit=trade_data.get('take_profit'),
+            mt5_ticket=trade_data.get('mt5_ticket'),
+            model_confidence=trade_data.get('model_confidence'),
             status='OPEN',
             timestamp=datetime.utcnow()
         )
         
         await trade.insert()
         print(f"💾 Trade saved to database: {trade_data['symbol']} {trade_data['direction']}")
+    
+    async def _update_closed_trades(self):
+        """
+        Check open trades and update them if they're closed in MT5
+        This is critical for AI LEARNING - tracks which trades won/lost!
+        """
+        # Get all open trades for this user
+        open_trades = await Trade.find(
+            Trade.user_id == PydanticObjectId(self.user_id),
+            Trade.status == "OPEN"
+        ).to_list()
+        
+        if not open_trades:
+            return
+        
+        # Check each trade in MT5
+        for trade in open_trades:
+            if not trade.mt5_ticket:
+                continue
+            
+            # Check if position still exists in MT5
+            position = mt5.positions_get(ticket=trade.mt5_ticket)
+            
+            if not position:
+                # Position is closed! Get the deal history to find exit
+                deals = mt5.history_deals_get(ticket=trade.mt5_ticket)
+                
+                if deals and len(deals) > 0:
+                    # Find the exit deal
+                    exit_deal = None
+                    for deal in deals:
+                        if deal.entry == mt5.DEAL_ENTRY_OUT:
+                            exit_deal = deal
+                            break
+                    
+                    if exit_deal:
+                        # Update trade with exit info
+                        trade.status = "CLOSED"
+                        trade.exit_price = exit_deal.price
+                        trade.profit_loss = exit_deal.profit
+                        trade.profit_loss_pct = (exit_deal.profit / (trade.entry_price * trade.lot_size * 100000)) * 100 if trade.lot_size else 0
+                        trade.closed_at = datetime.fromtimestamp(exit_deal.time)
+                        
+                        await trade.save()
+                        
+                        result_emoji = "✅" if exit_deal.profit > 0 else "❌"
+                        print(f"{result_emoji} Trade closed: {trade.symbol} {trade.direction} | P&L: ${exit_deal.profit:.2f} | AI LEARNING UPDATED!")
+                    else:
+                        # No exit deal found, mark as closed anyway
+                        trade.status = "CLOSED"
+                        trade.closed_at = datetime.utcnow()
+                        await trade.save()
+                        print(f"⚠️ Trade closed (no exit deal): {trade.symbol}")
 
 
 class BotManager:
@@ -211,6 +404,45 @@ class BotManager:
                 "symbols": [],
                 "message": "Bot is not running"
             }
+    
+    def get_mt5_history(self, user: User, days: int = 7) -> dict:
+        """
+        Get MT5 trade history from bot's connection (works even while bot is running!)
+        """
+        user_id = str(user.id)
+        
+        if user_id not in self.bots:
+            return {"success": False, "message": "No bot instance found"}
+        
+        bot = self.bots[user_id]
+        
+        if not bot.is_running:
+            return {"success": False, "message": "Bot is not running"}
+        
+        # Get trades from bot's MT5 connection
+        trades = bot.get_mt5_history(days)
+        
+        return {
+            "success": True,
+            "total_trades": len(trades),
+            "days": days,
+            "trades": trades
+        }
+    
+    def get_bot_logs(self, user: User, limit: int = 50) -> dict:
+        """Get bot console logs"""
+        user_id = str(user.id)
+        
+        if user_id not in self.bots:
+            return {"success": False, "logs": []}
+        
+        bot = self.bots[user_id]
+        logs = bot.get_logs(limit)
+        
+        return {
+            "success": True,
+            "logs": logs
+        }
 
 
 # Global bot manager instance

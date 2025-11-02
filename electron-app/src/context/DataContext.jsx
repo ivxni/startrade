@@ -54,14 +54,44 @@ export const DataProvider = ({ children }) => {
         setAccountInfo(null);
       }
 
-      // Fetch MT5 history (with credentials from localStorage)
+      // Fetch MT5 history
+      // Strategy: Try bot's MT5 connection first (if running), then direct MT5
       try {
-        const mt5Res = await API.Trades.getMT5History(mt5Creds, 7);
-        if (mt5Res.data.success) {
-          setMt5Trades(mt5Res.data.trades);
+        // Check if bot is running
+        const botStatus = await API.Bot.getStatus();
+        
+        if (botStatus.data.running) {
+          // Bot is running - use bot's MT5 connection (NO CONFLICT!)
+          console.log('🤖 Bot is running - using bot\'s MT5 connection');
+          try {
+            const botMt5Res = await API.Bot.getMT5History(7);
+            console.log('📊 MT5 History from Bot:', botMt5Res.data);
+            if (botMt5Res.data.success) {
+              console.log(`✅ Loaded ${botMt5Res.data.trades.length} trades from bot's MT5`);
+              if (botMt5Res.data.trades.length > 0) {
+                console.log('📅 Newest trade:', botMt5Res.data.trades[0]);
+              }
+              setMt5Trades(botMt5Res.data.trades);
+            }
+          } catch (botErr) {
+            console.error('❌ Bot MT5 history failed:', botErr);
+            setMt5Trades([]);
+          }
+        } else {
+          // Bot not running - use direct MT5 connection
+          console.log('🔌 Bot not running - using direct MT5 connection');
+          const mt5Res = await API.Trades.getMT5History(mt5Creds, 7);
+          console.log('📊 MT5 History Response:', mt5Res.data);
+          if (mt5Res.data.success) {
+            console.log(`✅ Loaded ${mt5Res.data.trades.length} trades from MT5`);
+            if (mt5Res.data.trades.length > 0) {
+              console.log('📅 Newest trade:', mt5Res.data.trades[0]);
+            }
+            setMt5Trades(mt5Res.data.trades);
+          }
         }
       } catch (err) {
-        console.log('MT5 history not available:', err);
+        console.error('❌ MT5 history error:', err.message);
         setMt5Trades([]);
       }
 

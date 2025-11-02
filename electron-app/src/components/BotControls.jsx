@@ -46,6 +46,36 @@ const BotControls = () => {
     }
   }, [consoleLogs]);
 
+  // Poll for bot logs when bot is running
+  React.useEffect(() => {
+    let interval;
+    
+    if (isRunning) {
+      // Fetch logs immediately
+      fetchBotLogs();
+      
+      // Then fetch every 3 seconds
+      interval = setInterval(fetchBotLogs, 3000);
+    }
+    
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [isRunning]);
+
+  const fetchBotLogs = async () => {
+    try {
+      const response = await API.Bot.getLogs(100);
+      if (response.data.success && response.data.logs) {
+        setConsoleLogs(response.data.logs);
+      }
+    } catch (error) {
+      console.error('Failed to fetch bot logs:', error);
+    }
+  };
+
   // Save auto-trade preference
   const toggleAutoTrade = () => {
     const newValue = !autoTrade;
@@ -246,7 +276,7 @@ const BotControls = () => {
                 <GlowButton
                   label={loading ? 'Starting...' : 'Start Bot'}
                   onClick={startBot}
-                  disabled={loading || activeSymbols.length === 0}
+                  disabled={loading || isRunning || activeSymbols.length === 0}
                 />
               ) : (
                 <button
@@ -323,12 +353,17 @@ const BotControls = () => {
             </div>
           ) : (
             <>
-              {consoleLogs.map((log, index) => (
-                <div key={index} className={`${styles.consoleLog} ${styles[log.type]}`}>
-                  <span className={styles.consoleTimestamp}>{log.timestamp}</span>
-                  <span className={styles.consoleMessage}>{log.message}</span>
-                </div>
-              ))}
+              {consoleLogs.map((log, index) => {
+                // Format timestamp to show only time (HH:MM:SS)
+                const time = log.timestamp ? new Date(log.timestamp).toLocaleTimeString() : '';
+                
+                return (
+                  <div key={index} className={`${styles.consoleLog} ${styles[log.level]}`}>
+                    <span className={styles.consoleTimestamp}>{time}</span>
+                    <span className={styles.consoleMessage}>{log.message}</span>
+                  </div>
+                );
+              })}
               <div ref={consoleEndRef} />
             </>
           )}

@@ -56,42 +56,53 @@ class TradingBot:
     
     async def scan_for_signals(self) -> List[Dict]:
         """
-        Scan all symbols for trading signals
-        Simplified version - returns basic signals
+        Scan all symbols for trading signals using ML models
         """
         signals = []
         
         for symbol in self.symbols:
             try:
                 # Get current market data
-                rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 100)
+                rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 200)
                 
-                if rates is None or len(rates) < 50:
+                if rates is None or len(rates) < 100:
                     continue
                 
                 df = pd.DataFrame(rates)
                 df['time'] = pd.to_datetime(df['time'], unit='s')
                 
-                # Calculate basic indicators
-                df['sma_20'] = df['close'].rolling(20).mean()
-                df['sma_50'] = df['close'].rolling(50).mean()
-                df['rsi'] = self._calculate_rsi(df['close'], 14)
+                # Calculate technical indicators for ML model
+                df = self._calculate_features(df)
                 
-                # Simple signal logic (can be enhanced with ML models)
+                # Skip if not enough data
+                if len(df) < 50:
+                    continue
+                
+                # Get ML model prediction (if available)
+                if symbol in self.models:
+                    prediction, confidence = self._get_ml_prediction(symbol, df)
+                    
+                    # Only trade if confidence is above threshold
+                    if confidence < (self.min_confidence / 100.0):
+                        continue
+                    
+                    signal_direction = 'BUY' if prediction == 1 else 'SELL'
+                else:
+                    # Fallback: Use technical analysis if no ML model
+                    signal_direction, confidence = self._get_technical_signal(df)
+                    
+                    if signal_direction is None or confidence < 0.5:
+                        continue
+                
                 current_price = df['close'].iloc[-1]
-                sma_20 = df['sma_20'].iloc[-1]
-                sma_50 = df['sma_50'].iloc[-1]
-                rsi = df['rsi'].iloc[-1]
                 
-                # Buy signal: SMA 20 crosses above SMA 50, RSI < 70
-                if sma_20 > sma_50 and rsi < 70:
-                    signal = self._create_buy_signal(symbol, current_price, df)
+                # Calculate entry, SL, TP based on direction
+                if signal_direction == 'BUY':
+                    signal = self._create_buy_signal(symbol, current_price, df, confidence)
                     if signal:
                         signals.append(signal)
-                
-                # Sell signal: SMA 20 crosses below SMA 50, RSI > 30
-                elif sma_20 < sma_50 and rsi > 30:
-                    signal = self._create_sell_signal(symbol, current_price, df)
+                elif signal_direction == 'SELL':
+                    signal = self._create_sell_signal(symbol, current_price, df, confidence)
                     if signal:
                         signals.append(signal)
                 
@@ -110,18 +121,18 @@ class TradingBot:
         rsi = 100 - (100 / (1 + rs))
         return rsi
     
-    def _create_buy_signal(self, symbol: str, current_price: float, df: pd.DataFrame) -> Optional[Dict]:
-        """Create BUY signal"""
+    def _create_buy_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float) -> Optional[Dict]:
+        """Create BUY signal with proper risk management"""
         atr = self._calculate_atr(df)
         
         if atr == 0:
             return None
         
-        # Calculate SL and TP
-        sl = current_price - (2 * atr)
-        tp = current_price + (3 * atr)
+        # Calculate SL and TP based on ATR (tighter stops for risk management)
+        sl = current_price - (1.5 * atr)  # Reduced from 2x to 1.5x
+        tp = current_price + (2.5 * atr)  # Reduced from 3x to 2.5x (better R:R)
         
-        # Calculate position size
+        # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
         
         if lot_size == 0:
@@ -134,22 +145,22 @@ class TradingBot:
             'stop_loss': sl,
             'take_profit': tp,
             'lot_size': lot_size,
-            'confidence': 0.65,  # Default confidence
+            'confidence': confidence,
             'timestamp': datetime.utcnow()
         }
     
-    def _create_sell_signal(self, symbol: str, current_price: float, df: pd.DataFrame) -> Optional[Dict]:
-        """Create SELL signal"""
+    def _create_sell_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float) -> Optional[Dict]:
+        """Create SELL signal with proper risk management"""
         atr = self._calculate_atr(df)
         
         if atr == 0:
             return None
         
-        # Calculate SL and TP
-        sl = current_price + (2 * atr)
-        tp = current_price - (3 * atr)
+        # Calculate SL and TP based on ATR (tighter stops for risk management)
+        sl = current_price + (1.5 * atr)  # Reduced from 2x to 1.5x
+        tp = current_price - (2.5 * atr)  # Reduced from 3x to 2.5x (better R:R)
         
-        # Calculate position size
+        # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
         
         if lot_size == 0:
@@ -162,7 +173,7 @@ class TradingBot:
             'stop_loss': sl,
             'take_profit': tp,
             'lot_size': lot_size,
-            'confidence': 0.65,
+            'confidence': confidence,
             'timestamp': datetime.utcnow()
         }
     
@@ -217,8 +228,51 @@ class TradingBot:
         
         return lot_size
     
+    def _calculate_today_profit(self) -> float:
+        """Calculate today's profit/loss"""
+        from datetime import datetime, timedelta
+        
+        # Get today's deals
+        today_start = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        deals = mt5.history_deals_get(today_start, datetime.now())
+        
+        if not deals:
+            return 0.0
+        
+        total_profit = sum(deal.profit for deal in deals if deal.entry == mt5.DEAL_ENTRY_OUT)
+        return total_profit
+    
     async def place_trade(self, signal: Dict) -> Optional[Dict]:
         """Place a trade based on signal"""
+        # ===== CRITICAL RISK CHECKS =====
+        
+        # 1. Check max positions limit
+        positions = mt5.positions_get()
+        if positions and len(positions) >= self.max_positions:
+            print(f"⚠️ Max positions reached ({len(positions)}/{self.max_positions})")
+            return None
+        
+        # 2. Check account info (margin, balance)
+        account_info = mt5.account_info()
+        if account_info is None:
+            print(f"❌ Cannot get account info")
+            return None
+        
+        # 3. Check free margin (need at least 20% of balance as free margin)
+        required_margin_pct = 0.20  # 20%
+        if account_info.margin_free < (account_info.balance * required_margin_pct):
+            print(f"⚠️ Insufficient free margin: ${account_info.margin_free:.2f} (need ${account_info.balance * required_margin_pct:.2f})")
+            return None
+        
+        # 4. Check daily loss limit
+        today_profit = self._calculate_today_profit()
+        if today_profit < 0 and abs(today_profit) >= (account_info.balance * (self.max_daily_loss / 100)):
+            print(f"⚠️ Daily loss limit reached: ${today_profit:.2f}")
+            return None
+        
+        print(f"✅ Risk checks passed: {len(positions) if positions else 0}/{self.max_positions} positions, Free margin: ${account_info.margin_free:.2f}")
+        
+        # ===== PLACE TRADE =====
         symbol = signal['symbol']
         direction = signal['direction']
         entry_price = signal['entry_price']
@@ -269,4 +323,100 @@ class TradingBot:
             'model_confidence': signal.get('confidence', 0.5),
             'timestamp': datetime.utcnow()
         }
+    
+    def _calculate_features(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Calculate technical indicators for ML model"""
+        # Basic indicators
+        df['sma_20'] = df['close'].rolling(20).mean()
+        df['sma_50'] = df['close'].rolling(50).mean()
+        df['ema_12'] = df['close'].ewm(span=12).mean()
+        df['ema_26'] = df['close'].ewm(span=26).mean()
+        df['rsi'] = self._calculate_rsi(df['close'], 14)
+        
+        # MACD
+        df['macd'] = df['ema_12'] - df['ema_26']
+        df['macd_signal'] = df['macd'].ewm(span=9).mean()
+        
+        # Bollinger Bands
+        df['bb_middle'] = df['close'].rolling(20).mean()
+        df['bb_std'] = df['close'].rolling(20).std()
+        df['bb_upper'] = df['bb_middle'] + (2 * df['bb_std'])
+        df['bb_lower'] = df['bb_middle'] - (2 * df['bb_std'])
+        
+        # ATR
+        high_low = df['high'] - df['low']
+        high_close = np.abs(df['high'] - df['close'].shift())
+        low_close = np.abs(df['low'] - df['close'].shift())
+        tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)
+        df['atr'] = tr.rolling(14).mean()
+        
+        return df
+    
+    def _get_ml_prediction(self, symbol: str, df: pd.DataFrame) -> tuple:
+        """Get ML model prediction"""
+        try:
+            model = self.models[symbol]
+            
+            # Prepare features (last candle)
+            features = df[[
+                'sma_20', 'sma_50', 'ema_12', 'ema_26', 'rsi',
+                'macd', 'macd_signal', 'bb_upper', 'bb_lower', 'atr'
+            ]].iloc[-1].values.reshape(1, -1)
+            
+            # Get prediction and probability
+            prediction = model.predict(features)[0]
+            proba = model.predict_proba(features)[0]
+            confidence = max(proba)
+            
+            return prediction, confidence
+            
+        except Exception as e:
+            print(f"❌ ML prediction error for {symbol}: {e}")
+            return 0, 0.0
+    
+    def _get_technical_signal(self, df: pd.DataFrame) -> tuple:
+        """Fallback: Get signal from technical analysis"""
+        try:
+            current_price = df['close'].iloc[-1]
+            sma_20 = df['sma_20'].iloc[-1]
+            sma_50 = df['sma_50'].iloc[-1]
+            rsi = df['rsi'].iloc[-1]
+            macd = df['macd'].iloc[-1]
+            macd_signal = df['macd_signal'].iloc[-1]
+            
+            # Buy signal: Multiple confirmations
+            buy_signals = 0
+            if sma_20 > sma_50:
+                buy_signals += 1
+            if rsi < 70 and rsi > 30:
+                buy_signals += 1
+            if macd > macd_signal:
+                buy_signals += 1
+            if current_price > df['bb_lower'].iloc[-1] and current_price < df['bb_upper'].iloc[-1]:
+                buy_signals += 1
+            
+            # Sell signal: Multiple confirmations
+            sell_signals = 0
+            if sma_20 < sma_50:
+                sell_signals += 1
+            if rsi > 30 and rsi < 70:
+                sell_signals += 1
+            if macd < macd_signal:
+                sell_signals += 1
+            if current_price < df['bb_upper'].iloc[-1] and current_price > df['bb_lower'].iloc[-1]:
+                sell_signals += 1
+            
+            # Need at least 3 out of 4 confirmations
+            if buy_signals >= 3:
+                confidence = buy_signals / 4.0
+                return 'BUY', confidence
+            elif sell_signals >= 3:
+                confidence = sell_signals / 4.0
+                return 'SELL', confidence
+            else:
+                return None, 0.0
+                
+        except Exception as e:
+            print(f"❌ Technical analysis error: {e}")
+            return None, 0.0
 
