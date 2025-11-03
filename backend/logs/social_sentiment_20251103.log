@@ -7612,3 +7612,753 @@
 2025-11-03 15:49:06 - social_sentiment - WARNING - No social sentiment data for GBPUSD
 2025-11-03 15:49:28 - social_sentiment - WARNING - Reddit API not initialized
 2025-11-03 15:49:28 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:13:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:17 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:13:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:19 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:13:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:21 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:13:53 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:53 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:13:55 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:55 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:13:57 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:13:57 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:14:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:14:29 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:14:31 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:14:31 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:14:33 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:14:33 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:15:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:05 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:15:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:07 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:15:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:08 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:15:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:40 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:15:42 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:42 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:15:44 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:15:44 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:16:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:16 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:16:18 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:18 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:16:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:20 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:16:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:52 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:16:53 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:53 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:16:55 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:16:55 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:17:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:17:27 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:17:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:17:29 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:17:31 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:17:31 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:18:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:03 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:18:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:05 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:18:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:07 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:18:39 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:39 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:18:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:41 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:18:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:18:43 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:19:15 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:15 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:19:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:16 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:19:18 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:18 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:19:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:50 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:19:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:52 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:19:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:19:54 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:20:26 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:20:26 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:20:28 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:20:28 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:20:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:20:30 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:21:02 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:02 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:21:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:04 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:21:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:05 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:21:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:38 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:21:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:41 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:21:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:21:45 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:22:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:22:20 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:22:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:22:24 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:22:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:22:29 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:23:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:01 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:23:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:03 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:23:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:05 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:23:37 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:37 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:23:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:38 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:23:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:23:40 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:24:12 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:12 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:24:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:14 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:24:15 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:15 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:24:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:48 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:24:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:50 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:24:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:24:52 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:25:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:25:24 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:25:25 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:25:25 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:25:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:25:27 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:25:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:25:59 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:26:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:26:01 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:26:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:26:03 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:26:35 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:26:35 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:26:37 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:26:37 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:26:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:26:38 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:27:10 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:10 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:27:12 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:12 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:27:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:14 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:27:46 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:46 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:27:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:48 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:27:49 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:27:49 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:28:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:28:21 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:28:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:28:23 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:28:25 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:28:25 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:28:57 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:28:57 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:28:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:28:59 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:29:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:29:01 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:29:33 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:29:33 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:29:35 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:29:35 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:29:37 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:29:37 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:30:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:09 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:30:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:11 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:30:13 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:13 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:30:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:45 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:30:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:47 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:30:49 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:30:49 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:31:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:31:21 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:31:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:31:23 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:31:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:31:24 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:31:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:31:56 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:31:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:31:58 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:32:00 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:32:00 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:32:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:32:32 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:32:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:32:34 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:32:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:32:36 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:33:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:08 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:33:10 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:10 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:33:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:11 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:33:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:43 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:33:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:45 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:33:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:33:47 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:34:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:19 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:34:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:21 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:34:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:22 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:34:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:54 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:34:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:56 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:34:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:34:58 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:35:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:35:30 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:35:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:35:32 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:35:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:35:34 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:36:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:06 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:36:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:08 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:36:10 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:10 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:36:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:41 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:36:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:43 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:36:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:36:45 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:37:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:17 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:37:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:19 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:37:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:21 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:37:53 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:53 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:37:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:54 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:37:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:37:56 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:38:28 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:38:28 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:38:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:38:30 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:38:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:38:32 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:39:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:04 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:39:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:06 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:39:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:07 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:39:39 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:39 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:39:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:41 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:39:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:39:43 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:40:15 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:15 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:40:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:17 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:40:18 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:18 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:40:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:50 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:40:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:52 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:40:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:40:54 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:41:26 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:41:26 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:41:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:41:27 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:41:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:41:29 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:42:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:01 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:42:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:03 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:42:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:05 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:42:37 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:37 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:42:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:38 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:42:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:42:40 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:43:12 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:12 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:43:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:14 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:43:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:16 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:43:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:48 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:43:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:50 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:43:51 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:43:51 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:44:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:44:23 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:44:25 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:44:25 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:44:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:44:27 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:44:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:44:59 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:45:02 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:45:02 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:45:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:45:04 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:45:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:45:36 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:45:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:45:38 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:45:39 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:45:39 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:46:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:11 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:46:13 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:13 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:46:15 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:15 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:46:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:47 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:46:49 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:49 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:46:51 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:46:51 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:47:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:47:23 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:47:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:47:24 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:47:26 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:47:26 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:47:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:47:58 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:48:00 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:48:00 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:48:02 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:48:02 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:48:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:48:34 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:48:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:48:36 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:48:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:48:38 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:49:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:09 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:49:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:11 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:49:13 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:13 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:49:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:45 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:49:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:47 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:49:49 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:49:49 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:50:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:50:21 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:50:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:50:22 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:50:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:50:24 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:50:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:50:56 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:50:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:50:58 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:51:00 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:51:00 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:51:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:51:32 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:51:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:51:34 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:51:35 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:51:36 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:52:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:08 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:52:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:09 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:52:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:11 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:52:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:43 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:52:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:45 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:52:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:52:47 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:53:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:19 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:53:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:21 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:53:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:22 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:53:55 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:55 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:53:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:56 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:53:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:53:58 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:54:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:54:30 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:54:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:54:32 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:54:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:54:34 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:55:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:06 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:55:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:08 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:55:10 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:10 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:55:42 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:42 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:55:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:43 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:55:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:55:45 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:56:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:17 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:56:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:19 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:56:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:22 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:56:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:54 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:56:55 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:55 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:56:57 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:56:57 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:57:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:57:29 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:57:31 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:57:31 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:57:33 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:57:33 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:58:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:05 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:58:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:07 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:58:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:09 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:58:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:40 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:58:42 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:42 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:58:44 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:58:44 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:59:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:16 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:59:18 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:18 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:59:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:20 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 19:59:51 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:51 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 19:59:53 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:53 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 19:59:55 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 19:59:55 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:00:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:00:27 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:00:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:00:29 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:00:31 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:00:31 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:01:02 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:02 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:01:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:04 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:01:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:06 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:01:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:38 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:01:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:40 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:01:42 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:01:42 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:02:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:14 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:02:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:16 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:02:18 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:18 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:02:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:50 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:02:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:52 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:02:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:02:54 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:03:26 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:03:26 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:03:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:03:27 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:03:29 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:03:29 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:04:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:01 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:04:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:03 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:04:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:05 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:04:37 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:37 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:04:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:38 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:04:40 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:04:40 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:05:12 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:12 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:05:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:14 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:05:16 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:16 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:05:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:48 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:05:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:50 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:05:51 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:05:51 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:06:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:06:23 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:06:25 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:06:25 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:06:27 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:06:27 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:06:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:06:59 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:07:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:07:01 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:07:03 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:07:03 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:07:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:07:34 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:07:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:07:36 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:07:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:07:38 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:08:10 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:10 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:08:12 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:12 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:08:14 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:14 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:08:46 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:46 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:08:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:48 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:08:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:08:50 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:09:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:09:22 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:09:23 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:09:23 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:09:25 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:09:25 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:09:57 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:09:57 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:09:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:09:59 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:10:01 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:10:01 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:10:33 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:10:33 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:10:35 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:10:35 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:10:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:10:36 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:11:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:08 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:11:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:11 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:11:13 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:13 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:11:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:45 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:11:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:47 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:11:48 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:11:48 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:12:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:20 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:12:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:22 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:12:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:24 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:12:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:56 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:12:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:58 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:12:59 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:12:59 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:13:31 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:13:31 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:13:33 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:13:33 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:13:35 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:13:35 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:14:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:07 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:14:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:09 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:14:11 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:11 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:14:42 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:42 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:14:44 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:44 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:14:47 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:14:47 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:15:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:19 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:15:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:20 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:15:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:22 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:15:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:54 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:15:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:56 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:15:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:15:58 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:16:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:16:30 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:16:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:16:32 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:16:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:16:34 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:17:05 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:05 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:17:07 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:07 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:17:09 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:09 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:17:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:41 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:17:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:43 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:17:45 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:17:45 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:18:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:17 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:18:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:19 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:18:21 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:21 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:18:53 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:53 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:18:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:54 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:18:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:18:56 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:19:28 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:19:28 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:19:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:19:30 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:19:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:19:32 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:20:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:04 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:20:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:06 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:20:08 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:08 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:20:39 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:39 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:20:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:41 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:20:43 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:20:43 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:21:15 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:15 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:21:17 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:17 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:21:19 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:19 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:21:50 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:50 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:21:52 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:52 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:21:54 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:21:54 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:22:26 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:22:26 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:22:28 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:22:28 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:22:30 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:22:30 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:23:02 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:02 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:23:04 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:04 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:23:06 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:06 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:23:38 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:38 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:23:39 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:39 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:23:41 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:23:41 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:24:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:20 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:20 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:24:20 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:24:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:22 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:22 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:24:22 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:24:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:24 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:24 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:24:24 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:24:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:56 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:56 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:24:56 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:24:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:58 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:24:58 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:24:58 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:25:00 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:00 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:00 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:25:00 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:25:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:32 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:32 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:25:32 - social_sentiment - WARNING - No social sentiment data for EURUSD
+2025-11-03 20:25:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:34 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:34 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:25:34 - social_sentiment - WARNING - No social sentiment data for GBPUSD
+2025-11-03 20:25:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:36 - social_sentiment - WARNING - Reddit API not initialized
+2025-11-03 20:25:36 - social_sentiment - WARNING - No social sentiment data for USDCAD
+2025-11-03 20:25:36 - social_sentiment - WARNING - No social sentiment data for USDCAD

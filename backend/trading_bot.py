@@ -542,31 +542,42 @@ class TradingBot:
         free_margin_pct = (free_margin / balance * 100) if balance > 0 else 0
         
         # AGGRESSIVE LOT SIZING based on free margin:
-        # - 80-100% free margin: Use 40% of free margin (aggressive!)
-        # - 50-80% free margin: Use 30% of free margin (moderate)
-        # - 30-50% free margin: Use 20% of free margin (conservative)
-        # - 10-30% free margin: Use 10% of free margin (safe)
+        # - 80-100% free margin: Use 35% of free margin (aggressive but safe!)
+        # - 50-80% free margin: Use 25% of free margin (moderate)
+        # - 30-50% free margin: Use 15% of free margin (conservative)
+        # - 10-30% free margin: Use 8% of free margin (safe)
         # - <10% free margin: Use 0.01 lot (minimum)
         
+        # IMPORTANT: MT5 needs ~$150 buffer to accept trades! Account for this!
+        min_buffer_required = 150  # MT5 minimum margin buffer
+        available_for_trading = max(0, free_margin - min_buffer_required)
+        
+        if available_for_trading < min_buffer_required:
+            # Not enough margin after buffer - use minimum lot
+            print(f"   ⛔ Insufficient margin: ${free_margin:.2f} (need ${min_buffer_required:.2f} buffer) - Using minimum lot!")
+            return symbol_info.volume_min
+        
         if free_margin_pct >= 80:
-            usable_margin_pct = 0.40  # Use 40% of free margin (AGGRESSIVE!)
+            usable_margin_pct = 0.35  # Use 35% of free margin (AGGRESSIVE but leaves buffer!)
             print(f"   🚀 Aggressive mode: {free_margin_pct:.0f}% free margin available")
         elif free_margin_pct >= 50:
-            usable_margin_pct = 0.30  # Use 30% of free margin
+            usable_margin_pct = 0.25  # Use 25% of free margin
             print(f"   📊 Moderate mode: {free_margin_pct:.0f}% free margin available")
         elif free_margin_pct >= 30:
-            usable_margin_pct = 0.20  # Use 20% of free margin
+            usable_margin_pct = 0.15  # Use 15% of free margin
             print(f"   ⚠️  Conservative mode: {free_margin_pct:.0f}% free margin available")
         elif free_margin_pct >= 10:
-            usable_margin_pct = 0.10  # Use 10% of free margin
+            usable_margin_pct = 0.08  # Use 8% of free margin
             print(f"   🛑 Safe mode: {free_margin_pct:.0f}% free margin available")
         else:
             # Very low free margin - use minimum lot
             print(f"   ⛔ Critical margin level: {free_margin_pct:.0f}% free margin - Using minimum lot!")
             return symbol_info.volume_min
         
-        usable_margin = free_margin * usable_margin_pct
+        usable_margin = available_for_trading * usable_margin_pct
         margin_based_lot = usable_margin / estimated_margin_per_lot
+        
+        print(f"   💡 Available for trading: ${available_for_trading:.2f} (after ${min_buffer_required:.2f} buffer)")
         
         # === STEP 3: Choose HIGHER lot (but respect max risk) ===
         # Use margin-based lot if we have enough margin, otherwise use risk-based
