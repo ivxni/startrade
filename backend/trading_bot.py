@@ -502,31 +502,13 @@ class TradingBot:
         if symbol_info is None:
             return 0.01
         
-        # === STEP 1: Calculate based on RISK ===
-        # For small accounts (<$1000), use ADAPTIVE risk (2-5%)
-        # For larger accounts (>$1000), use configured risk
-        if balance < 1000:
-            # ADAPTIVE: Scale from 2% at $100 to 1.5% at $1000
-            adaptive_risk = max(1.5, min(5.0, 2.0 + (1000 - balance) / 300))
-            risk_pct = adaptive_risk
-            print(f"   📊 Adaptive Risk: {risk_pct:.1f}% (Small account optimization)")
-        else:
-            risk_pct = self.max_risk_per_trade
-        
-        risk_amount = balance * (risk_pct / 100.0)
-        
-        # Calculate pip value
+        # === STEP 1: Calculate pip values (for validation later) ===
         point = symbol_info.point
         pip_value = point * 10  # Standard pip value
-        
-        # Calculate SL distance in pips
         sl_distance = abs(entry_price - sl_price) / pip_value
         
         if sl_distance == 0:
             return 0.01
-        
-        # Calculate lot size based on risk
-        risk_based_lot = risk_amount / (sl_distance * pip_value * symbol_info.trade_contract_size)
         
         # === STEP 2: Calculate LOT based on FREE MARGIN (AGGRESSIVE) ===
         # Strategy: Use MORE margin when we have it, scale down only when running low!
@@ -579,9 +561,8 @@ class TradingBot:
         
         print(f"   💡 Available for trading: ${available_for_trading:.2f} (after ${min_buffer_required:.2f} buffer)")
         
-        # === STEP 3: Choose HIGHER lot (but respect max risk) ===
-        # Use margin-based lot if we have enough margin, otherwise use risk-based
-        lot_size = max(risk_based_lot, margin_based_lot)
+        # === STEP 3: Use margin-based lot (already safe!) ===
+        lot_size = margin_based_lot
         
         # Round to valid lot size
         lot_size = round(lot_size, 2)
@@ -592,8 +573,8 @@ class TradingBot:
         # === LOGGING ===
         print(f"💰 Lot Size Calculation for {symbol}:")
         print(f"   Balance: ${balance:.2f} | Free Margin: ${free_margin:.2f} ({free_margin_pct:.0f}%)")
-        print(f"   Risk-based: {risk_based_lot:.3f} | Margin-based: {margin_based_lot:.3f}")
         print(f"   ✅ Final lot size: {lot_size:.2f} (uses ${lot_size * estimated_margin_per_lot:.2f} margin)")
+        print(f"   💰 Remaining after trade: ${free_margin - (lot_size * estimated_margin_per_lot):.2f}")
         
         return lot_size
     
@@ -624,11 +605,33 @@ class TradingBot:
         # 0. Check cooldown period (prevent overtrading same symbol)
         from datetime import datetime, timedelta
         now = datetime.now()
+        
+        # Check if we already have an OPEN position for this symbol
+        positions = mt5.positions_get(symbol=symbol)
+        if positions and len(positions) > 0:
+            print(f"⏸️ Already have {len(positions)} open position(s) for {symbol} - Skip to diversify!")
+            return None
+        
+        # Check in-memory cooldown tracker
         if symbol in self.last_trade_time:
             time_since_last = (now - self.last_trade_time[symbol]).total_seconds() / 60
             if time_since_last < self.cooldown_minutes:
                 print(f"⏸️ Cooldown active: {self.cooldown_minutes - time_since_last:.1f} min remaining")
                 return None
+        
+        # Check recent closed trades (last 5 minutes) to prevent re-entering after quick exit
+        from_time = now - timedelta(minutes=self.cooldown_minutes)
+        recent_deals = mt5.history_deals_get(from_time, now, group=symbol)
+        if recent_deals and len(recent_deals) > 0:
+            # Filter only entry deals (not exit deals)
+            entry_deals = [d for d in recent_deals if d.entry == mt5.DEAL_ENTRY_IN]
+            if entry_deals:
+                last_entry = max(entry_deals, key=lambda d: d.time)
+                last_entry_time = datetime.fromtimestamp(last_entry.time)
+                time_since_last_entry = (now - last_entry_time).total_seconds() / 60
+                if time_since_last_entry < self.cooldown_minutes:
+                    print(f"⏸️ Recent {symbol} entry {time_since_last_entry:.1f} min ago - Cooldown active!")
+                    return None
         
         # 1. Check max positions limit
         positions = mt5.positions_get()
