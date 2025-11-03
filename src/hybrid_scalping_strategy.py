@@ -186,7 +186,11 @@ class HybridScalpingStrategy:
             if extra_features:
                 self.logger.debug(f"Extra features (ignored): {len(extra_features)}")
             if missing_features:
-                self.logger.warning(f"Missing features (filled with 0): {list(missing_features)[:5]}")
+                # Show missing features count and first few examples
+                print(f"   ⚠️  Missing {len(missing_features)} features (filled with 0)")
+                print(f"      Examples: {list(missing_features)[:5]}")
+            else:
+                print(f"   ✅ All {len(expected_features)} model features present!")
             
             # OPTIMIZED: Prepare features in correct order (avoid fragmentation)
             # Extract values for each feature column, fill missing with 0
@@ -215,14 +219,24 @@ class HybridScalpingStrategy:
             probabilities = model.predict_proba(X)[0]
             self.logger.info(f"[6] Prediction successful!")
             
-            signal_mapped = model.predict(X)[0]
+            # CRITICAL FIX: Don't trust model.predict() - use argmax of probabilities!
+            # model.predict() sometimes returns wrong class (regression issue)
+            signal_mapped = np.argmax(probabilities)
+            
+            # DEBUG: Show raw prediction
+            model_predict_output = model.predict(X)[0]  # Show what model.predict() WOULD have returned
+            print(f"   🔍 Raw model output: signal_mapped={signal_mapped} (model.predict={model_predict_output}), probabilities={probabilities}")
             
             # Remap signal (0,1,2 -> -1,0,1)
             reverse_mapping = {0: -1, 1: 0, 2: 1}
             signal = reverse_mapping.get(signal_mapped, 0)
             
-            # Confidence is max probability
-            confidence = np.max(probabilities)
+            # Confidence is the probability of the PREDICTED signal
+            confidence = probabilities[signal_mapped]
+            
+            # DEBUG: Show prediction details
+            signal_names = {-1: "SELL", 0: "HOLD", 1: "BUY"}
+            print(f"   🎯 ML Prediction: {signal_names.get(signal, 'UNKNOWN')} | Confidence: {confidence*100:.1f}% | Probs: [SELL={probabilities[0]*100:.1f}%, HOLD={probabilities[1]*100:.1f}%, BUY={probabilities[2]*100:.1f}%]")
             
             return signal, confidence
             
@@ -382,6 +396,7 @@ class HybridScalpingStrategy:
             'technical_signal': tech_signal,
             'final_signal': final_signal,
             'reason': reason,
+            'confidence': model_confidence,  # Add this for the wrapper function
             'rsi': df['rsi'].iloc[-1] if 'rsi' in df.columns else 50,
             'atr': df['atr'].iloc[-1] if 'atr' in df.columns else 0.001
         }
@@ -455,6 +470,37 @@ class HybridScalpingStrategy:
             return False, "RSI_EXTREME"
         
         return True, "OK"
+
+
+    def generate_signal(self, df: pd.DataFrame, symbol: str = 'default', multi_symbol_data: Dict[str, pd.DataFrame] = None) -> Optional[Dict]:
+        """
+        Generate trading signal (wrapper for generate_hybrid_signal)
+        Returns signal data dict or None
+        
+        Args:
+            df: DataFrame with OHLCV data
+            symbol: Trading symbol
+            multi_symbol_data: Dictionary of {symbol: DataFrame} for multi-asset correlations
+            
+        Returns:
+            Dict with 'action', 'confidence', 'reason' or None if no signal
+        """
+        # Get hybrid signal (pass multi_symbol_data for V3 features)
+        signal, metadata = self.generate_hybrid_signal(df, symbol=symbol, multi_symbol_data=multi_symbol_data)
+        
+        if signal == 0:
+            return None
+        
+        action = 'BUY' if signal == 1 else 'SELL'
+        confidence = metadata.get('confidence', 0.5)
+        reason = metadata.get('reason', 'UNKNOWN')
+        
+        return {
+            'action': action,
+            'confidence': confidence,
+            'reason': reason,
+            'metadata': metadata
+        }
 
 
 if __name__ == "__main__":

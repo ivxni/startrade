@@ -34,9 +34,9 @@ class TradingLogger:
         file_handler = logging.FileHandler(log_file, encoding='utf-8')
         file_handler.setLevel(logging.DEBUG)
         
-        # Console handler
+        # Console handler (ERROR level to reduce noise - only show critical errors)
         console_handler = logging.StreamHandler()
-        console_handler.setLevel(logging.INFO)
+        console_handler.setLevel(logging.ERROR)  # Only show errors in console (suppress warnings)
         
         # Formatter
         formatter = logging.Formatter(

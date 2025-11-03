@@ -166,13 +166,9 @@ async def get_mt5_trade_history(
         from_date = datetime.now() - timedelta(days=days)
         to_date = datetime.now() + timedelta(days=1)
         
-        print(f"[MT5 History] Fetching closed deals from {from_date} to {to_date}")
+        # Fetch closed deals and open positions (silent)
         deals = mt5.history_deals_get(from_date, to_date)
-        print(f"[MT5 History] Found {len(deals) if deals else 0} closed deals")
-        
-        # Also get OPEN positions!
         positions = mt5.positions_get()
-        print(f"[MT5 History] Found {len(positions) if positions else 0} open positions")
         
         # Convert to list of dicts
         trades_list = []
@@ -217,14 +213,8 @@ async def get_mt5_trade_history(
                         "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
                     })
         
-        print(f"[MT5 History] Converted {len(trades_list)} entry/exit deals")
-        
         # Sort by timestamp (newest first)
         trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
-        
-        if len(trades_list) > 0:
-            print(f"[MT5 History] Newest trade: {trades_list[0]['timestamp']} - {trades_list[0]['symbol']}")
-            print(f"[MT5 History] Oldest trade: {trades_list[-1]['timestamp']} - {trades_list[-1]['symbol']}")
         
         # Limit to most recent 100 trades for performance
         trades_list = trades_list[:100]

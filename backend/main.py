@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 
 from config import settings
 from database import connect_to_mongo, close_mongo_connection
-from routers import auth, account, trades, performance, bot, license, adaptive
+from routers import auth, account, trades, performance, bot, license, adaptive, settings as settings_router
 
 
 @asynccontextmanager
@@ -49,6 +49,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(license.router)
 app.include_router(account.router)
+app.include_router(settings_router.router)  # Settings router (MT5 connection test, risk settings)
 app.include_router(trades.router)
 app.include_router(performance.router)
 app.include_router(bot.router)
@@ -92,5 +93,6 @@ if __name__ == "__main__":
         host=settings.api_host,
         port=settings.api_port,
         reload=True,  # Auto-reload on code changes
+        log_level="warning",  # Only show warnings/errors, not every API request
     )
 

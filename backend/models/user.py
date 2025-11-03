@@ -24,10 +24,10 @@ class User(Document):
     # They are stored encrypted in client's localStorage only.
     
     # Trading Settings (stored in DB for statistics)
-    max_risk_per_trade: float = 0.75  # %
+    max_risk_per_trade: float = 0.75  # % (will be adapted for small accounts)
     max_daily_loss: float = 8.0  # %
     max_positions: int = 5
-    min_confidence: float = 40.0  # %
+    min_confidence: float = 55.0  # % (Higher threshold = better quality trades)
     
     # License System (NEW)
     license_active: bool = False

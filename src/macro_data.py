@@ -175,8 +175,9 @@ class MacroDataCollector:
             df[f'macro_{name}'] = macro_aligned
             
             # Add rate of change for economic indicators
-            df[f'macro_{name}_change_1m'] = macro_aligned.pct_change(20)  # ~1 month
-            df[f'macro_{name}_change_3m'] = macro_aligned.pct_change(60)  # ~3 months
+            # Use fill_method=None to avoid FutureWarning (pandas 2.x)
+            df[f'macro_{name}_change_1m'] = macro_aligned.pct_change(20, fill_method=None)  # ~1 month
+            df[f'macro_{name}_change_3m'] = macro_aligned.pct_change(60, fill_method=None)  # ~3 months
         
         # Derive additional features
         

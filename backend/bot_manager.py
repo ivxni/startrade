@@ -39,7 +39,8 @@ class BotInstance:
             mt5_account=mt5_credentials.account,
             mt5_password=mt5_credentials.password,
             mt5_server=mt5_credentials.server,
-            risk_settings=risk_settings
+            risk_settings=risk_settings,
+            symbols=symbols  # CRITICAL: Pass selected symbols from frontend!
         )
     
     def add_log(self, message: str, level: str = "info"):
@@ -121,14 +122,11 @@ class BotInstance:
         from datetime import datetime, timedelta
         
         try:
-            # Check if MT5 is initialized and connected
+            # Check if MT5 is initialized and connected (silent check)
             terminal_info = mt5.terminal_info()
             if not terminal_info:
-                print("⚠️ MT5 not initialized in bot instance, initializing now...")
-                
-                # Try to initialize MT5
+                # Try to initialize MT5 (silent)
                 if not mt5.initialize():
-                    print("❌ Failed to initialize MT5")
                     return []
                 
                 # Try to login
@@ -139,23 +137,16 @@ class BotInstance:
                 )
                 
                 if not authorized:
-                    print(f"❌ MT5 login failed: {mt5.last_error()}")
                     return []
-                
-                print("✅ MT5 initialized and connected in bot")
             
             # Get deals history (CLOSED trades only!)
             # Add 1 day to end date to ensure we catch all recent trades (timezone issues)
             from_date = datetime.now() - timedelta(days=days)
             to_date = datetime.now() + timedelta(days=1)
             
-            print(f"[Bot MT5] Fetching closed deals from {from_date} to {to_date}")
+            # Fetch deals and positions (silent)
             deals = mt5.history_deals_get(from_date, to_date)
-            print(f"[Bot MT5] Found {len(deals) if deals else 0} closed deals")
-            
-            # Also get OPEN positions!
             positions = mt5.positions_get()
-            print(f"[Bot MT5] Found {len(positions) if positions else 0} open positions")
             
             # Convert to list of dicts
             trades_list = []
@@ -203,10 +194,6 @@ class BotInstance:
             # Sort by timestamp (newest first)
             trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
             
-            print(f"[Bot MT5] Converted {len(trades_list)} entry/exit deals")
-            if len(trades_list) > 0:
-                print(f"[Bot MT5] Newest: {trades_list[0]['timestamp']} - {trades_list[0]['symbol']}")
-            
             # Limit to most recent 100 trades
             return trades_list[:100]
             
@@ -221,8 +208,9 @@ class BotInstance:
         start_msg = f"🤖 Bot started for user {self.user.username}"
         print(start_msg)
         self.add_log(start_msg, "success")
-        self.add_log(f"📊 Trading {len(self.symbols)} symbols: {', '.join(self.symbols)}", "info")
+        self.add_log(f"📊 Trading ONLY {len(self.symbols)} selected symbols: {', '.join(self.symbols)}", "success")
         self.add_log(f"⏱️ Running for {self.hours} hours", "info")
+        print(f"✅ Active symbols: {self.symbols}")  # Debug print
         
         scan_count = 0
         try:
@@ -433,24 +421,16 @@ class BotManager:
         """
         user_id = str(user.id)
         
-        print(f"[BotManager] get_mt5_history called for user {user_id}")
-        print(f"[BotManager] Active bots: {list(self.bots.keys())}")
-        
         if user_id not in self.bots:
-            print(f"[BotManager] ❌ No bot instance found for user {user_id}")
             return {"success": False, "message": "No bot instance found"}
         
         bot = self.bots[user_id]
-        print(f"[BotManager] Bot found. Running: {bot.is_running}")
         
         if not bot.is_running:
-            print(f"[BotManager] ⚠️ Bot is not running")
             return {"success": False, "message": "Bot is not running"}
         
-        # Get trades from bot's MT5 connection
-        print(f"[BotManager] Fetching trades from bot's MT5 connection...")
+        # Get trades from bot's MT5 connection (silent)
         trades = bot.get_mt5_history(days)
-        print(f"[BotManager] ✅ Got {len(trades)} trades from bot")
         
         return {
             "success": True,

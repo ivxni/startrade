@@ -100,7 +100,8 @@ class IntermarketAnalyzer:
                     ticker,
                     start=start_date.strftime('%Y-%m-%d'),
                     end=end_date.strftime('%Y-%m-%d'),
-                    progress=False
+                    progress=False,
+                    auto_adjust=False  # Explicit to avoid FutureWarning
                 )
                 
                 if not df.empty:

@@ -72,13 +72,17 @@ class UltimateFeatureEngineer:
             self.logger.warning("FRED API key not configured - skipping macro data")
             self.use_macro = False
         
-        # News sentiment
+        # News sentiment (check both config flag AND API key)
+        use_sentiment_flag = config.get('features', {}).get('use_sentiment', True)
         news_key = config.get('data', {}).get('newsapi_key')
-        if news_key and news_key != 'your_newsapi_key_here':
+        if use_sentiment_flag and news_key and news_key != 'your_newsapi_key_here':
             self.news = NewsSentimentAnalyzer(config)
             self.use_news = True
         else:
-            self.logger.warning("NewsAPI key not configured - skipping news sentiment")
+            if not use_sentiment_flag:
+                self.logger.warning("News sentiment disabled in config")
+            else:
+                self.logger.warning("NewsAPI key not configured - skipping news sentiment")
             self.use_news = False
         
         # NEW: Economic Calendar

@@ -44,6 +44,9 @@ async def start_bot(
             detail="Please provide MT5 credentials"
         )
     
+    # Log selected symbols for debugging
+    print(f"🎯 Starting bot with symbols: {request.symbols}")
+    
     # Start bot with credentials from frontend
     result = await bot_manager.start_bot(
         user=current_user,
