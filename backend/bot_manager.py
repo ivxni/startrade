@@ -105,9 +105,13 @@ class BotInstance:
             except asyncio.CancelledError:
                 pass
         
-        mt5.shutdown()
+        # DON'T shutdown MT5 - keep connection alive for Dashboard!
+        # mt5.shutdown()
         
-        return {"success": True, "message": "Bot stopped successfully"}
+        stop_msg = "Bot stopped successfully (MT5 connection kept alive)"
+        self.add_log(f"🛑 {stop_msg}", "warning")
+        
+        return {"success": True, "message": stop_msg}
     
     def get_mt5_history(self, days: int = 7) -> list:
         """
@@ -117,10 +121,28 @@ class BotInstance:
         from datetime import datetime, timedelta
         
         try:
-            # Check if MT5 is initialized
-            if not mt5.terminal_info():
-                print("⚠️ MT5 not connected in bot instance")
-                return []
+            # Check if MT5 is initialized and connected
+            terminal_info = mt5.terminal_info()
+            if not terminal_info:
+                print("⚠️ MT5 not initialized in bot instance, initializing now...")
+                
+                # Try to initialize MT5
+                if not mt5.initialize():
+                    print("❌ Failed to initialize MT5")
+                    return []
+                
+                # Try to login
+                authorized = mt5.login(
+                    int(self.mt5_credentials.account),
+                    password=self.mt5_credentials.password,
+                    server=self.mt5_credentials.server
+                )
+                
+                if not authorized:
+                    print(f"❌ MT5 login failed: {mt5.last_error()}")
+                    return []
+                
+                print("✅ MT5 initialized and connected in bot")
             
             # Get deals history (CLOSED trades only!)
             # Add 1 day to end date to ensure we catch all recent trades (timezone issues)
@@ -411,16 +433,24 @@ class BotManager:
         """
         user_id = str(user.id)
         
+        print(f"[BotManager] get_mt5_history called for user {user_id}")
+        print(f"[BotManager] Active bots: {list(self.bots.keys())}")
+        
         if user_id not in self.bots:
+            print(f"[BotManager] ❌ No bot instance found for user {user_id}")
             return {"success": False, "message": "No bot instance found"}
         
         bot = self.bots[user_id]
+        print(f"[BotManager] Bot found. Running: {bot.is_running}")
         
         if not bot.is_running:
+            print(f"[BotManager] ⚠️ Bot is not running")
             return {"success": False, "message": "Bot is not running"}
         
         # Get trades from bot's MT5 connection
+        print(f"[BotManager] Fetching trades from bot's MT5 connection...")
         trades = bot.get_mt5_history(days)
+        print(f"[BotManager] ✅ Got {len(trades)} trades from bot")
         
         return {
             "success": True,

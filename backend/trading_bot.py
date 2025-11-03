@@ -193,19 +193,23 @@ class TradingBot:
         return atr if not pd.isna(atr) else 0.0
     
     def _calculate_lot_size(self, symbol: str, entry_price: float, sl_price: float) -> float:
-        """Calculate lot size based on risk management"""
+        """Calculate lot size based on risk management AND available margin"""
         account_info = mt5.account_info()
         
         if account_info is None:
             return 0.01  # Default minimum
         
         balance = account_info.balance
-        risk_amount = balance * (self.max_risk_per_trade / 100.0)
+        free_margin = account_info.margin_free
+        equity = account_info.equity
         
         # Get symbol info
         symbol_info = mt5.symbol_info(symbol)
         if symbol_info is None:
             return 0.01
+        
+        # === STEP 1: Calculate based on RISK ===
+        risk_amount = balance * (self.max_risk_per_trade / 100.0)
         
         # Calculate pip value
         point = symbol_info.point
@@ -217,14 +221,39 @@ class TradingBot:
         if sl_distance == 0:
             return 0.01
         
-        # Calculate lot size
-        lot_size = risk_amount / (sl_distance * pip_value * symbol_info.trade_contract_size)
+        # Calculate lot size based on risk
+        risk_based_lot = risk_amount / (sl_distance * pip_value * symbol_info.trade_contract_size)
+        
+        # === STEP 2: Calculate MAX LOT based on FREE MARGIN ===
+        # Keep at least 30% of free margin available after trade
+        margin_safety_factor = 0.30
+        usable_margin = free_margin * (1 - margin_safety_factor)
+        
+        # Estimate required margin for 1 lot
+        # For forex pairs: roughly 1:100 leverage means $1000 margin per 1 lot
+        # For gold (XAUUSD): roughly $2000-3000 margin per 1 lot
+        if 'XAU' in symbol or 'GOLD' in symbol:
+            estimated_margin_per_lot = 2500  # Gold requires more margin
+        else:
+            estimated_margin_per_lot = 1000  # Forex pairs
+        
+        # Calculate max lot based on available margin
+        margin_based_max_lot = usable_margin / estimated_margin_per_lot
+        
+        # === STEP 3: Use the SMALLER of the two ===
+        lot_size = min(risk_based_lot, margin_based_max_lot)
         
         # Round to valid lot size
         lot_size = round(lot_size, 2)
         
         # Min/Max lot size
         lot_size = max(symbol_info.volume_min, min(lot_size, symbol_info.volume_max))
+        
+        # === LOGGING ===
+        print(f"💰 Lot Size Calculation for {symbol}:")
+        print(f"   Balance: ${balance:.2f} | Free Margin: ${free_margin:.2f} | Equity: ${equity:.2f}")
+        print(f"   Risk-based lot: {risk_based_lot:.3f} | Margin-based max: {margin_based_max_lot:.3f}")
+        print(f"   ✅ Final lot size: {lot_size:.2f} (uses {lot_size * estimated_margin_per_lot:.2f} margin)")
         
         return lot_size
     
@@ -258,10 +287,15 @@ class TradingBot:
             print(f"❌ Cannot get account info")
             return None
         
-        # 3. Check free margin (need at least 20% of balance as free margin)
-        required_margin_pct = 0.20  # 20%
-        if account_info.margin_free < (account_info.balance * required_margin_pct):
-            print(f"⚠️ Insufficient free margin: ${account_info.margin_free:.2f} (need ${account_info.balance * required_margin_pct:.2f})")
+        # 3. Check free margin (warn if very low, but don't block - lot size will be adjusted)
+        margin_level = (account_info.equity / account_info.margin * 100) if account_info.margin > 0 else 999
+        if margin_level < 150:  # Less than 150% margin level is dangerous
+            print(f"⚠️ WARNING: Low margin level: {margin_level:.0f}% (Free: ${account_info.margin_free:.2f})")
+            print(f"   Trade will use REDUCED lot size to protect account!")
+        
+        # Block only if margin level is critically low (under 120%)
+        if margin_level < 120:
+            print(f"❌ BLOCKED: Margin level too low ({margin_level:.0f}%) - Cannot open new positions!")
             return None
         
         # 4. Check daily loss limit
