@@ -34303,3 +34303,142 @@
 2025-11-03 20:32:45 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
 2025-11-03 20:32:45 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
 2025-11-03 20:32:45 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\EURUSD_ultimate_v3_20251030_231011.pkl for EURUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\USDJPY_ultimate_v3_20251030_231105.pkl for USDJPY
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\NZDUSD_ultimate_v3_20251101_044654.pkl for NZDUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\AUDUSD_ultimate_v3_20251030_232648.pkl for AUDUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\GBPUSD_ultimate_v3_20251030_231038.pkl for GBPUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Model loaded from C:\Users\angel\Desktop\startrade\models\USDCAD_ultimate_v3_20251101_044631.pkl for USDCAD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - Initializing V3 Feature Engineering for live trading...
+2025-11-03 20:33:44 - hybrid_scalping - INFO - [OK] V3 Feature Engineering initialized!
+2025-11-03 20:33:44 - hybrid_scalping - INFO - ================================================================================
+2025-11-03 20:33:44 - hybrid_scalping - INFO - HYBRID SCALPING STRATEGY INITIALIZED
+2025-11-03 20:33:44 - hybrid_scalping - INFO - [OK] 6 model(s) loaded successfully!
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - EURUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - USDJPY
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - NZDUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - AUDUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - GBPUSD
+2025-11-03 20:33:44 - hybrid_scalping - INFO -   - USDCAD
+2025-11-03 20:33:44 - hybrid_scalping - INFO - V3 Features: ENABLED
+2025-11-03 20:33:44 - hybrid_scalping - INFO - ================================================================================
+2025-11-03 20:33:47 - hybrid_scalping - INFO - V3 features calculated: 195 columns
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 195)
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 195)
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [3] feature_data created with 175 features
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 175)
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:33:47 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:33:49 - hybrid_scalping - INFO - V3 features calculated: 194 columns
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 194)
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 194)
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:33:49 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:33:51 - hybrid_scalping - INFO - V3 features calculated: 191 columns
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 191)
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 191)
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:33:51 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:34:23 - hybrid_scalping - INFO - V3 features calculated: 195 columns
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 195)
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 195)
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [3] feature_data created with 175 features
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 175)
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:34:23 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:34:25 - hybrid_scalping - INFO - V3 features calculated: 194 columns
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 194)
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 194)
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:34:25 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:34:27 - hybrid_scalping - INFO - V3 features calculated: 191 columns
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 191)
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 191)
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:34:27 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:34:59 - hybrid_scalping - INFO - V3 features calculated: 195 columns
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 195)
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 195)
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [3] feature_data created with 175 features
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 175)
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:34:59 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:35:00 - hybrid_scalping - INFO - V3 features calculated: 194 columns
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 194)
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 194)
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:00 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:35:02 - hybrid_scalping - INFO - V3 features calculated: 191 columns
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 191)
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 191)
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:02 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:35:34 - hybrid_scalping - INFO - V3 features calculated: 195 columns
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 195)
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 195)
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [3] feature_data created with 175 features
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 175)
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:35:34 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:35:36 - hybrid_scalping - INFO - V3 features calculated: 194 columns
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 194)
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 194)
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:36 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:35:38 - hybrid_scalping - INFO - V3 features calculated: 191 columns
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 191)
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 191)
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:35:38 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:36:10 - hybrid_scalping - INFO - V3 features calculated: 195 columns
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 195)
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 195)
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [3] feature_data created with 175 features
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 175)
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 175)
+2025-11-03 20:36:10 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:36:12 - hybrid_scalping - INFO - V3 features calculated: 194 columns
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 194)
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 194)
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:36:12 - hybrid_scalping - INFO - [6] Prediction successful!
+2025-11-03 20:36:14 - hybrid_scalping - INFO - V3 features calculated: 191 columns
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [1] df type: <class 'pandas.core.frame.DataFrame'>, shape: (500, 191)
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [2] last_row type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 191)
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [3] feature_data created with 174 features
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [4] features type: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [5] X_scaled type after scaling: <class 'numpy.ndarray'>, shape: (1, 174)
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [5b] X converted back to DataFrame: <class 'pandas.core.frame.DataFrame'>, shape: (1, 174)
+2025-11-03 20:36:14 - hybrid_scalping - INFO - [6] Prediction successful!

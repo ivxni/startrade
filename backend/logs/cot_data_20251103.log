@@ -10458,3 +10458,43 @@
 2025-11-03 20:32:44 - cot_data - WARNING - No CFTC code for USD
 2025-11-03 20:32:44 - cot_data - WARNING - No COT data available for USD
 2025-11-03 20:32:44 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-03 20:33:46 - cot_data - INFO - Using cached COT data for EUR
+2025-11-03 20:33:46 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-03 20:33:49 - cot_data - INFO - Using cached COT data for GBP
+2025-11-03 20:33:49 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-03 20:33:51 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-03 20:33:51 - cot_data - WARNING - No CFTC code for USD
+2025-11-03 20:33:51 - cot_data - WARNING - No COT data available for USD
+2025-11-03 20:33:51 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-03 20:34:23 - cot_data - INFO - Using cached COT data for EUR
+2025-11-03 20:34:23 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-03 20:34:25 - cot_data - INFO - Using cached COT data for GBP
+2025-11-03 20:34:25 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-03 20:34:26 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-03 20:34:26 - cot_data - WARNING - No CFTC code for USD
+2025-11-03 20:34:26 - cot_data - WARNING - No COT data available for USD
+2025-11-03 20:34:26 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-03 20:34:58 - cot_data - INFO - Using cached COT data for EUR
+2025-11-03 20:34:58 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-03 20:35:00 - cot_data - INFO - Using cached COT data for GBP
+2025-11-03 20:35:00 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-03 20:35:02 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-03 20:35:02 - cot_data - WARNING - No CFTC code for USD
+2025-11-03 20:35:02 - cot_data - WARNING - No COT data available for USD
+2025-11-03 20:35:02 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-03 20:35:34 - cot_data - INFO - Using cached COT data for EUR
+2025-11-03 20:35:34 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-03 20:35:36 - cot_data - INFO - Using cached COT data for GBP
+2025-11-03 20:35:36 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-03 20:35:38 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-03 20:35:38 - cot_data - WARNING - No CFTC code for USD
+2025-11-03 20:35:38 - cot_data - WARNING - No COT data available for USD
+2025-11-03 20:35:38 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-03 20:36:10 - cot_data - INFO - Using cached COT data for EUR
+2025-11-03 20:36:10 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-03 20:36:11 - cot_data - INFO - Using cached COT data for GBP
+2025-11-03 20:36:11 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-03 20:36:13 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-03 20:36:13 - cot_data - WARNING - No CFTC code for USD
+2025-11-03 20:36:13 - cot_data - WARNING - No COT data available for USD
+2025-11-03 20:36:13 - cot_data - WARNING - No COT data for USD, using neutral values
