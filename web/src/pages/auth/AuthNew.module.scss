@@ -8,6 +8,15 @@
   background: #0a0a0a;
   position: relative;
   overflow: hidden;
+  padding: 6rem 0;
+  
+  @media (max-height: 900px) {
+    padding: 4rem 0;
+  }
+  
+  @media (max-height: 700px) {
+    padding: 2rem 0;
+  }
 }
 
 .authBackground {
@@ -56,57 +65,51 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 3rem;
   align-items: center;
+  justify-items: center;
   
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
     max-width: 500px;
-    gap: 3rem;
+    gap: 2rem;
+    padding: 1rem;
   }
 }
 
 // Form Section
 .authFormSection {
-  .logoLink {
-    display: inline-block;
-    margin-bottom: 3rem;
-    
-    img {
-      height: 40px;
-      width: auto;
-    }
-  }
+  width: 100%;
   
   .formContent {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    padding: 3rem;
+    border-radius: 16px;
+    padding: 2rem;
     
     @media (max-width: 480px) {
-      padding: 2rem;
+      padding: 1.5rem;
     }
   }
   
   .formHeader {
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     
     h1 {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: white;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.375rem;
     }
     
     p {
       color: #64748b;
-      font-size: 1rem;
+      font-size: 0.9375rem;
     }
   }
   
@@ -114,15 +117,15 @@
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.3);
     color: #f87171;
-    padding: 1rem;
-    border-radius: 12px;
-    margin-bottom: 1.5rem;
-    font-size: 0.875rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
   }
   
   .authForm {
     .formGroup {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       
       label {
         display: block;
@@ -155,21 +158,21 @@
         
         svg {
           position: absolute;
-          left: 1rem;
+          left: 0.875rem;
           top: 50%;
           transform: translateY(-50%);
           color: #64748b;
-          font-size: 1rem;
+          font-size: 0.9375rem;
         }
         
         input {
           width: 100%;
-          padding: 0.875rem 1rem 0.875rem 2.75rem;
+          padding: 0.75rem 2.75rem 0.75rem 2.5rem;
           background: rgba(255, 255, 255, 0.05);
           border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 12px;
+          border-radius: 10px;
           color: white;
-          font-size: 1rem;
+          font-size: 0.9375rem;
           transition: all 0.2s ease;
           
           &::placeholder {
@@ -185,15 +188,19 @@
         
         .togglePassword {
           position: absolute;
-          right: 1rem;
+          right: 2.5rem;
           top: 50%;
           transform: translateY(-50%);
           background: none;
           border: none;
           color: #64748b;
           cursor: pointer;
-          padding: 0.5rem;
+          padding: 0.25rem;
           transition: color 0.2s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.875rem;
           
           &:hover {
             color: #94a3b8;
@@ -203,7 +210,7 @@
     }
     
     .rememberRow {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       
       .checkbox {
         display: flex;
@@ -212,15 +219,25 @@
         cursor: pointer;
         
         input[type="checkbox"] {
-          width: 18px;
-          height: 18px;
+          width: 16px;
+          height: 16px;
           accent-color: #6366f1;
           cursor: pointer;
         }
         
         span {
           color: #94a3b8;
-          font-size: 0.875rem;
+          font-size: 0.8125rem;
+          
+          a {
+            color: white;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+            
+            &:hover {
+              color: #6366f1;
+            }
+          }
         }
       }
     }
@@ -228,7 +245,7 @@
   
   .divider {
     text-align: center;
-    margin: 1.5rem 0;
+    margin: 1.25rem 0;
     position: relative;
     
     &::before {
@@ -242,7 +259,7 @@
     }
     
     span {
-      background: rgba(10, 10, 10, 1);
+      background: transparent;
       padding: 0 1rem;
       position: relative;
       color: #64748b;
@@ -253,13 +270,14 @@
   .altAction {
     display: block;
     text-decoration: none;
+    background: transparent;
   }
   
   .features {
     display: flex;
     justify-content: center;
-    gap: 2rem;
-    margin-top: 3rem;
+    gap: 1.5rem;
+    margin-top: 2rem;
     flex-wrap: wrap;
     
     .featureItem {
@@ -267,11 +285,11 @@
       align-items: center;
       gap: 0.5rem;
       color: #64748b;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       
       svg {
         color: #6366f1;
-        font-size: 1rem;
+        font-size: 0.9375rem;
       }
     }
   }
@@ -279,16 +297,18 @@
 
 // Info Section
 .authInfoSection {
+  width: 100%;
+  
   @media (max-width: 1024px) {
     display: none;
   }
   
   .infoContent {
     h2 {
-      font-size: 2.5rem;
+      font-size: 2rem;
       font-weight: 700;
       color: white;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       line-height: 1.2;
       
       .gradient {
@@ -300,28 +320,28 @@
     }
     
     > p {
-      font-size: 1.125rem;
+      font-size: 1rem;
       color: #94a3b8;
-      margin-bottom: 3rem;
+      margin-bottom: 2rem;
       line-height: 1.6;
     }
     
     .statsGrid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 3rem;
+      gap: 1rem;
+      margin-bottom: 2rem;
       
       .stat {
         text-align: center;
-        padding: 1.5rem;
+        padding: 1rem;
         background: rgba(255, 255, 255, 0.02);
         border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 16px;
+        border-radius: 12px;
         
         .statValue {
           display: block;
-          font-size: 2rem;
+          font-size: 1.5rem;
           font-weight: 700;
           color: white;
           margin-bottom: 0.25rem;
@@ -329,7 +349,7 @@
         
         .statLabel {
           display: block;
-          font-size: 0.875rem;
+          font-size: 0.8125rem;
           color: #64748b;
           text-transform: uppercase;
           letter-spacing: 0.5px;
@@ -340,43 +360,43 @@
     .testimonial {
       background: rgba(99, 102, 241, 0.05);
       border-left: 3px solid #6366f1;
-      padding: 1.5rem;
-      border-radius: 0 12px 12px 0;
+      padding: 1.25rem;
+      border-radius: 0 10px 10px 0;
       
       p {
         color: #cbd5e1;
-        font-size: 1.125rem;
-        line-height: 1.6;
-        margin-bottom: 0.75rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        margin-bottom: 0.625rem;
         font-style: italic;
       }
       
       cite {
         color: #94a3b8;
-        font-size: 0.875rem;
+        font-size: 0.8125rem;
         font-style: normal;
       }
     }
   }
   
   .decorativeElement {
-    margin-top: 3rem;
+    margin-top: 2rem;
     display: flex;
     justify-content: center;
     
     .floatingCard {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 1.5rem;
-      width: 300px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem;
+      width: 280px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
       
       .cardHeader {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 1rem;
+        margin-bottom: 0.875rem;
         
         .live {
           color: #10b981;
@@ -390,8 +410,8 @@
       }
       
       .cardChart {
-        height: 60px;
-        margin-bottom: 1rem;
+        height: 50px;
+        margin-bottom: 0.875rem;
         
         svg {
           width: 100%;
@@ -408,7 +428,7 @@
           
           .value {
             display: block;
-            font-size: 1.25rem;
+            font-size: 1.125rem;
             font-weight: 700;
             color: white;
             margin-bottom: 0.25rem;
@@ -416,7 +436,7 @@
           
           .label {
             display: block;
-            font-size: 0.75rem;
+            font-size: 0.6875rem;
             color: #64748b;
             text-transform: uppercase;
           }
@@ -426,16 +446,16 @@
   }
   
   .passwordRequirements {
-    margin-top: 0.75rem;
+    margin-top: 0.625rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.375rem;
     
     .requirement {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
+      gap: 0.375rem;
+      font-size: 0.6875rem;
       color: #64748b;
       
       svg {

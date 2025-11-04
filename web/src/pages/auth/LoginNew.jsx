@@ -105,10 +105,6 @@ const LoginNew = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Link to={`/${currentLang}`} className={styles.logoLink}>
-            <img src={logoText} alt="StarTrade" />
-          </Link>
-
           <div className={styles.formContent}>
             <div className={styles.formHeader}>
               <h1>Welcome back</h1>
@@ -278,7 +274,7 @@ const LoginNew = () => {
                   <span className={styles.label}>Today</span>
                 </div>
                 <div>
-                  <span className={styles.value}>87%</span>
+                  <span className={styles.value}>86.4%</span>
                   <span className={styles.label}>Accuracy</span>
                 </div>
               </div>

@@ -141,10 +141,6 @@ const RegisterNew = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Link to={`/${currentLang}`} className={styles.logoLink}>
-            <img src={logoText} alt="StarTrade" />
-          </Link>
-
           <div className={styles.formContent}>
             <div className={styles.formHeader}>
               <h1>Create your account</h1>
@@ -353,14 +349,14 @@ const RegisterNew = () => {
           <div className={styles.decorativeElement}>
             <div className={styles.floatingCard}>
               <div className={styles.cardHeader}>
-                <span className={styles.live}>● DEMO</span>
-                <span>Practice Mode</span>
+                <span className={styles.live}>● LIVE</span>
+                <span>AI Performance</span>
               </div>
               <div className={styles.cardChart}>
                 <svg viewBox="0 0 100 40" preserveAspectRatio="none">
                   <path
                     d="M0,35 L25,30 L50,20 L75,25 L100,15"
-                    stroke="#6366f1"
+                    stroke="#10b981"
                     strokeWidth="2"
                     fill="none"
                   />
@@ -368,12 +364,12 @@ const RegisterNew = () => {
               </div>
               <div className={styles.cardStats}>
                 <div>
-                  <span className={styles.value}>Free</span>
-                  <span className={styles.label}>Demo</span>
+                  <span className={styles.value}>86.4%</span>
+                  <span className={styles.label}>Accuracy</span>
                 </div>
                 <div>
-                  <span className={styles.value}>7 Days</span>
-                  <span className={styles.label}>Trial</span>
+                  <span className={styles.value}>7 Pairs</span>
+                  <span className={styles.label}>Supported</span>
                 </div>
               </div>
             </div>
