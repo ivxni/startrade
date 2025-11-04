@@ -1,29 +1,33 @@
-import { lazy, Suspense, useRef } from "react";
-import { useTranslation } from "react-i18next";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { motion, useInView } from "motion/react";
+import { motion, useInView, AnimatePresence } from "motion/react";
 import styles from "./Home.module.scss";
 import CleanBackground from "../../components/background-gradient/CleanBackground";
 import Button from "../../components/button/Button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import GlowButton from "../../components/button/glow-button/GlowButton";
-import logo from "../../assets/img/Logo.png";
 import SEO from "../../components/seo/SEO";
 
 import {
   faBolt,
   faStar,
-  faCompass,
+  faRobot,
   faChevronRight,
-  faCode,
-  faPaintBrush,
-  faMobileScreen,
+  faChartLine,
+  faBrain,
   faShieldHalved,
-  faGear,
+  faGaugeHigh,
+  faClock,
+  faChevronLeft,
 } from "@fortawesome/free-solid-svg-icons";
 
-// Lazy load sections for better performance
-const RecentWork = lazy(() => import("../recent-work/RecentWork"));
+// Import preview images
+import dashboardPreview from "../../assets/preview/dashboard.png";
+import botControlPreview from "../../assets/preview/bot-control.png";
+import riskManagementPreview from "../../assets/preview/risk-management.png";
+import historyPreview from "../../assets/preview/history.png";
+
+// Lazy load sections
 const Services = lazy(() => import("../services/Services"));
 const Process = lazy(() => import("../process/Process"));
 const Pricing = lazy(() => import("../pricing/Pricing"));
@@ -32,10 +36,9 @@ const Faq = lazy(() => import("../faq/Faq"));
 const Contact = lazy(() => import("../contact/Contact"));
 
 const Home = () => {
-  const { t, i18n } = useTranslation();
   const { lang } = useParams();
   const navigate = useNavigate();
-  const currentLang = lang || i18n.language || 'en';
+  const currentLang = lang || 'en';
   
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -44,20 +47,30 @@ const Home = () => {
     margin: "-100px 0px -100px 0px"
   });
 
-  const clientImages = [
-    "https://randomuser.me/api/portraits/men/32.jpg",
-    "https://randomuser.me/api/portraits/women/12.jpg",
-    "https://randomuser.me/api/portraits/men/22.jpg",
-    "https://randomuser.me/api/portraits/women/2.jpg",
+  // Preview carousel state
+  const [currentPreview, setCurrentPreview] = useState(0);
+  const previews = [
+    { img: dashboardPreview, title: "Real-time Dashboard", desc: "Monitor your trading performance live" },
+    { img: botControlPreview, title: "Bot Control Center", desc: "Manage AI trading strategies" },
+    { img: riskManagementPreview, title: "Risk Management", desc: "Advanced position sizing & stops" },
+    { img: historyPreview, title: "Trading History", desc: "Detailed trade analysis" }
   ];
 
-  // Navigate to quote page
-  const handleQuoteClick = () => {
-    navigate(`/${currentLang}/quote`);
+  const nextPreview = () => {
+    setCurrentPreview((prev) => (prev + 1) % previews.length);
   };
 
-  // Scroll to services section
-  const handleServicesClick = () => {
+  const prevPreview = () => {
+    setCurrentPreview((prev) => (prev - 1 + previews.length) % previews.length);
+  };
+
+  // Navigate to pricing page
+  const handlePricingClick = () => {
+    navigate(`/${currentLang}/pricing`);
+  };
+
+  // Scroll to features section
+  const handleFeaturesClick = () => {
     const element = document.getElementById('services');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -67,9 +80,9 @@ const Home = () => {
   return (
     <div className={styles.HomePage}>
       <SEO 
-        title={t('hero.title')}
-        description={t('hero.description')}
-        keywords="web development, website design, e-commerce, web applications, React, Next.js, TypeScript, professional websites, custom web development, online stores"
+        title="AI Trading Bot - Automated Forex & Gold Trading"
+        description="Professional AI-powered trading bot for MT5. Trade 7 currency pairs with machine learning algorithms. 86.4% model accuracy. Start your automated trading journey today."
+        keywords="AI trading bot, forex trading bot, automated trading, MT5 bot, machine learning trading, algorithmic trading, EURUSD, GBPUSD, XAUUSD, forex robot"
       />
       <div ref={ref} className={styles.Home}>
         {/* Clean Background Effect */}
@@ -85,15 +98,16 @@ const Home = () => {
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
             >
               <FontAwesomeIcon icon={faBolt} />
-              <span>{t("hero.badge")}</span>
+              <span>AI-Powered Trading</span>
             </motion.div>
             <motion.h1
               className={styles.Home__container__content__title}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 }}
-            ><img src={logo} alt="logo" />
-              {t("hero.title")}
+            >
+              <FontAwesomeIcon icon={faRobot} className={styles.titleIcon} />
+              Your Personal AI Trading Assistant
             </motion.h1>
             <motion.span
               className={styles.Home__container__content__subtitle}
@@ -101,7 +115,7 @@ const Home = () => {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
             >
-              {t("hero.subtitle")}
+              Trade Smarter with Machine Learning
             </motion.span>
             <motion.span
               className={styles.Home__container__content__description}
@@ -109,7 +123,7 @@ const Home = () => {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.4 }}
             >
-              {t("hero.description")}
+              Advanced XGBoost ML models trained on millions of data points. Trade 7 major pairs (EURUSD, GBPUSD, USDJPY, XAUUSD, AUDUSD, USDCAD, NZDUSD) with 86.4% average model accuracy. Automated risk management, real-time signals, and MT5 integration.
             </motion.span>
             <motion.div
               className={styles.Home__container__content__buttons}
@@ -118,15 +132,15 @@ const Home = () => {
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.5 }}
             >
               <GlowButton 
-                label={t("hero.cta.primary")} 
+                label="Get Started" 
                 icon={faChevronRight}
-                onClick={handleQuoteClick}
+                onClick={handlePricingClick}
               />
               <Button
                 variant="secondary"
-                icon={faCompass}
-                label={t("hero.cta.secondary")}
-                onClick={handleServicesClick}
+                icon={faChartLine}
+                label="View Features"
+                onClick={handleFeaturesClick}
               />
             </motion.div>
             <motion.div
@@ -135,75 +149,21 @@ const Home = () => {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.6 }}
             >
-              {clientImages.map((src, index) => (
-                <motion.img
-                  key={index}
-                  src={src}
-                  alt={`Client ${index + 1}`}
-                  loading="lazy"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.3, ease: "easeOut", delay: 0.7 + index * 0.1 }}
-                />
-              ))}
-              <div className={styles.Home__container__content__clients__count}>
-                <span>{t("hero.clients.count")}</span>
-                <span>{t("hero.clients.subtitle")}</span>
-              </div>
-              <div
-                className={styles.Home__container__content__clients__separator}
-              ></div>
-              <div className={styles.Home__container__content__clients__rating}>
-                <div
-                  className={
-                    styles.Home__container__content__clients__rating__stars
-                  }
-                >
-                  <FontAwesomeIcon
-                    icon={faStar}
-                    className={
-                      styles.Home__container__content__clients__rating__stars__icon
-                    }
-                  />
-                  <FontAwesomeIcon
-                    icon={faStar}
-                    className={
-                      styles.Home__container__content__clients__rating__stars__icon
-                    }
-                  />
-                  <FontAwesomeIcon
-                    icon={faStar}
-                    className={
-                      styles.Home__container__content__clients__rating__stars__icon
-                    }
-                  />
-                  <FontAwesomeIcon
-                    icon={faStar}
-                    className={
-                      styles.Home__container__content__clients__rating__stars__icon
-                    }
-                  />
-                  <FontAwesomeIcon
-                    icon={faStar}
-                    className={
-                      styles.Home__container__content__clients__rating__stars__icon
-                    }
-                  />
+              <div className={styles.Home__container__content__clients__stats}>
+                <div className={styles.statItem}>
+                  <span className={styles.statNumber}>86.4%</span>
+                  <span className={styles.statLabel}>Model Accuracy</span>
                 </div>
-                <span
-                  className={
-                    styles.Home__container__content__clients__rating__score
-                  }
-                >
-                  {t("hero.rating.score")}
-                </span>
-                <span
-                  className={
-                    styles.Home__container__content__clients__rating__score__text
-                  }
-                >
-                  {t("hero.rating.text")}
-                </span>
+                <div className={styles.statDivider}></div>
+                <div className={styles.statItem}>
+                  <span className={styles.statNumber}>7</span>
+                  <span className={styles.statLabel}>Trading Pairs</span>
+                </div>
+                <div className={styles.statDivider}></div>
+                <div className={styles.statItem}>
+                  <span className={styles.statNumber}>24/7</span>
+                  <span className={styles.statLabel}>Auto Trading</span>
+                </div>
               </div>
             </motion.div>
             <motion.div
@@ -224,8 +184,8 @@ const Home = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.4, ease: "easeOut", delay: 1.3 }}
               >
-                <span>{t("hero.stats.delivery.number")}</span>
-                <span>{t("hero.stats.delivery.text")}</span>
+                <span>Instant Setup</span>
+                <span>Ready in 5 minutes</span>
               </motion.div>
               <motion.div
                 className={styles.Home__container__content__items__item}
@@ -233,8 +193,8 @@ const Home = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.4, ease: "easeOut", delay: 1.4 }}
               >
-                <span>{t("hero.stats.guarantee.number")}</span>
-                <span>{t("hero.stats.guarantee.text")}</span>
+                <span>Risk Control</span>
+                <span>Advanced position sizing</span>
               </motion.div>
               <motion.div
                 className={styles.Home__container__content__items__item}
@@ -242,92 +202,179 @@ const Home = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.4, ease: "easeOut", delay: 1.5 }}
               >
-                <span>{t("hero.stats.support.number")}</span>
-                <span>{t("hero.stats.support.text")}</span>
+                <span>Live Support</span>
+                <span>Expert assistance</span>
               </motion.div>
             </motion.div>
           </div>
+
+          {/* Preview Carousel */}
           <motion.div
-            className={styles.Home__container__features}
+            className={styles.Home__container__preview}
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.4, ease: "easeOut", delay: 0.8 }}
           >
-            <div className={styles.Home__container__features__items}>
-              <motion.div
-                className={styles.Home__container__features__items__item}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 1.6 }}
-                style={{ willChange: 'auto' }}
+            <div className={styles.previewCarousel}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentPreview}
+                  className={styles.previewCard}
+                  initial={{ opacity: 0, rotateY: 90 }}
+                  animate={{ opacity: 1, rotateY: 0 }}
+                  exit={{ opacity: 0, rotateY: -90 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className={styles.previewCardInner}>
+                    <img 
+                      src={previews[currentPreview].img} 
+                      alt={previews[currentPreview].title}
+                      className={styles.previewImage}
+                    />
+                    <div className={styles.previewOverlay}>
+                      <h3>{previews[currentPreview].title}</h3>
+                      <p>{previews[currentPreview].desc}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+              
+              {/* Navigation buttons */}
+              <button 
+                className={`${styles.navButton} ${styles.navButtonLeft}`}
+                onClick={prevPreview}
+                aria-label="Previous preview"
               >
-                <div className={styles.Home__container__features__items__item__icon}>
-                  <FontAwesomeIcon icon={faCode} />
-                </div>
-                <span className={styles.Home__container__features__items__item__title}>{t("hero.features.techStack.title")}</span>
-                <span className={styles.Home__container__features__items__item__description}>{t("hero.features.techStack.description")}</span>
-              </motion.div>
-              <motion.div
-                className={styles.Home__container__features__items__item}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 1.7 }}
-                style={{ willChange: 'auto' }}
+                <FontAwesomeIcon icon={faChevronLeft} />
+              </button>
+              <button 
+                className={`${styles.navButton} ${styles.navButtonRight}`}
+                onClick={nextPreview}
+                aria-label="Next preview"
               >
-                <div className={styles.Home__container__features__items__item__icon}>
-                  <FontAwesomeIcon icon={faPaintBrush} />
-                </div>
-                <span className={styles.Home__container__features__items__item__title}>{t("hero.features.design.title")}</span>
-                <span className={styles.Home__container__features__items__item__description}>{t("hero.features.design.description")}</span>
-              </motion.div>
-              <motion.div
-                className={styles.Home__container__features__items__item}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 1.8 }}
-                style={{ willChange: 'auto' }}
-              >
-                <div className={styles.Home__container__features__items__item__icon}>
-                  <FontAwesomeIcon icon={faMobileScreen} />
-                </div>
-                <span className={styles.Home__container__features__items__item__title}>{t("hero.features.responsive.title")}</span>
-                <span className={styles.Home__container__features__items__item__description}>{t("hero.features.responsive.description")}</span>
-              </motion.div>
-              <motion.div
-                className={styles.Home__container__features__items__item}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 1.9 }}
-                style={{ willChange: 'auto' }}
-              >
-                <div className={styles.Home__container__features__items__item__icon}>
-                  <FontAwesomeIcon icon={faShieldHalved} />
-                </div>
-                <span className={styles.Home__container__features__items__item__title}>{t("hero.features.security.title")}</span>
-                <span className={styles.Home__container__features__items__item__description}>{t("hero.features.security.description")}</span>
-              </motion.div>
-              <motion.div
-                className={styles.Home__container__features__items__item__last}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], delay: 2.0 }}
-                style={{ willChange: 'auto' }}
-              >
-                <div className={styles.Home__container__features__items__item__last__icon}>
-                  <FontAwesomeIcon icon={faGear} />
-                </div>
-                <div className={styles.Home__container__features__items__item__last__content}>
-                  <span className={styles.Home__container__features__items__item__last__content__title}>{t("hero.features.maintenance.title")}</span>
-                  <span className={styles.Home__container__features__items__item__last__content__description}>{t("hero.features.maintenance.description")}</span>
-                </div>
-              </motion.div>
+                <FontAwesomeIcon icon={faChevronRight} />
+              </button>
+
+              {/* Dots indicator */}
+              <div className={styles.dotsContainer}>
+                {previews.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`${styles.dot} ${index === currentPreview ? styles.dotActive : ''}`}
+                    onClick={() => setCurrentPreview(index)}
+                    aria-label={`Go to preview ${index + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
       </div>
-      <Suspense fallback={<div style={{ minHeight: "50vh" }} />}>
-        <RecentWork />
-      </Suspense>
+
+      {/* AI Features Section */}
+      <motion.div 
+        className={styles.AIFeatures}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className={styles.AIFeatures__container}>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            Why Choose Our AI Trading Bot?
+          </motion.h2>
+          <div className={styles.AIFeatures__grid}>
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faBrain} />
+              </div>
+              <h3>Machine Learning Models</h3>
+              <p>Advanced XGBoost algorithms trained on millions of data points. 86.4% average accuracy across all symbols.</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faChartLine} />
+              </div>
+              <h3>7 Major Trading Pairs</h3>
+              <p>Trade EURUSD, GBPUSD, USDJPY, XAUUSD, AUDUSD, USDCAD, NZDUSD with optimized strategies for each.</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faShieldHalved} />
+              </div>
+              <h3>Advanced Risk Management</h3>
+              <p>Intelligent position sizing, stop losses, and drawdown protection. Your capital is protected.</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faGaugeHigh} />
+              </div>
+              <h3>Real-time Performance</h3>
+              <p>Live dashboard with real-time P&L, win rates, and performance metrics. Monitor everything.</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.7 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faClock} />
+              </div>
+              <h3>24/7 Automated Trading</h3>
+              <p>Never miss an opportunity. The bot trades while you sleep. Full automation with MT5 integration.</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.featureCard}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.8 }}
+            >
+              <div className={styles.featureIcon}>
+                <FontAwesomeIcon icon={faRobot} />
+              </div>
+              <h3>Adaptive Algorithms</h3>
+              <p>Symbol-specific thresholds and strategies. Each pair has optimized parameters for best performance.</p>
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+
       <Suspense fallback={<div style={{ minHeight: "50vh" }} />}>
         <Services />
       </Suspense>

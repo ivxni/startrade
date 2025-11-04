@@ -3,18 +3,19 @@
 
 button {
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   outline: none;
   border: 1px solid transparent;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-medium;
-  border-radius: $radius-lg;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 50px;
   white-space: nowrap;
   color: black;
-  padding: 0.4rem 0.75rem;
+  padding: 0.75rem 1.5rem;
   gap: 0.5rem;
+  transition: all 0.3s ease;
 
   &:disabled {
     opacity: 0.6;
@@ -22,25 +23,51 @@ button {
   }
 
   &.Primary {
-    background-color: $primary;
-    border-color: $primary;
-    border: 1px solid $primary;
+    background: #6366f1;
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
 
     &:hover:not(:disabled) {
-      background-color: color.scale($primary, $lightness: -5%);
-      border-color: $primary;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+      background: #5558e3;
+      
+      &::before {
+        left: 100%;
+      }
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.2);
     }
   }
 
   &.Secondary {
-    background-color: rgba(10, 10, 10, 0.5);  
-    border-color: $primary;
-    color: $primary;
-    border: 1px solid $gray-700;
-    transition: 200ms ease-out;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
 
     &:hover:not(:disabled) {
       background-color: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.3);
     }
+  }
+  
+  &.fullWidth {
+    width: 100%;
   }
 }

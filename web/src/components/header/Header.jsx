@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faTimes, faUser } from "@fortawesome/free-solid-svg-icons";
 import Button from "../button/Button";
 import styles from "./Header.module.scss";
-import Logo from "../../assets/img/Logo.png";
+import logoText from "../../assets/img/logotext.png";
 
 const Header = () => {
-    const { t, i18n } = useTranslation();
     const { lang } = useParams();
     const location = useLocation();
     const navigate = useNavigate();
-    const currentLang = lang || i18n.language || 'en';
+    const currentLang = lang || 'en';
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrollProgress, setScrollProgress] = useState(0);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -23,6 +22,12 @@ const Header = () => {
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
+
+    // Check if user is logged in
+    useEffect(() => {
+        const token = localStorage.getItem('auth_token');
+        setIsLoggedIn(!!token);
+    }, [location]);
 
     // Check if we're on the home page
     const isHomePage = location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/`;
@@ -60,7 +65,6 @@ const Header = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            // Versuche verschiedene Scroll-Container
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
             const scrollHeight = Math.max(
                 document.body.scrollHeight,
@@ -72,21 +76,17 @@ const Header = () => {
             );
             const clientHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
             
-            // Berechne den Scroll-Progress (0 bis 1)
             const scrollableHeight = scrollHeight - clientHeight;
             const progress = scrollableHeight > 0 ? Math.min(scrollTop / scrollableHeight, 1) : 0;
             
             setScrollProgress(progress);
         };
 
-        // Event Listener auf window und document hinzufügen
         window.addEventListener('scroll', handleScroll, { passive: true });
         document.addEventListener('scroll', handleScroll, { passive: true });
         
-        // Initial berechnen
         handleScroll();
 
-        // Cleanup
         return () => {
             window.removeEventListener('scroll', handleScroll);
             document.removeEventListener('scroll', handleScroll);
@@ -100,24 +100,34 @@ const Header = () => {
                 style={{ transform: `scaleX(${scrollProgress})` }}
             ></div>
             <Link className={styles.HeaderLeftLink} to={`/${currentLang}`} onClick={handleLogoClick}>
-                <img src={Logo} alt="WebLabs" />
-                <span>{t('header.logo')}</span>
+                <img src={logoText} alt="StarTrade" className={styles.logo} />
             </Link>
 
             {/* Desktop Navigation */}
             <nav className={styles.HeaderNav}>
-                <a href={`#services`} onClick={(e) => handleSectionClick(e, 'services')}>{t('header.nav.services')}</a>
-                <a href={`#process`} onClick={(e) => handleSectionClick(e, 'process')}>{t('header.nav.process')}</a>
-                {/* <a href={`#techStack`} onClick={(e) => handleSectionClick(e, 'techStack')}>{t('header.nav.techStack')}</a> */}
-                <a href={`#pricing`} onClick={(e) => handleSectionClick(e, 'pricing')}>{t('header.nav.pricing')}</a>
-                <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>{t('header.nav.contact')}</a>
+                <a href={`#services`} onClick={(e) => handleSectionClick(e, 'services')}>Features</a>
+                <a href={`#process`} onClick={(e) => handleSectionClick(e, 'process')}>How It Works</a>
+                <a href={`#pricing`} onClick={(e) => handleSectionClick(e, 'pricing')}>Pricing</a>
+                <a href={`#faq`} onClick={(e) => handleSectionClick(e, 'faq')}>FAQ</a>
+                <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>Contact</a>
             </nav>
 
-            {/* Desktop CTA Button */}
+            {/* Desktop CTA Buttons */}
             <div className={styles.HeaderRight}>
-                <Link to={`/${currentLang}/quote`}>
-                    <Button variant="secondary" label={t('header.cta')} />
-                </Link>
+                {isLoggedIn ? (
+                    <Link to={`/${currentLang}/dashboard`}>
+                        <Button variant="secondary" label="Dashboard" icon={faUser} />
+                    </Link>
+                ) : (
+                    <>
+                        <Link to={`/${currentLang}/login`} className={styles.loginLink}>
+                            Login
+                        </Link>
+                        <Link to={`/${currentLang}/register`}>
+                            <Button variant="primary" label="Get Started" />
+                        </Link>
+                    </>
+                )}
             </div>
 
             {/* Mobile Burger Button */}
@@ -132,15 +142,26 @@ const Header = () => {
             {/* Mobile Menu Overlay */}
             <div className={`${styles.HeaderMobileMenu} ${isMenuOpen ? styles.HeaderMobileMenuOpen : ''}`}>
                 <nav className={styles.HeaderMobileNav}>
-                    <a href={`#services`} onClick={(e) => handleSectionClick(e, 'services')}>{t('header.nav.services')}</a>
-                    <a href={`#process`} onClick={(e) => handleSectionClick(e, 'process')}>{t('header.nav.process')}</a>
-                    {/* <a href={`#techStack`} onClick={(e) => handleSectionClick(e, 'techStack')}>{t('header.nav.techStack')}</a> */}
-                    <a href={`#pricing`} onClick={(e) => handleSectionClick(e, 'pricing')}>{t('header.nav.pricing')}</a>
-                    <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>{t('header.nav.contact')}</a>
+                    <a href={`#services`} onClick={(e) => handleSectionClick(e, 'services')}>Features</a>
+                    <a href={`#process`} onClick={(e) => handleSectionClick(e, 'process')}>How It Works</a>
+                    <a href={`#pricing`} onClick={(e) => handleSectionClick(e, 'pricing')}>Pricing</a>
+                    <a href={`#faq`} onClick={(e) => handleSectionClick(e, 'faq')}>FAQ</a>
+                    <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>Contact</a>
                     <div className={styles.HeaderMobileCTA}>
-                        <Link to={`/${currentLang}/quote`} onClick={closeMenu}>
-                            <Button variant="primary" label={t('header.cta')} />
-                        </Link>
+                        {isLoggedIn ? (
+                            <Link to={`/${currentLang}/dashboard`} onClick={closeMenu}>
+                                <Button variant="primary" label="Dashboard" />
+                            </Link>
+                        ) : (
+                            <>
+                                <Link to={`/${currentLang}/login`} onClick={closeMenu}>
+                                    <Button variant="secondary" label="Login" />
+                                </Link>
+                                <Link to={`/${currentLang}/register`} onClick={closeMenu}>
+                                    <Button variant="primary" label="Get Started" />
+                                </Link>
+                            </>
+                        )}
                     </div>
                 </nav>
             </div>

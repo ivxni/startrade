@@ -1,50 +1,89 @@
 @use "../../../styles/variables" as *;
-@use "sass:color";
 
-.GlowButton {
-    cursor: pointer;
+.glowButton {
+  position: relative;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  
+  // Glow effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  // Shadow and glow on hover
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  // Size variants
+  &.small {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+  }
+  
+  &.large {
+    padding: 1rem 2.5rem;
+    font-size: 1.125rem;
+  }
+  
+  // Full width
+  &.fullWidth {
+    width: 100%;
+  }
+  
+  // Disabled state
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+  
+  // Content wrapper
+  .content {
+    position: relative;
+    z-index: 1;
     display: flex;
-    justify-content: center;
     align-items: center;
-    outline: none;
-    font-size: $font-size-sm;
-    font-weight: $font-weight-medium;
-    border-radius: $radius-lg;
-    white-space: nowrap;
-    color: $primary;
-    background-color: rgba(10, 10, 10, 1);
-    border: 1px solid rgba(10, 10, 10, 1);
-    padding: 0.4rem 0.75rem;
-    gap: 1rem;
-    transition: background-color 0.200s ease-out;
-    @include mobile-render-fix;
-
-    &__icon {
-        font-size: $font-size-xs;
-        font-weight: $font-weight-medium;
-        color: $primary;
-        animation: icon-motion 2.00s ease-out infinite;
-
-
-        @keyframes icon-motion {
-            0% {
-                transform: translateX(0);
-            }
-            50% {
-                transform: translateX(0.5rem);
-            }
-            100% {
-                transform: translateX(0rem);
-            }
-        }
-    }
-
-    &:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-    }
-
-    &:hover:not(:disabled) {
-        background-color: rgba(10, 10, 10, 0.9);
-    }
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  
+  .icon {
+    font-size: 0.875em;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover .icon {
+    transform: translateX(2px);
+  }
 }

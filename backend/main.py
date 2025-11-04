@@ -48,6 +48,11 @@ app.add_middleware(
 # Include routers
 app.include_router(auth.router)
 app.include_router(license.router)
+
+# Website license management (JSON-based)
+from routers import licenses as web_licenses
+app.include_router(web_licenses.router)
+
 app.include_router(account.router)
 app.include_router(settings_router.router)  # Settings router (MT5 connection test, risk settings)
 app.include_router(trades.router)

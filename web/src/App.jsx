@@ -3,14 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 
-import Home from './pages/home/Home';
+import HomeNew from './pages/home/HomeNew';
 import Header from './components/header/Header';
-import Footer from './components/footer/Footer';
+import FooterNew from './components/footer/FooterNew';
 import Imprint from './pages/imprint/Imprint';
 import Tos from './pages/terms-of-service/Tos';
 import PrivacyPolicy from './pages/privacy-policy/PrivacyPolicy';
 import RefundPolicy from './pages/refund-policy/RefundPolicy';
 import Quote from './pages/quote/Quote';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import Dashboard from './pages/dashboard/Dashboard';
+import PricingNew from './pages/pricing/PricingNew';
 import ScrollToTop from './components/ScrollToTop';
 import StructuredData from './components/seo/StructuredData';
 
@@ -49,7 +53,7 @@ function App() {
           <Route path="/" element={<LanguageRedirect />} />
           <Route path="/:lang" element={
             <LanguageWrapper>
-              <Home />
+              <HomeNew />
             </LanguageWrapper>
           } />
           <Route path="/:lang/imprint" element={
@@ -67,8 +71,20 @@ function App() {
           <Route path="/:lang/quote" element={
               <Quote />
           } />
+          <Route path="/:lang/login" element={
+              <Login />
+          } />
+          <Route path="/:lang/register" element={
+              <Register />
+          } />
+          <Route path="/:lang/dashboard" element={
+              <Dashboard />
+          } />
+          <Route path="/:lang/pricing" element={
+              <PricingNew />
+          } />
         </Routes>
-        <Footer />
+        <FooterNew />
       </div>
     </HelmetProvider>
   );

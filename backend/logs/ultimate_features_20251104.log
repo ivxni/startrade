@@ -1,0 +1,1157 @@
+2025-11-04 20:49:27 - ultimate_features - INFO - Initializing feature modules...
+2025-11-04 20:49:27 - ultimate_features - WARNING - News sentiment disabled in config
+2025-11-04 20:49:27 - ultimate_features - INFO - ✅ All feature modules initialized!
+2025-11-04 20:49:27 - ultimate_features - INFO - Initializing V3 advanced modules...
+2025-11-04 20:49:27 - ultimate_features - INFO - ✅ V3 modules initialized!
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:49:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:27 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:49:27 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:49:27 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:49:27 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:49:27 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:49:29 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:49:29 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:49:29 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:49:29 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:49:29 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:49:31 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:49:31 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:49:31 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:49:31 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:49:31 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:49:31 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:49:31 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:49:31 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:49:31 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:49:31 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:49:31 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:49:31 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:31 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:49:31 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:49:31 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:49:31 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:49:32 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:49:32 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:49:32 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:49:32 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:49:32 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:49:32 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:49:32 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:49:32 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:49:32 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:49:32 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:49:32 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:49:32 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:49:32 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:49:32 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:49:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:32 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:49:32 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:49:32 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:49:33 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:49:33 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:49:34 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:49:34 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:49:34 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:49:34 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:49:34 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:49:34 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:34 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:34 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:49:34 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:49:34 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:49:34 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:49:34 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:49:34 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:49:34 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:34 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:49:34 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:49:34 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:49:34 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:49:34 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:49:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:50:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:04 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:04 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:04 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:04 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:04 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:06 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:06 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:06 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:06 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:06 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:06 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:50:06 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:50:06 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:06 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:06 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:06 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:50:06 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:06 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:50:06 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:50:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:06 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:06 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:06 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:06 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:08 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:08 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:08 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:08 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:08 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:08 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:50:08 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:50:08 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:08 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:08 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:08 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:50:08 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:08 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:50:08 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:50:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:08 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:08 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:08 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:08 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:10 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:10 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:10 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:10 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:10 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:10 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:10 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:10 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:50:10 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:50:10 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:10 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:10 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:10 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:10 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:10 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:10 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:50:10 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:10 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:50:10 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:50:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:40 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:40 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:40 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:40 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:40 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:42 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:42 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:42 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:42 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:42 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:42 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:50:42 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:50:42 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:42 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:42 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:42 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:42 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:50:42 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:42 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:50:42 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:50:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:42 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:43 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:43 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:43 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:43 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:44 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:44 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:44 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:44 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:44 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:44 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:50:44 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:50:44 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:44 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:44 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:44 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:44 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:50:44 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:44 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:50:44 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:50:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:44 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:50:45 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:50:45 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:50:45 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:50:45 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:50:46 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:50:46 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:50:46 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:50:46 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:50:46 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:50:46 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:46 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:46 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:50:46 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:50:46 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:50:46 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:50:46 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:50:46 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:50:46 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:46 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:50:46 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:50:46 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:50:46 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:50:46 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:50:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:51:17 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:17 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:17 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:17 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:17 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:17 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:18 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:18 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:18 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:18 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:18 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:18 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:51:18 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:51:18 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:18 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:18 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:18 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:51:18 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:18 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:51:18 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:51:18 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:18 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:18 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:18 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:19 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:19 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:20 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:20 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:20 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:20 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:20 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:20 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:51:20 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:51:20 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:20 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:20 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:20 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:51:20 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:20 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:51:20 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:51:20 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:20 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:20 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:20 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:20 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:22 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:22 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:22 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:22 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:22 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:22 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:22 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:22 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:51:22 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:51:22 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:22 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:22 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:22 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:22 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:22 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:22 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:51:22 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:22 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:51:22 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:22 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:51:52 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:52 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:52 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:52 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:52 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:52 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:54 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:54 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:54 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:54 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:54 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:54 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:51:54 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:51:54 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:54 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:54 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:54 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:51:54 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:54 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:51:54 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:51:54 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:54 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:54 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:54 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:54 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:55 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:55 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:55 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:55 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:55 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:56 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:56 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:56 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:51:56 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:51:56 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:56 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:56 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:56 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:51:56 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:56 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:51:56 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:51:56 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:56 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:51:56 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:51:56 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:51:56 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:51:57 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:51:57 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:51:57 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:51:57 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:51:57 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:51:57 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:57 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:57 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:51:57 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:51:57 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:51:57 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:51:57 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:51:57 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:51:57 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:57 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:51:57 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:51:57 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:51:57 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:51:57 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:51:57 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:52:27 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:27 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:52:27 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:52:27 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:52:28 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:52:28 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:52:29 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:52:29 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:52:29 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:52:29 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:52:29 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:52:29 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:52:29 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:52:29 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:52:29 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:52:29 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:52:29 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:52:29 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:52:29 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:52:29 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:52:29 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:29 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:52:29 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:52:29 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:52:30 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:52:30 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:52:32 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:52:32 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:52:32 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:52:32 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:52:32 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:52:32 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:52:32 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:52:32 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:52:32 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:52:32 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:52:32 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:52:32 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:52:32 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:52:32 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:52:32 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:32 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:52:32 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:52:32 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:52:32 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:52:34 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:52:34 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:52:34 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:52:34 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:52:34 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:52:34 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:34 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:34 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:52:34 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:52:34 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:52:34 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:52:34 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:52:34 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:52:34 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:34 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:52:34 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:52:34 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:52:34 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:52:34 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:52:34 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:53:04 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:04 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:04 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:04 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:04 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:04 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:06 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:06 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:06 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:06 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:06 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:06 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:53:06 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:53:06 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:06 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:06 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:06 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:53:06 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:06 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:53:06 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:53:06 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:06 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:06 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:06 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:06 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:08 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:08 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:08 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:08 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:08 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:08 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:53:08 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:53:08 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:08 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:08 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:08 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:53:08 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:08 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:53:08 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:53:08 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:08 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:08 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:08 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:08 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:10 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:10 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:10 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:10 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:10 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:10 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:10 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:10 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:53:10 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:53:10 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:10 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:10 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:10 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:10 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:10 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:10 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:53:10 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:10 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:53:10 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:10 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR EURUSD
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR EURUSD
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - ADDING ALL FEATURES FOR EURUSD
+2025-11-04 20:53:40 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:40 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:40 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:40 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:40 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:40 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:42 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:42 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:42 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:42 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:42 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:42 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - Total Features: 148 (added 139)
+2025-11-04 20:53:42 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ V2 added 139 features
+2025-11-04 20:53:42 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:42 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:42 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:42 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - V2 Features: 139
+2025-11-04 20:53:42 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:42 - ultimate_features - INFO - Total Features: 178
+2025-11-04 20:53:42 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR GBPUSD
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR GBPUSD
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - ADDING ALL FEATURES FOR GBPUSD
+2025-11-04 20:53:42 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:42 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:42 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:42 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:42 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:44 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:44 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:44 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:44 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:44 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:44 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - Total Features: 147 (added 138)
+2025-11-04 20:53:44 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ V2 added 138 features
+2025-11-04 20:53:44 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:44 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:44 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:44 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - V2 Features: 138
+2025-11-04 20:53:44 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:44 - ultimate_features - INFO - Total Features: 177
+2025-11-04 20:53:44 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - ADDING V3 FEATURES (LIVE) FOR USDCAD
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - ADDING ALL FEATURES V3 FOR USDCAD
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - [V2] Adding base features...
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - ADDING ALL FEATURES FOR USDCAD
+2025-11-04 20:53:44 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:44 - ultimate_features - INFO - [1/9] Adding technical indicators...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added 72 technical features
+2025-11-04 20:53:44 - ultimate_features - INFO - [2/9] Adding multi-asset correlations...
+2025-11-04 20:53:44 - ultimate_features - INFO -   ✅ Added multi-asset features
+2025-11-04 20:53:44 - ultimate_features - INFO - [3/9] Adding macroeconomic data...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Added macro features (3 indicators)
+2025-11-04 20:53:46 - ultimate_features - INFO - [4/9] Skipping news sentiment (no API key)
+2025-11-04 20:53:46 - ultimate_features - INFO - [5/9] Adding COT (Commitment of Traders) data...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Added COT features
+2025-11-04 20:53:46 - ultimate_features - INFO - [6/9] Adding intermarket correlations...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Added intermarket features
+2025-11-04 20:53:46 - ultimate_features - INFO - [7/9] Adding central bank rate differentials...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Added CB rate features
+2025-11-04 20:53:46 - ultimate_features - INFO - [8/9] Skipping social sentiment (disabled)...
+2025-11-04 20:53:46 - ultimate_features - INFO - [9/9] Final data cleanup...
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:46 - ultimate_features - INFO - FEATURE ENGINEERING COMPLETE!
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:46 - ultimate_features - INFO - Total Features: 144 (added 135)
+2025-11-04 20:53:46 - ultimate_features - INFO - Rows: 500 (dropped 0)
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ V2 added 135 features
+2025-11-04 20:53:46 - ultimate_features - INFO - [V3-1/4] Adding Fibonacci levels...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Fibonacci features added
+2025-11-04 20:53:46 - ultimate_features - INFO - [V3-2/4] Adding Support/Resistance levels...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ S/R features added
+2025-11-04 20:53:46 - ultimate_features - INFO - [V3-3/4] Adding Seasonal patterns...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Seasonal features added
+2025-11-04 20:53:46 - ultimate_features - INFO - [V3-4/4] Adding Liquidity zones...
+2025-11-04 20:53:46 - ultimate_features - INFO -   ✅ Liquidity features added
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:46 - ultimate_features - INFO - FEATURE ENGINEERING V3 COMPLETE!
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================
+2025-11-04 20:53:46 - ultimate_features - INFO - V2 Features: 135
+2025-11-04 20:53:46 - ultimate_features - INFO - V3 Features: 39
+2025-11-04 20:53:46 - ultimate_features - INFO - Total Features: 174
+2025-11-04 20:53:46 - ultimate_features - INFO - Rows: 500
+2025-11-04 20:53:46 - ultimate_features - INFO - ================================================================================

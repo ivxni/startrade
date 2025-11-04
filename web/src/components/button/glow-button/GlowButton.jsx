@@ -1,14 +1,20 @@
-import styles from "./GlowButton.module.scss";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { ButtonBackground } from "./ButtonBackground";
-export default function Button({ label, onClick, disabled, icon }) {
+import React from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import styles from './GlowButton.module.scss';
 
+const GlowButton = ({ label, icon, onClick, fullWidth = false, disabled = false, size = 'medium' }) => {
     return (
-        <ButtonBackground>
-            <button className={styles.GlowButton} onClick={onClick} disabled={disabled}>
+        <button 
+            className={`${styles.glowButton} ${styles[size]} ${fullWidth ? styles.fullWidth : ''} ${disabled ? styles.disabled : ''}`}
+            onClick={onClick}
+            disabled={disabled}
+        >
+            <span className={styles.content}>
                 {label}
-                <FontAwesomeIcon className={styles.GlowButton__icon} icon={icon} />
-            </button>
-        </ButtonBackground>
+                {icon && <FontAwesomeIcon icon={icon} className={styles.icon} />}
+            </span>
+        </button>
     );
-}
+};
+
+export default GlowButton;
