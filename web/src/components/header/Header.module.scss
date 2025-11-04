@@ -2,24 +2,18 @@
 @use "sass:color";
 
 .Header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     position: fixed;
     width: 100%;
-    align-items: center;
-    background: linear-gradient(180deg,
-            rgba(0, 0, 0, 0.8) 0%,
-            rgba(0, 0, 0, 0.6) 100%);
-    backdrop-filter: blur(10px) saturate(150%);
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
     height: 4rem;
     z-index: 9999;
-    padding: 0 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow:
-        0 4px 24px 0 rgba(0, 0, 0, 0.5),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.03);
+    padding: 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 
     // Mobile layout
     @media (max-width: 767px) {
@@ -279,6 +273,60 @@
 
     }
 
+    .HeaderNav {
+        grid-column: 2;
+        justify-self: center;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        
+        @media (max-width: 767px) {
+            display: none;
+        }
+        
+        a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            
+            &:hover {
+                color: white;
+            }
+        }
+        
+        .liveDemoLink {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6366f1 !important;
+            
+            .liveIndicator {
+                width: 8px;
+                height: 8px;
+                background: #ef4444;
+                border-radius: 50%;
+                animation: pulse 2s infinite;
+            }
+            
+            &:hover {
+                color: #818cf8 !important;
+            }
+        }
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        50% {
+            opacity: 0.8;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+        }
+    }
+    
     .HeaderLeftLink {
         text-decoration: none;
         display: flex;

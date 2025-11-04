@@ -11,8 +11,8 @@ import Tos from './pages/terms-of-service/Tos';
 import PrivacyPolicy from './pages/privacy-policy/PrivacyPolicy';
 import RefundPolicy from './pages/refund-policy/RefundPolicy';
 import Quote from './pages/quote/Quote';
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
+import LoginNew from './pages/auth/LoginNew';
+import RegisterNew from './pages/auth/RegisterNew';
 import Dashboard from './pages/dashboard/Dashboard';
 import PricingNew from './pages/pricing/PricingNew';
 import ScrollToTop from './components/ScrollToTop';
@@ -72,10 +72,10 @@ function App() {
               <Quote />
           } />
           <Route path="/:lang/login" element={
-              <Login />
+              <LoginNew />
           } />
           <Route path="/:lang/register" element={
-              <Register />
+              <RegisterNew />
           } />
           <Route path="/:lang/dashboard" element={
               <Dashboard />
