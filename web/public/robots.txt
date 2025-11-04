@@ -1,0 +1,32 @@
+# robots.txt for WebLabs
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://web-labs.io/sitemap.xml
+
+# Disallow admin and private pages
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+
+# Allow search engines to crawl all languages
+Allow: /en/
+Allow: /de/
+
+# Crawl-delay for all bots (optional, adjust as needed)
+Crawl-delay: 1
+
+# Specific bot instructions
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

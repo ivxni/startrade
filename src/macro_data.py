@@ -166,7 +166,7 @@ class MacroDataCollector:
             
             # Ensure macro index is also timezone-naive
             if isinstance(macro_series.index, pd.DatetimeIndex) and macro_series.index.tz is not None:
-                macro_series.index = macro_series.index.tz_localize(None)
+                macro_series.index = macro_series.index.tz_localize(None) 
             
             # Reindex to price data frequency and forward fill
             # (macro data typically updates less frequently than price data)

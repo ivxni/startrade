@@ -67,6 +67,20 @@ class HybridScalpingStrategy:
             self.logger.warning("Falling back to technical features only")
             self.use_v3_features = False
         
+        # Social Sentiment integration (optional)
+        self.use_sentiment_filter = self.config.get('features', {}).get('use_sentiment_filter', False)
+        if self.use_sentiment_filter:
+            try:
+                from social_sentiment import SentimentFilter
+                self.sentiment_analyzer = SentimentFilter(self.config)
+                self.logger.info("✅ Social Sentiment Filter enabled")
+            except Exception as e:
+                self.logger.warning(f"Could not load Sentiment Analyzer: {e}")
+                self.use_sentiment_filter = False
+                self.sentiment_analyzer = None
+        else:
+            self.sentiment_analyzer = None
+        
         # Scalping parameters
         self.ema_fast = 5
         self.ema_slow = 13
@@ -232,11 +246,31 @@ class HybridScalpingStrategy:
             signal = reverse_mapping.get(signal_mapped, 0)
             
             # Confidence is the probability of the PREDICTED signal
-            confidence = probabilities[signal_mapped]
+            raw_confidence = probabilities[signal_mapped]
+            
+            # CONFIDENCE CALIBRATION:
+            # Raw probabilities from models are often overconfident!
+            # Apply calibration to get more realistic confidence scores
+            
+            # Calculate confidence spread (difference between top 2 predictions)
+            sorted_probs = np.sort(probabilities)[::-1]  # Sort descending
+            confidence_spread = sorted_probs[0] - sorted_probs[1]
+            
+            # Calibrated confidence formula:
+            # - If top prediction is much higher than 2nd → high confidence
+            # - If top prediction barely wins → low confidence
+            # - Scale: 0.3 (min) to 0.95 (max)
+            calibrated_confidence = 0.3 + (confidence_spread * 0.65)
+            
+            # Ensure within bounds
+            calibrated_confidence = np.clip(calibrated_confidence, 0.3, 0.95)
+            
+            confidence = calibrated_confidence
             
             # DEBUG: Show prediction details
             signal_names = {-1: "SELL", 0: "HOLD", 1: "BUY"}
-            print(f"   🎯 ML Prediction: {signal_names.get(signal, 'UNKNOWN')} | Confidence: {confidence*100:.1f}% | Probs: [SELL={probabilities[0]*100:.1f}%, HOLD={probabilities[1]*100:.1f}%, BUY={probabilities[2]*100:.1f}%]")
+            print(f"   🎯 ML Prediction: {signal_names.get(signal, 'UNKNOWN')} | Confidence: {confidence*100:.1f}% (raw: {raw_confidence*100:.1f}%, spread: {confidence_spread*100:.1f}%)")
+            print(f"      Probs: [SELL={probabilities[0]*100:.1f}%, HOLD={probabilities[1]*100:.1f}%, BUY={probabilities[2]*100:.1f}%]")
             
             return signal, confidence
             
@@ -354,9 +388,10 @@ class HybridScalpingStrategy:
         # Get technical signal
         tech_signal = self.get_technical_signal(df)
         
-        # Decision logic: AGGRESSIVE MODE - Model decides!
-        # 1. If model confidence >= threshold -> TRADE (ignore technical)
-        # 2. If model confidence < threshold -> NO TRADE
+        # Decision logic: QUALITY OVER QUANTITY!
+        # 1. If model confidence >= threshold AND technical agrees -> STRONG TRADE (bonus confidence!)
+        # 2. If model confidence >= high threshold (70%+) -> TRADE (model-only)
+        # 3. Otherwise -> NO TRADE (wait for better setup)
         
         final_signal = 0
         reason = "NO_SIGNAL"
@@ -365,30 +400,63 @@ class HybridScalpingStrategy:
         model_available = symbol in self.models_loaded and self.models_loaded[symbol]
         
         if model_available:
-            # AGGRESSIVE: Model decides alone!
-            if model_confidence >= min_model_confidence:
-                if model_signal != 0:
-                    # Model hat klare Meinung (BUY/SELL)
-                    final_signal = model_signal
-                    if model_signal == tech_signal and tech_signal != 0:
-                        reason = "MODEL_TECH_AGREEMENT"
-                    else:
-                        reason = "MODEL_ONLY" if tech_signal == 0 else "MODEL_OVERRIDE"
+            # QUALITY SIGNAL LOGIC:
+            
+            # CASE 1: STRONG AGREEMENT (Model + Technical) → HIGHEST CONFIDENCE!
+            if (model_signal == tech_signal and 
+                model_signal != 0 and 
+                model_confidence >= min_model_confidence):
+                final_signal = model_signal
+                reason = "STRONG_SIGNAL"  # Both agree!
+                # Bonus confidence for agreement!
+                model_confidence = min(0.95, model_confidence + 0.10)  # +10% bonus, max 95%
+            
+            # CASE 2: HIGH CONFIDENCE MODEL (70%+) → Trust model alone
+            elif model_signal != 0 and model_confidence >= 0.70:
+                final_signal = model_signal
+                reason = "HIGH_CONFIDENCE_MODEL"
+            
+            # CASE 3: MEDIUM CONFIDENCE + TECH CONFIRMATION (55-70%)
+            elif (model_signal != 0 and 
+                  model_confidence >= min_model_confidence and
+                  (tech_signal == 0 or tech_signal == model_signal)):  # Tech neutral or agrees
+                final_signal = model_signal
+                if tech_signal == model_signal:
+                    reason = "MODEL_TECH_AGREEMENT"
                 else:
-                    # Model sagt HOLD, aber ist sich sicher
-                    # → Nutze Technical als Fallback wenn Confidence hoch!
-                    if model_confidence >= 0.50 and tech_signal != 0:
-                        final_signal = tech_signal
-                        reason = "TECH_FALLBACK_ON_MODEL_HOLD"
-                    else:
-                        final_signal = 0
-                        reason = "MODEL_HOLD"
+                    reason = "MODEL_ONLY"
+            
+            # CASE 4: MODEL vs TECHNICAL CONFLICT → NO TRADE (wait for better setup)
+            elif (model_signal != 0 and tech_signal != 0 and model_signal != tech_signal):
+                final_signal = 0
+                reason = "SIGNAL_CONFLICT"  # Don't trade on mixed signals!
+            
+            # CASE 5: LOW CONFIDENCE → NO TRADE
             else:
-                reason = "LOW_MODEL_CONFIDENCE"
+                final_signal = 0
+                reason = "LOW_MODEL_CONFIDENCE" if model_confidence < min_model_confidence else "MODEL_HOLD"
         else:
             # No model - use technical only
             final_signal = tech_signal
             reason = "TECHNICAL_ONLY"
+        
+        # BONUS: Social Sentiment Confirmation (if enabled)
+        if self.use_sentiment_filter and self.sentiment_analyzer and final_signal != 0:
+            signal_name = 'BUY' if final_signal == 1 else 'SELL'
+            sentiment_agrees = self.sentiment_analyzer.should_trade(symbol, signal_name, model_confidence)
+            
+            if not sentiment_agrees:
+                # Sentiment conflicts with ML - block trade for safety
+                self.logger.warning(f"⚠️ Sentiment Filter blocked {symbol} {signal_name} - Market conflict!")
+                final_signal = 0
+                reason = "SENTIMENT_CONFLICT"
+            else:
+                # Sentiment agrees - boost confidence slightly
+                sentiment_data = self.sentiment_analyzer.get_sentiment_score(symbol, signal_name, model_confidence)
+                confidence_bonus = sentiment_data.get('confidence_bonus', 0.0)
+                model_confidence = min(0.95, model_confidence + confidence_bonus)
+                if confidence_bonus > 0:
+                    reason = reason + "_SENTIMENT_CONFIRMED"
         
         metadata = {
             'model_signal': model_signal,

@@ -148,14 +148,15 @@ class BotInstance:
             deals = mt5.history_deals_get(from_date, to_date)
             positions = mt5.positions_get()
             
-            # Convert to list of dicts
-            trades_list = []
+            # Convert to list of dicts (GROUP by order to avoid duplicates!)
+            trades_dict = {}  # Use dict to avoid duplicates: {order_id: trade_data}
             
             # First, add OPEN positions
             if positions:
                 for pos in positions:
                     pos_time = datetime.fromtimestamp(pos.time)
-                    trades_list.append({
+                    order_id = pos.ticket
+                    trades_dict[f"open_{order_id}"] = {
                         "ticket": pos.ticket,
                         "order": pos.ticket,
                         "symbol": pos.symbol,
@@ -168,34 +169,72 @@ class BotInstance:
                         "timestamp": pos_time.isoformat(),
                         "comment": pos.comment,
                         "entry_type": "ENTRY"  # Open positions are always ENTRY
-                    })
+                    }
             
-            # Then add CLOSED deals
+            # Then add CLOSED deals (group by order_id to avoid showing ENTRY and EXIT separately)
             if deals:
+                # Group deals by order
+                order_deals = {}
                 for deal in deals:
-                    # Only show entry/exit deals (not balance operations)
                     if deal.entry == mt5.DEAL_ENTRY_IN or deal.entry == mt5.DEAL_ENTRY_OUT:
-                        deal_time = datetime.fromtimestamp(deal.time)
-                        trades_list.append({
-                            "ticket": deal.ticket,
-                            "order": deal.order,
-                            "symbol": deal.symbol,
-                            "direction": "BUY" if deal.type == mt5.DEAL_TYPE_BUY else "SELL",
-                            "volume": deal.volume,
-                            "price": deal.price,
-                            "profit": deal.profit,
-                            "commission": deal.commission,
-                            "swap": deal.swap,
+                        order_id = deal.order
+                        if order_id not in order_deals:
+                            order_deals[order_id] = []
+                        order_deals[order_id].append(deal)
+                
+                # For each order, show only ONE entry (the EXIT deal if exists, otherwise ENTRY)
+                for order_id, order_deal_list in order_deals.items():
+                    # Find exit deal (if exists)
+                    exit_deal = None
+                    entry_deal = None
+                    
+                    for deal in order_deal_list:
+                        if deal.entry == mt5.DEAL_ENTRY_OUT:
+                            exit_deal = deal
+                        elif deal.entry == mt5.DEAL_ENTRY_IN:
+                            entry_deal = deal
+                    
+                    # Use exit deal if available (shows final P&L), otherwise entry deal
+                    best_deal = exit_deal if exit_deal else entry_deal
+                    
+                    if best_deal:
+                        deal_time = datetime.fromtimestamp(best_deal.time)
+                        trades_dict[f"closed_{order_id}"] = {
+                            "ticket": best_deal.ticket,
+                            "order": best_deal.order,
+                            "symbol": best_deal.symbol,
+                            "direction": "BUY" if best_deal.type == mt5.DEAL_TYPE_BUY else "SELL",
+                            "volume": best_deal.volume,
+                            "price": best_deal.price,
+                            "profit": best_deal.profit,
+                            "commission": best_deal.commission,
+                            "swap": best_deal.swap,
                             "timestamp": deal_time.isoformat(),
-                            "comment": deal.comment,
-                            "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
-                        })
+                            "comment": best_deal.comment,
+                            "entry_type": "EXIT" if exit_deal else "ENTRY"
+                        }
+            
+            # Convert dict to list
+            trades_list = list(trades_dict.values())
+            
+            # CRITICAL: Remove duplicates based on order ID + entry_type
+            # MT5 creates multiple deals per order, we want only 1 entry per trade
+            seen_trades = set()
+            unique_trades = []
+            
+            for trade in trades_list:
+                # Create unique key: order_id + entry_type
+                trade_key = (trade["order"], trade["entry_type"])
+                
+                if trade_key not in seen_trades:
+                    seen_trades.add(trade_key)
+                    unique_trades.append(trade)
             
             # Sort by timestamp (newest first)
-            trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
+            unique_trades.sort(key=lambda x: x["timestamp"], reverse=True)
             
             # Limit to most recent 100 trades
-            return trades_list[:100]
+            return unique_trades[:100]
             
         except Exception as e:
             print(f"❌ Error fetching MT5 history from bot: {e}")

@@ -213,17 +213,30 @@ async def get_mt5_trade_history(
                         "entry_type": "ENTRY" if deal.entry == mt5.DEAL_ENTRY_IN else "EXIT"
                     })
         
+        # CRITICAL: Remove duplicates based on order ID + entry_type
+        # MT5 creates multiple deals per order, we want only 1 entry per trade
+        seen_trades = set()
+        unique_trades = []
+        
+        for trade in trades_list:
+            # Create unique key: order_id + entry_type
+            trade_key = (trade["order"], trade["entry_type"])
+            
+            if trade_key not in seen_trades:
+                seen_trades.add(trade_key)
+                unique_trades.append(trade)
+        
         # Sort by timestamp (newest first)
-        trades_list.sort(key=lambda x: x["timestamp"], reverse=True)
+        unique_trades.sort(key=lambda x: x["timestamp"], reverse=True)
         
         # Limit to most recent 100 trades for performance
-        trades_list = trades_list[:100]
+        unique_trades = unique_trades[:100]
         
         return {
             "success": True,
-            "total_trades": len(trades_list),
+            "total_trades": len(unique_trades),
             "days": days,
-            "trades": trades_list
+            "trades": unique_trades
         }
         
     except Exception as e:

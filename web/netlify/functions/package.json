@@ -1,0 +1,10 @@
+{
+  "name": "weblabs-functions",
+  "version": "1.0.0",
+  "description": "Netlify Functions for WebLabs contact and quote forms",
+  "main": "index.js",
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  }
+}
+

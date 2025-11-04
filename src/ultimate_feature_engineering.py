@@ -36,7 +36,8 @@ from economic_calendar import EconomicCalendar
 from cot_data import COTDataCollector
 from intermarket_correlation import IntermarketAnalyzer
 from central_bank_rates import CentralBankRateAnalyzer
-from social_sentiment import SocialSentimentAnalyzer
+# Social sentiment disabled - not needed for training
+# from social_sentiment_analysis import SocialSentimentAnalyzer
 
 
 class UltimateFeatureEngineer:
@@ -97,11 +98,12 @@ class UltimateFeatureEngineer:
         # NEW: Central Bank Rates
         self.cb_rates = CentralBankRateAnalyzer(fred_api_key=fred_key)
         
-        # NEW: Social Sentiment
+        # NEW: Social Sentiment (DISABLED - not needed for training)
         # Reddit API credentials (optional)
-        reddit_id = config.get('data', {}).get('reddit_client_id')
-        reddit_secret = config.get('data', {}).get('reddit_client_secret')
-        self.social = SocialSentimentAnalyzer(reddit_id, reddit_secret)
+        # reddit_id = config.get('data', {}).get('reddit_client_id')
+        # reddit_secret = config.get('data', {}).get('reddit_client_secret')
+        # self.social = SocialSentimentAnalyzer(reddit_id, reddit_secret)
+        self.social = None  # Disabled
         
         self.logger.info("✅ All feature modules initialized!")
     
@@ -213,13 +215,13 @@ class UltimateFeatureEngineer:
         except Exception as e:
             self.logger.warning(f"  ⚠️ CB rate features failed: {e}")
         
-        # 8. NEW: SOCIAL SENTIMENT
-        self.logger.info("[8/9] Adding social sentiment...")
-        try:
-            df = self.social.add_sentiment_features(df, symbol)
-            self.logger.info(f"  ✅ Added social sentiment")
-        except Exception as e:
-            self.logger.warning(f"  ⚠️ Social sentiment failed: {e}")
+        # 8. NEW: SOCIAL SENTIMENT (DISABLED)
+        self.logger.info("[8/9] Skipping social sentiment (disabled)...")
+        # try:
+        #     df = self.social.add_sentiment_features(df, symbol)
+        #     self.logger.info(f"  ✅ Added social sentiment")
+        # except Exception as e:
+        #     self.logger.warning(f"  ⚠️ Social sentiment failed: {e}")
         
         # 9. FINAL CLEANUP
         self.logger.info("[9/9] Final data cleanup...")

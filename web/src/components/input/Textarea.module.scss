@@ -1,0 +1,42 @@
+@use "../../styles/variables" as *;
+@use "sass:color";
+
+.Textarea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    gap: 0.25rem;
+
+    label {
+        font-size: $font-size-sm;
+        margin-left: 0.1rem;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: $radius-md;
+        border: 1px solid $gray-800;
+        background-color: #080808;
+        font-size: $font-size-sm;
+        transition: border-color 0.200s ease-out;
+        color: $primary;
+        caret-color: $primary;
+        resize: vertical;
+        outline: none;
+
+        &:hover {
+            border-color: $gray-700;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $primary;
+        }
+
+        &::placeholder {
+            color: $gray-500;
+        }
+    }
+}

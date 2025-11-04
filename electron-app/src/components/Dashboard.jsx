@@ -39,6 +39,19 @@ const Dashboard = () => {
     return symbols[currency] || currency || '$';
   };
   
+  // Format number with German locale (1.000,00 for EUR)
+  const formatCurrency = (value, decimals = 2) => {
+    if (value === null || value === undefined) return '0,00';
+    
+    // Use German locale for EUR, US locale for others
+    const locale = accountInfo?.currency === 'EUR' ? 'de-DE' : 'en-US';
+    
+    return value.toLocaleString(locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  };
+  
   const currencySymbol = getCurrencySymbol(accountInfo?.currency);
 
   return (
@@ -55,7 +68,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Balance</div>
           <div className={styles.statValue}>
-            {currencySymbol}{accountInfo?.balance.toFixed(2) || '0.00'}
+            {currencySymbol}{formatCurrency(accountInfo?.balance)}
           </div>
           <div className={styles.statSub}>{accountInfo?.currency || 'EUR'}</div>
         </div>
@@ -63,7 +76,7 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Equity</div>
           <div className={styles.statValue}>
-            {currencySymbol}{accountInfo?.equity.toFixed(2) || '0.00'}
+            {currencySymbol}{formatCurrency(accountInfo?.equity)}
           </div>
           <div className={styles.statSub}>Leverage: 1:{accountInfo?.leverage || 50}</div>
         </div>
@@ -71,17 +84,17 @@ const Dashboard = () => {
         <div className={styles.statCard}>
           <div className={styles.statLabel}>P&L</div>
           <div className={`${styles.statValue} ${pnl >= 0 ? styles.profit : styles.loss}`}>
-            {currencySymbol}{pnl.toFixed(2)}
+            {currencySymbol}{formatCurrency(pnl)}
           </div>
           <div className={`${styles.statSub} ${pnl >= 0 ? styles.profit : styles.loss}`}>
-            {pnlPercent >= 0 ? '+' : ''}{pnlPercent.toFixed(2)}%
+            {pnlPercent >= 0 ? '+' : ''}{formatCurrency(pnlPercent)}%
           </div>
         </div>
 
         <div className={styles.statCard}>
           <div className={styles.statLabel}>Free Margin</div>
           <div className={styles.statValue}>
-            {currencySymbol}{accountInfo?.free_margin?.toFixed(2) || '0.00'}
+            {currencySymbol}{formatCurrency(accountInfo?.free_margin)}
           </div>
           <div className={styles.statSub}>Available</div>
         </div>
@@ -163,10 +176,10 @@ const Dashboard = () => {
                         {trade.direction}
                       </span>
                     </td>
-                    <td>{trade.volume.toFixed(2)}</td>
-                    <td>{trade.price.toFixed(5)}</td>
+                    <td>{formatCurrency(trade.volume)}</td>
+                    <td>{formatCurrency(trade.price, 5)}</td>
                     <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
-                      {trade.entry_type === 'ENTRY' ? '-' : `${currencySymbol}${trade.profit.toFixed(2)}`}
+                      {trade.entry_type === 'ENTRY' ? '-' : `${currencySymbol}${formatCurrency(trade.profit)}`}
                     </td>
                     <td className={styles.comment}>{trade.comment || '-'}</td>
                   </tr>

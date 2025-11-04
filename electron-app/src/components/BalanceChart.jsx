@@ -263,10 +263,21 @@ const BalanceChart = ({ trades, currentBalance }) => {
 
   const containerRef = useRef(null);
 
+  // Format currency with German locale
+  const formatCurrency = (value, decimals = 2) => {
+    if (value === null || value === undefined) return '0,00';
+    
+    // Use German locale (assuming EUR)
+    return value.toLocaleString('de-DE', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  };
+
   return (
     <div ref={containerRef} className={styles.balanceChart}>
       <div className={styles.balanceOverlay}>
-        <div className={styles.balanceValue}>${currentBal.toFixed(2)}</div>
+        <div className={styles.balanceValue}>€{formatCurrency(currentBal)}</div>
         <div className={`${styles.balanceChange} ${isProfit ? styles.profit : styles.loss}`}>
           {change >= 0 ? '+' : ''}{changePercent}%
         </div>
