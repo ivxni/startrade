@@ -14,7 +14,6 @@ import Quote from './pages/quote/Quote';
 import LoginNew from './pages/auth/LoginNew';
 import RegisterNew from './pages/auth/RegisterNew';
 import Dashboard from './pages/dashboard/Dashboard';
-import PricingNew from './pages/pricing/PricingNew';
 import ScrollToTop from './components/ScrollToTop';
 import StructuredData from './components/seo/StructuredData';
 
@@ -79,9 +78,6 @@ function App() {
           } />
           <Route path="/:lang/dashboard" element={
               <Dashboard />
-          } />
-          <Route path="/:lang/pricing" element={
-              <PricingNew />
           } />
         </Routes>
         <FooterNew />

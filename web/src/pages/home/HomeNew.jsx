@@ -279,7 +279,7 @@ const HomeNew = () => {
               <GlowButton
                 label="Start Trading Now"
                 icon={faArrowRight}
-                onClick={() => navigate(`/${currentLang}/pricing`)}
+                onClick={() => navigate(`/${currentLang}/register`)}
               />
               <Button
                 variant="secondary"
@@ -804,7 +804,7 @@ const HomeNew = () => {
                     variant={plan.popular ? "primary" : "secondary"}
                     label="Get Started"
                     fullWidth
-                    onClick={() => navigate(`/${currentLang}/pricing`)}
+                    onClick={() => navigate(`/${currentLang}/register`)}
                   />
                 </div>
               </motion.div>
