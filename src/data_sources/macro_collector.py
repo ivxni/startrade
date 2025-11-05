@@ -16,7 +16,7 @@ class MacroDataCollector:
     """Collect macroeconomic indicators"""
     
     def __init__(self, fred_api_key: str = None):
-        self.fred_api_key = fred_api_key or "9ad89c87deebbb7d55e14d5e00ca4f0a"
+        self.fred_api_key = fred_api_key or "3f6f79f2788c8d1c39f91e8574cc6ac1"
         self.fred_base_url = "https://api.stlouisfed.org/fred/series/observations"
         
         # FRED Series IDs for key indicators

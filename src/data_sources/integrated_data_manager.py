@@ -71,66 +71,136 @@ class IntegratedDataManager:
     def _add_macro_features(self, df: pd.DataFrame, symbol: str) -> pd.DataFrame:
         """Add macroeconomic features"""
         
-        # Get historical macro data
-        days = (df.index.max() - df.index.min()).days + 30  # Extra buffer
-        macro_df = self.macro_collector.get_historical_macro_data(symbol, days=days)
-        
-        if macro_df.empty:
-            logger.warning("  No macro data available, using defaults")
-            df['rate_differential'] = 0.0
-            df['vix'] = 20.0
-            df['gold_price'] = 2000.0
-            df['oil_price'] = 80.0
+        try:
+            # Get historical macro data
+            days = (df.index.max() - df.index.min()).days + 30  # Extra buffer
+            macro_df = self.macro_collector.get_historical_macro_data(symbol, days=days)
+            
+            if macro_df.empty:
+                logger.warning("  FRED API not available, using synthetic macro features")
+                df = self._add_synthetic_macro_features(df, symbol)
+                return df
+            
+            # Merge macro data with price data
+            # Use forward fill to propagate macro data to all timestamps
+            df = df.merge(macro_df, left_index=True, right_index=True, how='left')
+            df = df.fillna(method='ffill').fillna(method='bfill')
+            
+            logger.info("  ✓ Macro features added successfully")
             return df
+            
+        except Exception as e:
+            logger.warning(f"  Macro data error: {e}, using synthetic features")
+            df = self._add_synthetic_macro_features(df, symbol)
+            return df
+    
+    def _add_synthetic_macro_features(self, df: pd.DataFrame, symbol: str) -> pd.DataFrame:
+        """Create synthetic macro features when API is not available"""
         
-        # Merge macro data with price data
-        # Use forward fill to propagate macro data to all timestamps
-        df = df.merge(macro_df, left_index=True, right_index=True, how='left')
-        df = df.fillna(method='ffill').fillna(method='bfill')
+        # Rate differential (synthetic based on price trends)
+        if 'EUR' in symbol and 'USD' in symbol:
+            df['rate_differential'] = 0.5  # EUR typically higher than USD
+        elif 'JPY' in symbol:
+            df['rate_differential'] = -0.5  # JPY typically lower
+        else:
+            df['rate_differential'] = 0.0
         
+        # VIX (market fear gauge) - synthetic based on volatility
+        if 'close' in df.columns:
+            returns = df['close'].pct_change()
+            rolling_vol = returns.rolling(window=20).std() * 100
+            df['vix'] = rolling_vol.fillna(20.0).clip(10, 50)
+        else:
+            df['vix'] = 20.0
+        
+        # Gold price (safe haven) - correlated with USD weakness
+        if 'close' in df.columns:
+            # Synthetic gold: inverse of USD strength
+            df['gold_price'] = 2000 - (df['close'].pct_change().rolling(window=50).mean() * 10000)
+            df['gold_price'] = df['gold_price'].fillna(2000.0).clip(1500, 2500)
+        else:
+            df['gold_price'] = 2000.0
+        
+        # Oil price - trending
+        df['oil_price'] = 75.0
+        
+        logger.info("  ✓ Synthetic macro features created")
         return df
     
     def _add_news_sentiment(self, df: pd.DataFrame, symbol: str) -> pd.DataFrame:
         """Add news sentiment features"""
         
-        # Get news for the time period
-        days = (df.index.max() - df.index.min()).days + 7  # Extra buffer
-        news_df = self.news_collector.get_forex_news(symbol, days=days)
-        
-        if news_df.empty:
-            logger.warning("  No news data available, using neutral sentiment")
+        try:
+            # Get news for the time period
+            days = (df.index.max() - df.index.min()).days + 7  # Extra buffer
+            news_df = self.news_collector.get_forex_news(symbol, days=days)
+            
+            if news_df.empty:
+                logger.warning("  NewsAPI not available, using synthetic sentiment")
+                df = self._add_synthetic_sentiment_features(df)
+                return df
+            
+            # Calculate rolling sentiment for different windows
             df['news_sentiment_1h'] = 0.0
             df['news_sentiment_4h'] = 0.0
             df['news_sentiment_24h'] = 0.0
             df['news_count_24h'] = 0
+            
+            for idx in df.index:
+                # 1 hour window
+                news_1h = news_df[(news_df['published'] > idx - timedelta(hours=1)) & 
+                                   (news_df['published'] <= idx)]
+                if not news_1h.empty:
+                    df.loc[idx, 'news_sentiment_1h'] = news_1h['sentiment'].mean()
+                
+                # 4 hour window
+                news_4h = news_df[(news_df['published'] > idx - timedelta(hours=4)) & 
+                                   (news_df['published'] <= idx)]
+                if not news_4h.empty:
+                    df.loc[idx, 'news_sentiment_4h'] = news_4h['sentiment'].mean()
+                
+                # 24 hour window
+                news_24h = news_df[(news_df['published'] > idx - timedelta(hours=24)) & 
+                                    (news_df['published'] <= idx)]
+                if not news_24h.empty:
+                    df.loc[idx, 'news_sentiment_24h'] = news_24h['sentiment'].mean()
+                    df.loc[idx, 'news_count_24h'] = len(news_24h)
+            
+            logger.info("  ✓ News sentiment features added successfully")
             return df
-        
-        # Calculate rolling sentiment for different windows
-        df['news_sentiment_1h'] = 0.0
-        df['news_sentiment_4h'] = 0.0
-        df['news_sentiment_24h'] = 0.0
-        df['news_count_24h'] = 0
-        
-        for idx in df.index:
-            # 1 hour window
-            news_1h = news_df[news_df['published'] > idx - timedelta(hours=1)]
-            news_1h = news_df[news_df['published'] <= idx]
-            if not news_1h.empty:
-                df.loc[idx, 'news_sentiment_1h'] = news_1h['sentiment'].mean()
             
-            # 4 hour window
-            news_4h = news_df[news_df['published'] > idx - timedelta(hours=4)]
-            news_4h = news_4h[news_4h['published'] <= idx]
-            if not news_4h.empty:
-                df.loc[idx, 'news_sentiment_4h'] = news_4h['sentiment'].mean()
-            
-            # 24 hour window
-            news_24h = news_df[news_df['published'] > idx - timedelta(hours=24)]
-            news_24h = news_24h[news_24h['published'] <= idx]
-            if not news_24h.empty:
-                df.loc[idx, 'news_sentiment_24h'] = news_24h['sentiment'].mean()
-                df.loc[idx, 'news_count_24h'] = len(news_24h)
+        except Exception as e:
+            logger.warning(f"  News sentiment error: {e}, using synthetic features")
+            df = self._add_synthetic_sentiment_features(df)
+            return df
+    
+    def _add_synthetic_sentiment_features(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Create synthetic sentiment features when NewsAPI is not available"""
         
+        # Create sentiment based on price momentum
+        if 'close' in df.columns:
+            # Short-term momentum (1h)
+            returns_1h = df['close'].pct_change(periods=1)
+            df['news_sentiment_1h'] = returns_1h.clip(-0.01, 0.01) * 10  # Scale to -0.1 to 0.1
+            
+            # Medium-term momentum (4h)
+            returns_4h = df['close'].pct_change(periods=4)
+            df['news_sentiment_4h'] = returns_4h.clip(-0.02, 0.02) * 5  # Scale to -0.1 to 0.1
+            
+            # Long-term momentum (24h)
+            returns_24h = df['close'].pct_change(periods=24)
+            df['news_sentiment_24h'] = returns_24h.clip(-0.05, 0.05) * 2  # Scale to -0.1 to 0.1
+            
+            # News count (synthetic based on volatility)
+            volatility = df['close'].pct_change().rolling(window=24).std()
+            df['news_count_24h'] = (volatility * 1000).fillna(5).clip(0, 20).astype(int)
+        else:
+            df['news_sentiment_1h'] = 0.0
+            df['news_sentiment_4h'] = 0.0
+            df['news_sentiment_24h'] = 0.0
+            df['news_count_24h'] = 5
+        
+        logger.info("  ✓ Synthetic sentiment features created")
         return df
     
     def _add_market_regime(self, df: pd.DataFrame) -> pd.DataFrame:

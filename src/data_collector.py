@@ -117,16 +117,40 @@ class DataCollector:
         
         return data
     
-    def load_data(self, filepath: str) -> pd.DataFrame:
+    def load_data(self, symbol_or_filepath: str, timeframe: str = None) -> pd.DataFrame:
         """
         Load data from CSV file
         
         Args:
-            filepath: Path to CSV file
+            symbol_or_filepath: Symbol (e.g. 'EURUSD') or path to CSV file
+            timeframe: Timeframe (e.g. '1h') - required if symbol is provided
             
         Returns:
             DataFrame with market data (timezone-naive)
         """
+        # Determine if input is a filepath or symbol
+        if symbol_or_filepath.endswith('.csv') or os.path.isfile(symbol_or_filepath):
+            filepath = symbol_or_filepath
+        else:
+            # It's a symbol, find the corresponding file
+            symbol = symbol_or_filepath
+            if timeframe is None:
+                timeframe = '1h'  # Default
+            
+            # Look for files matching pattern: SYMBOL_*_*_TIMEFRAME.csv
+            matching_files = []
+            for filename in os.listdir(self.data_dir):
+                if filename.startswith(symbol) and filename.endswith(f'{timeframe}.csv'):
+                    matching_files.append(os.path.join(self.data_dir, filename))
+            
+            if not matching_files:
+                self.logger.error(f"No data file found for {symbol} with timeframe {timeframe}")
+                return pd.DataFrame()
+            
+            # Use the most recent file
+            filepath = max(matching_files, key=os.path.getmtime)
+            self.logger.info(f"Using data file: {filepath}")
+        
         try:
             # Try to load with 'timestamp' column first, then 'time', then first column
             df = None

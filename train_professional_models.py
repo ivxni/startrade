@@ -185,10 +185,45 @@ class ProfessionalModelTrainer:
         
         # Separate features and target
         target_col = 'target_pips'
-        feature_cols = [col for col in df.columns if col != target_col]
+        
+        # Remove categorical string columns that XGBoost can't handle
+        categorical_cols = ['risk_regime', 'volatility_regime']
+        feature_cols = [col for col in df.columns 
+                        if col != target_col and col not in categorical_cols]
         
         X = df[feature_cols]
         y = df[target_col]
+        
+        # ========================================
+        # DATA CLEANING: Remove inf/nan/outliers
+        # ========================================
+        logger.info(f"Cleaning data: removing inf, nan, and outliers...")
+        
+        # 1. Replace inf with nan
+        X = X.replace([np.inf, -np.inf], np.nan)
+        
+        # 2. Check for inf/nan in target
+        y = y.replace([np.inf, -np.inf], np.nan)
+        
+        # 3. Drop rows with nan in target
+        valid_mask = ~y.isna()
+        X = X[valid_mask]
+        y = y[valid_mask]
+        
+        # 4. Forward fill remaining nan in features, then fill with 0
+        X = X.ffill().fillna(0)
+        
+        # 5. Clip extreme outliers (99.9% percentile)
+        for col in X.columns:
+            if X[col].dtype in ['float64', 'float32', 'int64', 'int32']:
+                upper = X[col].quantile(0.999)
+                lower = X[col].quantile(0.001)
+                if upper != lower:  # Avoid division by zero
+                    X[col] = X[col].clip(lower, upper)
+        
+        logger.info(f"  Cleaned {len(feature_cols)} features")
+        logger.info(f"  Samples after cleaning: {len(X)}")
+        logger.info(f"Using {len(feature_cols)} numeric features (removed {len(categorical_cols)} categorical columns)")
         
         # Walk-forward windows
         windows = self._create_walk_forward_windows(df.index)
@@ -327,13 +362,48 @@ class ProfessionalModelTrainer:
         
         # Split features and target
         target_col = 'target_pips'
-        feature_cols = [col for col in df.columns if col != target_col]
+        
+        # Remove categorical string columns that XGBoost can't handle
+        categorical_cols = ['risk_regime', 'volatility_regime']
+        feature_cols = [col for col in df.columns 
+                        if col != target_col and col not in categorical_cols]
         
         X = df[feature_cols]
         y = df[target_col]
         
+        # ========================================
+        # DATA CLEANING: Remove inf/nan/outliers
+        # ========================================
+        logger.info(f"Cleaning data: removing inf, nan, and outliers...")
+        
+        # 1. Replace inf with nan
+        X = X.replace([np.inf, -np.inf], np.nan)
+        
+        # 2. Check for inf/nan in target
+        y = y.replace([np.inf, -np.inf], np.nan)
+        
+        # 3. Drop rows with nan in target
+        valid_mask = ~y.isna()
+        X = X[valid_mask]
+        y = y[valid_mask]
+        
+        # 4. Forward fill remaining nan in features, then fill with 0
+        X = X.ffill().fillna(0)
+        
+        # 5. Clip extreme outliers (99.9% percentile)
+        for col in X.columns:
+            if X[col].dtype in ['float64', 'float32', 'int64', 'int32']:
+                upper = X[col].quantile(0.999)
+                lower = X[col].quantile(0.001)
+                if upper != lower:  # Avoid division by zero
+                    X[col] = X[col].clip(lower, upper)
+        
+        logger.info(f"  Cleaned {len(feature_cols)} features")
+        logger.info(f"  Samples after cleaning: {len(X)}")
+        logger.info(f"Using {len(feature_cols)} numeric features (removed {len(categorical_cols)} categorical columns)")
+        
         # Train/test split (no shuffle for time series)
-        split_idx = int(len(df) * (1 - test_size))
+        split_idx = int(len(X) * (1 - test_size))
         X_train = X.iloc[:split_idx]
         y_train = y.iloc[:split_idx]
         X_test = X.iloc[split_idx:]
@@ -363,7 +433,7 @@ def main():
     logger.info("="*80)
     
     # Configuration
-    SYMBOLS = ['EURUSD', 'GBPUSD', 'USDCAD', 'AUDUSD', 'NZDUSD']
+    SYMBOLS = ['EURUSD']
     TIMEFRAME = '1h'
     USE_WALK_FORWARD = True  # Set to False for quick single model training
     
