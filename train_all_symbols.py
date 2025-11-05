@@ -149,7 +149,9 @@ def train_symbol_model(symbol: str) -> str:
         'feature_columns': ensemble.feature_columns,
         'config': config,
         'symbol': symbol,
-        'timeframe': timeframe
+        'timeframe': timeframe,
+        'metrics': metrics,  # Save training metrics!
+        'train_distribution': dict(y_train.value_counts())  # Save class distribution
     }
     
     joblib.dump(model_data, model_path)
@@ -180,7 +182,8 @@ if __name__ == "__main__":
     print("="*80)
     print()
     
-    symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCAD', 'AUDUSD', 'NZDUSD', 'XAUUSD']
+    # Only train symbols that are enabled in config (USDJPY & XAUUSD deaktiviert wegen schlechter Performance)
+    symbols = ['EURUSD', 'GBPUSD', 'USDCAD', 'AUDUSD', 'NZDUSD']
     trained_models = {}
     
     for i, symbol in enumerate(symbols, 1):

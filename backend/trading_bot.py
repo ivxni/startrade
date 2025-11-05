@@ -431,8 +431,24 @@ class TradingBot:
             return None
         
         # Calculate SL and TP based on ATR (tighter stops for risk management)
-        sl = current_price - (1.5 * atr)  # Reduced from 2x to 1.5x
-        tp = current_price + (2.5 * atr)  # Reduced from 3x to 2.5x (better R:R)
+        sl_distance = 1.5 * atr
+        
+        # CRITICAL: Cap SL distance based on symbol type!
+        if 'XAU' in symbol or 'GOLD' in symbol:
+            # Gold: Max 15 points SL (= $150 risk per 0.1 lot)
+            max_sl_points = 15.0
+            sl_distance = min(sl_distance, max_sl_points)
+        elif 'JPY' in symbol:
+            # JPY pairs: Max 30 pips SL
+            max_sl_pips = 0.30  # 30 pips
+            sl_distance = min(sl_distance, max_sl_pips)
+        else:
+            # Other forex: Max 0.003 (30 pips for most pairs)
+            max_sl_distance = 0.003
+            sl_distance = min(sl_distance, max_sl_distance)
+        
+        sl = current_price - sl_distance
+        tp = current_price + (sl_distance * 2.0)  # 1:2 Risk/Reward
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
@@ -459,8 +475,24 @@ class TradingBot:
             return None
         
         # Calculate SL and TP based on ATR (tighter stops for risk management)
-        sl = current_price + (1.5 * atr)  # Reduced from 2x to 1.5x
-        tp = current_price - (2.5 * atr)  # Reduced from 3x to 2.5x (better R:R)
+        sl_distance = 1.5 * atr
+        
+        # CRITICAL: Cap SL distance based on symbol type!
+        if 'XAU' in symbol or 'GOLD' in symbol:
+            # Gold: Max 15 points SL (= $150 risk per 0.1 lot)
+            max_sl_points = 15.0
+            sl_distance = min(sl_distance, max_sl_points)
+        elif 'JPY' in symbol:
+            # JPY pairs: Max 30 pips SL
+            max_sl_pips = 0.30  # 30 pips
+            sl_distance = min(sl_distance, max_sl_pips)
+        else:
+            # Other forex: Max 0.003 (30 pips for most pairs)
+            max_sl_distance = 0.003
+            sl_distance = min(sl_distance, max_sl_distance)
+        
+        sl = current_price + sl_distance
+        tp = current_price - (sl_distance * 2.0)  # 1:2 Risk/Reward
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
