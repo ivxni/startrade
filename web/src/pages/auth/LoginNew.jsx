@@ -44,33 +44,41 @@ const LoginNew = () => {
     setIsLoading(true);
     setError("");
 
+    console.log('[LOGIN] Attempting login with:', formData.email);
+
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // TODO: Replace with actual API call
       const response = await fetch('http://localhost:8000/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...formData, remember: rememberMe })
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password
+        })
       });
 
+      console.log('[LOGIN] Response status:', response.status);
+      console.log('[LOGIN] Response headers:', [...response.headers.entries()]);
+
       const data = await response.json();
+      console.log('[LOGIN] Response data:', data);
 
       if (response.ok) {
+        console.log('[LOGIN] Success! Token received');
         // Store token
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
         
-        // Redirect to dashboard
-        navigate(`/${currentLang}/dashboard`);
+        // Redirect to home page
+        navigate(`/${currentLang}`);
       } else {
-        setError(data.message || 'Invalid email or password');
+        console.error('[LOGIN] Failed:', data);
+        setError(data.detail || 'Invalid email or password');
       }
     } catch (err) {
-      setError('Unable to connect. Please try again.');
+      console.error('[LOGIN] Error:', err);
+      setError('Unable to connect to server. Please make sure the backend is running on http://localhost:8000');
     } finally {
       setIsLoading(false);
     }

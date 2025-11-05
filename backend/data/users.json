@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "user_test_1762291549",
+    "name": "Test User",
+    "email": "test@test.com",
+    "password": "$2b$12$ju1AX6msYG73RcT.81.7Le5qanuJC/qqnXbzz0Tb9ivbN9d9JlUMq",
+    "created_at": "2025-11-04T22:25:49.375791",
+    "licenses": []
+  },
+  {
+    "id": "user_2_1762292534",
+    "name": "Test User New",
+    "email": "newuser@test.com",
+    "password": "$2b$12$ZxG3cEf20qgNkjNPowbk3.Hol1eY8gYUj3hdv3nNVjWD6hEWU6CHy",
+    "created_at": "2025-11-04T22:42:14.222958",
+    "licenses": []
+  },
+  {
+    "id": "user_mongo_690552c94bcbeac33b705bc8",
+    "name": "Can",
+    "email": "angelmvycry@outlook.com",
+    "password": "$2b$12$ckec17itNVXix9QEYBmtUeL2Z/4WvigdCRi9SrWWtdfImsx2pA496",
+    "created_at": "2025-11-01T00:22:33.525+00:00",
+    "licenses": []
+  }
+]

@@ -128,59 +128,6 @@
         }
     }
 
-    // Desktop Navigation
-    &Nav {
-        display: flex;
-        gap: 1.25rem;
-        justify-content: center;
-        align-items: center;
-        grid-column: 2;
-        justify-self: center;
-        width: max-content;
-
-        @media (max-width: 767px) {
-            display: none;
-        }
-
-        a {
-            text-decoration: none;
-            color: $primary;
-            font-size: $font-size-sm;
-            font-weight: $font-weight-normal;
-            position: relative;
-            display: inline-block;
-            transition: 250ms ease;
-            white-space: nowrap;
-            padding: 0.5rem 0;
-
-            @media (max-width: 1023px) {
-                font-size: 13px;
-            }
-
-            &::after {
-                content: '';
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 0;
-                height: 2px;
-                background-color: white;
-                transition: 250ms ease;
-            }
-
-            &:hover {
-                transform: translateY(-1px);
-
-                &::after {
-                    width: 100%;
-                }
-            }
-
-            &:active {
-                transform: translateY(0);
-            }
-        }
-    }
 
     // Mobile Menu Overlay
     &MobileMenu {
@@ -274,25 +221,54 @@
     }
 
     .HeaderNav {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        align-items: center;
         grid-column: 2;
         justify-self: center;
-        display: flex;
-        gap: 2rem;
-        align-items: center;
+        width: max-content;
         
         @media (max-width: 767px) {
             display: none;
         }
         
         a {
-            color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-            
+            color: $primary;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            position: relative;
+            display: inline-block;
+            transition: 250ms ease;
+            white-space: nowrap;
+            padding: 0.5rem 0;
+
+            @media (max-width: 1023px) {
+                font-size: 13px;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: white;
+                transition: 250ms ease;
+            }
+
             &:hover {
-                color: white;
+                transform: translateY(-1px);
+
+                &::after {
+                    width: 100%;
+                }
+            }
+
+            &:active {
+                transform: translateY(0);
             }
         }
         
@@ -300,7 +276,6 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: #6366f1 !important;
             
             .liveIndicator {
                 width: 8px;
@@ -308,10 +283,6 @@
                 background: #ef4444;
                 border-radius: 50%;
                 animation: pulse 2s infinite;
-            }
-            
-            &:hover {
-                color: #818cf8 !important;
             }
         }
     }

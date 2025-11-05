@@ -77,10 +77,6 @@ const RegisterNew = () => {
     }
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // TODO: Replace with actual API call
       const response = await fetch('http://localhost:8000/api/auth/register', {
         method: 'POST',
         headers: {
@@ -100,13 +96,14 @@ const RegisterNew = () => {
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
         
-        // Redirect to dashboard
-        navigate(`/${currentLang}/dashboard`);
+        // Redirect to home page
+        navigate(`/${currentLang}`);
       } else {
-        setError(data.message || 'Registration failed. Please try again.');
+        setError(data.detail || 'Registration failed. Please try again.');
       }
     } catch (err) {
-      setError('Unable to connect. Please try again.');
+      setError('Unable to connect to server. Please make sure the backend is running.');
+      console.error('Registration error:', err);
     } finally {
       setIsLoading(false);
     }

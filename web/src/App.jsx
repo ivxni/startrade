@@ -13,7 +13,9 @@ import RefundPolicy from './pages/refund-policy/RefundPolicy';
 import Quote from './pages/quote/Quote';
 import LoginNew from './pages/auth/LoginNew';
 import RegisterNew from './pages/auth/RegisterNew';
-import Dashboard from './pages/dashboard/Dashboard';
+import DashboardNew from './pages/dashboard/DashboardNew';
+import DashboardPricing from './pages/dashboard/DashboardPricing';
+import ProductDetails from './pages/dashboard/ProductDetails';
 import ScrollToTop from './components/ScrollToTop';
 import StructuredData from './components/seo/StructuredData';
 
@@ -77,7 +79,13 @@ function App() {
               <RegisterNew />
           } />
           <Route path="/:lang/dashboard" element={
-              <Dashboard />
+              <DashboardNew />
+          } />
+          <Route path="/:lang/dashboard/pricing" element={
+              <DashboardPricing />
+          } />
+          <Route path="/:lang/dashboard/product/:planId" element={
+              <ProductDetails />
           } />
         </Routes>
         <FooterNew />
