@@ -5,7 +5,7 @@ MT5 account info, settings management
 
 from fastapi import APIRouter, Depends, HTTPException
 import MetaTrader5 as mt5
-from auth import get_current_user
+from routers.auth_mongo import get_current_user
 from models.user import User
 from schemas import (
     AccountInfoResponse,
@@ -112,35 +112,45 @@ async def test_mt5_connection(
 @router.post("/settings/risk", response_model=RiskSettingsResponse)
 async def update_risk_settings(
     settings: RiskSettingsUpdate,
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Update risk management settings
     """
-    current_user.max_risk_per_trade = settings.max_risk_per_trade
-    current_user.max_daily_loss = settings.max_daily_loss
-    current_user.max_positions = settings.max_positions
-    current_user.min_confidence = settings.min_confidence
+    # Get user from MongoDB
+    user = await User.get(current_user["id"])
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
     
-    await current_user.save()
+    user.max_risk_per_trade = settings.max_risk_per_trade
+    user.max_daily_loss = settings.max_daily_loss
+    user.max_positions = settings.max_positions
+    user.min_confidence = settings.min_confidence
+    
+    await user.save()
     
     return RiskSettingsResponse(
-        max_risk_per_trade=current_user.max_risk_per_trade,
-        max_daily_loss=current_user.max_daily_loss,
-        max_positions=current_user.max_positions,
-        min_confidence=current_user.min_confidence,
+        max_risk_per_trade=user.max_risk_per_trade,
+        max_daily_loss=user.max_daily_loss,
+        max_positions=user.max_positions,
+        min_confidence=user.min_confidence,
     )
 
 
 @router.get("/settings/risk", response_model=RiskSettingsResponse)
-async def get_risk_settings(current_user: User = Depends(get_current_user)):
+async def get_risk_settings(current_user = Depends(get_current_user)):
     """
     Get risk management settings
     """
+    # Get user from MongoDB
+    user = await User.get(current_user["id"])
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
     return RiskSettingsResponse(
-        max_risk_per_trade=current_user.max_risk_per_trade,
-        max_daily_loss=current_user.max_daily_loss,
-        max_positions=current_user.max_positions,
-        min_confidence=current_user.min_confidence,
+        max_risk_per_trade=user.max_risk_per_trade,
+        max_daily_loss=user.max_daily_loss,
+        max_positions=user.max_positions,
+        min_confidence=user.min_confidence,
     )
 

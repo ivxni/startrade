@@ -38,7 +38,8 @@ class UserRegister(BaseModel):
 
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    email: Optional[EmailStr] = None
+    username: Optional[str] = None
     password: str
 
 
@@ -165,11 +166,24 @@ async def register(user_data: UserRegister):
 
 @router.post("/login")
 async def login(credentials: UserLogin):
-    """Login user"""
+    """Login user (accepts email or username)"""
     users = load_users()
     
-    # Find user by email
-    user = next((u for u in users if u["email"] == credentials.email), None)
+    # Validate that either email or username is provided
+    if not credentials.email and not credentials.username:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Either email or username is required"
+        )
+    
+    # Find user by email or username
+    user = None
+    if credentials.email:
+        user = next((u for u in users if u.get("email") == credentials.email), None)
+    elif credentials.username:
+        # Try to find by username field, or if email matches username
+        user = next((u for u in users if u.get("username") == credentials.username or u.get("email") == credentials.username), None)
+    
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -188,10 +202,11 @@ async def login(credentials: UserLogin):
     
     return {
         "token": access_token,
+        "access_token": access_token,  # Add this for compatibility
         "user": {
             "id": user["id"],
             "name": user["name"],
-            "email": user["email"]
+            "email": user.get("email", "")
         }
     }
 

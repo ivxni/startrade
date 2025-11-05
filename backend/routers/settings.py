@@ -4,9 +4,10 @@ Handle risk management settings and MT5 connection test
 """
 
 from fastapi import APIRouter, Depends, HTTPException
-from auth import get_current_user
-from models import User
+from routers.auth_mongo import get_current_user
+from models.user import User
 from schemas import MT5ConnectionRequest, RiskSettingsUpdate, RiskSettingsResponse
+from datetime import datetime
 import MetaTrader5 as mt5
 
 
@@ -16,18 +17,26 @@ router = APIRouter(prefix="/api/settings", tags=["Settings"])
 @router.post("/test-connection")
 async def test_mt5_connection(
     credentials: MT5ConnectionRequest,
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Test MT5 connection with provided credentials
     NOTE: Credentials are NOT stored, only tested!
     """
+    print(f"[MT5] Testing connection for user: {current_user['username']}")
+    print(f"[MT5] Account: {credentials.account}, Server: {credentials.server}")
+    
     # Initialize MT5
     if not mt5.initialize():
-        raise HTTPException(status_code=500, detail="Failed to initialize MT5")
+        error = mt5.last_error()
+        print(f"[MT5] ERROR: Failed to initialize MT5: {error}")
+        raise HTTPException(status_code=500, detail=f"Failed to initialize MT5: {error}")
+    
+    print("[MT5] MT5 initialized successfully")
     
     try:
         # Try to login
+        print(f"[MT5] Attempting login...")
         authorized = mt5.login(
             int(credentials.account),
             password=credentials.password,
@@ -36,16 +45,22 @@ async def test_mt5_connection(
         
         if not authorized:
             error = mt5.last_error()
+            print(f"[MT5] ERROR: Login failed: {error}")
             mt5.shutdown()
             raise HTTPException(status_code=401, detail=f"MT5 login failed: {error}")
+        
+        print("[MT5] Login successful!")
         
         # Get account info to verify connection
         account_info = mt5.account_info()
         
         if account_info is None:
+            error = mt5.last_error()
+            print(f"[MT5] ERROR: Failed to get account info: {error}")
             mt5.shutdown()
-            raise HTTPException(status_code=500, detail="Failed to get account info")
+            raise HTTPException(status_code=500, detail=f"Failed to get account info: {error}")
         
+        print(f"[MT5] Account info retrieved: Balance={account_info.balance}, Equity={account_info.equity}")
         mt5.shutdown()
         
         return {
@@ -60,52 +75,67 @@ async def test_mt5_connection(
             }
         }
         
+    except HTTPException:
+        # Re-raise HTTP exceptions
+        raise
     except Exception as e:
+        print(f"[MT5] ERROR: Unexpected exception: {str(e)}")
         mt5.shutdown()
         raise HTTPException(status_code=500, detail=f"Connection test failed: {str(e)}")
 
 
 @router.get("/risk", response_model=RiskSettingsResponse)
-async def get_risk_settings(current_user: User = Depends(get_current_user)):
+async def get_risk_settings(current_user = Depends(get_current_user)):
     """
     Get current user's risk management settings
     """
+    # Get user from MongoDB
+    user = await User.get(current_user["id"])
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
     return RiskSettingsResponse(
-        max_risk_per_trade=current_user.max_risk_per_trade,
-        max_daily_loss=current_user.max_daily_loss,
-        max_positions=current_user.max_positions,
-        min_confidence=current_user.min_confidence
+        max_risk_per_trade=user.max_risk_per_trade,
+        max_daily_loss=user.max_daily_loss,
+        max_positions=user.max_positions,
+        min_confidence=user.min_confidence
     )
 
 
 @router.post("/risk", response_model=RiskSettingsResponse)
 async def update_risk_settings(
     settings: RiskSettingsUpdate,
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Update user's risk management settings
     These are saved to MongoDB and used by the bot
     """
+    # Get user from MongoDB
+    user = await User.get(current_user["id"])
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
     # Update user's risk settings
-    current_user.max_risk_per_trade = settings.max_risk_per_trade
-    current_user.max_daily_loss = settings.max_daily_loss
-    current_user.max_positions = settings.max_positions
-    current_user.min_confidence = settings.min_confidence
+    user.max_risk_per_trade = settings.max_risk_per_trade
+    user.max_daily_loss = settings.max_daily_loss
+    user.max_positions = settings.max_positions
+    user.min_confidence = settings.min_confidence
+    user.updated_at = datetime.now()
     
     # Save to database
-    await current_user.save()
+    await user.save()
     
-    print(f"✅ Risk settings updated for user {current_user.username}:")
+    print(f"✅ Risk settings updated for user {user.username}:")
     print(f"   - Max Risk per Trade: {settings.max_risk_per_trade}%")
     print(f"   - Max Daily Loss: {settings.max_daily_loss}%")
     print(f"   - Max Positions: {settings.max_positions}")
     print(f"   - Min Confidence: {settings.min_confidence}%")
     
     return RiskSettingsResponse(
-        max_risk_per_trade=current_user.max_risk_per_trade,
-        max_daily_loss=current_user.max_daily_loss,
-        max_positions=current_user.max_positions,
-        min_confidence=current_user.min_confidence
+        max_risk_per_trade=user.max_risk_per_trade,
+        max_daily_loss=user.max_daily_loss,
+        max_positions=user.max_positions,
+        min_confidence=user.min_confidence
     )
 

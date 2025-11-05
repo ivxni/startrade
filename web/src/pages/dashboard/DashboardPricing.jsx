@@ -30,70 +30,64 @@ const DashboardPricing = () => {
       id: 'starter',
       name: 'Starter',
       icon: faRocket,
-      description: 'Perfect for individual traders',
+      description: 'Perfect for testing',
       features: [
-        '1 Trading License',
-        'All 7 Currency Pairs',
-        'ML Model Updates',
-        'Email Support',
+        'All 7 Trading Pairs',
         'Basic Risk Management',
-        'Trade History (30 days)'
+        'Email Support',
+        'Standard Analytics',
+        'Community Access',
+        'Basic Documentation'
       ],
       prices: {
-        weekly: { amount: 19, savings: null },
-        monthly: { amount: 59, savings: '20%' },
-        yearly: { amount: 499, savings: '30%' }
+        weekly: { amount: 49, savings: null },
+        monthly: { amount: null, savings: null },
+        yearly: { amount: null, savings: null }
       },
       popular: false,
-      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      color: '#6366f1'
     },
     {
       id: 'professional',
       name: 'Professional',
       icon: faCrown,
-      description: 'Most popular for serious traders',
+      description: 'Most popular',
       features: [
-        '3 Trading Licenses',
-        'All 7 Currency Pairs',
-        'ML Model Updates',
-        'Priority Support 24/7',
-        'Advanced Risk Management',
-        'Trade History (Unlimited)',
-        'Custom Trading Hours',
-        'Telegram Notifications'
+        'Everything in Starter',
+        'Advanced Analytics',
+        'Priority Support',
+        'Custom Settings',
+        'API Access',
+        'Video Tutorials'
       ],
       prices: {
-        weekly: { amount: 39, savings: null },
-        monthly: { amount: 119, savings: '25%' },
-        yearly: { amount: 999, savings: '35%' }
+        weekly: { amount: null, savings: null },
+        monthly: { amount: 149, savings: null },
+        yearly: { amount: null, savings: null }
       },
       popular: true,
-      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+      color: '#8b5cf6'
     },
     {
       id: 'enterprise',
       name: 'Enterprise',
       icon: faBuilding,
-      description: 'For trading firms and teams',
+      description: 'Best value',
       features: [
-        'Unlimited Licenses',
-        'All 7 Currency Pairs',
-        'ML Model Updates',
-        'Dedicated Support',
-        'Custom Risk Profiles',
-        'Trade History (Unlimited)',
-        'API Access',
-        'White Label Options',
-        'Team Management',
-        'Performance Analytics'
+        'Everything in Pro',
+        'VIP 1-on-1 Support',
+        'Strategy Optimization',
+        'Personal Setup Help',
+        'Custom Features',
+        'Dedicated Manager'
       ],
       prices: {
         weekly: { amount: null, savings: null },
         monthly: { amount: null, savings: null },
-        yearly: { amount: null, savings: null }
+        yearly: { amount: 1299, savings: 'Save 27%' }
       },
       popular: false,
-      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      color: '#06b6d4',
       enterprise: true
     }
   ];
@@ -104,18 +98,30 @@ const DashboardPricing = () => {
   };
 
   const getPriceDisplay = (plan) => {
-    if (plan.enterprise) {
-      return 'Contact Sales';
+    // Find the first available price
+    let price = null;
+    let period = '';
+    
+    if (plan.prices.weekly?.amount) {
+      price = plan.prices.weekly.amount;
+      period = 'week';
+    } else if (plan.prices.monthly?.amount) {
+      price = plan.prices.monthly.amount;
+      period = 'month';
+    } else if (plan.prices.yearly?.amount) {
+      price = plan.prices.yearly.amount;
+      period = 'year';
     }
     
-    const price = plan.prices[billingCycle];
-    if (!price.amount) return 'Contact Sales';
+    if (!price) {
+      return <span className={styles.customPrice}>Contact Sales</span>;
+    }
     
     return (
       <>
         <span className={styles.currency}>$</span>
-        <span className={styles.amount}>{price.amount}</span>
-        <span className={styles.period}>/{billingCycle === 'yearly' ? 'year' : billingCycle === 'monthly' ? 'month' : 'week'}</span>
+        <span className={styles.amount}>{price}</span>
+        <span className={styles.period}>/{period}</span>
       </>
     );
   };
@@ -154,30 +160,6 @@ const DashboardPricing = () => {
             <h1>Choose Your Trading Plan</h1>
             <p>Unlock the power of AI-driven trading with our flexible license options</p>
           </div>
-
-          {/* Billing Toggle */}
-          <div className={styles.billingToggle}>
-            <button
-              className={`${styles.toggleOption} ${billingCycle === 'weekly' ? styles.active : ''}`}
-              onClick={() => setBillingCycle('weekly')}
-            >
-              Weekly
-            </button>
-            <button
-              className={`${styles.toggleOption} ${billingCycle === 'monthly' ? styles.active : ''}`}
-              onClick={() => setBillingCycle('monthly')}
-            >
-              Monthly
-              {billingCycle === 'monthly' && <span className={styles.saveBadge}>Save 20%</span>}
-            </button>
-            <button
-              className={`${styles.toggleOption} ${billingCycle === 'yearly' ? styles.active : ''}`}
-              onClick={() => setBillingCycle('yearly')}
-            >
-              Yearly
-              {billingCycle === 'yearly' && <span className={styles.saveBadge}>Save 30%</span>}
-            </button>
-          </div>
         </motion.div>
 
         {/* Pricing Cards */}
@@ -205,7 +187,7 @@ const DashboardPricing = () => {
               <div className={styles.cardHeader}>
                 <div 
                   className={styles.planIcon}
-                  style={{ background: plan.gradient }}
+                  style={{ backgroundColor: plan.color }}
                 >
                   <FontAwesomeIcon icon={plan.icon} />
                 </div>
@@ -217,9 +199,9 @@ const DashboardPricing = () => {
                 <div className={styles.priceDisplay}>
                   {getPriceDisplay(plan)}
                 </div>
-                {plan.prices[billingCycle]?.savings && (
+                {plan.prices.yearly?.savings && billingCycle === 'yearly' && (
                   <div className={styles.savings}>
-                    Save {plan.prices[billingCycle].savings} vs weekly
+                    {plan.prices.yearly.savings}
                   </div>
                 )}
               </div>
@@ -287,21 +269,6 @@ const DashboardPricing = () => {
           </div>
         </motion.div>
 
-        {/* Money Back Guarantee */}
-        <motion.div 
-          className={styles.guaranteeSection}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <div className={styles.guaranteeContent}>
-            <FontAwesomeIcon icon={faShieldAlt} />
-            <div>
-              <h3>30-Day Money Back Guarantee</h3>
-              <p>Try StarTrade AI risk-free. If you're not satisfied, we'll refund your purchase.</p>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </div>
   );

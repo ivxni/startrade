@@ -5,7 +5,7 @@ Activate licenses, check status, generate keys (admin)
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from datetime import datetime, timedelta
-from auth import get_current_user, get_current_active_admin
+from routers.auth_mongo import get_current_user, get_current_active_admin
 from models.user import User
 from models.license import License
 from schemas import (

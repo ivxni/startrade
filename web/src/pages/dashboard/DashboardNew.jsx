@@ -38,6 +38,10 @@ const DashboardNew = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [copiedKey, setCopiedKey] = useState(null);
   const [expandedLicense, setExpandedLicense] = useState(null);
+  const [redeemKey, setRedeemKey] = useState("");
+  const [isRedeeming, setIsRedeeming] = useState(false);
+  const [redeemError, setRedeemError] = useState("");
+  const [redeemSuccess, setRedeemSuccess] = useState("");
 
   useEffect(() => {
     // Check authentication
@@ -124,9 +128,49 @@ const DashboardNew = () => {
 
   const getPlanIcon = (planType) => {
     const type = planType?.toUpperCase();
-    if (type === 'YEAR') return faCrown;
-    if (type === 'MONTH') return faRocket;
+    if (type === 'YEARLY' || type === 'YEAR') return faCrown;
+    if (type === 'MONTHLY' || type === 'MONTH') return faRocket;
+    if (type === 'WEEKLY' || type === 'WEEK') return faKey;
     return faKey;
+  };
+
+  const handleRedeemLicense = async () => {
+    if (!redeemKey.trim()) {
+      setRedeemError("Please enter a license key");
+      return;
+    }
+
+    setIsRedeeming(true);
+    setRedeemError("");
+    setRedeemSuccess("");
+
+    try {
+      const token = localStorage.getItem('auth_token');
+      const response = await fetch('http://localhost:8000/api/licenses/redeem', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ license_key: redeemKey.trim() })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setRedeemSuccess(`Success! ${data.duration_added_days} days added to your license. Total: ${data.time_remaining_days} days remaining.`);
+        setRedeemKey("");
+        // Refresh licenses
+        fetchLicenses(token);
+      } else {
+        setRedeemError(data.detail || "Failed to redeem license key");
+      }
+    } catch (error) {
+      console.error('Failed to redeem license:', error);
+      setRedeemError("Failed to redeem license. Please try again.");
+    } finally {
+      setIsRedeeming(false);
+    }
   };
 
   if (isLoading) {
@@ -281,8 +325,9 @@ const DashboardNew = () => {
                             <div className={styles.licenseMain}>
                               <FontAwesomeIcon icon={getPlanIcon(license.plan_type)} />
                               <span className={styles.licenseType}>
-                                {license.plan_type === 'YEAR' ? 'Yearly' : 
-                                 license.plan_type === 'MONTH' ? 'Monthly' : 'Weekly'} Plan
+                                {license.plan_type === 'YEARLY' || license.plan_type === 'YEAR' ? 'Yearly' : 
+                                 license.plan_type === 'MONTHLY' || license.plan_type === 'MONTH' ? 'Monthly' :
+                                 license.plan_type === 'WEEKLY' || license.plan_type === 'WEEK' ? 'Weekly' : license.plan_type} Plan
                               </span>
                               <span 
                                 className={styles.statusDot}
@@ -359,6 +404,51 @@ const DashboardNew = () => {
                   />
                 </div>
               )}
+            </motion.div>
+
+            {/* Redeem License Key */}
+            <motion.div 
+              className={styles.redeemCard}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              <div className={styles.redeemHeader}>
+                <FontAwesomeIcon icon={faKey} />
+                <h3>Redeem License Key</h3>
+              </div>
+              <p className={styles.redeemDescription}>
+                Have a license key? Redeem it here to extend your subscription.
+              </p>
+              
+              {redeemError && (
+                <div className={styles.redeemError}>
+                  {redeemError}
+                </div>
+              )}
+              
+              {redeemSuccess && (
+                <div className={styles.redeemSuccess}>
+                  {redeemSuccess}
+                </div>
+              )}
+              
+              <div className={styles.redeemInput}>
+                <input
+                  type="text"
+                  placeholder="Enter license key (e.g., STARTRADE-XXXX-XXXX)"
+                  value={redeemKey}
+                  onChange={(e) => setRedeemKey(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleRedeemLicense()}
+                  disabled={isRedeeming}
+                />
+                <Button
+                  variant="primary"
+                  label={isRedeeming ? "Redeeming..." : "Redeem"}
+                  onClick={handleRedeemLicense}
+                  disabled={isRedeeming || !redeemKey.trim()}
+                />
+              </div>
             </motion.div>
 
             {/* Quick Actions */}

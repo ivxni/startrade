@@ -393,12 +393,20 @@ class BotManager:
     def __init__(self):
         self.bots: Dict[str, BotInstance] = {}
     
-    async def start_bot(self, user: User, mt5_credentials: dict, symbols: list, hours: int, auto_execute: bool) -> dict:
+    async def start_bot(self, user, mt5_credentials: dict, symbols: list, hours: int, auto_execute: bool) -> dict:
         """
-        Start bot for user
+        Start bot for user (user can be User object or dict from auth_mongo)
         NOTE: MT5 credentials come from frontend (localStorage), not stored in DB!
         """
-        user_id = str(user.id)
+        # Handle both User object and dict from auth_mongo
+        user_id = str(user.id) if hasattr(user, 'id') else str(user["id"])
+        
+        # Get full user object from MongoDB if we only have a dict
+        if not hasattr(user, 'max_risk_per_trade'):
+            from models.user import User as UserModel
+            user = await UserModel.get(user_id)
+            if not user:
+                return {"success": False, "message": "User not found"}
         
         # Check if bot already exists
         if user_id in self.bots:
@@ -421,9 +429,10 @@ class BotManager:
         
         return result
     
-    async def stop_bot(self, user: User) -> dict:
-        """Stop bot for user"""
-        user_id = str(user.id)
+    async def stop_bot(self, user) -> dict:
+        """Stop bot for user (user can be User object or dict from auth_mongo)"""
+        # Handle both User object and dict from auth_mongo
+        user_id = str(user.id) if hasattr(user, 'id') else str(user["id"])
         
         if user_id not in self.bots:
             return {"success": False, "message": "Bot is not running"}
@@ -436,9 +445,10 @@ class BotManager:
         
         return result
     
-    def get_status(self, user: User) -> dict:
-        """Get bot status for user"""
-        user_id = str(user.id)
+    def get_status(self, user) -> dict:
+        """Get bot status for user (user can be User object or dict)"""
+        # Handle both User object and dict from auth_mongo
+        user_id = str(user.id) if hasattr(user, 'id') else str(user["id"])
         
         if user_id in self.bots:
             bot = self.bots[user_id]
@@ -458,7 +468,8 @@ class BotManager:
         """
         Get MT5 trade history from bot's connection (works even while bot is running!)
         """
-        user_id = str(user.id)
+        # Handle both User object and dict from auth_mongo
+        user_id = str(user.id) if hasattr(user, 'id') else str(user["id"])
         
         if user_id not in self.bots:
             return {"success": False, "message": "No bot instance found"}
@@ -480,7 +491,8 @@ class BotManager:
     
     def get_bot_logs(self, user: User, limit: int = 50) -> dict:
         """Get bot console logs"""
-        user_id = str(user.id)
+        # Handle both User object and dict from auth_mongo
+        user_id = str(user.id) if hasattr(user, 'id') else str(user["id"])
         
         if user_id not in self.bots:
             return {"success": False, "logs": []}

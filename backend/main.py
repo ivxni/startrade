@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 
 from config import settings
 from database import connect_to_mongo, close_mongo_connection
-from routers import auth, account, trades, performance, bot, license, adaptive, settings as settings_router
+from routers import account, trades, performance, bot, license, adaptive, settings as settings_router
 
 
 @asynccontextmanager
@@ -45,13 +45,16 @@ app.add_middleware(
 )
 
 
-# Include routers
-app.include_router(auth.router)
+# Include routers - MongoDB-based authentication
+from routers import auth_mongo
+app.include_router(auth_mongo.router)
+
+# Bot license system (original)
 app.include_router(license.router)
 
-# Website license management (JSON-based)
-from routers import licenses as web_licenses
-app.include_router(web_licenses.router)
+# Website license management (MongoDB-based)
+from routers import licenses_mongo
+app.include_router(licenses_mongo.router)
 
 app.include_router(account.router)
 app.include_router(settings_router.router)  # Settings router (MT5 connection test, risk settings)

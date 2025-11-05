@@ -5,7 +5,7 @@ Get trading performance statistics
 
 from fastapi import APIRouter, Depends, Query
 from datetime import datetime, timedelta
-from auth import get_current_user
+from routers.auth_mongo import get_current_user
 from models.user import User
 from models.trade import Trade
 from schemas import PerformanceStatsResponse
@@ -29,7 +29,7 @@ async def get_performance_stats(
     
     # Get trades for symbol in date range
     trades = await Trade.find(
-        Trade.user_id == current_user.id,
+        Trade.user_id == current_user["id"],
         Trade.symbol == symbol.upper(),
         Trade.status == "CLOSED",
         Trade.timestamp >= start_date,

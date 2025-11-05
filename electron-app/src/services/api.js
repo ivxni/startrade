@@ -20,8 +20,13 @@ const apiClient = axios.create({
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('auth_token');
+    console.log('[API] Request interceptor - Token:', token ? `${token.substring(0, 20)}...` : 'NO TOKEN');
+    console.log('[API] Request URL:', config.url);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+      console.log('[API] Authorization header set');
+    } else {
+      console.warn('[API] No auth token found in localStorage!');
     }
     return config;
   },
@@ -35,12 +40,24 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     console.error('API Error:', error);
+    console.error('API Error Response Data:', error.response?.data);
+    console.error('API Error Response Status:', error.response?.status);
+    console.error('API Error Response Headers:', error.response?.headers);
     
     // If 401 Unauthorized, clear token and redirect to login
+    // BUT: Only if it's an auth endpoint, not settings/data endpoints
     if (error.response?.status === 401) {
-      localStorage.removeItem('auth_token');
-      // Trigger app to redirect to login (will be handled by AuthContext)
-      window.location.reload();
+      const url = error.config?.url || '';
+      // Only logout on auth-related 401s
+      if (url.includes('/api/auth/') || url.includes('/login') || url.includes('/register')) {
+        console.log('[API] Auth endpoint returned 401, logging out...');
+        localStorage.removeItem('auth_token');
+        window.location.reload();
+      } else {
+        // For other endpoints, just log and let the component handle it
+        console.warn('[API] Non-auth endpoint returned 401:', url);
+        console.warn('[API] 401 Response detail:', error.response?.data);
+      }
     }
     
     return Promise.reject(error);

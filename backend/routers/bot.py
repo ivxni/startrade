@@ -4,7 +4,7 @@ Start/Stop/Status for trading bot
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from auth import get_current_user
+from routers.auth_mongo import get_current_user
 from models import User
 from bot_manager import bot_manager
 from schemas import BotStartRequest, BotStatusResponse, MT5ConnectionRequest

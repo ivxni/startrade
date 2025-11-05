@@ -607,6 +607,103 @@
   }
 }
 
+.redeemCard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  
+  .redeemHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    
+    svg {
+      font-size: 1.25rem;
+      color: #64748b;
+    }
+    
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: white;
+      margin: 0;
+    }
+  }
+  
+  .redeemDescription {
+    color: #94a3b8;
+    font-size: 0.9375rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  
+  .redeemError {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #fca5a5;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  
+  .redeemSuccess {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #6ee7b7;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  
+  .redeemInput {
+    display: flex;
+    gap: 0.75rem;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+    
+    input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-size: 0.9375rem;
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+      transition: all 0.2s ease;
+      
+      &::placeholder {
+        color: #64748b;
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: rgba(99, 102, 241, 0.5);
+        background: rgba(0, 0, 0, 0.3);
+      }
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    
+    button {
+      white-space: nowrap;
+      
+      @media (max-width: 768px) {
+        width: 100%;
+      }
+    }
+  }
+}
+
 .quickActions {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.08);

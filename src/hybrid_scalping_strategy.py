@@ -458,6 +458,14 @@ class HybridScalpingStrategy:
                 if confidence_bonus > 0:
                     reason = reason + "_SENTIMENT_CONFIRMED"
         
+        # DEBUG: Log decision reasoning
+        signal_names = {-1: "SELL", 0: "HOLD", 1: "BUY"}
+        if final_signal == 0:
+            print(f"   [BLOCKED] Reason: {reason}")
+            print(f"      Model: {signal_names.get(model_signal, '?')} ({model_confidence*100:.1f}%) | Tech: {signal_names.get(tech_signal, '?')} | Min: {min_model_confidence*100:.0f}%")
+        else:
+            print(f"   ✅ [SIGNAL] {signal_names.get(final_signal, '?')} - {reason} (Conf: {model_confidence*100:.1f}%)")
+        
         metadata = {
             'model_signal': model_signal,
             'model_confidence': model_confidence,

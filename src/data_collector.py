@@ -128,11 +128,19 @@ class DataCollector:
             DataFrame with market data (timezone-naive)
         """
         try:
-            # Try to load with 'timestamp' column
-            try:
-                df = pd.read_csv(filepath, index_col='timestamp', parse_dates=True)
-            except KeyError:
-                # Fallback: Try with first column (often 'Date' or 'Datetime' from yfinance)
+            # Try to load with 'timestamp' column first, then 'time', then first column
+            df = None
+            for col in ['timestamp', 'time']:
+                try:
+                    df = pd.read_csv(filepath, index_col=col, parse_dates=True)
+                    # Rename index to 'timestamp' for consistency
+                    df.index.name = 'timestamp'
+                    break
+                except (KeyError, ValueError):
+                    continue
+            
+            # If still not loaded, try with first column
+            if df is None:
                 df = pd.read_csv(filepath, index_col=0, parse_dates=True)
                 # Rename index to 'timestamp' for consistency
                 df.index.name = 'timestamp'

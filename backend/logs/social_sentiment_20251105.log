@@ -1,0 +1,186 @@
+2025-11-05 08:13:18 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:17:02 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:41:50 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:48:19 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:48:24 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:48:24 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:48:27 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:48:27 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:49:01 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:49:01 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:49:03 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:49:03 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:49:36 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:49:36 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:49:38 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:49:38 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:49:40 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:49:40 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:13 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:13 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:15 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:15 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:17 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:17 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:50 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:50 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:52 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:52 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:50:54 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:50:54 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:51:29 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:51:29 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:51:31 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:51:31 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:52:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:52:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:52:07 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:52:07 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:52:42 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:52:42 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:52:44 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:52:44 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:53:17 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:53:17 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:53:19 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:53:19 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:53:22 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:53:22 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:53:54 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:53:54 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:53:58 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:53:58 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:54:30 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:54:30 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:54:35 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:54:35 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:07 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:07 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:12 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:12 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:45 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:55:45 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:55:48 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:48 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:48 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:48 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:52 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:52 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:55:52 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:55:52 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:56:25 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:56:25 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:56:25 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:56:25 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:56:29 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:56:29 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:56:29 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:56:29 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:01 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:01 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:01 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:01 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:25 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:57:25 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:57:25 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 08:57:27 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:27 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:27 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:27 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:27 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:27 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:57:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:57:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:05 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:05 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:10 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:10 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:10 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:10 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:10 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:10 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:43 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:43 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:43 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:43 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:43 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:43 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:47 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:47 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:47 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:58:47 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:47 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:58:47 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:19 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:19 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:19 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:19 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:19 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:19 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:56 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:56 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:56 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 08:59:56 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:56 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 08:59:56 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:32 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: EURUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: EURUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:32 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: EURUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:35 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:35 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:35 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:35 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:35 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:35 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:37 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:37 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:37 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:37 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:37 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:37 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:39 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:39 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:39 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:39 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:39 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:39 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: AUDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:42 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:42 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:42 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:42 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:42 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:42 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:00:55 - social_sentiment - INFO - Social Sentiment Analyzer initialized
+2025-11-05 09:00:58 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:00:58 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: EURUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:01 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:01 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:03 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:03 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:07 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:07 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: NZDUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:40 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:40 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: EURUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:43 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:43 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:01:45 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:01:45 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:02:23 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:02:23 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: GBPUSD (Sentiment: SELL, ML: BUY, FG: 23) - BLOCKING TRADE!
+2025-11-05 09:02:26 - social_sentiment - INFO - Fear & Greed Index: 23 (Extreme Fear)
+2025-11-05 09:02:26 - social_sentiment - WARNING - Sentiment CONFLICTS with ML: USDJPY (Sentiment: BUY, ML: SELL, FG: 23) - BLOCKING TRADE!

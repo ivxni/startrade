@@ -29,14 +29,21 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.get(`${API_BASE_URL}/api/auth/me`, {
         headers: { Authorization: `Bearer ${authToken}` },
       });
+      console.log('[AUTH] User data received:', response.data);
       setUser(response.data);
       setLicenseStatus({
         license_active: response.data.license_active,
         license_expires_at: response.data.license_expires_at,
         license_type: response.data.license_type,
       });
+      console.log('[AUTH] License status set:', {
+        license_active: response.data.license_active,
+        license_expires_at: response.data.license_expires_at,
+        license_type: response.data.license_type,
+      });
     } catch (error) {
-      console.error('Failed to fetch user data:', error);
+      console.error('[AUTH] Failed to fetch user data:', error);
+      console.error('[AUTH] Error response:', error.response?.data);
       // Token invalid, clear it
       localStorage.removeItem('auth_token');
       setToken(null);
@@ -65,9 +72,24 @@ export const AuthProvider = ({ children }) => {
       return { success: true };
     } catch (error) {
       console.error('Login error:', error);
+      
+      // Handle error message
+      let errorMessage = 'Login failed';
+      if (error.response?.data) {
+        const data = error.response.data;
+        if (typeof data.detail === 'string') {
+          errorMessage = data.detail;
+        } else if (Array.isArray(data.detail)) {
+          // Validation errors
+          errorMessage = data.detail.map(err => err.msg || err).join(', ');
+        } else if (data.message) {
+          errorMessage = data.message;
+        }
+      }
+      
       return { 
         success: false, 
-        error: error.response?.data?.detail || 'Login failed' 
+        error: errorMessage
       };
     }
   };
@@ -86,9 +108,24 @@ export const AuthProvider = ({ children }) => {
       return await login(username, password);
     } catch (error) {
       console.error('Registration error:', error);
+      
+      // Handle error message
+      let errorMessage = 'Registration failed';
+      if (error.response?.data) {
+        const data = error.response.data;
+        if (typeof data.detail === 'string') {
+          errorMessage = data.detail;
+        } else if (Array.isArray(data.detail)) {
+          // Validation errors
+          errorMessage = data.detail.map(err => err.msg || err).join(', ');
+        } else if (data.message) {
+          errorMessage = data.message;
+        }
+      }
+      
       return { 
         success: false, 
-        error: error.response?.data?.detail || 'Registration failed' 
+        error: errorMessage
       };
     }
   };
@@ -120,17 +157,38 @@ export const AuthProvider = ({ children }) => {
       return { success: true, data: response.data };
     } catch (error) {
       console.error('License activation error:', error);
+      
+      // Handle error message
+      let errorMessage = 'Activation failed';
+      if (error.response?.data) {
+        const data = error.response.data;
+        if (typeof data.detail === 'string') {
+          errorMessage = data.detail;
+        } else if (Array.isArray(data.detail)) {
+          // Validation errors
+          errorMessage = data.detail.map(err => err.msg || err).join(', ');
+        } else if (data.message) {
+          errorMessage = data.message;
+        }
+      }
+      
       return { 
         success: false, 
-        error: error.response?.data?.detail || 'Activation failed' 
+        error: errorMessage
       };
     }
   };
 
   // Check if user has valid license
   const hasValidLicense = () => {
-    if (!licenseStatus) return false;
-    return licenseStatus.license_active;
+    console.log('[AUTH] Checking license validity:', { licenseStatus, license_active: licenseStatus?.license_active });
+    if (!licenseStatus) {
+      console.log('[AUTH] No license status found');
+      return false;
+    }
+    const isValid = licenseStatus.license_active === true;
+    console.log('[AUTH] License is valid:', isValid);
+    return isValid;
   };
 
   const value = {

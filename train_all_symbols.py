@@ -172,12 +172,15 @@ if __name__ == "__main__":
     print("  - EURUSD")
     print("  - GBPUSD")
     print("  - USDJPY")
+    print("  - USDCAD")
+    print("  - AUDUSD")
+    print("  - NZDUSD")
     print("  - XAUUSD (Gold)")
     print("\nUsing best available data (5m preferred)")
     print("="*80)
     print()
     
-    symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD']
+    symbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCAD', 'AUDUSD', 'NZDUSD', 'XAUUSD']
     trained_models = {}
     
     for i, symbol in enumerate(symbols, 1):

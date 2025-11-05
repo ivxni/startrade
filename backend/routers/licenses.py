@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 import json
 import secrets
 from pathlib import Path
-from .auth import get_current_user
+from .auth_mongo import get_current_user
 
 router = APIRouter(prefix="/api/licenses", tags=["Licenses"])
 

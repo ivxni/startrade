@@ -1,0 +1,640 @@
+2025-11-05 08:13:20 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:13:20 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:13:20 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:13:20 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:13:23 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:13:23 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:13:24 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:13:24 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:17:04 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:17:04 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:17:04 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:17:04 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:17:07 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:17:07 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:17:08 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:17:08 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:17:40 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:17:40 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:17:40 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:17:40 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:17:42 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:17:42 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:17:44 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:17:44 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:18:16 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:18:16 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:18:16 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:18:16 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:18:18 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:18:18 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:18:19 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:18:19 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:18:52 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:18:52 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:18:52 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:18:52 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:18:54 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:18:54 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:18:55 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:18:55 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:41:52 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:41:52 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:41:52 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:41:52 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:41:55 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:41:55 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:41:57 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:41:57 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:42:29 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:42:29 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:42:29 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:42:29 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:42:31 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:42:31 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:42:33 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:42:33 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:43:05 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:43:05 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:43:05 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:43:05 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:43:07 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:43:07 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:43:09 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:43:09 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:48:21 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:48:21 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:48:21 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:48:21 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:48:23 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:48:23 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:48:26 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:48:26 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:48:58 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:48:58 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:48:58 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:48:58 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:49:00 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:49:00 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:49:02 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:49:02 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:49:35 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:49:35 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:49:35 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:49:35 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:49:37 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:49:37 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:49:39 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:49:39 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:50:12 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:50:12 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:50:12 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:50:12 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:50:14 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:50:14 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:50:16 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:50:16 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:50:49 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:50:49 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:50:49 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:50:49 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:50:51 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:50:51 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:50:54 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:50:54 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:51:26 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:51:26 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:51:26 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:51:26 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:51:28 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:51:28 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:51:30 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:51:30 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:52:03 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:52:03 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:52:03 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:52:03 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:52:04 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:52:04 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:52:07 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:52:07 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:52:39 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:52:39 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:52:39 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:52:39 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:52:41 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:52:41 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:52:43 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:52:43 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:53:16 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:53:16 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:53:16 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:53:16 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:53:18 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:53:18 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:53:21 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:53:21 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:53:53 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:53:53 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:53:53 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:53:53 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:53:55 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:53:55 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:53:57 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:53:57 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:54:30 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:54:30 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:54:30 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:54:30 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:54:32 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:54:32 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:54:34 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:54:34 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:55:06 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:55:06 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:55:06 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:55:06 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:55:09 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:55:09 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:55:11 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:55:11 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:55:47 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:55:47 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:55:47 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:55:47 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:55:47 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:55:47 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:55:47 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:55:47 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:55:50 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:55:50 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:55:50 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:55:50 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:55:51 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:55:51 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:55:51 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:55:51 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:56:24 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:56:24 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:56:24 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:56:24 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:56:24 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:56:24 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:56:24 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:56:24 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:56:26 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:56:26 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:56:26 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:56:26 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:56:28 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:56:28 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:56:28 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:56:28 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:57:00 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:57:00 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:57:00 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:57:00 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:57:00 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:57:00 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:57:00 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:57:00 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:57:03 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:57:03 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:57:03 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:57:03 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:57:04 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:57:04 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:57:04 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:57:04 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:57:26 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:57:26 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:57:26 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:57:26 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:57:26 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:57:29 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:57:29 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:57:29 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:57:29 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:57:29 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:57:29 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:57:31 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:57:31 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:57:31 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:57:31 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:57:31 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:57:31 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:04 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:04 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:04 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:04 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:04 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:07 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:07 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:07 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:07 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:07 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:07 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:09 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:09 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:09 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:09 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:09 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:09 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:42 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:42 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:42 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:58:42 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:42 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:58:44 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:44 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:44 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:58:44 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:44 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:44 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:58:46 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:46 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:46 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:58:46 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:46 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:58:46 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:59:18 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:18 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:18 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:18 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:18 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:21 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:21 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:21 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:21 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:59:21 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:59:21 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:59:23 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:59:23 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:59:23 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 08:59:23 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:59:23 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:59:23 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 08:59:55 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:55 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:55 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 08:59:55 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data available for USD
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:55 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 08:59:58 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:58 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:58 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 08:59:58 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:59:58 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 08:59:58 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:00:00 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:00 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:00 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:00 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:00 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:00 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:32 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:00:32 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:00:32 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:00:32 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:00:32 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:00:32 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:00:34 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:00:34 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:00:34 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:00:34 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:00:34 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:00:34 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:00:36 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:00:36 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:00:36 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:00:36 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:00:36 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:00:39 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:00:39 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:00:39 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:00:39 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:00:39 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:00:39 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:00:41 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:41 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:41 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:00:41 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:41 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:41 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:00:57 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:00:57 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:01:00 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:01:00 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:01:02 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:01:02 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:01:02 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:01:02 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:01:05 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:01:05 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:01:06 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:01:06 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:01:39 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:01:39 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:01:41 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:01:41 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:01:44 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:01:44 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:01:44 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:01:44 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:01:47 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:01:47 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:01:49 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:01:49 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:02:21 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:02:21 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:02:22 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:02:22 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:02:25 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:02:25 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:02:25 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:02:25 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:02:27 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:02:27 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:02:29 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:02:29 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:03:12 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:03:12 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:03:15 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:03:15 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:03:17 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:03:17 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:03:17 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:03:17 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:03:19 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:03:19 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:03:20 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:03:20 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:03:52 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:03:52 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:03:54 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:03:54 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:03:56 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:03:56 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:03:56 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:03:56 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:03:58 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:03:58 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:04:00 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:04:00 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:04:27 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:04:27 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:04:27 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:04:27 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:04:29 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:04:29 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:04:29 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:04:29 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:04:30 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:04:30 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:04:30 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:04:30 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:04:30 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:04:30 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:04:30 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:04:30 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:04:32 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:04:32 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:04:32 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:04:32 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:04:34 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:04:34 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:04:34 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:04:34 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:05:06 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:05:06 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:05:06 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:05:06 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:05:08 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:05:08 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:05:08 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:05:08 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:05:09 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:05:09 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:05:09 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:05:09 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:05:09 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:05:09 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:05:09 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:05:09 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:05:12 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:05:12 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:05:12 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:05:12 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:05:14 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:05:14 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:05:14 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:05:14 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:05:46 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:05:46 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:05:46 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:05:46 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:05:47 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:05:47 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:05:47 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:05:47 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:05:49 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:05:49 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:05:49 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:05:49 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:05:49 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:05:49 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:05:49 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:05:49 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:05:51 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:05:51 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:05:51 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:05:51 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:05:53 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:05:53 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:05:53 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:05:53 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:06:25 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:06:25 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:06:25 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:06:25 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:06:27 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:06:27 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:06:27 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:06:27 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:06:29 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:06:29 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:06:29 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:06:29 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:06:29 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:06:29 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:06:29 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:06:29 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:06:31 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:06:31 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:06:31 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:06:31 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:06:33 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:06:33 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:06:33 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:06:33 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:07:25 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:07:25 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:07:28 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:07:28 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:07:30 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:07:30 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:07:30 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:07:30 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:07:32 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:07:32 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:07:34 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:07:34 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:08:24 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:08:24 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:08:27 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:08:27 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:08:28 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:08:28 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:08:28 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:08:28 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:08:30 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:08:30 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:08:32 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:08:32 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:09:27 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:09:27 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:09:30 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:09:30 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:09:32 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:09:32 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:09:32 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:09:32 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:09:34 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:09:34 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:09:36 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:09:36 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:10:08 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:10:08 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:10:10 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:10:10 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:10:12 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:10:12 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:10:12 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:10:12 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:10:14 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:10:14 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:10:17 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:10:17 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:10:49 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:10:49 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:10:51 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:10:51 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:10:55 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:10:55 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:10:55 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:10:55 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:10:57 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:10:57 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:10:59 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:10:59 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:11:31 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:11:31 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:11:33 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:11:33 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:11:35 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:11:35 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:11:35 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:11:35 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:11:37 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:11:37 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:11:39 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:11:39 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:15:05 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:15:05 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:15:09 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:15:09 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:15:11 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:15:11 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:15:11 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:15:11 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:15:13 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:15:13 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:15:15 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:15:15 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:15:46 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:15:46 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:15:48 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:15:48 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:15:50 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:15:50 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:15:50 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:15:50 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:15:52 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:15:52 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:15:54 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:15:54 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:16:07 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:16:07 - cot_data - INFO - Using cached COT data for EUR
+2025-11-05 09:16:07 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:16:07 - cot_data - INFO - Added COT features for EUR: bearish
+2025-11-05 09:16:09 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:16:09 - cot_data - INFO - Using cached COT data for GBP
+2025-11-05 09:16:09 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:16:09 - cot_data - INFO - Added COT features for GBP: bearish
+2025-11-05 09:16:10 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:16:10 - cot_data - INFO - Fetching fresh COT data for USD...
+2025-11-05 09:16:10 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:16:10 - cot_data - WARNING - No CFTC code for USD
+2025-11-05 09:16:10 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:16:10 - cot_data - WARNING - No COT data available for USD
+2025-11-05 09:16:10 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:16:10 - cot_data - WARNING - No COT data for USD, using neutral values
+2025-11-05 09:16:12 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:16:12 - cot_data - INFO - Using cached COT data for AUD
+2025-11-05 09:16:12 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:16:12 - cot_data - INFO - Added COT features for AUD: bearish
+2025-11-05 09:16:14 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:16:14 - cot_data - INFO - Using cached COT data for NZD
+2025-11-05 09:16:14 - cot_data - INFO - Added COT features for NZD: bearish
+2025-11-05 09:16:14 - cot_data - INFO - Added COT features for NZD: bearish

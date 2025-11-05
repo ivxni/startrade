@@ -117,10 +117,12 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 2rem;
+    opacity: 0.9;
     
     svg {
       font-size: 3rem;
       color: white;
+      opacity: 0.95;
     }
   }
   
@@ -285,31 +287,26 @@
     
     .billingCycle {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 0.75rem;
       margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       
-      span {
+      > span {
         color: #94a3b8;
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
       }
       
-      .billingSelect {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        padding: 0.5rem 1rem;
-        color: white;
-        font-size: 0.875rem;
-        cursor: pointer;
+      .availablePlan {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
         
-        &:focus {
-          outline: none;
-          border-color: rgba(139, 92, 246, 0.5);
-        }
-        
-        option {
-          background: #1a1a1a;
+        span {
+          color: #cbd5e1;
+          font-size: 0.9375rem;
         }
       }
     }

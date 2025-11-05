@@ -8,7 +8,7 @@ from typing import List
 from datetime import datetime, timedelta
 import MetaTrader5 as mt5
 
-from auth import get_current_user
+from routers.auth_mongo import get_current_user
 from models.user import User
 from models.trade import Trade
 from schemas import TradeResponse, MT5ConnectionRequest
@@ -20,13 +20,14 @@ router = APIRouter(prefix="/api/trades", tags=["Trades"])
 @router.get("/recent", response_model=List[TradeResponse])
 async def get_recent_trades(
     limit: int = Query(50, ge=1, le=200),
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get recent trades for current user
     """
+    from beanie import PydanticObjectId
     trades = await Trade.find(
-        Trade.user_id == current_user.id
+        Trade.user_id == PydanticObjectId(current_user["id"])
     ).sort(-Trade.timestamp).limit(limit).to_list()
     
     return [
@@ -53,13 +54,14 @@ async def get_recent_trades(
 async def get_trades_by_symbol(
     symbol: str,
     limit: int = Query(50, ge=1, le=200),
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get trades for specific symbol
     """
+    from beanie import PydanticObjectId
     trades = await Trade.find(
-        Trade.user_id == current_user.id,
+        Trade.user_id == PydanticObjectId(current_user["id"]),
         Trade.symbol == symbol.upper()
     ).sort(-Trade.timestamp).limit(limit).to_list()
     
@@ -86,7 +88,7 @@ async def get_trades_by_symbol(
 @router.get("/recent/dashboard")
 async def get_recent_trades_for_dashboard(
     limit: int = Query(100, ge=1, le=500),
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get recent trades from MongoDB for Dashboard (bot trades + updated from MT5)
@@ -98,7 +100,7 @@ async def get_recent_trades_for_dashboard(
     
     # Get recent trades from MongoDB
     trades = await Trade.find(
-        Trade.user_id == PydanticObjectId(str(current_user.id))
+        Trade.user_id == PydanticObjectId(str(current_user["id"]))
     ).sort("-timestamp").limit(limit).to_list()
     
     # Convert to dict format for frontend
@@ -130,7 +132,7 @@ async def get_recent_trades_for_dashboard(
 async def get_mt5_trade_history(
     credentials: MT5ConnectionRequest,
     days: int = Query(7, ge=1, le=90),
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get trade history directly from MT5 account (last N days)

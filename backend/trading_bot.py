@@ -20,9 +20,9 @@ try:
     from hybrid_scalping_strategy import HybridScalpingStrategy
     from ultimate_features_v3 import UltimateFeatureEngineerV3
     ADVANCED_BOT_AVAILABLE = True
-    print("✅ Advanced Hybrid Scalping Strategy loaded!")
+    print("[OK] Advanced Hybrid Scalping Strategy loaded!")
 except Exception as e:
-    print(f"⚠️ Could not load advanced bot: {e}")
+    print(f"[WARNING] Could not load advanced bot: {e}")
     print(f"   Error type: {type(e).__name__}")
     print("   Falling back to simple strategy")
     import traceback
@@ -76,11 +76,16 @@ class TradingBot:
         all_files = os.listdir(abs_models_dir)
         
         for symbol in self.symbols:
+            # Find latest model (prefer scalping_5m, fallback to ultimate_v3)
+            scalping_files = [f for f in all_files
+                            if f.startswith(symbol) and 'scalping_5m' in f.lower() and f.endswith('.pkl')]
             v3_files = [f for f in all_files
                        if f.startswith(symbol) and 'ultimate_v3' in f.lower() and f.endswith('.pkl')]
             
-            if v3_files:
-                latest_model = sorted(v3_files)[-1]
+            model_files = scalping_files if scalping_files else v3_files
+            
+            if model_files:
+                latest_model = sorted(model_files)[-1]
                 model_path = os.path.join(abs_models_dir, latest_model)
                 models_dict[symbol] = model_path
                 print(f"✅ Found model for {symbol}: {latest_model}")
@@ -142,14 +147,17 @@ class TradingBot:
         for symbol in self.symbols:
             print(f"🔍 Loading model for {symbol}...")
             
-            # Find V3 Ultimate model
+            # Find latest model (prefer scalping_5m, fallback to ultimate_v3)
+            scalping_files = [f for f in all_files
+                            if f.startswith(symbol) and 'scalping_5m' in f.lower() and f.endswith('.pkl')]
             v3_files = [f for f in all_files
                        if f.startswith(symbol) and 'ultimate_v3' in f.lower() and f.endswith('.pkl')]
             
-            print(f"   Found {len(v3_files)} v3 model files for {symbol}")
+            model_files = scalping_files if scalping_files else v3_files
+            print(f"   Found {len(model_files)} model files for {symbol}")
             
-            if v3_files:
-                latest_model = sorted(v3_files)[-1]
+            if model_files:
+                latest_model = sorted(model_files)[-1]
                 model_path = os.path.join(abs_models_dir, latest_model)
                 print(f"   Loading: {latest_model}")
                 
@@ -523,46 +531,37 @@ class TradingBot:
         margin_level = (equity / account_info.margin * 100) if account_info.margin > 0 else 999
         free_margin_pct = (free_margin / balance * 100) if balance > 0 else 0
         
-        # AGGRESSIVE LOT SIZING based on free margin:
-        # - 80-100% free margin: Use 35% of free margin (aggressive but safe!)
-        # - 50-80% free margin: Use 25% of free margin (moderate)
-        # - 30-50% free margin: Use 15% of free margin (conservative)
-        # - 10-30% free margin: Use 8% of free margin (safe)
-        # - <10% free margin: Use 0.01 lot (minimum)
+        # SAFE LOT SIZING based on RISK PERCENTAGE (not margin!)
+        # Use max_risk_per_trade % of balance, divided by SL distance
+        # This ensures we never risk more than user's configured risk per trade
         
-        # IMPORTANT: MT5 needs ~$150 buffer to accept trades! Account for this!
-        min_buffer_required = 150  # MT5 minimum margin buffer
-        available_for_trading = max(0, free_margin - min_buffer_required)
+        # Calculate risk amount in account currency
+        risk_amount = balance * (self.max_risk_per_trade / 100.0)  # e.g. 1% of balance
         
-        if available_for_trading < min_buffer_required:
-            # Not enough margin after buffer - use minimum lot
-            print(f"   ⛔ Insufficient margin: ${free_margin:.2f} (need ${min_buffer_required:.2f} buffer) - Using minimum lot!")
-            return symbol_info.volume_min
+        # Calculate lot size based on risk and SL distance
+        # Formula: Lot = Risk Amount / (SL Distance in pips * Pip Value per lot)
+        # For most forex pairs: 1 lot = $10/pip, 0.01 lot = $0.10/pip
         
-        if free_margin_pct >= 80:
-            usable_margin_pct = 0.35  # Use 35% of free margin (AGGRESSIVE but leaves buffer!)
-            print(f"   🚀 Aggressive mode: {free_margin_pct:.0f}% free margin available")
-        elif free_margin_pct >= 50:
-            usable_margin_pct = 0.25  # Use 25% of free margin
-            print(f"   📊 Moderate mode: {free_margin_pct:.0f}% free margin available")
-        elif free_margin_pct >= 30:
-            usable_margin_pct = 0.15  # Use 15% of free margin
-            print(f"   ⚠️  Conservative mode: {free_margin_pct:.0f}% free margin available")
-        elif free_margin_pct >= 10:
-            usable_margin_pct = 0.08  # Use 8% of free margin
-            print(f"   🛑 Safe mode: {free_margin_pct:.0f}% free margin available")
+        if 'XAU' in symbol or 'GOLD' in symbol:
+            pip_value_per_lot = 1.0  # Gold: $1 per pip per lot
+        elif 'JPY' in symbol:
+            pip_value_per_lot = 10.0  # JPY pairs: $10 per pip per lot (at standard leverage)
         else:
-            # Very low free margin - use minimum lot
-            print(f"   ⛔ Critical margin level: {free_margin_pct:.0f}% free margin - Using minimum lot!")
-            return symbol_info.volume_min
+            pip_value_per_lot = 10.0  # Standard forex: $10 per pip per lot
         
-        usable_margin = available_for_trading * usable_margin_pct
-        margin_based_lot = usable_margin / estimated_margin_per_lot
+        # Calculate lot size based on risk
+        risk_based_lot = risk_amount / (sl_distance * pip_value_per_lot)
         
-        print(f"   💡 Available for trading: ${available_for_trading:.2f} (after ${min_buffer_required:.2f} buffer)")
+        # Apply conservative cap: never use more than 3% of free margin per trade
+        max_margin_usage = free_margin * 0.03  # Max 3% of free margin per trade
+        margin_cap_lot = max_margin_usage / estimated_margin_per_lot
         
-        # === STEP 3: Use margin-based lot (already safe!) ===
-        lot_size = margin_based_lot
+        # Use the SMALLER of risk-based and margin-cap lot sizes (safest!)
+        lot_size = min(risk_based_lot, margin_cap_lot)
+        
+        print(f"   💡 Risk-based lot: {risk_based_lot:.2f} (risk: ${risk_amount:.2f})")
+        print(f"   💡 Margin-cap lot: {margin_cap_lot:.2f} (max {max_margin_usage:.2f}€ margin)")
+        print(f"   ✅ Using safer option: {lot_size:.2f} lots")
         
         # Round to valid lot size
         lot_size = round(lot_size, 2)
@@ -572,8 +571,9 @@ class TradingBot:
         
         # === LOGGING ===
         print(f"💰 Lot Size Calculation for {symbol}:")
-        print(f"   Balance: ${balance:.2f} | Free Margin: ${free_margin:.2f} ({free_margin_pct:.0f}%)")
-        print(f"   ✅ Final lot size: {lot_size:.2f} (uses ${lot_size * estimated_margin_per_lot:.2f} margin)")
+        print(f"   Balance: ${balance:.2f} | Risk per trade: {self.max_risk_per_trade}% = ${risk_amount:.2f}")
+        print(f"   SL Distance: {sl_distance:.1f} pips | Free Margin: ${free_margin:.2f}")
+        print(f"   ✅ Final lot size: {lot_size:.2f} (uses ~${lot_size * estimated_margin_per_lot:.2f} margin)")
         print(f"   💰 Remaining after trade: ${free_margin - (lot_size * estimated_margin_per_lot):.2f}")
         
         return lot_size

@@ -19,6 +19,7 @@
     "id": "user_mongo_690552c94bcbeac33b705bc8",
     "name": "Can",
     "email": "angelmvycry@outlook.com",
+    "username": "angel",
     "password": "$2b$12$ckec17itNVXix9QEYBmtUeL2Z/4WvigdCRi9SrWWtdfImsx2pA496",
     "created_at": "2025-11-01T00:22:33.525+00:00",
     "licenses": []

@@ -5,7 +5,7 @@ Get and update adaptive learning parameters based on REAL trade data
 
 from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict
-from auth import get_current_user
+from routers.auth_mongo import get_current_user
 from models.user import User
 from models.trade import Trade
 import json
@@ -106,7 +106,7 @@ async def calculate_params_from_trades(user_id: str) -> Dict:
 
 @router.get("")
 async def get_all_adaptive_params(
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get adaptive parameters for all symbols
@@ -114,7 +114,7 @@ async def get_all_adaptive_params(
     """
     try:
         # Calculate params from real trades
-        params = await calculate_params_from_trades(str(current_user.id))
+        params = await calculate_params_from_trades(str(current_user["id"]))
         
         # Save to file for caching
         params_file = "data/adaptive_params.json"
@@ -131,7 +131,7 @@ async def get_all_adaptive_params(
 @router.get("/{symbol}")
 async def get_adaptive_params_by_symbol(
     symbol: str,
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Get adaptive parameters for specific symbol
@@ -153,7 +153,7 @@ async def get_adaptive_params_by_symbol(
 
 @router.post("/update")
 async def update_adaptive_params(
-    current_user: User = Depends(get_current_user)
+    current_user = Depends(get_current_user)
 ):
     """
     Trigger update of adaptive parameters based on recent performance

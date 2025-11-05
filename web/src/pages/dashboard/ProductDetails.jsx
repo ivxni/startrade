@@ -17,7 +17,8 @@ import {
   faInfinity,
   faBolt,
   faUser,
-  faCreditCard
+  faCreditCard,
+  faBook
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./ProductDetails.module.scss";
 import Button from "../../components/button/Button";
@@ -36,111 +37,107 @@ const ProductDetails = () => {
     starter: {
       name: 'Starter',
       icon: faRocket,
-      tagline: 'Perfect for Individual Traders',
+      tagline: 'Perfect for testing',
       description: 'Get started with AI-powered trading and experience the power of machine learning in forex markets.',
-      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      color: '#6366f1',
       prices: {
-        weekly: { amount: 19, period: 'week' },
-        monthly: { amount: 59, period: 'month', savings: '20%' },
-        yearly: { amount: 499, period: 'year', savings: '30%' }
+        weekly: { amount: 49, period: 'week' },
+        monthly: { amount: null, period: 'month' },
+        yearly: { amount: null, period: 'year' }
       },
       features: {
         core: [
-          { icon: faUser, text: '1 Trading License', highlight: true },
-          { icon: faChartLine, text: 'All 7 Major Currency Pairs', highlight: true },
-          { icon: faDownload, text: 'Lifetime Software Updates' },
-          { icon: faShieldAlt, text: 'ML Model Updates' },
-          { icon: faClock, text: 'Trade History (30 days)' }
+          { icon: faChartLine, text: 'All 7 Trading Pairs', highlight: true },
+          { icon: faShieldAlt, text: 'Basic Risk Management', highlight: true },
+          { icon: faHeadset, text: 'Email Support' },
+          { icon: faChartLine, text: 'Standard Analytics' },
+          { icon: faUser, text: 'Community Access' }
         ],
         support: [
-          { icon: faHeadset, text: 'Email Support', description: 'Response within 24 hours' },
+          { icon: faDownload, text: 'Lifetime Software Updates' },
           { icon: faLock, text: 'Secure License System' },
-          { icon: faShieldAlt, text: 'Basic Risk Management' }
+          { icon: faBook, text: 'Basic Documentation' }
         ]
       },
       included: [
-        'EURUSD, GBPUSD, USDJPY, USDCHF',
-        'AUDUSD, USDCAD, NZDUSD pairs',
+        'All 7 Major Currency Pairs',
         'Pre-trained ML models',
         'Automated trade execution',
         'MetaTrader 5 integration',
-        'Installation guide & documentation'
+        'Email support',
+        'Basic documentation'
       ]
     },
     professional: {
       name: 'Professional',
       icon: faCrown,
-      tagline: 'Most Popular for Serious Traders',
-      description: 'Scale your trading with multiple licenses and advanced features designed for professional traders.',
-      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      tagline: 'Most popular',
+      description: 'Scale your trading with advanced features and priority support designed for serious traders.',
+      color: '#8b5cf6',
       popular: true,
       prices: {
-        weekly: { amount: 39, period: 'week' },
-        monthly: { amount: 119, period: 'month', savings: '25%' },
-        yearly: { amount: 999, period: 'year', savings: '35%' }
+        weekly: { amount: null, period: 'week' },
+        monthly: { amount: 149, period: 'month' },
+        yearly: { amount: null, period: 'year' }
       },
       features: {
         core: [
-          { icon: faUser, text: '3 Trading Licenses', highlight: true },
-          { icon: faChartLine, text: 'All 7 Major Currency Pairs', highlight: true },
-          { icon: faDownload, text: 'Lifetime Software Updates' },
-          { icon: faShieldAlt, text: 'ML Model Updates' },
-          { icon: faInfinity, text: 'Unlimited Trade History', highlight: true }
+          { icon: faChartLine, text: 'Everything in Starter', highlight: true },
+          { icon: faChartLine, text: 'Advanced Analytics', highlight: true },
+          { icon: faHeadset, text: 'Priority Support' },
+          { icon: faShieldAlt, text: 'Custom Settings' },
+          { icon: faBolt, text: 'API Access', highlight: true }
         ],
         support: [
-          { icon: faHeadset, text: 'Priority Support 24/7', description: 'Live chat & phone support', highlight: true },
-          { icon: faBolt, text: 'Telegram Notifications', highlight: true },
-          { icon: faShieldAlt, text: 'Advanced Risk Management' },
-          { icon: faClock, text: 'Custom Trading Hours' }
+          { icon: faDownload, text: 'Lifetime Software Updates' },
+          { icon: faBook, text: 'Video Tutorials', highlight: true },
+          { icon: faLock, text: 'Advanced Security' }
         ]
       },
       included: [
         'Everything in Starter, plus:',
-        'Multi-account management',
-        'Advanced risk profiles',
-        'Custom trading schedules',
-        'Real-time notifications',
-        'Performance analytics dashboard',
-        'Priority model updates'
+        'Advanced analytics dashboard',
+        'Priority email & chat support',
+        'Custom risk management settings',
+        'API access for integrations',
+        'Video tutorials',
+        'Priority feature requests'
       ]
     },
     enterprise: {
       name: 'Enterprise',
       icon: faBuilding,
-      tagline: 'For Trading Firms and Teams',
-      description: 'Custom solutions for institutional traders with unlimited licenses and dedicated support.',
-      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      tagline: 'Best value',
+      description: 'Maximum value with annual billing, VIP support, and premium features for committed traders.',
+      color: '#06b6d4',
       enterprise: true,
       prices: {
-        weekly: { custom: true },
-        monthly: { custom: true },
-        yearly: { custom: true }
+        weekly: { amount: null, period: 'week' },
+        monthly: { amount: null, period: 'month' },
+        yearly: { amount: 1299, period: 'year', savings: 'Save 27%' }
       },
       features: {
         core: [
-          { icon: faInfinity, text: 'Unlimited Trading Licenses', highlight: true },
-          { icon: faChartLine, text: 'All Currency Pairs + Custom', highlight: true },
-          { icon: faDownload, text: 'Priority Updates & Features' },
-          { icon: faShieldAlt, text: 'Custom ML Model Training', highlight: true },
-          { icon: faInfinity, text: 'Unlimited Everything' }
+          { icon: faChartLine, text: 'Everything in Pro', highlight: true },
+          { icon: faHeadset, text: 'VIP 1-on-1 Support', highlight: true },
+          { icon: faChartLine, text: 'Strategy Optimization' },
+          { icon: faUser, text: 'Personal Setup Help', highlight: true },
+          { icon: faBolt, text: 'Custom Features' }
         ],
         support: [
-          { icon: faHeadset, text: 'Dedicated Account Manager', highlight: true },
-          { icon: faUser, text: 'Team Management Portal', highlight: true },
-          { icon: faShieldAlt, text: 'White Label Options' },
-          { icon: faChartLine, text: 'API Access', highlight: true },
-          { icon: faClock, text: 'Custom Integration Support' }
+          { icon: faDownload, text: 'Priority Updates' },
+          { icon: faUser, text: 'Dedicated Manager', highlight: true },
+          { icon: faLock, text: 'Premium Support' }
         ]
       },
       included: [
         'Everything in Professional, plus:',
-        'Dedicated infrastructure',
-        'Custom model training',
-        'White label branding',
-        'API for custom integrations',
-        'Team collaboration tools',
-        'Compliance reporting',
-        'SLA guarantee'
+        'VIP 1-on-1 support sessions',
+        'Custom strategy optimization',
+        'Personal onboarding & setup',
+        'Priority feature development',
+        'Dedicated account manager',
+        'Best value - Annual billing'
       ]
     }
   };
@@ -212,7 +209,7 @@ const ProductDetails = () => {
           >
             <div 
               className={styles.planIcon}
-              style={{ background: plan.gradient }}
+              style={{ backgroundColor: plan.color }}
             >
               <FontAwesomeIcon icon={plan.icon} />
             </div>
@@ -277,18 +274,21 @@ const ProductDetails = () => {
             <div className={styles.priceSection}>
               <h2>Complete Your Purchase</h2>
               
-              <div className={styles.billingCycle}>
-                <span>Billing Cycle:</span>
-                <select 
-                  value={billingCycle}
-                  onChange={(e) => navigate(`/${currentLang}/dashboard/product/${planId}?billing=${e.target.value}`)}
-                  className={styles.billingSelect}
-                >
-                  <option value="weekly">Weekly</option>
-                  <option value="monthly">Monthly (Save 20%)</option>
-                  <option value="yearly">Yearly (Save 30%)</option>
-                </select>
-              </div>
+              {(plan.prices.weekly?.amount || plan.prices.monthly?.amount || plan.prices.yearly?.amount) && (
+                <div className={styles.billingCycle}>
+                  <span>Available:</span>
+                  <div className={styles.availablePlan}>
+                    {plan.prices.weekly?.amount && <span>Weekly: ${plan.prices.weekly.amount}</span>}
+                    {plan.prices.monthly?.amount && <span>Monthly: ${plan.prices.monthly.amount}</span>}
+                    {plan.prices.yearly?.amount && (
+                      <span>
+                        Yearly: ${plan.prices.yearly.amount}
+                        {plan.prices.yearly.savings && ` (${plan.prices.yearly.savings})`}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
 
               <div className={styles.priceDisplay}>
                 {currentPrice.custom ? (
@@ -331,14 +331,6 @@ const ProductDetails = () => {
               onClick={handlePurchase}
               disabled={isLoading}
             />
-
-            <div className={styles.guarantee}>
-              <FontAwesomeIcon icon={faShieldAlt} />
-              <div>
-                <strong>30-Day Money Back Guarantee</strong>
-                <p>Try risk-free. Full refund if not satisfied.</p>
-              </div>
-            </div>
 
             <div className={styles.needHelp}>
               <p>Need help choosing?</p>

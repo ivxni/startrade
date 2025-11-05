@@ -42,9 +42,14 @@ export const decryptData = (encryptedData) => {
     const key = getEncryptionKey();
     const decrypted = CryptoJS.AES.decrypt(encryptedData, key);
     const decryptedStr = decrypted.toString(CryptoJS.enc.Utf8);
+    if (!decryptedStr) {
+      // Empty decryption result, possibly wrong key
+      return null;
+    }
     return JSON.parse(decryptedStr);
   } catch (error) {
-    console.error('Decryption error:', error);
+    // Silent fail for decryption errors - they're expected when no data exists
+    // or when token changes
     return null;
   }
 };
@@ -71,13 +76,20 @@ export const storeMT5Credentials = (credentials) => {
  */
 export const getMT5Credentials = () => {
   try {
+    // Check if auth token exists first
+    const userToken = localStorage.getItem('auth_token');
+    if (!userToken) {
+      // No token means user not logged in, return null silently
+      return null;
+    }
+    
     const encrypted = localStorage.getItem('mt5_credentials_encrypted');
     if (!encrypted) {
       return null;
     }
     return decryptData(encrypted);
   } catch (error) {
-    console.error('Failed to retrieve MT5 credentials:', error);
+    // Silent fail - expected when credentials don't exist yet
     return null;
   }
 };
