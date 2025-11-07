@@ -1,19 +1,15 @@
-# robots.txt for WebLabs
+# robots.txt for StarTrade
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://web-labs.io/sitemap.xml
+Sitemap: https://trade.star-light.pro/sitemap.xml
 
 # Disallow admin and private pages
 Disallow: /admin/
 Disallow: /private/
 Disallow: /*.json$
-
-# Allow search engines to crawl all languages
-Allow: /en/
-Allow: /de/
 
 # Crawl-delay for all bots (optional, adjust as needed)
 Crawl-delay: 1
