@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faTimes, faUser } from "@fortawesome/free-solid-svg-icons";
 import Button from "../button/Button";
@@ -7,10 +7,8 @@ import styles from "./Header.module.scss";
 import logoText from "../../assets/img/logotext.png";
 
 const Header = () => {
-    const { lang } = useParams();
     const location = useLocation();
     const navigate = useNavigate();
-    const currentLang = lang || 'en';
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrollProgress, setScrollProgress] = useState(0);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -99,7 +97,7 @@ const Header = () => {
                 className={styles.Header__Scroll}
                 style={{ transform: `scaleX(${scrollProgress})` }}
             ></div>
-            <Link className={styles.HeaderLeftLink} to={`/${currentLang}`} onClick={handleLogoClick}>
+            <Link className={styles.HeaderLeftLink} to="/" onClick={handleLogoClick}>
                 <img src={logoText} alt="StarTrade" className={styles.logo} />
             </Link>
 
@@ -119,15 +117,15 @@ const Header = () => {
             {/* Desktop CTA Buttons */}
             <div className={styles.HeaderRight}>
                 {isLoggedIn ? (
-                    <Link to={`/${currentLang}/dashboard`}>
+                    <Link to="/dashboard">
                         <Button variant="secondary" label="Dashboard" icon={faUser} />
                     </Link>
                 ) : (
                     <>
-                        <Link to={`/${currentLang}/login`} className={styles.loginLink}>
+                        <Link to="/login" className={styles.loginLink}>
                             Login
                         </Link>
-                        <Link to={`/${currentLang}/register`}>
+                        <Link to="/register">
                             <Button variant="primary" label="Get Started" />
                         </Link>
                     </>
@@ -157,15 +155,15 @@ const Header = () => {
                     <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>Contact</a>
                     <div className={styles.HeaderMobileCTA}>
                         {isLoggedIn ? (
-                            <Link to={`/${currentLang}/dashboard`} onClick={closeMenu}>
+                            <Link to="/dashboard" onClick={closeMenu}>
                                 <Button variant="primary" label="Dashboard" />
                             </Link>
                         ) : (
                             <>
-                                <Link to={`/${currentLang}/login`} onClick={closeMenu}>
+                                <Link to="/login" onClick={closeMenu}>
                                     <Button variant="secondary" label="Login" />
                                 </Link>
-                                <Link to={`/${currentLang}/register`} onClick={closeMenu}>
+                                <Link to="/register" onClick={closeMenu}>
                                     <Button variant="primary" label="Get Started" />
                                 </Link>
                             </>

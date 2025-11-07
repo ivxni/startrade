@@ -16,7 +16,7 @@ const FooterNew = () => {
   const location = useLocation();
 
   // Check if we're on the home page
-  const isHomePage = location.pathname === `/` || location.pathname === `/`;
+  const isHomePage = location.pathname === '/' || location.pathname === '';
 
   // Handle navigation to sections
   const handleSectionClick = (e, sectionId) => {
@@ -108,7 +108,7 @@ const FooterNew = () => {
                           {link.label}
                         </a>
                       ) : (
-                        <Link to={`/${link.href}`}>
+                        <Link to={link.href}>
                           <FontAwesomeIcon icon={faChevronRight} />
                           {link.label}
                         </Link>
