@@ -3,7 +3,7 @@
 
   <!-- Homepage -->
   <url>
-    <loc>https://startrade.ai/</loc>
+    <loc>https://trade.star-light.pro/</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -11,14 +11,14 @@
 
   <!-- Authentication -->
   <url>
-    <loc>https://startrade.ai/login</loc>
+    <loc>https://trade.star-light.pro/login</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://startrade.ai/register</loc>
+    <loc>https://trade.star-light.pro/register</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -26,7 +26,7 @@
 
   <!-- Dashboard -->
   <url>
-    <loc>https://startrade.ai/dashboard</loc>
+    <loc>https://trade.star-light.pro/dashboard</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -34,28 +34,28 @@
 
   <!-- Legal Pages -->
   <url>
-    <loc>https://startrade.ai/terms-of-service</loc>
+    <loc>https://trade.star-light.pro/terms-of-service</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
 
   <url>
-    <loc>https://startrade.ai/privacy-policy</loc>
+    <loc>https://trade.star-light.pro/privacy-policy</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
 
   <url>
-    <loc>https://startrade.ai/refund-policy</loc>
+    <loc>https://trade.star-light.pro/refund-policy</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://startrade.ai/imprint</loc>
+    <loc>https://trade.star-light.pro/imprint</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
