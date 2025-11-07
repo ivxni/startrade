@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import useEmblaCarousel from 'embla-carousel-react';
 import styles from "./HomeNew.module.scss";
@@ -41,9 +41,7 @@ import historyImg from "../../assets/preview/history.png";
 import logoText from "../../assets/img/logotext.png";
 
 const HomeNew = () => {
-  const { lang } = useParams();
   const navigate = useNavigate();
-  const currentLang = lang || 'en';
   const [activeTab, setActiveTab] = useState(0);
   const [activeFaq, setActiveFaq] = useState(null);
   const [consoleSignals, setConsoleSignals] = useState([]);
@@ -381,7 +379,7 @@ const HomeNew = () => {
               <GlowButton
                 label="Start Trading Now"
                 icon={faArrowRight}
-                onClick={() => navigate(`/${currentLang}/register`)}
+                onClick={() => navigate('/register')}
               />
               <Button
                 variant="secondary"
@@ -589,7 +587,7 @@ const HomeNew = () => {
                 variant="primary"
                 label="Start Real Trading"
                 icon={faRocket}
-                onClick={() => navigate(`/${currentLang}/register`)}
+                onClick={() => navigate('/register')}
               />
             </div>
           </motion.div>
@@ -668,7 +666,7 @@ const HomeNew = () => {
               variant="primary"
               label="Start Trading Now"
               icon={faArrowRight}
-              onClick={() => navigate(`/${currentLang}/register`)}
+              onClick={() => navigate('/register')}
             />
           </motion.div>
         </div>
@@ -968,7 +966,7 @@ const HomeNew = () => {
                     variant={plan.popular ? "primary" : "secondary"}
                     label="Get Started"
                     fullWidth
-                    onClick={() => navigate(`/${currentLang}/register`)}
+                    onClick={() => navigate('/register')}
                   />
                 </div>
               </motion.div>
@@ -1016,7 +1014,7 @@ const HomeNew = () => {
                           variant={plan.popular ? "primary" : "secondary"}
                           label="Get Started"
                           fullWidth
-                          onClick={() => navigate(`/${currentLang}/register`)}
+                          onClick={() => navigate('/register')}
                         />
                       </div>
                     </div>
@@ -1272,7 +1270,7 @@ const HomeNew = () => {
               <GlowButton
                 label="Get Started"
                 icon={faRocket}
-                onClick={() => navigate(`/${currentLang}/register`)}
+                onClick={() => navigate('/register')}
               />
               <Button
                 variant="secondary"
