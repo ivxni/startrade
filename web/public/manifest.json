@@ -1,7 +1,7 @@
 {
   "short_name": "StarTrade",
   "name": "StarTrade - AI Trading Bot",
-  "description": "AI-powered forex trading bot for MetaTrader 5",
+  "description": "AI-powered forex trading bot",
   "icons": [
     {
       "src": "favicon.ico",
