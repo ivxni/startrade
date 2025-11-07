@@ -1,6 +1,55 @@
-# Getting Started with Create React App
+# StarTrade - AI-Powered Trading Bot
+
+StarTrade is an AI-powered automated trading bot for MetaTrader 5, featuring machine learning models trained on forex pairs with 86.4% accuracy.
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## 🚀 Deploying to Netlify
+
+### Quick Deploy
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy)
+
+### Manual Deploy
+
+1. **Build the project:**
+   ```bash
+   npm run build
+   ```
+
+2. **Deploy to Netlify:**
+   - Connect your GitHub repository to Netlify
+   - Set build command: `npm run build`
+   - Set publish directory: `build`
+   - Add environment variables (see below)
+
+### Environment Variables
+
+Before deploying, set up these environment variables in Netlify (Site settings > Environment variables):
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+SITE_NAME=StarTrade
+SITE_URL=https://startrade.ai
+CONTACT_EMAIL=support@startrade.ai
+```
+
+For detailed setup instructions, see [NETLIFY_ENV_SETUP.md](./NETLIFY_ENV_SETUP.md).
+
+### Netlify Functions
+
+The contact form uses Netlify Functions. The function is located at:
+- `netlify/functions/contact.js`
+
+It automatically sends:
+1. An email notification to your `CONTACT_EMAIL`
+2. A confirmation email to the user
+
+---
 
 ## Available Scripts
 

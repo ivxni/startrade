@@ -146,8 +146,12 @@ const Header = () => {
             {/* Mobile Menu Overlay */}
             <div className={`${styles.HeaderMobileMenu} ${isMenuOpen ? styles.HeaderMobileMenuOpen : ''}`}>
                 <nav className={styles.HeaderMobileNav}>
-                    <a href={`#services`} onClick={(e) => handleSectionClick(e, 'services')}>Features</a>
+                    <a href={`#features`} onClick={(e) => handleSectionClick(e, 'features')}>Features</a>
                     <a href={`#process`} onClick={(e) => handleSectionClick(e, 'process')}>How It Works</a>
+                    <a href={`#demo`} onClick={(e) => handleSectionClick(e, 'demo')}>
+                        <span className={styles.liveIndicator}></span>
+                        Live Demo
+                    </a>
                     <a href={`#pricing`} onClick={(e) => handleSectionClick(e, 'pricing')}>Pricing</a>
                     <a href={`#faq`} onClick={(e) => handleSectionClick(e, 'faq')}>FAQ</a>
                     <a href={`#contact`} onClick={(e) => handleSectionClick(e, 'contact')}>Contact</a>

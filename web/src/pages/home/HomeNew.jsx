@@ -1,6 +1,7 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, useInView, AnimatePresence } from "motion/react";
+import useEmblaCarousel from 'embla-carousel-react';
 import styles from "./HomeNew.module.scss";
 import Button from "../../components/button/Button";
 import GlowButton from "../../components/button/glow-button/GlowButton";
@@ -49,6 +50,61 @@ const HomeNew = () => {
   const [consoleSignals, setConsoleSignals] = useState([]);
   const [contactTopic, setContactTopic] = useState('');
   
+  // Contact Form States
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Embla Carousel for Testimonials (Mobile only)
+  const [testimonialsEmblaRef, testimonialsEmblaApi] = useEmblaCarousel({
+    align: 'center',
+    containScroll: 'trimSnaps',
+    slidesToScroll: 1,
+    loop: true,
+    dragFree: false,
+  });
+  
+  const [testimonialsSelectedIndex, setTestimonialsSelectedIndex] = useState(0);
+  
+  const onTestimonialsSelect = useCallback((emblaApi) => {
+    setTestimonialsSelectedIndex(emblaApi.selectedScrollSnap());
+  }, []);
+  
+  useEffect(() => {
+    if (!testimonialsEmblaApi) return;
+    setTestimonialsSelectedIndex(testimonialsEmblaApi.selectedScrollSnap());
+    testimonialsEmblaApi.on('select', onTestimonialsSelect);
+    return () => {
+      testimonialsEmblaApi.off('select', onTestimonialsSelect);
+    };
+  }, [testimonialsEmblaApi, onTestimonialsSelect]);
+  
+  // Embla Carousel for Pricing (Mobile only)
+  const [pricingEmblaRef, pricingEmblaApi] = useEmblaCarousel({
+    align: 'center',
+    containScroll: 'trimSnaps',
+    slidesToScroll: 1,
+    startIndex: 1, // Start with the middle card (most popular)
+    loop: false,
+    dragFree: false,
+  });
+  
+  const [pricingSelectedIndex, setPricingSelectedIndex] = useState(1);
+  
+  const onPricingSelect = useCallback((emblaApi) => {
+    setPricingSelectedIndex(emblaApi.selectedScrollSnap());
+  }, []);
+  
+  useEffect(() => {
+    if (!pricingEmblaApi) return;
+    setPricingSelectedIndex(pricingEmblaApi.selectedScrollSnap());
+    pricingEmblaApi.on('select', onPricingSelect);
+    return () => {
+      pricingEmblaApi.off('select', onPricingSelect);
+    };
+  }, [pricingEmblaApi, onPricingSelect]);
+  
   // Generate mock signals
   useEffect(() => {
     const symbols = ["EUR***", "GBP***", "USD***", "XAU***", "AUD***", "NZD***", "CAD***"];
@@ -88,6 +144,51 @@ const HomeNew = () => {
     return () => clearInterval(interval);
   }, []);
   
+  // Contact Form Handler
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!contactName || !contactEmail || !contactTopic || !contactMessage) {
+      alert('Please fill in all fields');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/.netlify/functions/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: contactName,
+          email: contactEmail,
+          subject: contactTopic,
+          message: contactMessage
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(data.message || 'Message sent successfully! Check your email for confirmation.');
+        // Reset form
+        setContactName('');
+        setContactEmail('');
+        setContactTopic('');
+        setContactMessage('');
+      } else {
+        alert(data.error || 'Failed to send message. Please try again.');
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      alert('Failed to send message. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const heroRef = useRef(null);
   const featuresRef = useRef(null);
   const howItWorksRef = useRef(null);
@@ -448,7 +549,7 @@ const HomeNew = () => {
                 <span></span>
                 <span></span>
               </div>
-              <span className={styles.consoleTitle}>StarTrade AI Console v2.1.0 - Live Demo</span>
+              <span className={styles.consoleTitle}>StarTrade AI Console</span>
               <div className={styles.consoleStatus}>
                 <span className={styles.statusDot}></span>
                 LIVE
@@ -684,6 +785,7 @@ const HomeNew = () => {
             <p>Real results from real traders using StarTrade</p>
           </motion.div>
 
+          {/* Desktop Grid */}
           <div className={styles.testimonialGrid}>
             {testimonials.map((testimonial, index) => (
               <motion.div 
@@ -734,6 +836,66 @@ const HomeNew = () => {
             ))}
           </div>
           
+          {/* Mobile Carousel */}
+          <div className={styles.testimonialCarousel}>
+            <div className={styles.embla} ref={testimonialsEmblaRef}>
+              <div className={styles.embla__container}>
+                {testimonials.map((testimonial, index) => (
+                  <div className={styles.embla__slide} key={index}>
+                    <div className={styles.testimonialCard}>
+                      <div className={styles.testimonialHeader}>
+                        <div className={styles.avatar}>
+                          <span>{testimonial.image}</span>
+                        </div>
+                        <div className={styles.authorInfo}>
+                          <h4>{testimonial.name}</h4>
+                          <span className={styles.role}>{testimonial.role}</span>
+                          <span className={styles.company}>{testimonial.company}</span>
+                        </div>
+                        <div className={styles.quote}>
+                          <FontAwesomeIcon icon={faQuoteLeft} />
+                        </div>
+                      </div>
+                      
+                      <div className={styles.testimonialContent}>
+                        <p>{testimonial.text}</p>
+                      </div>
+                      
+                      <div className={styles.testimonialFooter}>
+                        <div className={styles.rating}>
+                          {[...Array(5)].map((_, i) => (
+                            <FontAwesomeIcon key={i} icon={faStar} />
+                          ))}
+                        </div>
+                        <div className={styles.testimonialStats}>
+                          <div className={styles.stat}>
+                            <span className={styles.statValue}>{testimonial.profit}</span>
+                            <span className={styles.statLabel}>Profit</span>
+                          </div>
+                          <div className={styles.statDivider} />
+                          <div className={styles.stat}>
+                            <span className={styles.statValue}>{testimonial.trades}</span>
+                            <span className={styles.statLabel}>Trades</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={styles.embla__dots}>
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  className={`${styles.embla__dot} ${index === testimonialsSelectedIndex ? styles.embla__dot__selected : ''}`}
+                  type="button"
+                  onClick={() => testimonialsEmblaApi && testimonialsEmblaApi.scrollTo(index)}
+                />
+              ))}
+            </div>
+          </div>
+          
           <motion.div 
             className={styles.testimonialsBottom}
             initial={{ opacity: 0 }}
@@ -762,6 +924,7 @@ const HomeNew = () => {
             <p>Choose the plan that fits your trading style</p>
           </div>
 
+          {/* Desktop Grid */}
           <div className={styles.pricingGrid}>
             {pricingPlans.map((plan, index) => (
               <motion.div 
@@ -811,6 +974,67 @@ const HomeNew = () => {
                 </div>
               </motion.div>
             ))}
+          </div>
+          
+          {/* Mobile Carousel */}
+          <div className={styles.pricingCarousel}>
+            <div className={styles.embla} ref={pricingEmblaRef}>
+              <div className={styles.embla__container}>
+                {pricingPlans.map((plan, index) => (
+                  <div className={styles.embla__slide} key={index}>
+                    <div className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''} ${plan.name === 'Enterprise' ? styles.enterprise : ''}`}>
+                      {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+                      {plan.name === 'Enterprise' && <span className={styles.enterpriseBadge}>Best Value</span>}
+                      {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
+                      
+                      <div className={styles.pricingHeader}>
+                        <h3>{plan.name}</h3>
+                        <p className={styles.highlight}>{plan.highlight}</p>
+                      </div>
+                      
+                      <div className={styles.price}>
+                        <span className={styles.currency}>$</span>
+                        <span className={styles.amount}>{plan.price.replace('$', '')}</span>
+                        <span className={styles.period}>/{plan.period}</span>
+                      </div>
+                      <p className={styles.description}>{plan.description}</p>
+                      
+                      <div className={styles.features}>
+                        <ul>
+                          {plan.features.map((feature, i) => (
+                            <li key={i}>
+                              <div className={styles.featureIcon}>
+                                <FontAwesomeIcon icon={faCheck} />
+                              </div>
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      <div className={styles.pricingAction}>
+                        <Button
+                          variant={plan.popular ? "primary" : "secondary"}
+                          label="Get Started"
+                          fullWidth
+                          onClick={() => navigate(`/${currentLang}/register`)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={styles.embla__dots}>
+              {pricingPlans.map((_, index) => (
+                <button
+                  key={index}
+                  className={`${styles.embla__dot} ${index === pricingSelectedIndex ? styles.embla__dot__selected : ''}`}
+                  type="button"
+                  onClick={() => pricingEmblaApi && pricingEmblaApi.scrollTo(index)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -975,13 +1199,25 @@ const HomeNew = () => {
               </div>
             </div>
             
-            <form className={styles.contactForm}>
+            <form className={styles.contactForm} onSubmit={handleContactSubmit}>
               <h3>Send us a message</h3>
               <div className={styles.formGroup}>
-                <input type="text" placeholder="Your Name" required />
+                <input 
+                  type="text" 
+                  placeholder="Your Name" 
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  required 
+                />
               </div>
               <div className={styles.formGroup}>
-                <input type="email" placeholder="Your Email" required />
+                <input 
+                  type="email" 
+                  placeholder="Your Email" 
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                  required 
+                />
               </div>
               <div className={styles.formGroup}>
                 <Dropdown
@@ -998,9 +1234,20 @@ const HomeNew = () => {
                 />
               </div>
               <div className={styles.formGroup}>
-                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <textarea 
+                  placeholder="Your Message" 
+                  rows="5" 
+                  value={contactMessage}
+                  onChange={(e) => setContactMessage(e.target.value)}
+                  required
+                ></textarea>
               </div>
-              <Button variant="primary" label="Send Message" fullWidth />
+              <Button 
+                variant="primary" 
+                label={isSubmitting ? "Sending..." : "Send Message"} 
+                fullWidth 
+                disabled={isSubmitting}
+              />
             </form>
           </div>
         </div>
