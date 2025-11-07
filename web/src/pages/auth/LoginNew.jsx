@@ -15,7 +15,6 @@ import {
 import styles from "./AuthNew.module.scss";
 import Button from "../../components/button/Button";
 import SEO from "../../components/seo/SEO";
-import logoText from "../../assets/img/logotext.png";
 
 const LoginNew = () => {
   const navigate = useNavigate();

@@ -12,8 +12,7 @@ import {
   faShieldAlt,
   faChartLine,
   faHeadset,
-  faClock,
-  faInfinity
+  faClock
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardPricing.module.scss";
 import Button from "../../components/button/Button";
@@ -23,7 +22,7 @@ const DashboardPricing = () => {
   const navigate = useNavigate();
   const { lang } = useParams();
   const currentLang = lang || 'en';
-  const [billingCycle, setBillingCycle] = useState('monthly');
+  const [billingCycle] = useState('monthly'); // Default billing cycle
 
   const pricingPlans = [
     {

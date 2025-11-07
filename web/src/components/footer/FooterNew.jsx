@@ -7,7 +7,6 @@ import {
 import { 
   faEnvelope, 
   faPhone,
-  faLocationDot,
   faChevronRight
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./FooterNew.module.scss";

@@ -28,7 +28,6 @@ import {
   faGear,
   faChartPie,
   faBoltLightning,
-  faLock,
   faGraduationCap,
   faHeadset
 } from "@fortawesome/free-solid-svg-icons";
@@ -1181,7 +1180,7 @@ const HomeNew = () => {
                   </div>
                   <div>
                     <h4>Telegram Community</h4>
-                    <a href="#" target="_blank" rel="noopener noreferrer">@startrade_community</a>
+                    <a href="https://t.me/startrade_community" target="_blank" rel="noopener noreferrer">@startrade_community</a>
                     <p>Join 500+ traders</p>
                   </div>
                 </div>

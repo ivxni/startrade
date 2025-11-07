@@ -14,9 +14,7 @@ import {
   faUser,
   faBook,
   faHeadset,
-  faCalendarAlt,
   faShieldAlt,
-  faClock,
   faStar,
   faArrowRight,
   faCrown,
@@ -460,7 +458,7 @@ const DashboardNew = () => {
             >
               <h3>Quick Actions</h3>
               <div className={styles.actionsList}>
-                <a href="#" className={styles.actionItem}>
+                <button className={styles.actionItem} onClick={() => {}}>
                   <div className={styles.actionIcon}>
                     <FontAwesomeIcon icon={faBook} />
                   </div>
@@ -469,9 +467,9 @@ const DashboardNew = () => {
                     <span className={styles.actionDesc}>Setup guides & tutorials</span>
                   </div>
                   <FontAwesomeIcon icon={faArrowRight} className={styles.actionArrow} />
-                </a>
+                </button>
 
-                <a href="#" className={styles.actionItem}>
+                <button className={styles.actionItem} onClick={() => {}}>
                   <div className={styles.actionIcon}>
                     <FontAwesomeIcon icon={faHeadset} />
                   </div>
@@ -480,9 +478,9 @@ const DashboardNew = () => {
                     <span className={styles.actionDesc}>Get help from our team</span>
                   </div>
                   <FontAwesomeIcon icon={faArrowRight} className={styles.actionArrow} />
-                </a>
+                </button>
 
-                <a href="#" className={styles.actionItem}>
+                <button className={styles.actionItem} onClick={() => {}}>
                   <div className={styles.actionIcon}>
                     <FontAwesomeIcon icon={faUser} />
                   </div>
@@ -491,7 +489,7 @@ const DashboardNew = () => {
                     <span className={styles.actionDesc}>Manage your profile</span>
                   </div>
                   <FontAwesomeIcon icon={faArrowRight} className={styles.actionArrow} />
-                </a>
+                </button>
               </div>
             </motion.div>
           </div>
