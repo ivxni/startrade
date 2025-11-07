@@ -30,7 +30,7 @@ const Header = () => {
     }, [location]);
 
     // Check if we're on the home page
-    const isHomePage = location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/`;
+    const isHomePage = location.pathname === `/` || location.pathname === `/`;
 
     // Handle navigation to sections
     const handleSectionClick = (e, sectionId) => {
@@ -45,7 +45,7 @@ const Header = () => {
             }
         } else {
             // Navigate to home page with hash
-            navigate(`/${currentLang}#${sectionId}`);
+            navigate(`/#${sectionId}`);
         }
     };
 
@@ -57,7 +57,7 @@ const Header = () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             // Remove hash from URL
             if (window.location.hash) {
-                navigate(`/${currentLang}`, { replace: true });
+                navigate(`/`, { replace: true });
             }
         }
         // Otherwise, let the Link navigate normally to home page

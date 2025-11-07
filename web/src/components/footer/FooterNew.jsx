@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faTiktok 
@@ -12,10 +12,8 @@ import styles from "./FooterNew.module.scss";
 import logoText from "../../assets/img/logotext.png";
 
 const FooterNew = () => {
-  const { lang } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const currentLang = lang || 'en';
 
   // Check if we're on the home page
   const isHomePage = location.pathname === `/` || location.pathname === `/`;
@@ -110,7 +108,7 @@ const FooterNew = () => {
                           {link.label}
                         </a>
                       ) : (
-                        <Link to={`/${currentLang}${link.href}`}>
+                        <Link to={`/${link.href}`}>
                           <FontAwesomeIcon icon={faChevronRight} />
                           {link.label}
                         </Link>
