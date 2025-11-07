@@ -4,6 +4,7 @@ import { motion, useInView, AnimatePresence } from "motion/react";
 import styles from "./HomeNew.module.scss";
 import Button from "../../components/button/Button";
 import GlowButton from "../../components/button/glow-button/GlowButton";
+import Dropdown from "../../components/dropdown/Dropdown";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import SEO from "../../components/seo/SEO";
 import { 
@@ -46,6 +47,7 @@ const HomeNew = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [activeFaq, setActiveFaq] = useState(null);
   const [consoleSignals, setConsoleSignals] = useState([]);
+  const [contactTopic, setContactTopic] = useState('');
   
   // Generate mock signals
   useEffect(() => {
@@ -982,13 +984,18 @@ const HomeNew = () => {
                 <input type="email" placeholder="Your Email" required />
               </div>
               <div className={styles.formGroup}>
-                <select required>
-                  <option value="">Select Topic</option>
-                  <option value="general">General Inquiry</option>
-                  <option value="technical">Technical Support</option>
-                  <option value="billing">Billing Question</option>
-                  <option value="partnership">Partnership</option>
-                </select>
+                <Dropdown
+                  placeholder="Select Topic"
+                  value={contactTopic}
+                  onChange={(e) => setContactTopic(e.target.value)}
+                  options={[
+                    'General Inquiry',
+                    'Technical Support',
+                    'Billing Question',
+                    'Partnership'
+                  ]}
+                  required
+                />
               </div>
               <div className={styles.formGroup}>
                 <textarea placeholder="Your Message" rows="5" required></textarea>
@@ -1017,7 +1024,7 @@ const HomeNew = () => {
             
             <div className={styles.ctaButtons}>
               <GlowButton
-                label="Start Free Trial"
+                label="Get Started"
                 icon={faRocket}
                 onClick={() => navigate(`/${currentLang}/register`)}
               />

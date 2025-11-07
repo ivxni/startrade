@@ -1,0 +1,385 @@
+{
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last Updated: November 2025",
+    "sections": {
+      "introduction": {
+        "title": "1. Introduction & Controller Information",
+        "content": "StarTrade ('we', 'us', 'our') is committed to protecting your privacy and personal data. This Privacy Policy explains how we collect, use, process, disclose, and safeguard your information in compliance with the EU General Data Protection Regulation (GDPR) and German Federal Data Protection Act (BDSG).\n\nBy using StarTrade, you consent to the data practices described in this policy. If you do not agree, you must not use our services.",
+        "controller": {
+          "title": "Data Controller",
+          "content": "The data controller responsible for your personal data is:",
+          "company": "StarTrade",
+          "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
+          "email": "privacy@startrade.ai",
+          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "phone": "+49 152 21549784"
+        }
+      },
+      "dataCollection": {
+        "title": "2. Information We Collect",
+        "content": "We collect the following categories of information:",
+        "accountData": {
+          "title": "2.1 Account & Identity Data",
+          "items": [
+            "Name and email address",
+            "Username and encrypted password",
+            "Phone number (if provided)",
+            "Country of residence",
+            "Date of birth (for age verification)",
+            "Account preferences and settings"
+          ]
+        },
+        "tradingData": {
+          "title": "2.2 Trading & Broker Data",
+          "items": [
+            "MT5 broker name and account number (encrypted)",
+            "MT5 API credentials (stored securely, never shared)",
+            "Trading history and performance metrics",
+            "Bot configuration and risk settings",
+            "Active positions and order history",
+            "Trading preferences and strategies selected"
+          ],
+          "note": "IMPORTANT: We do NOT have access to your funds. We only connect to your broker's API to execute trades. Your money remains with your broker."
+        },
+        "paymentData": {
+          "title": "2.3 Payment Information",
+          "items": [
+            "Billing name and address",
+            "Payment method (last 4 digits of card)",
+            "Transaction history and invoices",
+            "VAT/Tax ID (if provided)"
+          ],
+          "note": "Full payment details are processed and stored by Stripe (our payment processor). We never store complete credit card numbers."
+        },
+        "technicalData": {
+          "title": "2.4 Technical & Usage Data",
+          "items": [
+            "IP address and geolocation (country/city)",
+            "Browser type, version, and device information",
+            "Operating system and screen resolution",
+            "Pages visited and time spent on platform",
+            "Features used and bot activity logs",
+            "Error logs and crash reports",
+            "Cookies and tracking pixels (see Section 9)"
+          ]
+        },
+        "communications": {
+          "title": "2.5 Communications Data",
+          "items": [
+            "Support tickets and correspondence",
+            "Feedback and survey responses",
+            "Email marketing interactions (opens, clicks)",
+            "Live chat messages"
+          ]
+        }
+      },
+      "legalBasis": {
+        "title": "3. Legal Basis for Processing (GDPR Article 6)",
+        "content": "We process your personal data based on the following legal grounds:",
+        "bases": [
+          {
+            "title": "Contract Performance (Art. 6(1)(b) GDPR)",
+            "content": "To provide our AI trading signal and bot automation services as per our Terms of Service."
+          },
+          {
+            "title": "Consent (Art. 6(1)(a) GDPR)",
+            "content": "For marketing communications, non-essential cookies, and broker API access. You can withdraw consent anytime."
+          },
+          {
+            "title": "Legitimate Interest (Art. 6(1)(f) GDPR)",
+            "content": "To improve our services, prevent fraud, ensure platform security, and analyze usage patterns."
+          },
+          {
+            "title": "Legal Obligation (Art. 6(1)(c) GDPR)",
+            "content": "To comply with German tax law (AO), anti-money laundering regulations (GwG), and data retention requirements."
+          }
+        ]
+      },
+      "howWeUse": {
+        "title": "4. How We Use Your Information",
+        "content": "We use collected data for the following purposes:",
+        "purposes": [
+          "Providing and operating the StarTrade platform and services",
+          "Executing automated trades via MT5 broker integration",
+          "Generating AI-powered trading signals and analysis",
+          "Processing subscription payments and billing",
+          "Sending service-related notifications (e.g., trade executions, risk alerts)",
+          "Providing customer support and responding to inquiries",
+          "Improving our AI algorithms and platform features (anonymized data)",
+          "Detecting and preventing fraud, security threats, and abuse",
+          "Complying with legal obligations and regulatory requirements",
+          "Sending marketing emails (opt-out available)",
+          "Analyzing platform usage and user behavior for optimization",
+          "Enforcing our Terms of Service and policies"
+        ]
+      },
+      "dataSharing": {
+        "title": "5. Data Sharing & Third-Party Disclosures",
+        "content": "We do NOT sell your personal data. We share data only with:",
+        "serviceProviders": {
+          "title": "5.1 Service Providers (GDPR Art. 28 Processors)",
+          "content": "We work with trusted third-party processors under strict data protection agreements:",
+          "providers": [
+            {
+              "name": "Stripe",
+              "purpose": "Payment processing",
+              "location": "USA (GDPR-compliant with SCCs)",
+              "data": "Billing details, transaction data"
+            },
+            {
+              "name": "Vercel / AWS",
+              "purpose": "Hosting and infrastructure",
+              "location": "EU and USA (GDPR-compliant)",
+              "data": "All platform data"
+            },
+            {
+              "name": "SendGrid / Mailchimp",
+              "purpose": "Email delivery and marketing",
+              "location": "USA (GDPR-compliant with SCCs)",
+              "data": "Email addresses, communication preferences"
+            },
+            {
+              "name": "Google Analytics",
+              "purpose": "Website analytics (anonymized)",
+              "location": "USA (with IP anonymization)",
+              "data": "Usage patterns, page views"
+            },
+            {
+              "name": "Sentry / LogRocket",
+              "purpose": "Error tracking and monitoring",
+              "location": "USA (GDPR-compliant)",
+              "data": "Technical logs, error reports"
+            }
+          ]
+        },
+        "brokers": {
+          "title": "5.2 Your Broker (MT5 Provider)",
+          "content": "With your explicit consent, we connect to your broker's MT5 API to:\n• Execute trades automatically\n• Retrieve account balance and positions\n• Monitor trade performance\n\nWe do NOT share your StarTrade data with brokers. Communication is strictly for trade execution."
+        },
+        "legalRequirements": {
+          "title": "5.3 Legal & Regulatory Disclosures",
+          "content": "We may disclose your information when required by law:",
+          "scenarios": [
+            "Compliance with court orders, subpoenas, or legal processes",
+            "Response to lawful requests by government authorities",
+            "Enforcement of our Terms of Service",
+            "Protection of rights, safety, and security of StarTrade and users",
+            "Prevention of fraud, money laundering, or illegal activities",
+            "Cooperation with law enforcement investigations"
+          ]
+        },
+        "businessTransfers": {
+          "title": "5.4 Business Transfers",
+          "content": "If StarTrade is acquired, merged, or sells assets, your information may be transferred to the new entity. You will be notified via email and/or prominent platform notice."
+        }
+      },
+      "dataRetention": {
+        "title": "6. Data Retention Periods",
+        "content": "We retain your data only as long as necessary for the purposes outlined. Specific retention periods:",
+        "periods": [
+          {
+            "category": "Active account data",
+            "duration": "Duration of account + 30 days after cancellation"
+          },
+          {
+            "category": "Trading history & performance",
+            "duration": "3 years after account closure (for support and dispute resolution)"
+          },
+          {
+            "category": "Financial records & invoices",
+            "duration": "10 years (German tax law requirement - AO § 147)"
+          },
+          {
+            "category": "Marketing communications",
+            "duration": "Until you unsubscribe or request deletion"
+          },
+          {
+            "category": "Support tickets",
+            "duration": "2 years after resolution"
+          },
+          {
+            "category": "Security logs",
+            "duration": "90 days (extended for fraud investigations)"
+          },
+          {
+            "category": "Anonymized analytics",
+            "duration": "Indefinitely (no personal identification possible)"
+          }
+        ],
+        "deletion": "After retention periods expire, we securely delete or anonymize your data in accordance with GDPR requirements."
+      },
+      "yourRights": {
+        "title": "7. Your Rights Under GDPR",
+        "content": "As a data subject in the EU, you have the following rights:",
+        "rights": [
+          {
+            "title": "Right of Access (Art. 15 GDPR)",
+            "content": "Request a copy of all personal data we hold about you, including processing purposes and recipients."
+          },
+          {
+            "title": "Right to Rectification (Art. 16 GDPR)",
+            "content": "Correct inaccurate or incomplete personal data."
+          },
+          {
+            "title": "Right to Erasure (Art. 17 GDPR - 'Right to be Forgotten')",
+            "content": "Request deletion of your personal data, subject to legal retention obligations."
+          },
+          {
+            "title": "Right to Restriction (Art. 18 GDPR)",
+            "content": "Request limitation of processing while disputes are resolved."
+          },
+          {
+            "title": "Right to Data Portability (Art. 20 GDPR)",
+            "content": "Receive your data in a structured, machine-readable format (JSON/CSV) for transfer to another service."
+          },
+          {
+            "title": "Right to Object (Art. 21 GDPR)",
+            "content": "Object to processing based on legitimate interests, including profiling and marketing."
+          },
+          {
+            "title": "Right to Withdraw Consent (Art. 7(3) GDPR)",
+            "content": "Withdraw consent for marketing, cookies, or broker API access at any time without affecting prior processing."
+          },
+          {
+            "title": "Right to Lodge a Complaint (Art. 77 GDPR)",
+            "content": "File a complaint with your local data protection authority (see Section 16)."
+          }
+        ],
+        "exercise": {
+          "title": "How to Exercise Your Rights",
+          "content": "To exercise any rights, email us at privacy@startrade.ai with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
+        }
+      },
+      "dataSecurity": {
+        "title": "8. Data Security Measures",
+        "content": "We implement industry-standard technical and organizational measures to protect your data:",
+        "technical": {
+          "title": "Technical Safeguards",
+          "measures": [
+            "TLS/SSL encryption for all data transmission (HTTPS)",
+            "AES-256 encryption for sensitive data at rest (broker credentials, passwords)",
+            "Secure cloud infrastructure with firewall protection",
+            "Regular security audits and penetration testing",
+            "Intrusion detection and prevention systems",
+            "Automated malware and vulnerability scanning",
+            "Secure API authentication with OAuth 2.0 and JWT tokens",
+            "Rate limiting and DDoS protection"
+          ]
+        },
+        "organizational": {
+          "title": "Organizational Safeguards",
+          "measures": [
+            "Strict access controls - employees access only necessary data",
+            "Multi-factor authentication (MFA) for admin access",
+            "Confidentiality agreements with all staff and contractors",
+            "Regular security training for employees",
+            "Incident response plan for data breaches",
+            "Regular backups with encrypted storage",
+            "Data minimization - we collect only necessary information",
+            "Privacy by design in all new features"
+          ]
+        },
+        "disclaimer": "While we implement robust security, no system is 100% secure. You are responsible for maintaining the confidentiality of your account credentials."
+      },
+      "cookies": {
+        "title": "9. Cookies & Tracking Technologies",
+        "content": "We use cookies to enhance your experience and analyze platform usage:",
+        "types": [
+          {
+            "category": "Essential Cookies (Required)",
+            "purpose": "Enable core platform functionality",
+            "examples": "Session management, authentication, security",
+            "duration": "Session or up to 1 year",
+            "consent": "Not required (strictly necessary)"
+          },
+          {
+            "category": "Analytics Cookies (Optional)",
+            "purpose": "Understand user behavior and improve platform",
+            "examples": "Google Analytics, Hotjar",
+            "duration": "Up to 2 years",
+            "consent": "Requires consent (opt-in)"
+          },
+          {
+            "category": "Marketing Cookies (Optional)",
+            "purpose": "Deliver personalized ads and track conversions",
+            "examples": "Facebook Pixel, Google Ads",
+            "duration": "Up to 1 year",
+            "consent": "Requires consent (opt-in)"
+          },
+          {
+            "category": "Preference Cookies (Optional)",
+            "purpose": "Remember your settings and preferences",
+            "examples": "Language, theme, display options",
+            "duration": "Up to 1 year",
+            "consent": "Implied (improves experience)"
+          }
+        ],
+        "control": {
+          "title": "Managing Cookies",
+          "content": "You can control cookies via:\n• Our cookie consent banner (appears on first visit)\n• Your account settings (Preferences > Privacy)\n• Your browser settings (clear/block cookies)\n\nDisabling cookies may affect platform functionality."
+        }
+      },
+      "internationalTransfers": {
+        "title": "10. International Data Transfers",
+        "content": "Your data is primarily stored in the European Economic Area (EEA). However, some service providers operate in countries outside the EEA, including the USA.\n\nWhen transferring data outside the EEA, we ensure adequate protection through:",
+        "safeguards": [
+          "Standard Contractual Clauses (SCCs) approved by the EU Commission",
+          "Adequacy decisions by the EU Commission (e.g., UK, Switzerland)",
+          "Privacy Shield successor frameworks (for US transfers)",
+          "Additional safeguards as required by GDPR Art. 46"
+        ],
+        "providers": "All third-party providers are contractually obligated to comply with GDPR standards. We regularly review their compliance."
+      },
+      "childrenPrivacy": {
+        "title": "11. Children's Privacy",
+        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.ai."
+      },
+      "automatedDecisions": {
+        "title": "12. Automated Decision-Making & Profiling",
+        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.ai to exercise these rights."
+      },
+      "thirdPartyLinks": {
+        "title": "13. Third-Party Links & Integrations",
+        "content": "StarTrade may contain links to external websites (e.g., broker sites, educational resources, payment processors). We are NOT responsible for their privacy practices.\n\nThird-Party Services:\n• MT5 brokers: Subject to their own privacy policies\n• Payment processors (Stripe): See stripe.com/privacy\n• Social media platforms: Subject to their policies\n\nWe encourage you to review privacy policies of any third-party services you use. We have no control over their data practices."
+      },
+      "dataBreachNotification": {
+        "title": "14. Data Breach Notification",
+        "content": "14.1 Incident Response: We have procedures to detect, respond to, and mitigate data breaches promptly.\n\n14.2 Authority Notification: In case of a breach likely to result in high risk to your rights, we will notify the German data protection authority (BfDI) within 72 hours as required by GDPR Art. 33.\n\n14.3 User Notification: If a breach affects your personal data and poses high risk, we will notify you directly via email within 72 hours, including:\n• Nature of the breach\n• Data categories affected\n• Likely consequences\n• Measures taken to mitigate harm\n• Recommended actions for you\n\n14.4 Your Actions: If notified of a breach, we recommend:\n• Change your password immediately\n• Enable two-factor authentication (if not already enabled)\n• Monitor your trading accounts for suspicious activity\n• Contact your broker if financial data was affected"
+      },
+      "modifications": {
+        "title": "15. Changes to This Privacy Policy",
+        "content": "15.1 Right to Modify: We may update this Privacy Policy to reflect changes in our practices, legal requirements, or platform features.\n\n15.2 Notification: Material changes will be communicated via:\n• Email to your registered address (at least 30 days before changes take effect)\n• Prominent banner notification on our platform\n• Update of the 'Last Updated' date at the top\n\n15.3 Review: We encourage you to review this policy periodically.\n\n15.4 Continued Use: Your continued use after changes constitutes acceptance. If you disagree, you must cancel your account before changes take effect."
+      },
+      "contact": {
+        "title": "16. Contact & Supervisory Authority",
+        "data_protection": {
+          "title": "Contact Us",
+          "content": "For privacy-related questions, requests, or concerns:",
+          "email": "privacy@startrade.ai",
+          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "mail": "StarTrade - Privacy Department, Kastanienallee 17, 71638 Ludwigsburg, Germany",
+          "phone": "+49 152 21549784"
+        },
+        "supervisory": {
+          "title": "Supervisory Authority",
+          "content": "You have the right to lodge a complaint with the German data protection authority:",
+          "name": "Der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit (BfDI)",
+          "address": "Graurheindorfer Str. 153, 53117 Bonn, Germany",
+          "email": "poststelle@bfdi.bund.de",
+          "website": "www.bfdi.bund.de",
+          "phone": "+49 (0)228 997799-0"
+        },
+        "state_authority": {
+          "title": "State Authority (Baden-Württemberg)",
+          "content": "Alternatively, contact your local state authority:",
+          "name": "Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg",
+          "address": "Königstrasse 10a, 70173 Stuttgart, Germany",
+          "email": "poststelle@lfdi.bwl.de",
+          "website": "www.baden-wuerttemberg.datenschutz.de"
+        }
+      }
+    }
+  }
+}
+

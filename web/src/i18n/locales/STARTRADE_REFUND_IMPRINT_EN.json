@@ -1,0 +1,217 @@
+{
+  "refundPolicy": {
+    "title": "Refund & Cancellation Policy",
+    "lastUpdated": "Last Updated: November 2025",
+    "refund": {
+      "title": "Refund Policy",
+      "overview": {
+        "title": "1. Overview & Commitment",
+        "content": "StarTrade is committed to providing high-quality AI trading signals and bot automation services. This Refund Policy explains our terms regarding subscription cancellations, refunds, and your consumer rights under German law.\n\nBy subscribing to StarTrade, you acknowledge and agree to the terms outlined in this policy."
+      },
+      "noRefundPolicy": {
+        "title": "2. No Refund Policy for Active Subscriptions",
+        "content": "Due to the nature of our digital service and immediate access to AI trading signals, we operate a strict no-refund policy once you have actively used the service.\n\nRefunds are NOT provided for:",
+        "reasons": [
+          "Trading losses or unprofitable signals (performance is not guaranteed)",
+          "Change of mind after subscribing",
+          "Unused portion of your subscription period",
+          "Dissatisfaction with signal accuracy or trading results",
+          "Partial months of service",
+          "Subscription renewals (if not cancelled in time)",
+          "Free trial conversions to paid subscriptions"
+        ],
+        "rationale": {
+          "title": "Why No Refunds?",
+          "content": "Our service provides immediate access to:\n• Real-time AI trading signals\n• Automated bot execution capabilities\n• Proprietary algorithms and market analysis\n• Historical performance data and analytics\n\nOnce accessed, these digital services cannot be 'returned'. All signals and data retain value even if individual trades are unsuccessful."
+        }
+      },
+      "exceptions": {
+        "title": "3. Exceptions - When Refunds May Be Issued",
+        "content": "We may issue full or partial refunds at our sole discretion in the following exceptional circumstances:",
+        "cases": [
+          {
+            "scenario": "Technical Service Failure",
+            "condition": "Platform is completely inaccessible for more than 72 consecutive hours due to our fault (excluding scheduled maintenance)",
+            "refund": "Pro-rated refund for downtime exceeding 72 hours"
+          },
+          {
+            "scenario": "Duplicate Billing Error",
+            "condition": "You were charged multiple times for the same subscription period due to our billing error",
+            "refund": "Full refund of duplicate charges"
+          },
+          {
+            "scenario": "Immediate Cancellation",
+            "condition": "You cancel within 48 hours of initial subscription AND have not used the service (no signals accessed, no bots activated)",
+            "refund": "Full refund minus payment processing fees (typically 3%)"
+          },
+          {
+            "scenario": "Unauthorized Charges",
+            "condition": "Charges were made after you properly cancelled your subscription, or your account was compromised",
+            "refund": "Full refund of unauthorized charges (after verification)"
+          },
+          {
+            "scenario": "Service Not as Described",
+            "condition": "We materially misrepresented core features (must provide evidence)",
+            "refund": "Evaluated case-by-case"
+          }
+        ],
+        "note": "All refund requests under these exceptions must be submitted within 30 days of the charge. Requests beyond 30 days will not be considered."
+      },
+      "euConsumerRights": {
+        "title": "4. EU Consumer Right of Withdrawal (Widerrufsrecht)",
+        "content": "As a consumer in the European Union, you have a statutory 14-day right of withdrawal under German Civil Code (BGB § 355).\n\nHowever, this right expires prematurely if:",
+        "conditions": [
+          "You expressly consent to us beginning service delivery during the withdrawal period",
+          "You acknowledge that you lose your right of withdrawal once service has commenced",
+          "The service has been fully performed (continuous access to signals and platform)"
+        ],
+        "legal_reference": "This is in accordance with BGB § 356 Para. 4 - Right of withdrawal does not apply to digital content delivered immediately with consumer's express consent.",
+        "practical_application": {
+          "title": "In Practice",
+          "content": "When you subscribe to StarTrade:\n\n1. You are shown our Terms and this Refund Policy\n2. You must explicitly consent to immediate service access\n3. You acknowledge withdrawal right expiration\n4. You gain instant access to signals and platform\n5. Your 14-day withdrawal right is forfeited\n\nIf you do NOT access the service within 14 days, you may be eligible for a full refund under EU consumer protection law."
+        }
+      },
+      "freeTrial": {
+        "title": "5. Free Trial Terms",
+        "content": "5.1 Trial Period: Free trials (when offered) typically last 7-14 days as specified at signup.\n\n5.2 Payment Required: You must provide payment information to start a trial. You will NOT be charged during the trial.\n\n5.3 Auto-Conversion: Trials automatically convert to paid subscriptions at the end of the trial period UNLESS you cancel before expiration.\n\n5.4 Cancellation: Cancel anytime during the trial via Account Settings > Subscription > Cancel. No charges will apply.\n\n5.5 One Per User: Free trials are limited to ONE per user/email/payment method. Creating multiple accounts to abuse free trials violates our Terms and will result in immediate account termination.\n\n5.6 No Refund After Trial: Once a trial converts to a paid subscription, our standard no-refund policy applies."
+      },
+      "refundProcess": {
+        "title": "6. How to Request a Refund",
+        "content": "If you believe you qualify for a refund under Section 3 (Exceptions), follow these steps:",
+        "steps": [
+          "Email support@startrade.ai with subject line: 'Refund Request - [Your Name]'",
+          "Include your registered email address and subscription details",
+          "Clearly state the reason for your refund request and which exception applies",
+          "Provide supporting evidence (screenshots, error messages, timestamps, etc.)",
+          "Include your preferred refund method (original payment method or account credit)"
+        ],
+        "timeline": {
+          "title": "Processing Timeline",
+          "content": "• We respond to refund requests within 5-7 business days\n• If approved, refunds are processed within 10 business days\n• Refunds appear in your account within 5-10 business days depending on your bank/card issuer\n• You will receive email confirmation once refund is processed"
+        },
+        "note": "Refund decisions are final and at our sole discretion. Appeals will not be considered."
+      },
+      "chargebacks": {
+        "title": "7. Chargebacks & Disputes",
+        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.ai. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
+      }
+    },
+    "cancellation": {
+      "title": "Subscription Cancellation Policy",
+      "overview": {
+        "title": "1. How to Cancel Your Subscription",
+        "content": "You can cancel your StarTrade subscription at any time through your account:",
+        "steps": [
+          "Log in to your StarTrade account",
+          "Navigate to Settings > Subscription > Manage",
+          "Click 'Cancel Subscription' button",
+          "Confirm cancellation when prompted",
+          "You will receive email confirmation"
+        ],
+        "alternative": "Alternatively, email support@startrade.ai with 'Cancellation Request' in the subject line."
+      },
+      "effectiveDate": {
+        "title": "2. Cancellation Effective Date",
+        "content": "2.1 Access Retained: When you cancel, your subscription remains active until the end of your current billing period. You retain full access to all features until then.\n\n2.2 No Pro-Rated Refunds: You will NOT receive a refund for the unused portion of your billing period. If you cancel mid-month, you still have access until month-end.\n\n2.3 No Auto-Renewal: Your subscription will NOT automatically renew. You will not be charged again.\n\n2.4 Reactivation: You can reactivate your subscription anytime before it expires to continue service without interruption."
+      },
+      "monthlyVsAnnual": {
+        "title": "3. Monthly vs Annual Subscriptions",
+        "monthly": {
+          "title": "Monthly Subscriptions",
+          "content": "• Billed monthly in advance\n• Cancel anytime - effective at end of current month\n• No refund for current month\n• No cancellation fees"
+        },
+        "annual": {
+          "title": "Annual Subscriptions",
+          "content": "• Billed annually in advance (typically with discount)\n• Cancel anytime - effective at end of 12-month period\n• NO REFUND for remaining months\n• Early cancellation forfeits annual discount benefit"
+        },
+        "example": "Example: You subscribe annually on Jan 1 for €600 (instead of €60/month = €720). You cancel on March 1. You retain access until Dec 31 but receive NO refund for the remaining 10 months. This is clearly disclosed at purchase."
+      },
+      "afterCancellation": {
+        "title": "4. What Happens After Cancellation",
+        "content": "Once your subscription expires:",
+        "effects": [
+          "You lose access to AI trading signals",
+          "Automated bots are immediately disabled",
+          "Your account data is retained for 30 days (for potential reactivation)",
+          "After 30 days, account data is permanently deleted (GDPR compliance)",
+          "Historical trading data may be retained anonymized for analytics",
+          "You can reactivate within 30 days to restore full access",
+          "After 30 days, you must create a new account and start fresh"
+        ]
+      },
+      "pauseOption": {
+        "title": "5. Pause Subscription (Not Currently Available)",
+        "content": "We do not currently offer the ability to 'pause' subscriptions. Your options are:\n\n• Keep your subscription active (continue paying)\n• Cancel your subscription (loses access at period end)\n\nWe may introduce pause functionality in the future. Contact support if you need temporary absence accommodation."
+      }
+    },
+    "contact": {
+      "title": "Contact for Refund/Cancellation Questions",
+      "content": "If you have questions about refunds or cancellations:",
+      "email": "support@startrade.ai",
+      "billing": "billing@startrade.ai",
+      "phone": "+49 152 21549784",
+      "hours": "Monday-Friday, 9:00-18:00 CET",
+      "response": "We aim to respond within 24-48 hours (business days)."
+    }
+  },
+  "imprint": {
+    "title": "Imprint (Impressum)",
+    "sections": {
+      "legal": {
+        "title": "Legal Information",
+        "content": "Information in accordance with Section 5 of the German Telemedia Act (TMG § 5)"
+      },
+      "company": {
+        "name": "StarTrade",
+        "address": "Kastanienallee 17",
+        "city": "71638 Ludwigsburg",
+        "country": "Germany"
+      },
+      "contact": {
+        "title": "Contact",
+        "email": "info@startrade.ai",
+        "support": "support@startrade.ai",
+        "phone": "+49 152 21549784"
+      },
+      "representative": {
+        "title": "Authorized Representative",
+        "content": "[Company Owner/Managing Director Name]",
+        "note": "Responsible for content according to § 55 Para. 2 German Interstate Broadcasting Treaty (RStV)"
+      },
+      "register": {
+        "title": "Commercial Register (if applicable)",
+        "content": "Trade Register: [Register Court] [Registration Number]",
+        "note": "If your business is registered, provide details. Otherwise remove this section."
+      },
+      "vat": {
+        "title": "VAT Identification Number",
+        "content": "VAT ID according to § 27a of the German VAT Act (UStG):",
+        "number": "DE[Your VAT Number]",
+        "note": "If you have a VAT ID, provide it here."
+      },
+      "dispute": {
+        "title": "EU Online Dispute Resolution",
+        "content": "The European Commission provides a platform for online dispute resolution (ODR):",
+        "link": "https://ec.europa.eu/consumers/odr",
+        "footer": "We are not obligated and not willing to participate in dispute resolution proceedings before a consumer arbitration board."
+      },
+      "liability": {
+        "title": "Liability for Content",
+        "content": "As a service provider, we are responsible for our own content on this platform in accordance with general laws pursuant to § 7 Para. 1 TMG.\n\nHowever, according to §§ 8 to 10 TMG, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.\n\nObligations to remove or block the use of information in accordance with general laws remain unaffected. Liability in this regard is only possible from the time of knowledge of a specific infringement. Upon becoming aware of corresponding legal violations, we will remove this content immediately."
+      },
+      "externalLinks": {
+        "title": "Liability for Links",
+        "content": "Our platform contains links to external third-party websites over whose content we have no influence. Therefore, we cannot assume any liability for this third-party content.\n\nThe respective provider or operator of the pages is always responsible for the content of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at the time of linking.\n\nHowever, permanent monitoring of the content of the linked pages is not reasonable without concrete evidence of an infringement. Upon becoming aware of legal violations, we will remove such links immediately."
+      },
+      "copyright": {
+        "title": "Copyright",
+        "content": "The content and works created by the site operators on this platform are subject to German copyright law. Duplication, processing, distribution, and any form of commercialization of such material beyond the scope of copyright law require the written consent of the respective author or creator.\n\nDownloads and copies of this platform are only permitted for private, non-commercial use. Insofar as the content on this site was not created by the operator, the copyrights of third parties are respected. In particular, third-party content is marked as such. Should you nevertheless become aware of a copyright infringement, please inform us accordingly. Upon becoming aware of legal violations, we will remove such content immediately."
+      },
+      "disclaimer": {
+        "title": "Trading Risk Disclaimer",
+        "content": "StarTrade provides automated trading signals and bot automation. We are NOT:\n• A licensed broker or financial institution\n• A financial advisor\n• Regulated by BaFin or financial authorities\n\nTrading involves substantial risk of loss. Past performance does not guarantee future results. You are solely responsible for all trading decisions and losses."
+      }
+    }
+  }
+}
+

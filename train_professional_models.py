@@ -433,7 +433,7 @@ def main():
     logger.info("="*80)
     
     # Configuration
-    SYMBOLS = ['EURUSD']
+    SYMBOLS = ['GBPUSD']
     TIMEFRAME = '1h'
     USE_WALK_FORWARD = True  # Set to False for quick single model training
     

@@ -8,8 +8,8 @@ from typing import Dict, Optional
 import logging
 import os
 
-from news_collector import NewsCollector
-from macro_collector import MacroDataCollector
+from src.data_sources.news_collector import NewsCollector
+from src.data_sources.macro_collector import MacroDataCollector
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

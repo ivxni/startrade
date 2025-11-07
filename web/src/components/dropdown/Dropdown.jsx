@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import styles from './Dropdown.module.scss';
+import styles from './DropdownNew.module.scss';
 
-const Dropdown = ({ 
+const DropdownNew = ({ 
     label, 
     value, 
     onChange, 
@@ -12,7 +12,24 @@ const Dropdown = ({
     required = false 
 }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [isHovered, setIsHovered] = useState(false);
+    const dropdownRef = useRef(null);
+
+    // Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsOpen(false);
+            }
+        };
+
+        if (isOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isOpen]);
 
     const handleSelect = (option) => {
         onChange({ target: { value: option } });
@@ -24,47 +41,49 @@ const Dropdown = ({
     };
 
     return (
-        <div className={styles.Dropdown}>
-            {label && <label className={styles.Dropdown__label}>{label} {required && '*'}</label>}
-            <div 
-                className={`${styles.Dropdown__container} ${isOpen ? styles.Dropdown__container__open : ''}`}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-            >
+        <div className={styles.dropdown} ref={dropdownRef}>
+            {label && (
+                <label className={styles.dropdown__label}>
+                    {label} {required && <span className={styles.dropdown__required}>*</span>}
+                </label>
+            )}
+            
+            <div className={styles.dropdown__wrapper}>
                 <button
                     type="button"
-                    className={styles.Dropdown__button}
+                    className={`${styles.dropdown__trigger} ${isOpen ? styles.dropdown__trigger_open : ''}`}
                     onClick={toggleDropdown}
                 >
-                    <span className={value ? styles.Dropdown__button__value : styles.Dropdown__button__placeholder}>
+                    <span className={value ? styles.dropdown__value : styles.dropdown__placeholder}>
                         {value || placeholder}
                     </span>
                     <FontAwesomeIcon 
                         icon={faChevronDown} 
-                        className={`${styles.Dropdown__icon} ${isOpen ? styles.Dropdown__icon__open : ''} ${isHovered ? styles.Dropdown__icon__hovered : ''}`}
+                        className={`${styles.dropdown__icon} ${isOpen ? styles.dropdown__icon_open : ''}`}
                     />
                 </button>
                 
                 {isOpen && (
-                    <>
-                        <div className={styles.Dropdown__overlay} onClick={() => setIsOpen(false)} />
-                        <div className={styles.Dropdown__menu}>
-                            {options.map((option, index) => (
+                    <div className={styles.dropdown__menu}>
+                        {options.length === 0 ? (
+                            <div className={styles.dropdown__empty}>No options available</div>
+                        ) : (
+                            options.map((option, index) => (
                                 <div
                                     key={index}
-                                    className={`${styles.Dropdown__option} ${value === option ? styles.Dropdown__option__selected : ''}`}
+                                    className={`${styles.dropdown__option} ${value === option ? styles.dropdown__option_selected : ''}`}
                                     onClick={() => handleSelect(option)}
                                 >
                                     {option}
                                 </div>
-                            ))}
-                        </div>
-                    </>
+                            ))
+                        )}
+                    </div>
                 )}
             </div>
         </div>
     );
 };
 
-export default Dropdown;
+export default DropdownNew;
 

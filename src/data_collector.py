@@ -8,7 +8,7 @@ import yfinance as yf
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict
 import os
-from utils import TradingLogger
+from src.utils import TradingLogger
 
 
 class DataCollector:

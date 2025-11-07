@@ -2,10 +2,7 @@ import React from "react";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
-  faTwitter, 
-  faLinkedin, 
-  faYoutube, 
-  faTelegram 
+  faTiktok 
 } from "@fortawesome/free-brands-svg-icons";
 import { 
   faEnvelope, 
@@ -69,10 +66,7 @@ const FooterNew = () => {
   };
 
   const socialLinks = [
-    { icon: faTwitter, href: "#", label: "Twitter" },
-    { icon: faLinkedin, href: "#", label: "LinkedIn" },
-    { icon: faYoutube, href: "#", label: "YouTube" },
-    { icon: faTelegram, href: "#", label: "Telegram" },
+    { icon: faTiktok, href: "https://www.tiktok.com/@startrade.ai", label: "TikTok" },
   ];
 
   return (

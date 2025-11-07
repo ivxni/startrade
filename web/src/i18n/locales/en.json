@@ -95,32 +95,56 @@
       "website": {
         "title": "Custom Website Development",
         "description": "Stunning, responsive websites built with modern frameworks. SEO-optimized, lightning-fast, and designed to convert visitors into customers.",
-        "bullets": ["Responsive design", "SEO optimization", "User-friendly interface"]
+        "bullets": [
+          "Responsive design",
+          "SEO optimization",
+          "User-friendly interface"
+        ]
       },
       "ecommerce": {
         "title": "E-commerce Solutions",
         "description": "Complete online stores with secure payments, inventory management, and analytics. Built to scale with your growing business.",
-        "bullets": ["Secure payments", "Inventory management", "Analytics dashboard"]
+        "bullets": [
+          "Secure payments",
+          "Inventory management",
+          "Analytics dashboard"
+        ]
       },
       "webapp": {
         "title": "Web Applications",
         "description": "Custom web apps with powerful backends, user authentication, and intuitive interfaces. Perfect for SaaS products and business tools.",
-        "bullets": ["User authentication", "Database integration", "API development"]
+        "bullets": [
+          "User authentication",
+          "Database integration",
+          "API development"
+        ]
       },
       "maintenance": {
         "title": "Website Maintenance",
         "description": "Keep your website secure, updated, and performing at its best. Regular backups, security patches, and performance optimization.",
-        "bullets": ["Security updates", "Performance optimization", "Content management"]
+        "bullets": [
+          "Security updates",
+          "Performance optimization",
+          "Content management"
+        ]
       },
       "cloud": {
         "title": "Cloud Deployment",
         "description": "Reliable hosting with CI/CD pipelines, automatic scaling, and 99.9% uptime. Your website will be fast and always available.",
-        "bullets": ["99.9% uptime", "Automatic scaling", "CI/CD pipelines"]
+        "bullets": [
+          "99.9% uptime",
+          "Automatic scaling",
+          "CI/CD pipelines"
+        ]
       },
       "support": {
         "title": "24/7 Support & Monitoring",
         "description": "Round-the-clock monitoring, instant alerts, and expert support. We're here when you need us most.",
-        "bullets": ["24/7 monitoring", "Instant alerts", "Expert Support"]
+        "bullets": [
+          "24/7 monitoring",
+          "Instant alerts",
+          "Expert Support"
+        ]
       }
     },
     "cta": {
@@ -516,28 +540,64 @@
     "about": {
       "title": "About",
       "items": [
-        { "label": "Tech Stack", "path": "tech-stack" },
-        { "label": "Process", "path": "process" },
-        { "label": "Pricing", "path": "pricing" },
-        { "label": "FAQ", "path": "faq" }
+        {
+          "label": "Tech Stack",
+          "path": "tech-stack"
+        },
+        {
+          "label": "Process",
+          "path": "process"
+        },
+        {
+          "label": "Pricing",
+          "path": "pricing"
+        },
+        {
+          "label": "FAQ",
+          "path": "faq"
+        }
       ]
     },
     "legal": {
       "title": "Legal",
       "items": [
-        { "label": "Imprint", "path": "imprint" },
-        { "label": "Terms of Service", "path": "terms-of-service" },
-        { "label": "Privacy Policy", "path": "privacy-policy" },
-        { "label": "Refund Policy", "path": "refund-policy" }
+        {
+          "label": "Imprint",
+          "path": "imprint"
+        },
+        {
+          "label": "Terms of Service",
+          "path": "terms-of-service"
+        },
+        {
+          "label": "Privacy Policy",
+          "path": "privacy-policy"
+        },
+        {
+          "label": "Refund Policy",
+          "path": "refund-policy"
+        }
       ]
     },
     "contact": {
       "title": "Get in Touch",
       "items": [
-        { "label": "Contact Us", "path": "contact" },
-        { "label": "Get a Quote", "path": "quote" },
-        { "label": "contact@web-labs.io", "path": null },
-        { "label": "Online consultations available worldwide", "path": null }
+        {
+          "label": "Contact Us",
+          "path": "contact"
+        },
+        {
+          "label": "Get a Quote",
+          "path": "quote"
+        },
+        {
+          "label": "contact@web-labs.io",
+          "path": null
+        },
+        {
+          "label": "Online consultations available worldwide",
+          "path": null
+        }
       ]
     },
     "copyright": "© 2025 WebLabs. All rights reserved.",
@@ -545,489 +605,725 @@
   },
   "termsOfService": {
     "title": "Terms of Service",
-    "lastUpdated": "Last Updated: January 2025",
+    "lastUpdated": "Last Updated: November 2025",
     "sections": {
       "introduction": {
-        "title": "1. Introduction",
-        "content": "These Terms of Service ('Terms') govern your use of web development services provided by WebLabs ('we', 'us', 'our'). By engaging our services, you ('Client', 'you') agree to be bound by these Terms."
+        "title": "1. Introduction & Acceptance",
+        "content": "These Terms of Service ('Terms') govern your use of the StarTrade AI trading platform and related services ('Service') provided by StarTrade ('we', 'us', 'our'). By creating an account, accessing, or using our Service, you ('User', 'you', 'your') agree to be bound by these Terms.\n\nIf you do not agree to these Terms, you must not use our Service. These Terms constitute a legally binding agreement under German law."
       },
-      "services": {
-        "title": "2. Services Offered",
-        "content": "We provide professional web development services including:",
+      "serviceDescription": {
+        "title": "2. Service Description",
+        "content": "StarTrade provides automated trading signal generation and bot automation services for forex and other financial markets. Our services include:",
         "items": [
-          "Custom website development",
-          "E-commerce solutions",
-          "Web applications",
-          "Website maintenance and support",
-          "Cloud deployment services",
-          "24/7 monitoring and technical support"
-        ]
+          "AI-powered trading signal generation",
+          "Automated trading bot execution via MT5 integration",
+          "Real-time market analysis and predictions",
+          "Risk management tools and position sizing",
+          "Performance tracking and analytics dashboard",
+          "24/7 automated trading execution (where applicable)"
+        ],
+        "clarification": {
+          "title": "Important Clarification",
+          "content": "StarTrade is a SIGNAL PROVIDER and TRADING BOT AUTOMATION platform. We are NOT:\n\n• A licensed broker or financial institution\n• A financial advisor or investment counselor\n• A fund manager or asset management service\n• Regulated by BaFin or any financial authority\n\nWe provide technological tools and automated signals. You remain solely responsible for all trading decisions and execution."
+        }
       },
-      "projectScope": {
-        "title": "3. Project Scope & Timeline",
-        "content": "3.1 Project scope will be defined in a separate project proposal or statement of work.\n\n3.2 Timeline estimates are provided in good faith but are not guaranteed. Delays may occur due to factors beyond our control.\n\n3.3 Client cooperation is essential. Delays in providing required materials, feedback, or approvals may extend the project timeline.\n\n3.4 Any changes to the agreed scope may result in additional costs and timeline adjustments."
+      "noFinancialAdvice": {
+        "title": "3. No Financial Advice Disclaimer",
+        "content": "IMPORTANT: StarTrade does NOT provide financial, investment, or trading advice. Our Service is strictly limited to:\n\n• Automated signal generation based on AI algorithms\n• Technical analysis and market pattern recognition\n• Bot automation for executing predefined strategies\n\nWE DO NOT:\n• Recommend specific trades or investment decisions\n• Provide personalized financial advice\n• Guarantee profits or trading success\n• Manage your funds or act as your broker\n\nAll signals and bot actions are generated algorithmically without human discretion or personalized consultation. You must conduct your own research and due diligence before trading. Consider consulting a licensed financial advisor if needed."
       },
-      "payment": {
-        "title": "4. Payment Terms",
-        "content": "4.1 Prices are quoted in Euros (€) and are valid for 30 days from the quotation date.\n\n4.2 For development projects: 50% deposit required before work begins, 50% upon project completion.\n\n4.3 For maintenance services: Monthly fees are billed in advance and due within 14 days of invoice date.\n\n4.4 Late payments may incur a 5% monthly interest charge.\n\n4.5 All prices exclude applicable VAT unless otherwise stated."
+      "tradingRisks": {
+        "title": "4. Trading Risks & Disclaimers",
+        "content": "WARNING: Trading forex, CFDs, and leveraged financial instruments carries substantial risk:",
+        "risks": [
+          "You can lose MORE than your initial investment due to leverage",
+          "Past performance does NOT guarantee future results",
+          "Markets are volatile and unpredictable",
+          "Our AI predictions may be incorrect",
+          "Technical failures can occur causing losses",
+          "Slippage and execution delays may impact results",
+          "Your broker's terms and fees apply"
+        ],
+        "acknowledgment": "By using StarTrade, you acknowledge that:\n\n• You understand the risks of leveraged trading\n• You have sufficient financial knowledge and experience\n• You can afford to lose your entire trading capital\n• You will not trade with money you cannot afford to lose\n• You accept full responsibility for all trading losses\n\nIf you do not understand these risks, DO NOT use our Service."
       },
-      "clientResponsibilities": {
-        "title": "5. Client Responsibilities",
-        "content": "5.1 Provide timely access to necessary resources, materials, and information.\n\n5.2 Provide constructive feedback within agreed timeframes.\n\n5.3 Ensure all provided content (text, images, videos) is legally owned or licensed.\n\n5.4 Maintain backups of your website data.\n\n5.5 Keep login credentials secure and confidential."
+      "eligibility": {
+        "title": "5. Eligibility & User Obligations",
+        "content": "To use StarTrade, you must:",
+        "requirements": [
+          "Be at least 18 years old (or legal age in your jurisdiction)",
+          "Have legal capacity to enter binding contracts",
+          "Comply with all applicable laws in your jurisdiction",
+          "Not be located in a restricted jurisdiction (see Section 6)",
+          "Provide accurate and truthful information",
+          "Maintain the security of your account credentials",
+          "Use the Service only for lawful purposes",
+          "Not attempt to manipulate, hack, or exploit the Service"
+        ],
+        "prohibited": {
+          "title": "Prohibited Activities",
+          "content": "You may NOT:\n\n• Share your account with others\n• Use the Service for money laundering or illegal activities\n• Reverse engineer or copy our algorithms\n• Resell or redistribute our signals without authorization\n• Use automated scripts to overload our servers\n• Violate any applicable securities or trading regulations"
+        }
+      },
+      "restrictedJurisdictions": {
+        "title": "6. Restricted Jurisdictions",
+        "content": "StarTrade services may not be available or legal in all countries. You may NOT use our Service if you are located in or a resident of:\n\n• United States of America\n• Countries under UN/EU sanctions\n• Jurisdictions where forex trading or automated trading is prohibited\n• Any jurisdiction where our Service would violate local laws\n\nIt is YOUR responsibility to ensure compliance with local laws. We reserve the right to restrict access from any jurisdiction at our discretion."
+      },
+      "subscriptionPayment": {
+        "title": "7. Subscription & Payment Terms",
+        "content": "7.1 Pricing: Subscription fees are displayed on our website in Euros (€) or USD ($). Prices are subject to change with 30 days notice.\n\n7.2 Billing: Subscriptions are billed monthly or annually in advance. Payment is due immediately upon subscription.\n\n7.3 Auto-Renewal: Subscriptions automatically renew unless cancelled at least 24 hours before the renewal date.\n\n7.4 Payment Methods: We accept credit cards, PayPal, and other payment methods via Stripe. Your payment provider's terms apply.\n\n7.5 Taxes: All prices exclude VAT and other applicable taxes. You are responsible for any taxes in your jurisdiction.\n\n7.6 Late Payment: Failure to pay may result in immediate suspension or termination of your access.\n\n7.7 Currency Fluctuations: Prices in non-EUR currencies may vary based on exchange rates."
+      },
+      "freeTrial": {
+        "title": "8. Free Trial Terms",
+        "content": "8.1 We may offer free trial periods at our discretion. Trial terms will be specified at sign-up.\n\n8.2 Payment information is required to start a trial. You will be charged automatically when the trial ends unless you cancel.\n\n8.3 Free trials are limited to ONE per user. We reserve the right to deny trials to prevent abuse.\n\n8.4 All limitations of liability and disclaimers apply equally to free trial users."
+      },
+      "cancellationRefund": {
+        "title": "9. Cancellation & Refund Policy",
+        "content": "9.1 Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period.\n\n9.2 No Pro-Rated Refunds: Subscriptions are non-refundable. If you cancel mid-period, you retain access until period end but NO refund is provided.\n\n9.3 Right of Withdrawal (EU Consumers): EU consumers have a 14-day statutory right of withdrawal under German Civil Code (BGB § 355). However, this right expires if you actively use the Service during this period with your express consent (BGB § 356 Para. 4).\n\n9.4 Exceptional Refunds: We may issue discretionary refunds only for:\n• Technical failures preventing Service access for >72 consecutive hours\n• Duplicate charges or billing errors\n• Cancellation within 48 hours of subscription AND no Service usage\n\n9.5 Refund Process: Refund requests must be submitted to support@startrade.ai with detailed reasoning. We respond within 5-7 business days.\n\n9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action."
       },
       "intellectualProperty": {
-        "title": "6. Intellectual Property Rights",
-        "content": "6.1 Upon full payment, you own the final deliverables and custom code created specifically for your project.\n\n6.2 We retain rights to reusable components, frameworks, libraries, and general methodologies.\n\n6.3 Third-party software, plugins, and frameworks remain property of their respective owners.\n\n6.4 We reserve the right to showcase your project in our portfolio unless otherwise agreed in writing."
+        "title": "10. Intellectual Property Rights",
+        "content": "10.1 Ownership: All content, software, algorithms, trademarks, and materials provided through StarTrade are our exclusive property or licensed to us.\n\n10.2 Limited License: We grant you a limited, non-exclusive, non-transferable license to access and use the Service for personal trading purposes only.\n\n10.3 Restrictions: You may NOT:\n• Copy, modify, or create derivative works\n• Reverse engineer our AI algorithms\n• Remove proprietary notices or labels\n• Use our trademark or branding without permission\n• Resell or redistribute signals or data\n\n10.4 User Data: You retain ownership of your account data and trading history. By using our Service, you grant us a license to use this data to improve our algorithms (anonymized)."
       },
-      "warranty": {
-        "title": "7. Warranty & Support",
-        "content": "7.1 We warrant that our services will be performed with reasonable skill and care.\n\n7.2 We provide 30 days of bug fixes for issues directly related to our development work.\n\n7.3 This warranty does not cover issues caused by third-party modifications, hosting problems, or misuse.\n\n7.4 Extended support and maintenance require a separate maintenance agreement."
+      "dataPrivacy": {
+        "title": "11. Data Protection & Privacy (GDPR Compliance)",
+        "content": "11.1 We process personal data in accordance with the EU General Data Protection Regulation (GDPR) and German Federal Data Protection Act (BDSG).\n\n11.2 See our Privacy Policy for detailed information on data collection, processing, storage, and your rights.\n\n11.3 By using StarTrade, you consent to our data practices as described in the Privacy Policy.\n\n11.4 Your broker and trading account data is accessed only with your explicit consent and solely for executing trades. We do NOT have direct access to your funds."
       },
-      "confidentiality": {
-        "title": "8. Confidentiality",
-        "content": "8.1 Both parties agree to keep confidential information disclosed during the project confidential.\n\n8.2 This obligation continues for 2 years after project completion.\n\n8.3 Confidential information does not include publicly available information or information independently developed."
+      "limitationLiability": {
+        "title": "12. Limitation of Liability",
+        "content": "12.1 Service Provided 'AS IS': StarTrade is provided 'as is' without warranties of any kind, express or implied. We do NOT guarantee:\n• Profit or trading success\n• Accuracy of signals or predictions\n• Uninterrupted or error-free service\n• Compatibility with all brokers or platforms\n\n12.2 Maximum Liability: Our total liability to you for any claims arising from use of StarTrade is strictly limited to the fees you paid in the 3 months preceding the claim.\n\n12.3 Excluded Damages: We are NOT liable for:\n• Trading losses or lost profits\n• Indirect, consequential, or punitive damages\n• Data loss or corruption\n• Third-party actions (brokers, exchanges, etc.)\n• Force majeure events (see Section 15)\n\n12.4 Statutory Exceptions: Nothing in these Terms excludes liability for:\n• Death or personal injury caused by our negligence\n• Fraud or fraudulent misrepresentation\n• Liability that cannot be excluded under German law"
       },
-      "liability": {
-        "title": "9. Limitation of Liability",
-        "content": "9.1 Our total liability for any claims arising from our services is limited to the fees paid for those specific services.\n\n9.2 We are not liable for indirect, incidental, consequential, or punitive damages.\n\n9.3 We are not responsible for losses caused by hosting providers, third-party services, or force majeure events.\n\n9.4 Nothing in these Terms excludes liability for death, personal injury, or fraud."
+      "indemnification": {
+        "title": "13. Indemnification",
+        "content": "You agree to indemnify, defend, and hold harmless StarTrade, its officers, employees, and affiliates from any claims, damages, losses, or expenses (including legal fees) arising from:\n\n• Your use or misuse of the Service\n• Your trading activities and losses\n• Violation of these Terms\n• Violation of any applicable laws or regulations\n• Infringement of third-party rights\n• Unauthorized access using your account credentials\n\nThis indemnification survives termination of your account."
       },
       "termination": {
-        "title": "10. Termination",
-        "content": "10.1 Either party may terminate with 30 days written notice.\n\n10.2 We may terminate immediately if you breach these Terms or fail to make payment.\n\n10.3 Upon termination, you must pay for all work completed up to the termination date.\n\n10.4 We will provide all completed deliverables upon receipt of final payment."
+        "title": "14. Termination & Suspension",
+        "content": "14.1 Termination by You: You may terminate your account at any time by cancelling your subscription. No refunds are provided (see Section 9).\n\n14.2 Termination by Us: We may suspend or terminate your access immediately without notice if:\n• You breach these Terms\n• You engage in fraudulent or illegal activity\n• Your payment fails or is reversed\n• Required by law or regulatory authorities\n• We cease operations\n\n14.3 Effect of Termination:\n• All licenses granted to you terminate immediately\n• You must cease all use of the Service\n• We may delete your account data after 30 days (subject to legal retention requirements)\n• Sections 3, 4, 12, 13, 16, and 17 survive termination\n\n14.4 No Liability: We are not liable for any damages resulting from termination or suspension of your account."
       },
-      "refunds": {
-        "title": "11. Refund Policy",
-        "content": "11.1 Due to the nature of our custom development services, refunds are not provided once work has commenced.\n\n11.2 We offer a 100% satisfaction guarantee and will work with you to resolve any concerns.\n\n11.3 Deposits are non-refundable but will be credited toward project costs."
-      },
-      "dataProtection": {
-        "title": "12. Data Protection & Privacy",
-        "content": "12.1 We process personal data in accordance with GDPR and applicable data protection laws.\n\n12.2 Your data will only be used for service delivery and communication.\n\n12.3 We implement appropriate security measures to protect your data.\n\n12.4 See our Privacy Policy for detailed information on data handling."
+      "forceMajeure": {
+        "title": "15. Force Majeure",
+        "content": "We are not liable for failure or delay in performance caused by circumstances beyond our reasonable control, including:\n\n• Natural disasters, wars, or terrorism\n• Government actions, sanctions, or regulations\n• Internet or telecommunications failures\n• Cyber attacks, hacking, or DDOS attacks\n• Broker or exchange outages\n• Market closures or trading halts\n• Acts of God\n\nDuring force majeure events, our obligations are suspended. We will make reasonable efforts to resume Service as soon as practicable."
       },
       "governingLaw": {
-        "title": "13. Governing Law",
-        "content": "13.1 These Terms are governed by the laws of Germany.\n\n13.2 Any disputes will be subject to the exclusive jurisdiction of German courts.\n\n13.3 If any provision is found unenforceable, the remainder of these Terms continue in full force."
+        "title": "16. Governing Law & Jurisdiction",
+        "content": "16.1 Applicable Law: These Terms are governed by and construed in accordance with the laws of the Federal Republic of Germany, excluding conflict of law principles.\n\n16.2 Jurisdiction: Any disputes arising from these Terms or your use of StarTrade shall be subject to the exclusive jurisdiction of the courts in Ludwigsburg, Germany.\n\n16.3 Consumer Rights: If you are a consumer under EU law, you retain any mandatory consumer protection rights in your country of residence.\n\n16.4 Language: These Terms are provided in English. If translated, the English version prevails in case of conflict."
       },
-      "changes": {
-        "title": "14. Changes to Terms",
-        "content": "14.1 We reserve the right to update these Terms at any time.\n\n14.2 Continued use of our services after changes constitutes acceptance of the updated Terms.\n\n14.3 Material changes will be communicated via email."
+      "disputeResolution": {
+        "title": "17. Dispute Resolution",
+        "content": "17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.ai to attempt informal resolution.\n\n17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.\n\n17.3 Arbitration: We may offer arbitration for disputes at our discretion. Arbitration terms will be specified separately if offered.\n\n17.4 Class Action Waiver: You agree to resolve disputes individually. You waive any right to participate in class actions or representative proceedings (to the extent permitted by law)."
+      },
+      "modifications": {
+        "title": "18. Modifications to Terms",
+        "content": "18.1 Right to Modify: We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting on our website.\n\n18.2 Notification: Material changes will be communicated via email to your registered address and/or prominent notice on our platform.\n\n18.3 Continued Use: Your continued use of StarTrade after changes constitutes acceptance of the modified Terms.\n\n18.4 Rejection: If you do not agree to modified Terms, you must cancel your subscription and stop using the Service."
+      },
+      "miscellaneous": {
+        "title": "19. Miscellaneous Provisions",
+        "content": "19.1 Entire Agreement: These Terms, together with our Privacy Policy and Refund Policy, constitute the entire agreement between you and StarTrade.\n\n19.2 Severability: If any provision is found invalid or unenforceable, the remaining provisions remain in full effect.\n\n19.3 No Waiver: Our failure to enforce any right or provision does not constitute a waiver of that right.\n\n19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.\n\n19.5 Third-Party Rights: These Terms do not confer rights on any third parties.\n\n19.6 Headings: Section headings are for convenience only and do not affect interpretation.\n\n19.7 Contact: All legal notices must be sent in writing to: legal@startrade.ai"
       },
       "contact": {
-        "title": "15. Contact Information",
-        "content": "For questions regarding these Terms, please contact us:",
-        "email": "contact@web-labs.io",
-        "phone": "+49 152 21549784",
-        "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany"
+        "title": "20. Contact Information",
+        "content": "For questions, concerns, or notices regarding these Terms:",
+        "company": "StarTrade",
+        "email": "support@startrade.ai",
+        "legal": "legal@startrade.ai",
+        "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
+        "phone": "+49 152 21549784"
       }
     }
   },
   "privacyPolicy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last Updated: January 2025",
+    "lastUpdated": "Last Updated: November 2025",
     "sections": {
       "introduction": {
-        "title": "1. Introduction",
-        "content": "WebLabs ('we', 'us', 'our') is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.\n\nBy using our services, you consent to the data practices described in this policy."
-      },
-      "dataController": {
-        "title": "2. Data Controller",
-        "content": "The data controller responsible for your personal data is:",
-        "company": "WebLabs",
-        "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
-        "email": "contact@web-labs.io",
-        "phone": "+49 152 21549784"
+        "title": "1. Introduction & Controller Information",
+        "content": "StarTrade ('we', 'us', 'our') is committed to protecting your privacy and personal data. This Privacy Policy explains how we collect, use, process, disclose, and safeguard your information in compliance with the EU General Data Protection Regulation (GDPR) and German Federal Data Protection Act (BDSG).\n\nBy using StarTrade, you consent to the data practices described in this policy. If you do not agree, you must not use our services.",
+        "controller": {
+          "title": "Data Controller",
+          "content": "The data controller responsible for your personal data is:",
+          "company": "StarTrade",
+          "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
+          "email": "privacy@startrade.ai",
+          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "phone": "+49 152 21549784"
+        }
       },
       "dataCollection": {
-        "title": "3. Information We Collect",
-        "content": "We collect information that you provide directly to us:",
-        "personal": {
-          "title": "3.1 Personal Information",
+        "title": "2. Information We Collect",
+        "content": "We collect the following categories of information:",
+        "accountData": {
+          "title": "2.1 Account & Identity Data",
           "items": [
-            "Name and contact information (email, phone number)",
-            "Company name and business information",
-            "Project details and requirements",
-            "Payment and billing information",
-            "Communication records and correspondence"
+            "Name and email address",
+            "Username and encrypted password",
+            "Phone number (if provided)",
+            "Country of residence",
+            "Date of birth (for age verification)",
+            "Account preferences and settings"
           ]
         },
-        "technical": {
-          "title": "3.2 Technical Data",
+        "tradingData": {
+          "title": "2.2 Trading & Broker Data",
           "items": [
-            "IP address and browser type",
-            "Device information and operating system",
-            "Pages visited and time spent on our website",
-            "Referral source and navigation patterns",
-            "Cookies and similar tracking technologies"
+            "MT5 broker name and account number (encrypted)",
+            "MT5 API credentials (stored securely, never shared)",
+            "Trading history and performance metrics",
+            "Bot configuration and risk settings",
+            "Active positions and order history",
+            "Trading preferences and strategies selected"
+          ],
+          "note": "IMPORTANT: We do NOT have access to your funds. We only connect to your broker's API to execute trades. Your money remains with your broker."
+        },
+        "paymentData": {
+          "title": "2.3 Payment Information",
+          "items": [
+            "Billing name and address",
+            "Payment method (last 4 digits of card)",
+            "Transaction history and invoices",
+            "VAT/Tax ID (if provided)"
+          ],
+          "note": "Full payment details are processed and stored by Stripe (our payment processor). We never store complete credit card numbers."
+        },
+        "technicalData": {
+          "title": "2.4 Technical & Usage Data",
+          "items": [
+            "IP address and geolocation (country/city)",
+            "Browser type, version, and device information",
+            "Operating system and screen resolution",
+            "Pages visited and time spent on platform",
+            "Features used and bot activity logs",
+            "Error logs and crash reports",
+            "Cookies and tracking pixels (see Section 9)"
+          ]
+        },
+        "communications": {
+          "title": "2.5 Communications Data",
+          "items": [
+            "Support tickets and correspondence",
+            "Feedback and survey responses",
+            "Email marketing interactions (opens, clicks)",
+            "Live chat messages"
           ]
         }
       },
       "legalBasis": {
-        "title": "4. Legal Basis for Processing (GDPR)",
+        "title": "3. Legal Basis for Processing (GDPR Article 6)",
         "content": "We process your personal data based on the following legal grounds:",
-        "items": [
-          "Contract Performance: To provide our web development services",
-          "Legitimate Interest: To improve our services and communicate with you",
-          "Consent: For marketing communications (you can withdraw consent anytime)",
-          "Legal Obligation: To comply with tax and accounting regulations"
+        "bases": [
+          {
+            "title": "Contract Performance (Art. 6(1)(b) GDPR)",
+            "content": "To provide our AI trading signal and bot automation services as per our Terms of Service."
+          },
+          {
+            "title": "Consent (Art. 6(1)(a) GDPR)",
+            "content": "For marketing communications, non-essential cookies, and broker API access. You can withdraw consent anytime."
+          },
+          {
+            "title": "Legitimate Interest (Art. 6(1)(f) GDPR)",
+            "content": "To improve our services, prevent fraud, ensure platform security, and analyze usage patterns."
+          },
+          {
+            "title": "Legal Obligation (Art. 6(1)(c) GDPR)",
+            "content": "To comply with German tax law (AO), anti-money laundering regulations (GwG), and data retention requirements."
+          }
         ]
       },
       "howWeUse": {
-        "title": "5. How We Use Your Information",
-        "content": "We use the collected information for:",
-        "items": [
-          "Providing, maintaining, and improving our services",
-          "Processing payments and managing billing",
-          "Communicating with you about projects and services",
-          "Sending administrative information and updates",
-          "Responding to inquiries and providing customer support",
-          "Analyzing website usage to improve user experience",
-          "Complying with legal obligations",
-          "Preventing fraud and ensuring security"
+        "title": "4. How We Use Your Information",
+        "content": "We use collected data for the following purposes:",
+        "purposes": [
+          "Providing and operating the StarTrade platform and services",
+          "Executing automated trades via MT5 broker integration",
+          "Generating AI-powered trading signals and analysis",
+          "Processing subscription payments and billing",
+          "Sending service-related notifications (e.g., trade executions, risk alerts)",
+          "Providing customer support and responding to inquiries",
+          "Improving our AI algorithms and platform features (anonymized data)",
+          "Detecting and preventing fraud, security threats, and abuse",
+          "Complying with legal obligations and regulatory requirements",
+          "Sending marketing emails (opt-out available)",
+          "Analyzing platform usage and user behavior for optimization",
+          "Enforcing our Terms of Service and policies"
         ]
       },
       "dataSharing": {
-        "title": "6. Data Sharing and Disclosure",
-        "content": "We do not sell your personal data. We may share your information with:",
+        "title": "5. Data Sharing & Third-Party Disclosures",
+        "content": "We do NOT sell your personal data. We share data only with:",
         "serviceProviders": {
-          "title": "6.1 Service Providers",
-          "content": "We work with trusted third-party service providers:",
-          "items": [
-            "Hosting providers (e.g., Vercel, AWS, DigitalOcean)",
-            "Payment processors (e.g., Stripe, PayPal)",
-            "Email service providers (e.g., SendGrid, Mailchimp)",
-            "Analytics services (e.g., Google Analytics)",
-            "Cloud storage providers"
+          "title": "5.1 Service Providers (GDPR Art. 28 Processors)",
+          "content": "We work with trusted third-party processors under strict data protection agreements:",
+          "providers": [
+            {
+              "name": "Stripe",
+              "purpose": "Payment processing",
+              "location": "USA (GDPR-compliant with SCCs)",
+              "data": "Billing details, transaction data"
+            },
+            {
+              "name": "Vercel / AWS",
+              "purpose": "Hosting and infrastructure",
+              "location": "EU and USA (GDPR-compliant)",
+              "data": "All platform data"
+            },
+            {
+              "name": "SendGrid / Mailchimp",
+              "purpose": "Email delivery and marketing",
+              "location": "USA (GDPR-compliant with SCCs)",
+              "data": "Email addresses, communication preferences"
+            },
+            {
+              "name": "Google Analytics",
+              "purpose": "Website analytics (anonymized)",
+              "location": "USA (with IP anonymization)",
+              "data": "Usage patterns, page views"
+            },
+            {
+              "name": "Sentry / LogRocket",
+              "purpose": "Error tracking and monitoring",
+              "location": "USA (GDPR-compliant)",
+              "data": "Technical logs, error reports"
+            }
           ]
         },
-        "legal": {
-          "title": "6.2 Legal Requirements",
-          "content": "We may disclose your information when required by law or to:",
-          "items": [
-            "Comply with legal processes or government requests",
-            "Enforce our terms and conditions",
-            "Protect our rights, privacy, safety, or property",
-            "Prevent fraud or illegal activities"
+        "brokers": {
+          "title": "5.2 Your Broker (MT5 Provider)",
+          "content": "With your explicit consent, we connect to your broker's MT5 API to:\n• Execute trades automatically\n• Retrieve account balance and positions\n• Monitor trade performance\n\nWe do NOT share your StarTrade data with brokers. Communication is strictly for trade execution."
+        },
+        "legalRequirements": {
+          "title": "5.3 Legal & Regulatory Disclosures",
+          "content": "We may disclose your information when required by law:",
+          "scenarios": [
+            "Compliance with court orders, subpoenas, or legal processes",
+            "Response to lawful requests by government authorities",
+            "Enforcement of our Terms of Service",
+            "Protection of rights, safety, and security of StarTrade and users",
+            "Prevention of fraud, money laundering, or illegal activities",
+            "Cooperation with law enforcement investigations"
           ]
+        },
+        "businessTransfers": {
+          "title": "5.4 Business Transfers",
+          "content": "If StarTrade is acquired, merged, or sells assets, your information may be transferred to the new entity. You will be notified via email and/or prominent platform notice."
         }
       },
       "dataRetention": {
-        "title": "7. Data Retention",
-        "content": "We retain your personal data only as long as necessary:\n\n• Active projects: Duration of the project plus 6 months\n• Completed projects: Up to 3 years for warranty and support purposes\n• Financial records: 10 years as required by German tax law\n• Marketing data: Until you withdraw consent or request deletion\n\nAfter the retention period, we securely delete or anonymize your data."
+        "title": "6. Data Retention Periods",
+        "content": "We retain your data only as long as necessary for the purposes outlined. Specific retention periods:",
+        "periods": [
+          {
+            "category": "Active account data",
+            "duration": "Duration of account + 30 days after cancellation"
+          },
+          {
+            "category": "Trading history & performance",
+            "duration": "3 years after account closure (for support and dispute resolution)"
+          },
+          {
+            "category": "Financial records & invoices",
+            "duration": "10 years (German tax law requirement - AO § 147)"
+          },
+          {
+            "category": "Marketing communications",
+            "duration": "Until you unsubscribe or request deletion"
+          },
+          {
+            "category": "Support tickets",
+            "duration": "2 years after resolution"
+          },
+          {
+            "category": "Security logs",
+            "duration": "90 days (extended for fraud investigations)"
+          },
+          {
+            "category": "Anonymized analytics",
+            "duration": "Indefinitely (no personal identification possible)"
+          }
+        ],
+        "deletion": "After retention periods expire, we securely delete or anonymize your data in accordance with GDPR requirements."
       },
       "yourRights": {
-        "title": "8. Your Rights (GDPR)",
-        "content": "Under GDPR, you have the following rights:",
-        "items": [
-          "Right to Access: Request a copy of your personal data",
-          "Right to Rectification: Correct inaccurate or incomplete data",
-          "Right to Erasure: Request deletion of your data ('right to be forgotten')",
-          "Right to Restrict Processing: Limit how we use your data",
-          "Right to Data Portability: Receive your data in a structured format",
-          "Right to Object: Object to processing based on legitimate interests",
-          "Right to Withdraw Consent: For consent-based processing",
-          "Right to Lodge a Complaint: File a complaint with your data protection authority"
+        "title": "7. Your Rights Under GDPR",
+        "content": "As a data subject in the EU, you have the following rights:",
+        "rights": [
+          {
+            "title": "Right of Access (Art. 15 GDPR)",
+            "content": "Request a copy of all personal data we hold about you, including processing purposes and recipients."
+          },
+          {
+            "title": "Right to Rectification (Art. 16 GDPR)",
+            "content": "Correct inaccurate or incomplete personal data."
+          },
+          {
+            "title": "Right to Erasure (Art. 17 GDPR - 'Right to be Forgotten')",
+            "content": "Request deletion of your personal data, subject to legal retention obligations."
+          },
+          {
+            "title": "Right to Restriction (Art. 18 GDPR)",
+            "content": "Request limitation of processing while disputes are resolved."
+          },
+          {
+            "title": "Right to Data Portability (Art. 20 GDPR)",
+            "content": "Receive your data in a structured, machine-readable format (JSON/CSV) for transfer to another service."
+          },
+          {
+            "title": "Right to Object (Art. 21 GDPR)",
+            "content": "Object to processing based on legitimate interests, including profiling and marketing."
+          },
+          {
+            "title": "Right to Withdraw Consent (Art. 7(3) GDPR)",
+            "content": "Withdraw consent for marketing, cookies, or broker API access at any time without affecting prior processing."
+          },
+          {
+            "title": "Right to Lodge a Complaint (Art. 77 GDPR)",
+            "content": "File a complaint with your local data protection authority (see Section 16)."
+          }
         ],
-        "footer": "To exercise these rights, contact us at contact@web-labs.io"
+        "exercise": {
+          "title": "How to Exercise Your Rights",
+          "content": "To exercise any rights, email us at privacy@startrade.ai with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
+        }
+      },
+      "dataSecurity": {
+        "title": "8. Data Security Measures",
+        "content": "We implement industry-standard technical and organizational measures to protect your data:",
+        "technical": {
+          "title": "Technical Safeguards",
+          "measures": [
+            "TLS/SSL encryption for all data transmission (HTTPS)",
+            "AES-256 encryption for sensitive data at rest (broker credentials, passwords)",
+            "Secure cloud infrastructure with firewall protection",
+            "Regular security audits and penetration testing",
+            "Intrusion detection and prevention systems",
+            "Automated malware and vulnerability scanning",
+            "Secure API authentication with OAuth 2.0 and JWT tokens",
+            "Rate limiting and DDoS protection"
+          ]
+        },
+        "organizational": {
+          "title": "Organizational Safeguards",
+          "measures": [
+            "Strict access controls - employees access only necessary data",
+            "Multi-factor authentication (MFA) for admin access",
+            "Confidentiality agreements with all staff and contractors",
+            "Regular security training for employees",
+            "Incident response plan for data breaches",
+            "Regular backups with encrypted storage",
+            "Data minimization - we collect only necessary information",
+            "Privacy by design in all new features"
+          ]
+        },
+        "disclaimer": "While we implement robust security, no system is 100% secure. You are responsible for maintaining the confidentiality of your account credentials."
       },
       "cookies": {
-        "title": "9. Cookies and Tracking Technologies",
-        "content": "We use cookies to enhance your experience:",
-        "essential": {
-          "title": "9.1 Essential Cookies",
-          "content": "Required for website functionality (session management, security)"
-        },
-        "analytics": {
-          "title": "9.2 Analytics Cookies",
-          "content": "Help us understand how visitors use our website (Google Analytics)"
-        },
-        "preferences": {
-          "title": "9.3 Preference Cookies",
-          "content": "Remember your settings and preferences (language selection)"
-        },
-        "footer": "You can control cookies through your browser settings. Note that disabling cookies may affect website functionality."
-      },
-      "security": {
-        "title": "10. Data Security",
-        "content": "We implement appropriate technical and organizational measures to protect your data:",
-        "items": [
-          "SSL/TLS encryption for data transmission",
-          "Secure hosting infrastructure with regular backups",
-          "Access controls and authentication mechanisms",
-          "Regular security audits and updates",
-          "Employee confidentiality agreements",
-          "Incident response procedures"
+        "title": "9. Cookies & Tracking Technologies",
+        "content": "We use cookies to enhance your experience and analyze platform usage:",
+        "types": [
+          {
+            "category": "Essential Cookies (Required)",
+            "purpose": "Enable core platform functionality",
+            "examples": "Session management, authentication, security",
+            "duration": "Session or up to 1 year",
+            "consent": "Not required (strictly necessary)"
+          },
+          {
+            "category": "Analytics Cookies (Optional)",
+            "purpose": "Understand user behavior and improve platform",
+            "examples": "Google Analytics, Hotjar",
+            "duration": "Up to 2 years",
+            "consent": "Requires consent (opt-in)"
+          },
+          {
+            "category": "Marketing Cookies (Optional)",
+            "purpose": "Deliver personalized ads and track conversions",
+            "examples": "Facebook Pixel, Google Ads",
+            "duration": "Up to 1 year",
+            "consent": "Requires consent (opt-in)"
+          },
+          {
+            "category": "Preference Cookies (Optional)",
+            "purpose": "Remember your settings and preferences",
+            "examples": "Language, theme, display options",
+            "duration": "Up to 1 year",
+            "consent": "Implied (improves experience)"
+          }
         ],
-        "footer": "While we strive to protect your data, no method of transmission over the Internet is 100% secure."
+        "control": {
+          "title": "Managing Cookies",
+          "content": "You can control cookies via:\n• Our cookie consent banner (appears on first visit)\n• Your account settings (Preferences > Privacy)\n• Your browser settings (clear/block cookies)\n\nDisabling cookies may affect platform functionality."
+        }
       },
       "internationalTransfers": {
-        "title": "11. International Data Transfers",
-        "content": "Your data is primarily stored within the European Economic Area (EEA). If we transfer data outside the EEA, we ensure adequate protection through:\n\n• Standard Contractual Clauses (SCCs) approved by the EU Commission\n• Adequacy decisions by the EU Commission\n• Other appropriate safeguards under GDPR\n\nWe regularly review our data processing partners to ensure compliance."
+        "title": "10. International Data Transfers",
+        "content": "Your data is primarily stored in the European Economic Area (EEA). However, some service providers operate in countries outside the EEA, including the USA.\n\nWhen transferring data outside the EEA, we ensure adequate protection through:",
+        "safeguards": [
+          "Standard Contractual Clauses (SCCs) approved by the EU Commission",
+          "Adequacy decisions by the EU Commission (e.g., UK, Switzerland)",
+          "Privacy Shield successor frameworks (for US transfers)",
+          "Additional safeguards as required by GDPR Art. 46"
+        ],
+        "providers": "All third-party providers are contractually obligated to comply with GDPR standards. We regularly review their compliance."
       },
       "childrenPrivacy": {
-        "title": "12. Children's Privacy",
-        "content": "Our services are not directed to individuals under 16 years of age. We do not knowingly collect personal data from children. If you believe we have collected data from a child, please contact us immediately."
+        "title": "11. Children's Privacy",
+        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.ai."
+      },
+      "automatedDecisions": {
+        "title": "12. Automated Decision-Making & Profiling",
+        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.ai to exercise these rights."
       },
       "thirdPartyLinks": {
-        "title": "13. Third-Party Websites",
-        "content": "Our website may contain links to third-party websites. We are not responsible for the privacy practices of these websites. We encourage you to read their privacy policies."
+        "title": "13. Third-Party Links & Integrations",
+        "content": "StarTrade may contain links to external websites (e.g., broker sites, educational resources, payment processors). We are NOT responsible for their privacy practices.\n\nThird-Party Services:\n• MT5 brokers: Subject to their own privacy policies\n• Payment processors (Stripe): See stripe.com/privacy\n• Social media platforms: Subject to their policies\n\nWe encourage you to review privacy policies of any third-party services you use. We have no control over their data practices."
       },
-      "changes": {
-        "title": "14. Changes to This Privacy Policy",
-        "content": "We may update this Privacy Policy from time to time. We will notify you of material changes by:\n\n• Posting the updated policy on our website\n• Updating the 'Last Updated' date\n• Sending email notifications for significant changes\n\nContinued use of our services after changes constitutes acceptance of the updated policy."
+      "dataBreachNotification": {
+        "title": "14. Data Breach Notification",
+        "content": "14.1 Incident Response: We have procedures to detect, respond to, and mitigate data breaches promptly.\n\n14.2 Authority Notification: In case of a breach likely to result in high risk to your rights, we will notify the German data protection authority (BfDI) within 72 hours as required by GDPR Art. 33.\n\n14.3 User Notification: If a breach affects your personal data and poses high risk, we will notify you directly via email within 72 hours, including:\n• Nature of the breach\n• Data categories affected\n• Likely consequences\n• Measures taken to mitigate harm\n• Recommended actions for you\n\n14.4 Your Actions: If notified of a breach, we recommend:\n• Change your password immediately\n• Enable two-factor authentication (if not already enabled)\n• Monitor your trading accounts for suspicious activity\n• Contact your broker if financial data was affected"
+      },
+      "modifications": {
+        "title": "15. Changes to This Privacy Policy",
+        "content": "15.1 Right to Modify: We may update this Privacy Policy to reflect changes in our practices, legal requirements, or platform features.\n\n15.2 Notification: Material changes will be communicated via:\n• Email to your registered address (at least 30 days before changes take effect)\n• Prominent banner notification on our platform\n• Update of the 'Last Updated' date at the top\n\n15.3 Review: We encourage you to review this policy periodically.\n\n15.4 Continued Use: Your continued use after changes constitutes acceptance. If you disagree, you must cancel your account before changes take effect."
       },
       "contact": {
-        "title": "15. Contact Us",
-        "content": "If you have questions about this Privacy Policy or wish to exercise your rights, contact us:",
-        "email": "contact@web-labs.io",
-        "phone": "+49 152 21549784",
-        "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
-        "dpo": "Data Protection Officer: contact@web-labs.io"
-      },
-      "supervisoryAuthority": {
-        "title": "16. Supervisory Authority",
-        "content": "You have the right to lodge a complaint with your local data protection authority:",
-        "name": "Der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit (BfDI)",
-        "address": "Graurheindorfer Str. 153, 53117 Bonn, Germany",
-        "website": "www.bfdi.bund.de"
+        "title": "16. Contact & Supervisory Authority",
+        "data_protection": {
+          "title": "Contact Us",
+          "content": "For privacy-related questions, requests, or concerns:",
+          "email": "privacy@startrade.ai",
+          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "mail": "StarTrade - Privacy Department, Kastanienallee 17, 71638 Ludwigsburg, Germany",
+          "phone": "+49 152 21549784"
+        },
+        "supervisory": {
+          "title": "Supervisory Authority",
+          "content": "You have the right to lodge a complaint with the German data protection authority:",
+          "name": "Der Bundesbeauftragte für den Datenschutz und die Informationsfreiheit (BfDI)",
+          "address": "Graurheindorfer Str. 153, 53117 Bonn, Germany",
+          "email": "poststelle@bfdi.bund.de",
+          "website": "www.bfdi.bund.de",
+          "phone": "+49 (0)228 997799-0"
+        },
+        "state_authority": {
+          "title": "State Authority (Baden-Württemberg)",
+          "content": "Alternatively, contact your local state authority:",
+          "name": "Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg",
+          "address": "Königstrasse 10a, 70173 Stuttgart, Germany",
+          "email": "poststelle@lfdi.bwl.de",
+          "website": "www.baden-wuerttemberg.datenschutz.de"
+        }
       }
     }
   },
   "imprint": {
-    "title": "Imprint",
+    "title": "Imprint (Impressum)",
     "sections": {
       "legal": {
         "title": "Legal Information",
-        "content": "Information in accordance with Section 5 TMG"
+        "content": "Information in accordance with Section 5 of the German Telemedia Act (TMG § 5)"
       },
       "company": {
-        "name": "WebLabs",
+        "name": "StarTrade",
         "address": "Kastanienallee 17",
         "city": "71638 Ludwigsburg",
         "country": "Germany"
       },
       "contact": {
         "title": "Contact",
-        "email": "contact@web-labs.io",
+        "email": "info@startrade.ai",
+        "support": "support@startrade.ai",
         "phone": "+49 152 21549784"
+      },
+      "representative": {
+        "title": "Authorized Representative",
+        "content": "[Company Owner/Managing Director Name]",
+        "note": "Responsible for content according to § 55 Para. 2 German Interstate Broadcasting Treaty (RStV)"
+      },
+      "register": {
+        "title": "Commercial Register (if applicable)",
+        "content": "Trade Register: [Register Court] [Registration Number]",
+        "note": "If your business is registered, provide details. Otherwise remove this section."
       },
       "vat": {
         "title": "VAT Identification Number",
-        "content": "VAT identification number according to § 27 a of the German VAT Act:",
-        "number": "DE345678901"
-      },
-      "responsible": {
-        "title": "Responsible for Content",
-        "content": "Responsible for content according to § 55 Para. 2 RStV:"
+        "content": "VAT ID according to § 27a of the German VAT Act (UStG):",
+        "number": "DE[Your VAT Number]",
+        "note": "If you have a VAT ID, provide it here."
       },
       "dispute": {
-        "title": "EU Dispute Resolution",
+        "title": "EU Online Dispute Resolution",
         "content": "The European Commission provides a platform for online dispute resolution (ODR):",
         "link": "https://ec.europa.eu/consumers/odr",
-        "footer": "Our email address can be found above in the imprint."
+        "footer": "We are not obligated and not willing to participate in dispute resolution proceedings before a consumer arbitration board."
       },
-      "consumerDispute": {
-        "title": "Consumer Dispute Resolution",
-        "content": "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+      "liability": {
+        "title": "Liability for Content",
+        "content": "As a service provider, we are responsible for our own content on this platform in accordance with general laws pursuant to § 7 Para. 1 TMG.\n\nHowever, according to §§ 8 to 10 TMG, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.\n\nObligations to remove or block the use of information in accordance with general laws remain unaffected. Liability in this regard is only possible from the time of knowledge of a specific infringement. Upon becoming aware of corresponding legal violations, we will remove this content immediately."
+      },
+      "externalLinks": {
+        "title": "Liability for Links",
+        "content": "Our platform contains links to external third-party websites over whose content we have no influence. Therefore, we cannot assume any liability for this third-party content.\n\nThe respective provider or operator of the pages is always responsible for the content of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at the time of linking.\n\nHowever, permanent monitoring of the content of the linked pages is not reasonable without concrete evidence of an infringement. Upon becoming aware of legal violations, we will remove such links immediately."
+      },
+      "copyright": {
+        "title": "Copyright",
+        "content": "The content and works created by the site operators on this platform are subject to German copyright law. Duplication, processing, distribution, and any form of commercialization of such material beyond the scope of copyright law require the written consent of the respective author or creator.\n\nDownloads and copies of this platform are only permitted for private, non-commercial use. Insofar as the content on this site was not created by the operator, the copyrights of third parties are respected. In particular, third-party content is marked as such. Should you nevertheless become aware of a copyright infringement, please inform us accordingly. Upon becoming aware of legal violations, we will remove such content immediately."
+      },
+      "disclaimer": {
+        "title": "Trading Risk Disclaimer",
+        "content": "StarTrade provides automated trading signals and bot automation. We are NOT:\n• A licensed broker or financial institution\n• A financial advisor\n• Regulated by BaFin or financial authorities\n\nTrading involves substantial risk of loss. Past performance does not guarantee future results. You are solely responsible for all trading decisions and losses."
       }
     }
   },
   "refundPolicy": {
     "title": "Refund & Cancellation Policy",
-    "lastUpdated": "Last Updated: January 2025",
+    "lastUpdated": "Last Updated: November 2025",
     "refund": {
       "title": "Refund Policy",
-      "commitment": {
-        "title": "1. Our Commitment to Quality",
-        "content": "At WebLabs, we are committed to delivering high-quality web development services that meet and exceed your expectations. We stand behind our work with a 100% satisfaction guarantee."
+      "overview": {
+        "title": "1. Overview & Commitment",
+        "content": "StarTrade is committed to providing high-quality AI trading signals and bot automation services. This Refund Policy explains our terms regarding subscription cancellations, refunds, and your consumer rights under German law.\n\nBy subscribing to StarTrade, you acknowledge and agree to the terms outlined in this policy."
       },
-      "noRefund": {
-        "title": "2. No Refund Policy",
-        "content": "Due to the custom nature of our digital services and the quality of our work, we do not offer monetary refunds once work has commenced. This policy exists because:",
+      "noRefundPolicy": {
+        "title": "2. No Refund Policy for Active Subscriptions",
+        "content": "Due to the nature of our digital service and immediate access to AI trading signals, we operate a strict no-refund policy once you have actively used the service.\n\nRefunds are NOT provided for:",
         "reasons": [
-          "Our services are custom-developed and cannot be resold",
-          "Significant time and resources are invested in each project from day one",
-          "Digital deliverables cannot be 'returned' once development has started",
-          "Each project is tailored specifically to your requirements",
-          "Work completed provides value even if the project changes direction"
-        ]
+          "Trading losses or unprofitable signals (performance is not guaranteed)",
+          "Change of mind after subscribing",
+          "Unused portion of your subscription period",
+          "Dissatisfaction with signal accuracy or trading results",
+          "Partial months of service",
+          "Subscription renewals (if not cancelled in time)",
+          "Free trial conversions to paid subscriptions"
+        ],
+        "rationale": {
+          "title": "Why No Refunds?",
+          "content": "Our service provides immediate access to:\n• Real-time AI trading signals\n• Automated bot execution capabilities\n• Proprietary algorithms and market analysis\n• Historical performance data and analytics\n\nOnce accessed, these digital services cannot be 'returned'. All signals and data retain value even if individual trades are unsuccessful."
+        }
       },
-      "satisfaction": {
-        "title": "3. 100% Satisfaction Guarantee",
-        "content": "Instead of refunds, we offer a comprehensive satisfaction guarantee:",
-        "items": [
-          "We will work with you until you are completely satisfied with the final product",
-          "Revisions within the agreed project scope at no additional cost",
-          "30 days of free bug fixes and issue resolution after project delivery",
-          "Clear and transparent communication throughout the development process",
-          "Regular progress updates and milestone reviews",
-          "Direct access to your project manager"
-        ]
-      },
-      "projectCancellation": {
-        "title": "4. Project Cancellation",
-        "content": "If you need to cancel your development project:",
-        "items": [
-          "You may cancel at any time with 7 days written notice",
-          "Full payment is due for all work completed up to the cancellation date",
-          "You will receive all completed work, code, and project assets",
-          "Deposits are non-refundable but will be credited toward completed work",
-          "We provide a detailed breakdown of completed work and associated costs"
-        ]
-      },
-      "disputeResolution": {
-        "title": "5. Dispute Resolution Process",
-        "content": "If you're not satisfied with our services, we follow this structured process:",
-        "steps": [
-          "Contact us immediately at contact@web-labs.io to discuss your concerns",
-          "We'll schedule a meeting within 48 hours to understand the issues in detail",
-          "We'll provide a detailed action plan to address your concerns",
-          "We'll implement necessary changes at no additional cost (within original scope)",
-          "We'll continue working until you're satisfied with the result",
-          "All communications will be documented for transparency"
-        ]
-      },
-      "exceptional": {
-        "title": "6. Exceptional Circumstances",
-        "content": "In rare cases, we may consider partial refunds for:",
+      "exceptions": {
+        "title": "3. Exceptions - When Refunds May Be Issued",
+        "content": "We may issue full or partial refunds at our sole discretion in the following exceptional circumstances:",
         "cases": [
-          "Failure to deliver agreed-upon core functionality due to our error",
-          "Significant delays caused solely by WebLabs (not client-related)",
-          "Material breach of contract on our part",
-          "Technical impossibility that wasn't foreseeable at project start"
+          {
+            "scenario": "Technical Service Failure",
+            "condition": "Platform is completely inaccessible for more than 72 consecutive hours due to our fault (excluding scheduled maintenance)",
+            "refund": "Pro-rated refund for downtime exceeding 72 hours"
+          },
+          {
+            "scenario": "Duplicate Billing Error",
+            "condition": "You were charged multiple times for the same subscription period due to our billing error",
+            "refund": "Full refund of duplicate charges"
+          },
+          {
+            "scenario": "Immediate Cancellation",
+            "condition": "You cancel within 48 hours of initial subscription AND have not used the service (no signals accessed, no bots activated)",
+            "refund": "Full refund minus payment processing fees (typically 3%)"
+          },
+          {
+            "scenario": "Unauthorized Charges",
+            "condition": "Charges were made after you properly cancelled your subscription, or your account was compromised",
+            "refund": "Full refund of unauthorized charges (after verification)"
+          },
+          {
+            "scenario": "Service Not as Described",
+            "condition": "We materially misrepresented core features (must provide evidence)",
+            "refund": "Evaluated case-by-case"
+          }
         ],
-        "footer": "Such cases will be evaluated individually and require written documentation of the issues."
+        "note": "All refund requests under these exceptions must be submitted within 30 days of the charge. Requests beyond 30 days will not be considered."
       },
-      "paymentProtection": {
-        "title": "7. Payment Protection",
-        "content": "To protect both parties, we implement:",
-        "items": [
-          "Projects are broken into clear milestones with staged payments",
-          "You only pay for completed and approved work at each milestone",
-          "Comprehensive documentation of all deliverables and requirements",
-          "Regular check-ins to ensure alignment with your expectations",
-          "Transparent billing with detailed invoices"
-        ]
-      },
-      "maintenance": {
-        "title": "8. Maintenance and Support Services",
-        "content": "For ongoing maintenance and support subscriptions:",
-        "items": [
-          "Monthly subscriptions can be cancelled with 30 days written notice",
-          "No refunds for partial months of service already provided",
-          "Services continue until the end of the current billing period",
-          "All work performed during the billing period is non-refundable",
-          "You retain access to admin panels until service end date"
-        ]
-      },
-      "thirdParty": {
-        "title": "9. Third-Party Services",
-        "content": "Refunds for third-party services (hosting providers, domain registrars, software licenses, payment processors) are subject to the respective provider's refund policies. WebLabs will assist in facilitating such requests but cannot guarantee refunds from third parties.",
-        "note": "Any third-party costs are clearly separated in our invoices."
-      },
-      "rightOfWithdrawal": {
-        "title": "10. Right of Withdrawal (Consumer Rights)",
-        "content": "For consumers in the EU, you have a statutory 14-day right of withdrawal. However, this right expires prematurely if:",
-        "items": [
-          "We begin work on your project with your express consent",
-          "You acknowledge that you lose your right of withdrawal once we start",
-          "The service has been fully performed with your prior agreement"
+      "euConsumerRights": {
+        "title": "4. EU Consumer Right of Withdrawal (Widerrufsrecht)",
+        "content": "As a consumer in the European Union, you have a statutory 14-day right of withdrawal under German Civil Code (BGB § 355).\n\nHowever, this right expires prematurely if:",
+        "conditions": [
+          "You expressly consent to us beginning service delivery during the withdrawal period",
+          "You acknowledge that you lose your right of withdrawal once service has commenced",
+          "The service has been fully performed (continuous access to signals and platform)"
         ],
-        "footer": "This is in accordance with German Civil Code (BGB) § 356 (4)."
+        "legal_reference": "This is in accordance with BGB § 356 Para. 4 - Right of withdrawal does not apply to digital content delivered immediately with consumer's express consent.",
+        "practical_application": {
+          "title": "In Practice",
+          "content": "When you subscribe to StarTrade:\n\n1. You are shown our Terms and this Refund Policy\n2. You must explicitly consent to immediate service access\n3. You acknowledge withdrawal right expiration\n4. You gain instant access to signals and platform\n5. Your 14-day withdrawal right is forfeited\n\nIf you do NOT access the service within 14 days, you may be eligible for a full refund under EU consumer protection law."
+        }
+      },
+      "freeTrial": {
+        "title": "5. Free Trial Terms",
+        "content": "5.1 Trial Period: Free trials (when offered) typically last 7-14 days as specified at signup.\n\n5.2 Payment Required: You must provide payment information to start a trial. You will NOT be charged during the trial.\n\n5.3 Auto-Conversion: Trials automatically convert to paid subscriptions at the end of the trial period UNLESS you cancel before expiration.\n\n5.4 Cancellation: Cancel anytime during the trial via Account Settings > Subscription > Cancel. No charges will apply.\n\n5.5 One Per User: Free trials are limited to ONE per user/email/payment method. Creating multiple accounts to abuse free trials violates our Terms and will result in immediate account termination.\n\n5.6 No Refund After Trial: Once a trial converts to a paid subscription, our standard no-refund policy applies."
+      },
+      "refundProcess": {
+        "title": "6. How to Request a Refund",
+        "content": "If you believe you qualify for a refund under Section 3 (Exceptions), follow these steps:",
+        "steps": [
+          "Email support@startrade.ai with subject line: 'Refund Request - [Your Name]'",
+          "Include your registered email address and subscription details",
+          "Clearly state the reason for your refund request and which exception applies",
+          "Provide supporting evidence (screenshots, error messages, timestamps, etc.)",
+          "Include your preferred refund method (original payment method or account credit)"
+        ],
+        "timeline": {
+          "title": "Processing Timeline",
+          "content": "• We respond to refund requests within 5-7 business days\n• If approved, refunds are processed within 10 business days\n• Refunds appear in your account within 5-10 business days depending on your bank/card issuer\n• You will receive email confirmation once refund is processed"
+        },
+        "note": "Refund decisions are final and at our sole discretion. Appeals will not be considered."
+      },
+      "chargebacks": {
+        "title": "7. Chargebacks & Disputes",
+        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.ai. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
       }
     },
     "cancellation": {
-      "title": "Cancellation Policy",
+      "title": "Subscription Cancellation Policy",
       "overview": {
-        "title": "1. Overview",
-        "content": "This cancellation policy outlines the terms and procedures for cancelling various WebLabs services, including one-time development projects, ongoing maintenance services, and support subscriptions."
-      },
-      "development": {
-        "title": "2. Development Project Cancellation",
-        "content": "For custom website and application development projects:",
-        "items": [
-          "Notice Period: 7 business days written notice required",
-          "Payment: Full payment due for all completed work and resources used",
-          "Deliverables: You receive all work completed up to the cancellation date",
-          "Deposits: Non-refundable but applied to the value of completed work",
-          "Timeline: Can be cancelled at any project stage",
-          "Code Ownership: Transfer of completed code upon final payment"
-        ]
-      },
-      "maintenanceService": {
-        "title": "3. Maintenance Service Cancellation",
-        "content": "For ongoing website maintenance, updates, and support services:",
-        "items": [
-          "Notice Period: 30 days written notice required",
-          "Billing: Services continue until end of current billing period",
-          "No Partial Refunds: No refunds for unused portion of billing period",
-          "Data Access: Continued access to admin panels until service end date",
-          "Transition: We'll assist with service transition and documentation if needed",
-          "Backups: Final backup provided upon request"
-        ]
-      },
-      "howToCancel": {
-        "title": "4. How to Cancel",
-        "content": "To cancel any WebLabs service, follow these steps:",
+        "title": "1. How to Cancel Your Subscription",
+        "content": "You can cancel your StarTrade subscription at any time through your account:",
         "steps": [
-          "Send written notice to contact@web-labs.io with subject 'Service Cancellation Request'",
-          "Include your full name, company name, and account details",
-          "Specify the service to be cancelled and your desired cancellation date",
-          "We'll acknowledge receipt within 1-2 business days",
-          "We'll provide cancellation confirmation and details of final billing",
-          "Complete any outstanding payments or data transfer processes"
-        ]
+          "Log in to your StarTrade account",
+          "Navigate to Settings > Subscription > Manage",
+          "Click 'Cancel Subscription' button",
+          "Confirm cancellation when prompted",
+          "You will receive email confirmation"
+        ],
+        "alternative": "Alternatively, email support@startrade.ai with 'Cancellation Request' in the subject line."
       },
-      "cancellationFees": {
-        "title": "5. Cancellation Fees",
-        "content": "WebLabs does not charge separate cancellation fees. However:",
-        "items": [
-          "All outstanding invoices must be paid in full",
-          "Early termination of annual contracts may forfeit agreed discounts",
-          "Third-party service cancellations may incur fees from those providers",
-          "Data migration or specialized export services may incur reasonable charges"
-        ]
+      "effectiveDate": {
+        "title": "2. Cancellation Effective Date",
+        "content": "2.1 Access Retained: When you cancel, your subscription remains active until the end of your current billing period. You retain full access to all features until then.\n\n2.2 No Pro-Rated Refunds: You will NOT receive a refund for the unused portion of your billing period. If you cancel mid-month, you still have access until month-end.\n\n2.3 No Auto-Renewal: Your subscription will NOT automatically renew. You will not be charged again.\n\n2.4 Reactivation: You can reactivate your subscription anytime before it expires to continue service without interruption."
+      },
+      "monthlyVsAnnual": {
+        "title": "3. Monthly vs Annual Subscriptions",
+        "monthly": {
+          "title": "Monthly Subscriptions",
+          "content": "• Billed monthly in advance\n• Cancel anytime - effective at end of current month\n• No refund for current month\n• No cancellation fees"
+        },
+        "annual": {
+          "title": "Annual Subscriptions",
+          "content": "• Billed annually in advance (typically with discount)\n• Cancel anytime - effective at end of 12-month period\n• NO REFUND for remaining months\n• Early cancellation forfeits annual discount benefit"
+        },
+        "example": "Example: You subscribe annually on Jan 1 for €600 (instead of €60/month = €720). You cancel on March 1. You retain access until Dec 31 but receive NO refund for the remaining 10 months. This is clearly disclosed at purchase."
       },
       "afterCancellation": {
-        "title": "6. What Happens After Cancellation",
-        "content": "Upon service cancellation:",
-        "items": [
-          "Access: Service access ends at the specified cancellation date",
-          "Data: Account and project data retained for 30 days for potential recovery",
-          "Billing: Final invoice issued for any outstanding charges",
-          "Support: Limited transition support available for 30 days post-cancellation",
-          "Deletion: All data permanently and securely deleted after 30-day retention period",
-          "Compliance: Deletion complies with GDPR data protection requirements"
+        "title": "4. What Happens After Cancellation",
+        "content": "Once your subscription expires:",
+        "effects": [
+          "You lose access to AI trading signals",
+          "Automated bots are immediately disabled",
+          "Your account data is retained for 30 days (for potential reactivation)",
+          "After 30 days, account data is permanently deleted (GDPR compliance)",
+          "Historical trading data may be retained anonymized for analytics",
+          "You can reactivate within 30 days to restore full access",
+          "After 30 days, you must create a new account and start fresh"
         ]
       },
-      "reactivation": {
-        "title": "7. Reactivation of Services",
-        "content": "To reactivate cancelled services:",
-        "items": [
-          "Contact us within 30 days of cancellation for data recovery",
-          "New service agreements may be required",
-          "Current pricing applies to reactivated services",
-          "Setup or reactivation fees may apply depending on service type"
-        ]
-      },
-      "forceMajeure": {
-        "title": "8. Force Majeure",
-        "content": "WebLabs reserves the right to cancel services due to circumstances beyond our control, including but not limited to natural disasters, government regulations, technical infrastructure failures, or cyber attacks. In such cases:",
-        "items": [
-          "We'll provide maximum possible advance notice",
-          "We'll work to minimize disruption and data loss",
-          "Pro-rated refunds may be offered for prepaid unused services",
-          "We'll assist with migration to alternative providers if necessary"
-        ]
+      "pauseOption": {
+        "title": "5. Pause Subscription (Not Currently Available)",
+        "content": "We do not currently offer the ability to 'pause' subscriptions. Your options are:\n\n• Keep your subscription active (continue paying)\n• Cancel your subscription (loses access at period end)\n\nWe may introduce pause functionality in the future. Contact support if you need temporary absence accommodation."
       }
     },
     "contact": {
-      "title": "Contact Information",
-      "content": "If you have concerns about your project, need to discuss refunds, or want to cancel services:",
-      "email": "contact@web-labs.io",
+      "title": "Contact for Refund/Cancellation Questions",
+      "content": "If you have questions about refunds or cancellations:",
+      "email": "support@startrade.ai",
+      "billing": "billing@startrade.ai",
       "phone": "+49 152 21549784",
-      "subject": "Subject Line: 'Refund Request' or 'Service Cancellation'",
-      "responseTime": "We aim to respond to all requests within 1-2 business days.",
-      "footer": "We're committed to working with you to ensure your complete satisfaction with our services."
+      "hours": "Monday-Friday, 9:00-18:00 CET",
+      "response": "We aim to respond within 24-48 hours (business days)."
     }
   }
 }
-
