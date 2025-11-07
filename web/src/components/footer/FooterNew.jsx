@@ -6,7 +6,6 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { 
   faEnvelope, 
-  faPhone,
   faChevronRight
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./FooterNew.module.scss";
@@ -19,7 +18,7 @@ const FooterNew = () => {
   const currentLang = lang || 'en';
 
   // Check if we're on the home page
-  const isHomePage = location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/`;
+  const isHomePage = location.pathname === `/` || location.pathname === `/`;
 
   // Handle navigation to sections
   const handleSectionClick = (e, sectionId) => {
@@ -33,7 +32,7 @@ const FooterNew = () => {
       }
     } else {
       // Navigate to home page with hash
-      navigate(`/${currentLang}#${sectionId}`);
+      navigate(`/#${sectionId}`);
     }
   };
 
@@ -146,20 +145,15 @@ const FooterNew = () => {
         <div className={styles.bottomBar}>
           <div className={styles.bottomContent}>
             <div className={styles.copyright}>
-              <p>&copy; 2024 StarTrade. All rights reserved.</p>
+              <p>&copy; 2025 WebLabs. All rights reserved.</p>
               <p className={styles.disclaimer}>
                 Trading involves risk. Past performance is not indicative of future results.
               </p>
             </div>
             <div className={styles.contact}>
-              <a href="mailto:support@startrade.ai">
+              <a href="mailto:contact@star-light.pro">
                 <FontAwesomeIcon icon={faEnvelope} />
-                support@startrade.ai
-              </a>
-              <span className={styles.divider}>|</span>
-              <a href="tel:+4912345678">
-                <FontAwesomeIcon icon={faPhone} />
-                +49 123 456 78
+                contact@star-light.pro
               </a>
             </div>
           </div>
