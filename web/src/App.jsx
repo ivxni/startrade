@@ -1,6 +1,4 @@
-import { Routes, Route, Navigate, useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
 import HomeNew from './pages/home/HomeNew';
@@ -21,28 +19,6 @@ import StructuredData from './components/seo/StructuredData';
 
 import './styles/main.scss';
 
-function LanguageWrapper({ children }) {
-  const { lang } = useParams();
-  const { i18n } = useTranslation();
-
-  useEffect(() => {
-    if (lang && ['en', 'de'].includes(lang)) {
-      i18n.changeLanguage(lang);
-    }
-  }, [lang, i18n]);
-
-  return children;
-}
-
-function LanguageRedirect() {
-  const { i18n } = useTranslation();
-  const browserLang = navigator.language || navigator.userLanguage;
-  const detectedLang = browserLang.startsWith('de') ? 'de' : 'en';
-  const currentLang = i18n.language || detectedLang;
-  
-  return <Navigate to={`/${currentLang}`} replace />;
-}
-
 function App() {
   return (
     <HelmetProvider>
@@ -51,40 +27,35 @@ function App() {
         <ScrollToTop />
         <Header />
         <Routes>
-          <Route path="/" element={<LanguageRedirect />} />
-          <Route path="/:lang" element={
-            <LanguageWrapper>
-              <HomeNew />
-            </LanguageWrapper>
-          } />
-          <Route path="/:lang/imprint" element={
+          <Route path="/" element={<HomeNew />} />
+          <Route path="/imprint" element={
               <Imprint />
           } />
-          <Route path="/:lang/terms-of-service" element={
+          <Route path="/terms-of-service" element={
               <Tos />
           } />
-          <Route path="/:lang/privacy-policy" element={
+          <Route path="/privacy-policy" element={
               <PrivacyPolicy />
           } />
-          <Route path="/:lang/refund-policy" element={
+          <Route path="/refund-policy" element={
               <RefundPolicy />
           } />
-          <Route path="/:lang/quote" element={
+          <Route path="/quote" element={
               <Quote />
           } />
-          <Route path="/:lang/login" element={
+          <Route path="/login" element={
               <LoginNew />
           } />
-          <Route path="/:lang/register" element={
+          <Route path="/register" element={
               <RegisterNew />
           } />
-          <Route path="/:lang/dashboard" element={
+          <Route path="/dashboard" element={
               <DashboardNew />
           } />
-          <Route path="/:lang/dashboard/pricing" element={
+          <Route path="/dashboard/pricing" element={
               <DashboardPricing />
           } />
-          <Route path="/:lang/dashboard/product/:planId" element={
+          <Route path="/dashboard/product/:planId" element={
               <ProductDetails />
           } />
         </Routes>
