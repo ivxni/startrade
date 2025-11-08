@@ -2104,7 +2104,7 @@
       margin-top: 2rem;
       
       @media (max-width: 480px) {
-        margin-top: 1.75rem;
+        margin-top: 1.5rem;
       }
       
       h3 {
@@ -2169,12 +2169,16 @@
       @media (max-width: 480px) {
         font-size: 0.8125rem;
         min-height: 2rem;
-        margin-bottom: 1.25rem;
+        margin-bottom: 0rem;
       }
     }
     
     .features {
       margin-bottom: 1.5rem;
+
+      @media (max-width: 480px) {
+        margin-bottom: 0rem;
+      }
       
       ul {
         list-style: none;
