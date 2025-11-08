@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -19,9 +19,7 @@ import Button from "../../components/button/Button";
 import SEO from "../../components/seo/SEO";
 
 const RegisterNew = () => {
-  const navigate = useNavigate();
-  const { lang } = useParams();
-  const currentLang = lang || 'en';
+  const navigate = useNavigate(); 
 
   const [formData, setFormData] = useState({
     name: "",
@@ -96,7 +94,7 @@ const RegisterNew = () => {
         localStorage.setItem('user', JSON.stringify(data.user));
         
         // Redirect to home page
-        navigate(`/${currentLang}`);
+        navigate(`/dashboard`);
       } else {
         setError(data.detail || 'Registration failed. Please try again.');
       }
@@ -266,8 +264,8 @@ const RegisterNew = () => {
                   />
                   <span>
                     I agree to the{" "}
-                    <Link to={`/${currentLang}/terms-of-service`}>Terms</Link> and{" "}
-                    <Link to={`/${currentLang}/privacy-policy`}>Privacy Policy</Link>
+                    <Link to={`/terms-of-service`}>Terms</Link> and{" "}
+                    <Link to={`/privacy-policy`}>Privacy Policy</Link>
                   </span>
                 </label>
               </div>
@@ -285,7 +283,7 @@ const RegisterNew = () => {
               <span>Already have an account?</span>
             </div>
 
-            <Link to={`/${currentLang}/login`} className={styles.altAction}>
+            <Link to={`/login`} className={styles.altAction}>
               <Button variant="secondary" label="Sign In" fullWidth />
             </Link>
           </div>

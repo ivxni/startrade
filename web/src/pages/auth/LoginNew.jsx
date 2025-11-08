@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -18,8 +18,6 @@ import SEO from "../../components/seo/SEO";
 
 const LoginNew = () => {
   const navigate = useNavigate();
-  const { lang } = useParams();
-  const currentLang = lang || 'en';
 
   const [formData, setFormData] = useState({
     email: "",
@@ -70,7 +68,7 @@ const LoginNew = () => {
         localStorage.setItem('user', JSON.stringify(data.user));
         
         // Redirect to home page
-        navigate(`/${currentLang}`);
+        navigate(`/dashboard`);
       } else {
         console.error('[LOGIN] Failed:', data);
         setError(data.detail || 'Invalid email or password');
@@ -202,7 +200,7 @@ const LoginNew = () => {
               <span>New to StarTrade?</span>
             </div>
 
-            <Link to={`/${currentLang}/register`} className={styles.altAction}>
+            <Link to={`/register`} className={styles.altAction}>
               <Button variant="secondary" label="Create Account" fullWidth />
             </Link>
           </div>
