@@ -423,15 +423,15 @@ const HomeNew = () => {
             <div className={styles.trustBadges}>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
-                <span>Free 7-day trial</span>
+                <span>Trade 7 major forex pairs</span>
               </div>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
-                <span>Setup in 5 minutes</span>
+                <span>Start with just $100</span>
               </div>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
-                <span>Cancel anytime</span>
+                <span>24/7 automated trading</span>
               </div>
             </div>
           </motion.div>
