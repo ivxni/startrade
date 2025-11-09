@@ -17,7 +17,7 @@ const ImprintStarTrade = () => {
               <h2>Legal Information</h2>
               <p>Information in accordance with Section 5 of the German Telemedia Act (TMG § 5)</p>
               <div className={styles.Imprint__contact}>
-                <p><strong>StarTrade</strong></p>
+                <p><strong>WebLabs</strong></p>
                 <p>Kastanienallee 17</p>
                 <p>71638 Ludwigsburg</p>
                 <p>Germany</p>
@@ -28,29 +28,17 @@ const ImprintStarTrade = () => {
             <section>
               <h3>Contact</h3>
               <div className={styles.Imprint__contact}>
-                <p><strong>Email:</strong> info@startrade.ai</p>
-                <p><strong>Support:</strong> support@startrade.ai</p>
-                <p><strong>Phone:</strong> +49 152 21549784</p>
+                <p><strong>Email:</strong> contact@startrade.ai</p>
               </div>
             </section>
 
             {/* Authorized Representative */}
-            <section>
-              <h3>Authorized Representative</h3>
-              <p>Responsible for content according to § 55 Para. 2 German Interstate Broadcasting Treaty (RStV)</p>
-              <div className={styles.Imprint__contact}>
-                <p>[Company Owner/Managing Director Name]</p>
-              </div>
-            </section>
 
             {/* VAT ID */}
             <section>
               <h3>VAT Identification Number</h3>
               <p>VAT ID according to § 27a of the German VAT Act (UStG):</p>
-              <p><strong>DE[Your VAT Number]</strong></p>
-              <p style={{ fontSize: '0.9em', color: '#666', fontStyle: 'italic' }}>
-                (If you have a VAT ID, add it here)
-              </p>
+              <p><strong>DE421046779</strong></p>
             </section>
 
             {/* EU Dispute Resolution */}
