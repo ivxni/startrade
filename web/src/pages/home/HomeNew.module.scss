@@ -613,11 +613,11 @@
     }
     
     @media (max-width: 768px) {
-      height: 450px;
+      height: 380px;
     }
     
     @media (max-width: 480px) {
-      height: 380px;
+      height: 340px;
     }
     
     .centerCircle {
@@ -635,13 +635,13 @@
       box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
       
       @media (max-width: 768px) {
-        width: 160px;
-        height: 160px;
+        width: 120px;
+        height: 120px;
       }
       
       @media (max-width: 480px) {
-        width: 140px;
-        height: 140px;
+        width: 100px;
+        height: 100px;
       }
       
       .centerContent {
@@ -655,7 +655,11 @@
           color: #6366f1;
           
           @media (max-width: 768px) {
-            font-size: 2.5rem;
+            font-size: 2rem;
+          }
+          
+          @media (max-width: 480px) {
+            font-size: 1.75rem;
           }
         }
         
@@ -665,7 +669,11 @@
           color: white;
           
           @media (max-width: 768px) {
-            font-size: 0.875rem;
+            font-size: 0.75rem;
+          }
+          
+          @media (max-width: 480px) {
+            font-size: 0.6875rem;
           }
         }
       }
@@ -688,27 +696,34 @@
       width: 100px;
       height: 100px;
       margin: -50px 0 0 -50px;
-      transform: rotate(var(--start-angle)) translateX(240px) rotate(calc(-1 * var(--start-angle)));
       animation: orbit var(--orbit-duration) linear infinite;
       animation-delay: var(--orbit-delay);
       z-index: 20;
+      cursor: pointer;
       
       @media (max-width: 1024px) {
-        transform: rotate(var(--start-angle)) translateX(220px) rotate(calc(-1 * var(--start-angle)));
+        animation-name: orbit-tablet;
       }
       
       @media (max-width: 768px) {
-        width: 80px;
-        height: 80px;
-        margin: -40px 0 0 -40px;
-        transform: rotate(var(--start-angle)) translateX(180px) rotate(calc(-1 * var(--start-angle)));
+        width: 55px;
+        height: 55px;
+        margin: -27.5px 0 0 -27.5px;
+        animation-name: orbit-mobile-md;
       }
       
       @media (max-width: 480px) {
-        width: 70px;
-        height: 70px;
-        margin: -35px 0 0 -35px;
-        transform: rotate(var(--start-angle)) translateX(140px) rotate(calc(-1 * var(--start-angle)));
+        width: 50px;
+        height: 50px;
+        margin: -25px 0 0 -25px;
+        animation-name: orbit-mobile;
+      }
+      
+      @media (max-width: 390px) {
+        width: 45px;
+        height: 45px;
+        margin: -22.5px 0 0 -22.5px;
+        animation-name: orbit-mobile-sm;
       }
       
       .techBubble {
@@ -729,81 +744,114 @@
           z-index: 2;
           
           @media (max-width: 768px) {
-            font-size: 1.75rem;
+            font-size: 1.5rem;
           }
           
           @media (max-width: 480px) {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
           }
         }
         
-        &:hover {
-          transform: scale(1.2);
-          
-          .techTooltip {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
+        // Desktop: Hover
+        @media (min-width: 769px) {
+          &:hover {
+            transform: scale(1.2);
           }
         }
         
-        .techTooltip {
+        // Mobile: Click/Active state
+        &.active {
+          transform: scale(1.15);
+        }
+        
+        @media (max-width: 768px) {
+          &:active {
+            transform: scale(0.95);
+          }
+        }
+      }
+      
+      // Tooltip outside of bubble
+      .techTooltip {
+        position: absolute;
+        bottom: calc(100% + 20px);
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        background: rgba(15, 15, 20, 0.98);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        min-width: 250px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+        pointer-events: none;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        
+        @media (max-width: 768px) {
+          min-width: 220px;
+          padding: 1rem;
+          bottom: calc(100% + 15px);
+        }
+        
+        @media (max-width: 480px) {
+          min-width: 200px;
+          padding: 0.875rem 1rem;
+          font-size: 0.875rem;
+        }
+        
+        &::after {
+          content: '';
           position: absolute;
-          bottom: calc(100% + 20px);
+          top: 100%;
           left: 50%;
-          transform: translateX(-50%) translateY(10px);
-          background: rgba(15, 15, 20, 0.98);
-          backdrop-filter: blur(20px);
-          border: 1px solid rgba(99, 102, 241, 0.3);
-          border-radius: 12px;
-          padding: 1rem 1.25rem;
-          min-width: 250px;
-          opacity: 0;
-          visibility: hidden;
-          transition: all 0.3s ease;
-          z-index: 1000;
-          pointer-events: none;
-          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+          transform: translateX(-50%);
+          border: 8px solid transparent;
+          border-top-color: rgba(15, 15, 20, 0.95);
+        }
+        
+        h4 {
+          font-size: 1rem;
+          font-weight: 600;
+          color: white;
+          margin-bottom: 0.5rem;
           
           @media (max-width: 768px) {
-            min-width: 200px;
-            padding: 0.875rem 1rem;
+            font-size: 0.9375rem;
           }
+        }
+        
+        p {
+          font-size: 0.875rem;
+          color: #94a3b8;
+          line-height: 1.5;
+          margin: 0;
           
-          &::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 8px solid transparent;
-            border-top-color: rgba(15, 15, 20, 0.95);
+          @media (max-width: 768px) {
+            font-size: 0.8125rem;
           }
-          
-          h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: white;
-            margin-bottom: 0.5rem;
-            
-            @media (max-width: 768px) {
-              font-size: 0.9375rem;
-            }
-          }
-          
-          p {
-            font-size: 0.875rem;
-            color: #94a3b8;
-            line-height: 1.5;
-            
-            @media (max-width: 768px) {
-              font-size: 0.8125rem;
-            }
-          }
+        }
+        
+        &.active {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      
+      // Desktop hover for tooltip
+      @media (min-width: 769px) {
+        &:hover .techTooltip {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
         }
       }
     }
   }
+  
   
   // Stats Grid
   .aiTechStatsGrid {
@@ -832,6 +880,7 @@
       gap: 1.5rem;
       overflow: hidden;
       cursor: pointer;
+      transition: all 0.2s ease;
       
       @media (max-width: 768px) {
         padding: 1.5rem;
@@ -854,6 +903,7 @@
         font-size: 1.75rem;
         color: #6366f1;
         flex-shrink: 0;
+        transition: all 0.2s ease;
         
         @media (max-width: 768px) {
           width: 50px;
@@ -902,18 +952,23 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 200%;
-        height: 200%;
+        width: 150%;
+        height: 150%;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.2s ease;
         pointer-events: none;
       }
       
       &:hover {
         border-color: rgba(99, 102, 241, 0.3);
+        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        
+        .statIcon {
+          background: rgba(99, 102, 241, 0.2);
+        }
         
         .statGlow {
-          opacity: 1;
+          opacity: 0.6;
         }
       }
     }
@@ -928,32 +983,41 @@
   to {
     transform: rotate(360deg) translateX(240px) rotate(-360deg);
   }
-  
-  @media (max-width: 1024px) {
-    from {
-      transform: rotate(0deg) translateX(220px) rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg) translateX(220px) rotate(-360deg);
-    }
+}
+
+@keyframes orbit-tablet {
+  from {
+    transform: rotate(0deg) translateX(220px) rotate(0deg);
   }
-  
-  @media (max-width: 768px) {
-    from {
-      transform: rotate(0deg) translateX(180px) rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg) translateX(180px) rotate(-360deg);
-    }
+  to {
+    transform: rotate(360deg) translateX(220px) rotate(-360deg);
   }
-  
-  @media (max-width: 480px) {
-    from {
-      transform: rotate(0deg) translateX(140px) rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg) translateX(140px) rotate(-360deg);
-    }
+}
+
+@keyframes orbit-mobile-md {
+  from {
+    transform: rotate(0deg) translateX(125px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(125px) rotate(-360deg);
+  }
+}
+
+@keyframes orbit-mobile {
+  from {
+    transform: rotate(0deg) translateX(110px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(110px) rotate(-360deg);
+  }
+}
+
+@keyframes orbit-mobile-sm {
+  from {
+    transform: rotate(0deg) translateX(95px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(95px) rotate(-360deg);
   }
 }
 

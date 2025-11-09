@@ -50,6 +50,7 @@ const HomeNew = () => {
   const [activeFaq, setActiveFaq] = useState(null);
   const [consoleSignals, setConsoleSignals] = useState([]);
   const [contactTopic, setContactTopic] = useState('');
+  const [activeTech, setActiveTech] = useState(null);
   
   // Contact Form States
   const [contactName, setContactName] = useState('');
@@ -571,7 +572,7 @@ const HomeNew = () => {
           </motion.div>
 
           <div className={styles.aiTechShowcase}>
-            {/* Center Circle with rotating elements */}
+            {/* Desktop: Center Circle with rotating elements */}
             <div className={styles.aiTechCenter}>
               <motion.div 
                 className={styles.centerCircle}
@@ -603,9 +604,10 @@ const HomeNew = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  onClick={() => setActiveTech(activeTech === index ? null : index)}
                 >
                   <div 
-                    className={styles.techBubble}
+                    className={`${styles.techBubble} ${activeTech === index ? styles.active : ''}`}
                     style={{ 
                       backgroundColor: `${tech.color}20`,
                       borderColor: tech.color,
@@ -613,14 +615,15 @@ const HomeNew = () => {
                     }}
                   >
                     <FontAwesomeIcon icon={tech.icon} style={{ color: tech.color }} />
-                    <div className={styles.techTooltip}>
-                      <h4>{tech.title}</h4>
-                      <p>{tech.description}</p>
-                    </div>
+                  </div>
+                  <div className={`${styles.techTooltip} ${activeTech === index ? styles.active : ''}`}>
+                    <h4>{tech.title}</h4>
+                    <p>{tech.description}</p>
                   </div>
                 </motion.div>
               ))}
             </div>
+
 
             {/* Animated Stats Grid */}
             <motion.div 
@@ -632,7 +635,6 @@ const HomeNew = () => {
             >
               <motion.div 
                 className={styles.statCard}
-                whileHover={{ scale: 1.05, y: -5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <div className={styles.statIcon}>
@@ -647,7 +649,6 @@ const HomeNew = () => {
 
               <motion.div 
                 className={styles.statCard}
-                whileHover={{ scale: 1.05, y: -5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <div className={styles.statIcon}>
@@ -662,7 +663,6 @@ const HomeNew = () => {
 
               <motion.div 
                 className={styles.statCard}
-                whileHover={{ scale: 1.05, y: -5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <div className={styles.statIcon}>
@@ -677,7 +677,6 @@ const HomeNew = () => {
 
               <motion.div 
                 className={styles.statCard}
-                whileHover={{ scale: 1.05, y: -5 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <div className={styles.statIcon}>
