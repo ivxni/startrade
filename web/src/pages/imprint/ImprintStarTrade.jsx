@@ -185,7 +185,7 @@ const ImprintStarTrade = () => {
               <div style={{ background: '#d1ecf1', padding: '20px', borderRadius: '8px', border: '2px solid #17a2b8' }}>
                 <h3 style={{ color: '#0c5460', marginTop: 0 }}>Jurisdiction Notice</h3>
                 <p style={{ color: '#0c5460' }}>
-                  StarTrade operates under German law. All legal disputes are subject to the exclusive jurisdiction of courts in Ludwigsburg, Germany.
+                  WebLabs operates under German law. All legal disputes are subject to the exclusive jurisdiction of courts in Ludwigsburg, Germany.
                 </p>
                 <p style={{ color: '#0c5460' }}>
                   Our services may not be available or legal in all jurisdictions. It is the user's responsibility to ensure compliance with local laws and regulations regarding automated trading and forex services.
