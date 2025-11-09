@@ -83,7 +83,7 @@ const LoginNew = () => {
 
   const features = [
     { icon: faChartLine, text: "Real-time trading signals" },
-    { icon: faBrain, text: "86.4% AI accuracy" },
+    { icon: faBrain, text: "61.4% AI accuracy" },
     { icon: faShieldAlt, text: "Secure & encrypted" }
   ];
 
@@ -234,7 +234,7 @@ const LoginNew = () => {
             
             <div className={styles.statsGrid}>
               <div className={styles.stat}>
-                <span className={styles.statValue}>86.4%</span>
+                <span className={styles.statValue}>61.4%</span>
                 <span className={styles.statLabel}>Win Rate</span>
               </div>
               <div className={styles.stat}>
@@ -246,7 +246,7 @@ const LoginNew = () => {
                 <span className={styles.statLabel}>Pairs</span>
               </div>
               <div className={styles.stat}>
-                <span className={styles.statValue}>500+</span>
+                <span className={styles.statValue}>50+</span>
                 <span className={styles.statLabel}>Users</span>
               </div>
             </div>
@@ -279,7 +279,7 @@ const LoginNew = () => {
                   <span className={styles.label}>Today</span>
                 </div>
                 <div>
-                  <span className={styles.value}>86.4%</span>
+                  <span className={styles.value}>61.4%</span>
                   <span className={styles.label}>Accuracy</span>
                 </div>
               </div>

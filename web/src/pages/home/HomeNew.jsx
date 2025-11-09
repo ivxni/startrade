@@ -22,7 +22,6 @@ import {
   faUsers,
   faClock,
   faEnvelope,
-  faPhone,
   faPlus,
   faMinus,
   faGear,
@@ -33,9 +32,9 @@ import {
   faCode,
   faNewspaper,
   faChartArea,
-  faMicrochip
+  faMicrochip,
+  faComments
 } from "@fortawesome/free-solid-svg-icons";
-import { faTelegram } from "@fortawesome/free-brands-svg-icons";
 
 // Import images
 import dashboardImg from "../../assets/preview/dashboard.png";
@@ -958,13 +957,9 @@ const HomeNew = () => {
           {/* Desktop Grid */}
           <div className={styles.testimonialGrid}>
             {testimonials.map((testimonial, index) => (
-              <motion.div 
+              <div 
                 key={index}
                 className={styles.testimonialCard}
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
               >
                 <div className={styles.testimonialHeader}>
                   <div className={styles.avatar}>
@@ -1002,7 +997,7 @@ const HomeNew = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
           
@@ -1347,23 +1342,23 @@ const HomeNew = () => {
                 
                 <div className={styles.contactMethod}>
                   <div className={styles.iconWrapper}>
-                    <FontAwesomeIcon icon={faTelegram} />
+                    <FontAwesomeIcon icon={faComments} />
                   </div>
                   <div>
-                    <h4>Telegram Community</h4>
-                    <a href="https://t.me/startrade_community" target="_blank" rel="noopener noreferrer">@startrade_community</a>
-                    <p>Join 500+ traders</p>
+                    <h4>Live Chat</h4>
+                    <a href="#contact">Available 24/7</a>
+                    <p>Instant responses</p>
                   </div>
                 </div>
                 
                 <div className={styles.contactMethod}>
                   <div className={styles.iconWrapper}>
-                    <FontAwesomeIcon icon={faPhone} />
+                    <FontAwesomeIcon icon={faHeadset} />
                   </div>
                   <div>
-                    <h4>Phone Support</h4>
-                    <a href="tel:+4912345678">+49 123 456 78</a>
-                    <p>Mon-Fri 9AM-6PM CET</p>
+                    <h4>Support Center</h4>
+                    <a href="#faq">Help & FAQ</a>
+                    <p>Quick answers to common questions</p>
                   </div>
                 </div>
               </div>
@@ -1454,11 +1449,11 @@ const HomeNew = () => {
             
             <div className={styles.ctaStats}>
               <div>
-                <span>500+</span>
+                <span>50+</span>
                 <p>Active Traders</p>
               </div>
               <div>
-                <span>$2M+</span>
+                <span>$100K+</span>
                 <p>Monthly Volume</p>
               </div>
               <div>

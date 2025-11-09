@@ -116,7 +116,7 @@ const RegisterNew = () => {
     <div className={styles.authPage}>
       <SEO 
         title="Register - StarTrade AI"
-        description="Create your account and start automated AI trading with 86.4% accuracy."
+        description="Create your account and start automated AI trading with 61.4% accuracy."
         keywords="register, sign up, AI trading bot, StarTrade"
       />
       
@@ -317,7 +317,7 @@ const RegisterNew = () => {
             
             <div className={styles.statsGrid}>
               <div className={styles.stat}>
-                <span className={styles.statValue}>$2M+</span>
+                <span className={styles.statValue}>$100K+</span>
                 <span className={styles.statLabel}>Volume/Month</span>
               </div>
               <div className={styles.stat}>
@@ -325,7 +325,7 @@ const RegisterNew = () => {
                 <span className={styles.statLabel}>User Rating</span>
               </div>
               <div className={styles.stat}>
-                <span className={styles.statValue}>500+</span>
+                <span className={styles.statValue}>50+</span>
                 <span className={styles.statLabel}>Active Users</span>
               </div>
               <div className={styles.stat}>
@@ -358,7 +358,7 @@ const RegisterNew = () => {
               </div>
               <div className={styles.cardStats}>
                 <div>
-                  <span className={styles.value}>86.4%</span>
+                  <span className={styles.value}>61.4%</span>
                   <span className={styles.label}>Accuracy</span>
                 </div>
                 <div>
