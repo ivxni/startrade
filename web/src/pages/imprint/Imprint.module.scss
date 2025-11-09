@@ -108,6 +108,29 @@
         font-weight: $font-weight-semibold;
       }
     }
+
+    ul {
+      list-style: disc;
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+      color: $gray-300;
+
+      li {
+        font-size: $font-size-base;
+        line-height: 1.8;
+        color: $gray-300;
+        margin-bottom: 0.5rem;
+
+        @media (max-width: 768px) {
+          font-size: $font-size-sm;
+        }
+
+        strong {
+          color: $primary;
+          font-weight: $font-weight-semibold;
+        }
+      }
+    }
   }
 
   &__contact {

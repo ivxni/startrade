@@ -16,6 +16,7 @@ import DashboardPricing from './pages/dashboard/DashboardPricing';
 import ProductDetails from './pages/dashboard/ProductDetails';
 import ScrollToTop from './components/ScrollToTop';
 import StructuredData from './components/seo/StructuredData';
+import CookieConsent from './components/CookieConsent/CookieConsent';
 
 import './styles/main.scss';
 
@@ -25,6 +26,7 @@ function App() {
       <div className="App">
         <StructuredData />
         <ScrollToTop />
+        <CookieConsent />
         <Header />
         <Routes>
           <Route path="/" element={<HomeNew />} />
