@@ -483,6 +483,511 @@
   }
 }
 
+// AI Technology Section - Creative Orbital Design
+.aiTechnology {
+  padding: 8rem 0;
+  background: #0a0a0a;
+  position: relative;
+  overflow: hidden;
+  
+  @media (max-width: 768px) {
+    padding: 5rem 0;
+  }
+  
+  @media (max-width: 480px) {
+    padding: 4rem 0;
+  }
+  
+  .aiTechBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    
+    .aiTechOrb1 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 10%;
+      right: 10%;
+      filter: blur(60px);
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    .aiTechOrb2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: 20%;
+      left: 5%;
+      filter: blur(50px);
+      animation: float 10s ease-in-out infinite reverse;
+    }
+    
+    .aiTechOrb3 {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(40px);
+      animation: pulse 6s ease-in-out infinite;
+    }
+  }
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+    
+    @media (max-width: 768px) {
+      padding: 0 1.5rem;
+    }
+    
+    @media (max-width: 480px) {
+      padding: 0 1rem;
+    }
+  }
+  
+  .sectionHeader {
+    text-align: center;
+    margin-bottom: 5rem;
+    
+    @media (max-width: 768px) {
+      margin-bottom: 4rem;
+    }
+    
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      
+      .gradient {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+    
+    p {
+      font-size: 1.125rem;
+      color: #64748b;
+    }
+  }
+  
+  .aiTechShowcase {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    
+    @media (max-width: 768px) {
+      gap: 4rem;
+    }
+  }
+  
+  // Center Orbital System
+  .aiTechCenter {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    @media (max-width: 1024px) {
+      height: 500px;
+    }
+    
+    @media (max-width: 768px) {
+      height: 450px;
+    }
+    
+    @media (max-width: 480px) {
+      height: 380px;
+    }
+    
+    .centerCircle {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(99, 102, 241, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+      
+      @media (max-width: 768px) {
+        width: 160px;
+        height: 160px;
+      }
+      
+      @media (max-width: 480px) {
+        width: 140px;
+        height: 140px;
+      }
+      
+      .centerContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        
+        svg {
+          font-size: 3rem;
+          color: #6366f1;
+          
+          @media (max-width: 768px) {
+            font-size: 2.5rem;
+          }
+        }
+        
+        span {
+          font-size: 1rem;
+          font-weight: 600;
+          color: white;
+          
+          @media (max-width: 768px) {
+            font-size: 0.875rem;
+          }
+        }
+      }
+      
+      .pulseRing {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid rgba(99, 102, 241, 0.5);
+        animation: pulse-ring 3s ease-out infinite;
+      }
+    }
+    
+    // Orbiting Tech Bubbles
+    .orbitingTech {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      margin: -50px 0 0 -50px;
+      transform: rotate(var(--start-angle)) translateX(240px) rotate(calc(-1 * var(--start-angle)));
+      animation: orbit var(--orbit-duration) linear infinite;
+      animation-delay: var(--orbit-delay);
+      z-index: 20;
+      
+      @media (max-width: 1024px) {
+        transform: rotate(var(--start-angle)) translateX(220px) rotate(calc(-1 * var(--start-angle)));
+      }
+      
+      @media (max-width: 768px) {
+        width: 80px;
+        height: 80px;
+        margin: -40px 0 0 -40px;
+        transform: rotate(var(--start-angle)) translateX(180px) rotate(calc(-1 * var(--start-angle)));
+      }
+      
+      @media (max-width: 480px) {
+        width: 70px;
+        height: 70px;
+        margin: -35px 0 0 -35px;
+        transform: rotate(var(--start-angle)) translateX(140px) rotate(calc(-1 * var(--start-angle)));
+      }
+      
+      .techBubble {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        backdrop-filter: blur(10px);
+        border: 2px solid;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        
+        svg {
+          font-size: 2rem;
+          z-index: 2;
+          
+          @media (max-width: 768px) {
+            font-size: 1.75rem;
+          }
+          
+          @media (max-width: 480px) {
+            font-size: 1.5rem;
+          }
+        }
+        
+        &:hover {
+          transform: scale(1.2);
+          
+          .techTooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+          }
+        }
+        
+        .techTooltip {
+          position: absolute;
+          bottom: calc(100% + 20px);
+          left: 50%;
+          transform: translateX(-50%) translateY(10px);
+          background: rgba(15, 15, 20, 0.98);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(99, 102, 241, 0.3);
+          border-radius: 12px;
+          padding: 1rem 1.25rem;
+          min-width: 250px;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+          z-index: 1000;
+          pointer-events: none;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+          
+          @media (max-width: 768px) {
+            min-width: 200px;
+            padding: 0.875rem 1rem;
+          }
+          
+          &::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: rgba(15, 15, 20, 0.95);
+          }
+          
+          h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+            
+            @media (max-width: 768px) {
+              font-size: 0.9375rem;
+            }
+          }
+          
+          p {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            
+            @media (max-width: 768px) {
+              font-size: 0.8125rem;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // Stats Grid
+  .aiTechStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    .statCard {
+      position: relative;
+      background: rgba(15, 15, 20, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(99, 102, 241, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      overflow: hidden;
+      cursor: pointer;
+      
+      @media (max-width: 768px) {
+        padding: 1.5rem;
+        gap: 1.25rem;
+      }
+      
+      @media (max-width: 480px) {
+        padding: 1.25rem;
+        gap: 1rem;
+      }
+      
+      .statIcon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: rgba(99, 102, 241, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        color: #6366f1;
+        flex-shrink: 0;
+        
+        @media (max-width: 768px) {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+        }
+      }
+      
+      .statContent {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        
+        .statNumber {
+          font-size: 2rem;
+          font-weight: 700;
+          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          line-height: 1;
+          
+          @media (max-width: 768px) {
+            font-size: 1.75rem;
+          }
+          
+          @media (max-width: 480px) {
+            font-size: 1.5rem;
+          }
+        }
+        
+        .statLabel {
+          font-size: 0.875rem;
+          color: #94a3b8;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          
+          @media (max-width: 480px) {
+            font-size: 0.8125rem;
+          }
+        }
+      }
+      
+      .statGlow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200%;
+        height: 200%;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      
+      &:hover {
+        border-color: rgba(99, 102, 241, 0.3);
+        
+        .statGlow {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(240px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(240px) rotate(-360deg);
+  }
+  
+  @media (max-width: 1024px) {
+    from {
+      transform: rotate(0deg) translateX(220px) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(220px) rotate(-360deg);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    from {
+      transform: rotate(0deg) translateX(180px) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(180px) rotate(-360deg);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    from {
+      transform: rotate(0deg) translateX(140px) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(140px) rotate(-360deg);
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
 // Demo Console Section
 .demoSection {
   padding: 6rem 0;

@@ -29,7 +29,11 @@ import {
   faChartPie,
   faBoltLightning,
   faGraduationCap,
-  faHeadset
+  faHeadset,
+  faCode,
+  faNewspaper,
+  faChartArea,
+  faMicrochip
 } from "@fortawesome/free-solid-svg-icons";
 import { faTelegram } from "@fortawesome/free-brands-svg-icons";
 
@@ -200,9 +204,9 @@ const HomeNew = () => {
     {
       icon: faBrain,
       title: "Advanced AI Models",
-      description: "Powered by XGBoost machine learning with 86.4% accuracy across 7 major currency pairs.",
+      description: "Powered by XGBoost machine learning with 60%+ accuracy across 7 major currency pairs.",
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      stats: "86.4% Accuracy"
+      stats: "60%+ Accuracy"
     },
     {
       icon: faChartLine,
@@ -242,8 +246,8 @@ const HomeNew = () => {
   ];
 
   const stats = [
-    { value: "86.4%", label: "Model Accuracy", icon: faTrophy },
-    { value: "500+", label: "Active Traders", icon: faUsers },
+    { value: "60%+", label: "Model Accuracy", icon: faTrophy },
+    { value: "50+", label: "Active Traders", icon: faUsers },
     { value: "24/7", label: "Trading Hours", icon: faClock },
     { value: "7", label: "Currency Pairs", icon: faChartLine }
   ];
@@ -288,8 +292,8 @@ const HomeNew = () => {
       period: "week",
       description: "Perfect for testing",
       features: [
-        "All 7 Trading Pairs",
-        "Basic Risk Management",
+        "3 Trading Pairs (EUR, GBP, USD)",
+        "Default Risk Settings",
         "Email Support",
         "Standard Analytics",
         "Community Access",
@@ -303,11 +307,11 @@ const HomeNew = () => {
       period: "month",
       description: "Most popular",
       features: [
-        "Everything in Starter",
-        "Advanced Analytics",
+        "All 7 Trading Pairs",
+        "Custom Risk Management",
         "Priority Support",
-        "Custom Settings",
-        "API Access",
+        "Advanced Analytics",
+        "Strategy Customization",
         "Video Tutorials"
       ],
       popular: true,
@@ -331,11 +335,38 @@ const HomeNew = () => {
     }
   ];
 
+  const aiTechnologies = [
+    {
+      icon: faCode,
+      title: "Python & XGBoost",
+      description: "Built with Python and state-of-the-art XGBoost machine learning for maximum prediction accuracy.",
+      color: "#3776AB"
+    },
+    {
+      icon: faChartArea,
+      title: "300+ Indicators",
+      description: "RSI, MACD, Bollinger Bands, Fibonacci, ATR, and 295+ more technical indicators analyzed in real-time.",
+      color: "#F7931A"
+    },
+    {
+      icon: faNewspaper,
+      title: "News & Sentiment",
+      description: "Real-time news analysis and market sentiment tracking to catch major market-moving events.",
+      color: "#00D9FF"
+    },
+    {
+      icon: faMicrochip,
+      title: "Continuous Learning",
+      description: "AI learns from every trade, constantly improving strategies and adapting to changing market conditions.",
+      color: "#7C3AED"
+    }
+  ];
+
   return (
     <div className={styles.HomePage}>
       <SEO 
         title="StarTrade - AI-Powered Trading Bot for MT5"
-        description="Trade smarter with advanced machine learning. 86.4% accuracy across 7 major pairs. Start your automated trading journey today."
+        description="Trade smarter with advanced machine learning. 60%+ accuracy across 7 major pairs. Start your automated trading journey today."
         keywords="AI trading bot, forex bot, MT5 automation, algorithmic trading, StarTrade"
       />
 
@@ -371,7 +402,7 @@ const HomeNew = () => {
             </h1>
             
             <p>
-              Let advanced AI handle your forex trading with 86.4% accuracy.
+              Let advanced AI handle your forex trading with 60%+ accuracy.
               Trade 7 major pairs 24/7 while you sleep, work, or enjoy life.
             </p>
 
@@ -392,11 +423,11 @@ const HomeNew = () => {
             <div className={styles.trustBadges}>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
-                <span>No credit card required</span>
+                <span>Free 7-day trial</span>
               </div>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
-                <span>5-minute setup</span>
+                <span>Setup in 5 minutes</span>
               </div>
               <div className={styles.trustItem}>
                 <FontAwesomeIcon icon={faCheck} />
@@ -516,6 +547,149 @@ const HomeNew = () => {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Technology Section */}
+      <section className={styles.aiTechnology}>
+        <div className={styles.aiTechBackground}>
+          <div className={styles.aiTechOrb1} />
+          <div className={styles.aiTechOrb2} />
+          <div className={styles.aiTechOrb3} />
+        </div>
+
+        <div className={styles.container}>
+          <motion.div 
+            className={styles.sectionHeader}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2>Powered by <span className={styles.gradient}>Advanced AI</span></h2>
+            <p>The technology behind our trading success</p>
+          </motion.div>
+
+          <div className={styles.aiTechShowcase}>
+            {/* Center Circle with rotating elements */}
+            <div className={styles.aiTechCenter}>
+              <motion.div 
+                className={styles.centerCircle}
+                initial={{ scale: 0, rotate: 0 }}
+                whileInView={{ scale: 1, rotate: 360 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: "easeOut" }}
+              >
+                <div className={styles.centerContent}>
+                  <FontAwesomeIcon icon={faBrain} />
+                  <span>StarTrade AI</span>
+                </div>
+                <div className={styles.pulseRing} />
+                <div className={styles.pulseRing} style={{ animationDelay: '0.5s' }} />
+                <div className={styles.pulseRing} style={{ animationDelay: '1s' }} />
+              </motion.div>
+
+              {/* Orbiting Tech Icons */}
+              {aiTechnologies.map((tech, index) => (
+                <motion.div
+                  key={index}
+                  className={styles.orbitingTech}
+                  style={{
+                    '--orbit-delay': `${-index * 5}s`,
+                    '--orbit-duration': '20s',
+                    '--start-angle': `${(360 / aiTechnologies.length) * index}deg`
+                  }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                >
+                  <div 
+                    className={styles.techBubble}
+                    style={{ 
+                      backgroundColor: `${tech.color}20`,
+                      borderColor: tech.color,
+                      boxShadow: `0 0 30px ${tech.color}40`
+                    }}
+                  >
+                    <FontAwesomeIcon icon={tech.icon} style={{ color: tech.color }} />
+                    <div className={styles.techTooltip}>
+                      <h4>{tech.title}</h4>
+                      <p>{tech.description}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Animated Stats Grid */}
+            <motion.div 
+              className={styles.aiTechStatsGrid}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+            >
+              <motion.div 
+                className={styles.statCard}
+                whileHover={{ scale: 1.05, y: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <div className={styles.statIcon}>
+                  <FontAwesomeIcon icon={faChartArea} />
+                </div>
+                <div className={styles.statContent}>
+                  <span className={styles.statNumber}>300+</span>
+                  <span className={styles.statLabel}>Indicators</span>
+                </div>
+                <div className={styles.statGlow} style={{ background: 'radial-gradient(circle, #F7931A30 0%, transparent 70%)' }} />
+              </motion.div>
+
+              <motion.div 
+                className={styles.statCard}
+                whileHover={{ scale: 1.05, y: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <div className={styles.statIcon}>
+                  <FontAwesomeIcon icon={faClock} />
+                </div>
+                <div className={styles.statContent}>
+                  <span className={styles.statNumber}>24/7</span>
+                  <span className={styles.statLabel}>Monitoring</span>
+                </div>
+                <div className={styles.statGlow} style={{ background: 'radial-gradient(circle, #00D9FF30 0%, transparent 70%)' }} />
+              </motion.div>
+
+              <motion.div 
+                className={styles.statCard}
+                whileHover={{ scale: 1.05, y: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <div className={styles.statIcon}>
+                  <FontAwesomeIcon icon={faBoltLightning} />
+                </div>
+                <div className={styles.statContent}>
+                  <span className={styles.statNumber}>100ms</span>
+                  <span className={styles.statLabel}>Execution</span>
+                </div>
+                <div className={styles.statGlow} style={{ background: 'radial-gradient(circle, #7C3AED30 0%, transparent 70%)' }} />
+              </motion.div>
+
+              <motion.div 
+                className={styles.statCard}
+                whileHover={{ scale: 1.05, y: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <div className={styles.statIcon}>
+                  <FontAwesomeIcon icon={faTrophy} />
+                </div>
+                <div className={styles.statContent}>
+                  <span className={styles.statNumber}>60%+</span>
+                  <span className={styles.statLabel}>Win Rate</span>
+                </div>
+                <div className={styles.statGlow} style={{ background: 'radial-gradient(circle, #6366f130 0%, transparent 70%)' }} />
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
