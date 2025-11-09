@@ -8,7 +8,7 @@ const ImprintStarTrade = () => {
         <CleanBackground />
         <div className={styles.Imprint__container}>
           <div className={styles.Imprint__header}>
-            <h1>Imprint (Impressum)</h1>
+            <h1>Imprint</h1>
           </div>
           
           <div className={styles.Imprint__content}>
