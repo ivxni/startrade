@@ -455,7 +455,7 @@ const HomeNew = () => {
                     <span className={styles.label}>Today's Profit</span>
                   </div>
                   <div>
-                    <span className={styles.value}>87%</span>
+                    <span className={styles.value}>61%</span>
                     <span className={styles.label}>Win Rate</span>
                   </div>
                 </div>
