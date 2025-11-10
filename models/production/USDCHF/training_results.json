@@ -1,0 +1,20 @@
+{
+  "symbol": "USDCHF",
+  "status": "success",
+  "timestamp": "2025-11-10T07:51:45.176127",
+  "duration_seconds": 1294.883927,
+  "data": {
+    "train_samples": 14850,
+    "test_samples": 3713,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.5806625370320495,
+    "random_forest": 0.5440344734715863,
+    "gradient_boosting": 0.5491516294101805,
+    "deep_learning": null,
+    "ensemble": 0.5771613250740641
+  },
+  "best_model": "xgboost",
+  "model_dir": "models/production/USDCHF"
+}

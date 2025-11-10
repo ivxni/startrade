@@ -49,10 +49,14 @@ data/*.db
 *.h5
 
 # Model Files
-models/*.pkl
-models/*.h5
-models/*.joblib
-models/*.pt
+models/**/*.pkl
+models/**/*.h5
+models/**/*.joblib
+models/**/*.pt
+*.pkl
+*.h5
+*.joblib
+*.pt
 
 # Logs
 logs/*.log

@@ -1,0 +1,20 @@
+{
+  "symbol": "EURUSD",
+  "status": "success",
+  "timestamp": "2025-11-10T05:20:09.367729",
+  "duration_seconds": 1968.773768,
+  "data": {
+    "train_samples": 14852,
+    "test_samples": 3713,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.6040937247508753,
+    "random_forest": 0.5658497172098034,
+    "gradient_boosting": 0.4847831941826017,
+    "deep_learning": null,
+    "ensemble": 0.6000538647993536
+  },
+  "best_model": "xgboost",
+  "model_dir": "models/production/EURUSD"
+}

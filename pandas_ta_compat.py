@@ -41,12 +41,14 @@ class PandasTACompat:
         """Bollinger Bands"""
         from ta.volatility import BollingerBands
         bb = BollingerBands(close=close, window=length, window_dev=std)
+        # Format mit .0 für Kompatibilität mit pandas_ta
+        std_str = str(float(std)) if '.' not in str(std) else str(std)
         return pd.DataFrame({
-            'BBL_' + str(length) + '_' + str(std): bb.bollinger_lband(),
-            'BBM_' + str(length) + '_' + str(std): bb.bollinger_mavg(),
-            'BBU_' + str(length) + '_' + str(std): bb.bollinger_hband(),
-            'BBB_' + str(length) + '_' + str(std): bb.bollinger_wband(),
-            'BBP_' + str(length) + '_' + str(std): bb.bollinger_pband()
+            f'BBL_{length}_{std_str}': bb.bollinger_lband(),
+            f'BBM_{length}_{std_str}': bb.bollinger_mavg(),
+            f'BBU_{length}_{std_str}': bb.bollinger_hband(),
+            f'BBB_{length}_{std_str}': bb.bollinger_wband(),
+            f'BBP_{length}_{std_str}': bb.bollinger_pband()
         })
     
     @staticmethod
@@ -61,13 +63,14 @@ class PandasTACompat:
         })
     
     @staticmethod
-    def stoch(high, low, close, k=14, d=3):
+    def stoch(high, low, close, k=14, d=3, smooth_k=3):
         """Stochastic Oscillator"""
         from ta.momentum import StochasticOscillator
         stoch_obj = StochasticOscillator(high=high, low=low, close=close, window=k, smooth_window=d)
+        # Format mit 3 Parametern für Kompatibilität mit pandas_ta
         return pd.DataFrame({
-            'STOCHk_' + str(k) + '_' + str(d): stoch_obj.stoch(),
-            'STOCHd_' + str(k) + '_' + str(d): stoch_obj.stoch_signal()
+            f'STOCHk_{k}_{d}_{smooth_k}': stoch_obj.stoch(),
+            f'STOCHd_{k}_{d}_{smooth_k}': stoch_obj.stoch_signal()
         })
     
     @staticmethod
@@ -80,7 +83,13 @@ class PandasTACompat:
     def adx(high, low, close, length=14):
         """Average Directional Index"""
         from ta.trend import ADXIndicator
-        return ADXIndicator(high=high, low=low, close=close, window=length).adx()
+        adx_obj = ADXIndicator(high=high, low=low, close=close, window=length)
+        # Return DataFrame mit allen ADX Komponenten
+        return pd.DataFrame({
+            f'ADX_{length}': adx_obj.adx(),
+            f'DMP_{length}': adx_obj.adx_pos(),
+            f'DMN_{length}': adx_obj.adx_neg()
+        })
     
     @staticmethod
     def cci(high, low, close, length=20):
@@ -130,15 +139,16 @@ class PandasTACompat:
         })
     
     @staticmethod
-    def psar(high, low, close=None):
+    def psar(high, low, close=None, af=0.02, max_af=0.2):
         """Parabolic SAR"""
         from ta.trend import PSARIndicator
         psar_obj = PSARIndicator(high=high, low=low, close=close if close is not None else (high + low) / 2)
+        # Format mit af und max_af für Kompatibilität
         return pd.DataFrame({
-            'PSARl': psar_obj.psar_down(),
-            'PSARs': psar_obj.psar_up(),
-            'PSARaf': psar_obj.psar_down_indicator() * 0.02,
-            'PSARr': psar_obj.psar()
+            f'PSARl_{af}_{max_af}': psar_obj.psar_down(),
+            f'PSARs_{af}_{max_af}': psar_obj.psar_up(),
+            f'PSARaf_{af}_{max_af}': psar_obj.psar_down_indicator() * af,
+            f'PSARr_{af}_{max_af}': psar_obj.psar()
         })
     
     @staticmethod
@@ -164,11 +174,13 @@ class PandasTACompat:
                 supertrend.iloc[i] = supertrend.iloc[i-1]
                 direction.iloc[i] = direction.iloc[i-1]
         
+        # Format mit .0 für Kompatibilität mit pandas_ta
+        mult_str = str(float(multiplier)) if '.' not in str(multiplier) else str(multiplier)
         return pd.DataFrame({
-            'SUPERT_' + str(length) + '_' + str(multiplier): supertrend,
-            'SUPERTd_' + str(length) + '_' + str(multiplier): direction,
-            'SUPERTl_' + str(length) + '_' + str(multiplier): lower_band,
-            'SUPERTs_' + str(length) + '_' + str(multiplier): upper_band
+            f'SUPERT_{length}_{mult_str}': supertrend,
+            f'SUPERTd_{length}_{mult_str}': direction,
+            f'SUPERTl_{length}_{mult_str}': lower_band,
+            f'SUPERTs_{length}_{mult_str}': upper_band
         })
     
     @staticmethod
@@ -185,15 +197,16 @@ class PandasTACompat:
         })]
     
     @staticmethod
-    def donchian(high, low, length=20):
+    def donchian(high, low, length=20, offset=None):
         """Donchian Channels"""
         from ta.volatility import DonchianChannel
         dc_obj = DonchianChannel(high=high, low=low, close=(high+low)/2, window=length)
+        # Format mit doppeltem length für Kompatibilität mit pandas_ta
         return pd.DataFrame({
-            'DCL_' + str(length): dc_obj.donchian_channel_lband(),
-            'DCM_' + str(length): dc_obj.donchian_channel_mband(),
-            'DCU_' + str(length): dc_obj.donchian_channel_hband(),
-            'DCW_' + str(length): dc_obj.donchian_channel_wband()
+            f'DCL_{length}_{length}': dc_obj.donchian_channel_lband(),
+            f'DCM_{length}_{length}': dc_obj.donchian_channel_mband(),
+            f'DCU_{length}_{length}': dc_obj.donchian_channel_hband(),
+            f'DCW_{length}_{length}': dc_obj.donchian_channel_wband()
         })
     
     @staticmethod

@@ -1,32 +1,142 @@
 {
   "EURUSD": {
-    "status": "failed",
-    "error": "No 1h data"
+    "symbol": "EURUSD",
+    "status": "success",
+    "timestamp": "2025-11-10T05:20:09.367729",
+    "duration_seconds": 1968.773768,
+    "data": {
+      "train_samples": 14852,
+      "test_samples": 3713,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.6040937247508753,
+      "random_forest": 0.5658497172098034,
+      "gradient_boosting": 0.4847831941826017,
+      "deep_learning": null,
+      "ensemble": 0.6000538647993536
+    },
+    "best_model": "xgboost",
+    "model_dir": "models/production/EURUSD"
   },
   "GBPUSD": {
-    "status": "failed",
-    "error": "No 1h data"
+    "symbol": "GBPUSD",
+    "status": "success",
+    "timestamp": "2025-11-10T05:52:45.802672",
+    "duration_seconds": 1956.428998,
+    "data": {
+      "train_samples": 14845,
+      "test_samples": 3712,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.6077586206896551,
+      "random_forest": 0.5835129310344828,
+      "gradient_boosting": 0.5670797413793104,
+      "deep_learning": null,
+      "ensemble": 0.607489224137931
+    },
+    "best_model": "xgboost",
+    "model_dir": "models/production/GBPUSD"
   },
   "USDJPY": {
-    "status": "failed",
-    "error": "No 1h data"
+    "symbol": "USDJPY",
+    "status": "success",
+    "timestamp": "2025-11-10T06:17:07.160842",
+    "duration_seconds": 1461.339025,
+    "data": {
+      "train_samples": 14852,
+      "test_samples": 3713,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.6059789927282521,
+      "random_forest": 0.5564233773229195,
+      "gradient_boosting": 0.5976299488284406,
+      "deep_learning": null,
+      "ensemble": 0.6030164287638029
+    },
+    "best_model": "xgboost",
+    "model_dir": "models/production/USDJPY"
   },
   "AUDUSD": {
-    "status": "failed",
-    "error": "No 1h data"
+    "symbol": "AUDUSD",
+    "status": "success",
+    "timestamp": "2025-11-10T06:40:31.673823",
+    "duration_seconds": 1404.492653,
+    "data": {
+      "train_samples": 14847,
+      "test_samples": 3712,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.6053340517241379,
+      "random_forest": 0.5695043103448276,
+      "gradient_boosting": 0.5783943965517241,
+      "deep_learning": null,
+      "ensemble": 0.5950969827586207
+    },
+    "best_model": "xgboost",
+    "model_dir": "models/production/AUDUSD"
   },
   "USDCAD": {
-    "status": "failed",
-    "error": "No 1h data"
+    "symbol": "USDCAD",
+    "status": "success",
+    "timestamp": "2025-11-10T07:04:44.266214",
+    "duration_seconds": 1452.565235,
+    "data": {
+      "train_samples": 14852,
+      "test_samples": 3713,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.615405332615136,
+      "random_forest": 0.5838944249932669,
+      "gradient_boosting": 0.6105575006733099,
+      "deep_learning": null,
+      "ensemble": 0.6162133046054403
+    },
+    "best_model": "ensemble",
+    "model_dir": "models/production/USDCAD"
   },
   "NZDUSD": {
     "symbol": "NZDUSD",
-    "status": "failed",
-    "error": "'BBU_20_2.0'"
+    "status": "success",
+    "timestamp": "2025-11-10T07:30:10.264245",
+    "duration_seconds": 1525.971293,
+    "data": {
+      "train_samples": 14847,
+      "test_samples": 3712,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.5665409482758621,
+      "random_forest": 0.5541487068965517,
+      "gradient_boosting": 0.5813577586206896,
+      "deep_learning": null,
+      "ensemble": 0.5813577586206896
+    },
+    "best_model": "gradient_boosting",
+    "model_dir": "models/production/NZDUSD"
   },
   "USDCHF": {
     "symbol": "USDCHF",
-    "status": "failed",
-    "error": "'BBU_20_2.0'"
+    "status": "success",
+    "timestamp": "2025-11-10T07:51:45.176127",
+    "duration_seconds": 1294.883927,
+    "data": {
+      "train_samples": 14850,
+      "test_samples": 3713,
+      "num_features": 223
+    },
+    "accuracies": {
+      "xgboost": 0.5806625370320495,
+      "random_forest": 0.5440344734715863,
+      "gradient_boosting": 0.5491516294101805,
+      "deep_learning": null,
+      "ensemble": 0.5771613250740641
+    },
+    "best_model": "xgboost",
+    "model_dir": "models/production/USDCHF"
   }
 }

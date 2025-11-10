@@ -1,0 +1,20 @@
+{
+  "symbol": "AUDUSD",
+  "status": "success",
+  "timestamp": "2025-11-10T06:40:31.673823",
+  "duration_seconds": 1404.492653,
+  "data": {
+    "train_samples": 14847,
+    "test_samples": 3712,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.6053340517241379,
+    "random_forest": 0.5695043103448276,
+    "gradient_boosting": 0.5783943965517241,
+    "deep_learning": null,
+    "ensemble": 0.5950969827586207
+  },
+  "best_model": "xgboost",
+  "model_dir": "models/production/AUDUSD"
+}

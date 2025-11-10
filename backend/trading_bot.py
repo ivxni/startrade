@@ -13,8 +13,9 @@ import os
 import sys
 from trading_sessions import is_optimal_time_for_symbol, get_symbol_priority, get_active_symbols
 
-# Add src/ to path to import advanced bot
+# Add src/ and project root to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 try:
     from hybrid_scalping_strategy import HybridScalpingStrategy
@@ -28,6 +29,16 @@ except Exception as e:
     import traceback
     traceback.print_exc()
     ADVANCED_BOT_AVAILABLE = False
+
+# Try to load production model loader
+try:
+    from production_model_loader import ProductionModelLoader
+    from production_feature_engineer import ProductionFeatureEngineer
+    PRODUCTION_MODELS_AVAILABLE = True
+    print("[OK] Production models available!")
+except Exception as e:
+    print(f"[INFO] Production models not available: {e}")
+    PRODUCTION_MODELS_AVAILABLE = False
 
 
 class TradingBot:
@@ -56,16 +67,95 @@ class TradingBot:
         # Load models and initialize advanced bot if available
         self.models = {}
         self.hybrid_strategy = None
+        self.production_loader = None
+        self.production_engineer = None
         
-        if ADVANCED_BOT_AVAILABLE:
+        # Try production models first (NEW!)
+        if PRODUCTION_MODELS_AVAILABLE:
+            self._init_production_models()
+        elif ADVANCED_BOT_AVAILABLE:
             self._init_advanced_bot()
         else:
             self._load_models()
     
+    def _init_production_models(self):
+        """Initialize NEW production models (trained with TRAIN_PRODUCTION_MODELS.py)"""
+        print("\n" + "="*80)
+        print("[PRODUCTION] INITIALIZING PRODUCTION MODELS")
+        print("="*80)
+        
+        try:
+            # Initialize production model loader
+            models_dir = os.path.join(os.path.dirname(__file__), '..', 'models', 'production')
+            self.production_loader = ProductionModelLoader(models_dir)
+            
+            # Load models for our symbols
+            loaded_models = self.production_loader.load_all_symbols(self.symbols)
+            
+            if not loaded_models:
+                print("[ERROR] No production models could be loaded")
+                print("[FALLBACK] Trying advanced bot...")
+                if ADVANCED_BOT_AVAILABLE:
+                    self._init_advanced_bot()
+                else:
+                    self._load_models()
+                return
+            
+            # Initialize feature engineer
+            self.production_engineer = ProductionFeatureEngineer()
+            
+            print(f"\n[SUCCESS] PRODUCTION BOT READY!")
+            print(f"   - {len(loaded_models)} production models loaded")
+            print(f"   - Using Production Feature Engineering (223 features)")
+            print(f"   - Average accuracy: {np.mean([m['results']['accuracies'][m['results']['best_model']] for m in loaded_models.values()])*100:.1f}%")
+            print("="*80 + "\n")
+            
+        except Exception as e:
+            print(f"[ERROR] Failed to initialize production models: {e}")
+            import traceback
+            traceback.print_exc()
+            print("[FALLBACK] Trying advanced bot...")
+            if ADVANCED_BOT_AVAILABLE:
+                self._init_advanced_bot()
+            else:
+                self._load_models()
+    
+    def _get_production_signal(self, df: pd.DataFrame, symbol: str) -> Optional[Dict]:
+        """Generate signal using production models"""
+        try:
+            # Add production features
+            df_features = self.production_engineer.create_all_features(df.copy(), symbol=symbol)
+            
+            # Get last row as features for prediction
+            features_df = df_features.iloc[[-1]]
+            
+            # Get prediction
+            prediction, confidence = self.production_loader.predict(symbol, features_df)
+            
+            # Map prediction to action
+            # 0 = HOLD, 1 = BUY, 2 = SELL
+            action_map = {0: 'HOLD', 1: 'BUY', 2: 'SELL'}
+            action = action_map.get(prediction, 'HOLD')
+            
+            if action == 'HOLD':
+                return None
+                
+            return {
+                'action': action,
+                'confidence': confidence,
+                'reason': f'Production Model ({self.production_loader.training_results[symbol]["best_model"]})'
+            }
+            
+        except Exception as e:
+            print(f"[ERROR] Production signal failed for {symbol}: {e}")
+            import traceback
+            traceback.print_exc()
+            return None
+    
     def _init_advanced_bot(self):
         """Initialize the advanced Hybrid Scalping Strategy"""
         print("\n" + "="*80)
-        print("🚀 INITIALIZING ADVANCED HYBRID SCALPING STRATEGY")
+        print("[ADVANCED] INITIALIZING HYBRID SCALPING STRATEGY")
         print("="*80)
         
         models_dir = '../models'
@@ -369,12 +459,16 @@ class TradingBot:
                 
                 print(f"\n📊 {symbol} @ ${current_price:.5f}")
                 
-                # Use Hybrid Strategy to get signal WITH multi-symbol data!
-                signal_data = self.hybrid_strategy.generate_signal(
-                    df, 
-                    symbol=symbol,
-                    multi_symbol_data=multi_symbol_data  # CRITICAL: Pass all symbols!
-                )
+                # Use Production Models if available, otherwise Hybrid Strategy
+                if self.production_loader and self.production_engineer:
+                    signal_data = self._get_production_signal(df, symbol)
+                else:
+                    # Use Hybrid Strategy to get signal WITH multi-symbol data!
+                    signal_data = self.hybrid_strategy.generate_signal(
+                        df, 
+                        symbol=symbol,
+                        multi_symbol_data=multi_symbol_data  # CRITICAL: Pass all symbols!
+                    )
                 
                 if signal_data and signal_data.get('action') in ['BUY', 'SELL']:
                     confidence = signal_data.get('confidence', 0.5)

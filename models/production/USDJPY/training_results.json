@@ -1,0 +1,20 @@
+{
+  "symbol": "USDJPY",
+  "status": "success",
+  "timestamp": "2025-11-10T06:17:07.160842",
+  "duration_seconds": 1461.339025,
+  "data": {
+    "train_samples": 14852,
+    "test_samples": 3713,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.6059789927282521,
+    "random_forest": 0.5564233773229195,
+    "gradient_boosting": 0.5976299488284406,
+    "deep_learning": null,
+    "ensemble": 0.6030164287638029
+  },
+  "best_model": "xgboost",
+  "model_dir": "models/production/USDJPY"
+}

@@ -228,9 +228,21 @@ class ProductionDataCollector:
             if timeframe not in tf_map:
                 return None
             
-            # Get data
+            # Get data - unterschiedliche Zeiträume je nach Timeframe
+            # (nicht alle Broker haben lange Historie für niedrige Timeframes)
             end_date = datetime.now()
-            start_date = end_date - timedelta(days=years*365)
+            
+            # Angepasste Zeiträume basierend auf typischer Broker-Verfügbarkeit
+            if timeframe == '1m':
+                days = 30  # M1: Nur 1 Monat (viele Broker)
+            elif timeframe == '5m':
+                days = 180  # M5: 6 Monate
+            elif timeframe == '15m':
+                days = 365  # M15: 1 Jahr  
+            else:
+                days = years * 365  # H1/H4/D1: volle Jahre
+            
+            start_date = end_date - timedelta(days=days)
             
             rates = mt5.copy_rates_range(
                 symbol,

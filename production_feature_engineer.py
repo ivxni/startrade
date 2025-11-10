@@ -569,6 +569,11 @@ class ProductionFeatureEngineer:
         """Add 30+ macro features"""
         
         try:
+            # Ensure we have a DatetimeIndex
+            if not isinstance(df.index, pd.DatetimeIndex):
+                logger.warning("  ⚠️ Index is not DatetimeIndex, skipping macro features")
+                return df
+            
             # Interest rate differential
             base = symbol[:3]
             quote = symbol[3:6]
@@ -749,6 +754,11 @@ class ProductionFeatureEngineer:
     
     def _add_time_features(self, df: pd.DataFrame) -> pd.DataFrame:
         """Add 15+ time features"""
+        
+        # Ensure we have a DatetimeIndex
+        if not isinstance(df.index, pd.DatetimeIndex):
+            logger.warning("  ⚠️ Index is not DatetimeIndex, skipping time features")
+            return df
         
         # Basic time features
         df['hour'] = df.index.hour
