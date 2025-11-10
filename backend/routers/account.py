@@ -116,11 +116,21 @@ async def update_risk_settings(
 ):
     """
     Update risk management settings
+    
+    RESTRICTION: STARTER users cannot change risk settings (locked to defaults)
     """
     # Get user from MongoDB
     user = await User.get(current_user["id"])
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+    
+    # Check license tier - STARTER users cannot change risk settings
+    license_tier = getattr(user, 'license_tier', 'none')
+    if license_tier == 'starter':
+        raise HTTPException(
+            status_code=403,
+            detail="Risk management settings are locked for Starter license. Upgrade to Monthly or Yearly to customize settings."
+        )
     
     user.max_risk_per_trade = settings.max_risk_per_trade
     user.max_daily_loss = settings.max_daily_loss

@@ -55,14 +55,14 @@ const Login = () => {
           <div className={styles.formGroup}>
             <label htmlFor="username">
               <FontAwesomeIcon icon={faUser} className={styles.inputIcon} />
-              Username
+              Email
             </label>
             <input
               id="username"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username"
+              placeholder="Enter your Email"
               disabled={loading}
               autoComplete="username"
             />
@@ -90,10 +90,6 @@ const Login = () => {
               onClick={handleSubmit}
               disabled={loading}
             />
-          </div>
-
-          <div className={styles.registerNote}>
-            <p>New users can register on our website at startrade.com</p>
           </div>
         </form>
 

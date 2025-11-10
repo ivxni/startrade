@@ -710,6 +710,44 @@
   }
 }
 
+// License Restrictions
+.restrictionNotice {
+  margin: 16px 0 20px 0;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 165, 0, 0.08));
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #ffd700;
+  font-weight: 500;
+  
+  svg {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+.lockedBadge {
+  margin-left: 12px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffd700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  
+  svg {
+    font-size: 10px;
+  }
+}
+
 // Responsive
 @media (max-width: 768px) {
   .settings {

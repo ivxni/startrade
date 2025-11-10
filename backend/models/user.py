@@ -29,10 +29,14 @@ class User(Document):
     max_positions: int = 5
     min_confidence: float = 55.0  # % (Higher threshold = better quality trades)
     
-    # License System (NEW)
+    # License System
     license_active: bool = False
     license_expires_at: Optional[datetime] = None
-    license_type: str = "none"  # "trial", "weekly", "monthly", "quarterly", "yearly"
+    license_tier: str = "none"  # "none", "starter", "monthly", "yearly"
+    has_purchased_starter: bool = False  # Track if user ever bought starter (can only buy once)
+    
+    # Legacy field for compatibility
+    license_type: Optional[str] = None
     
     class Settings:
         name = "users"

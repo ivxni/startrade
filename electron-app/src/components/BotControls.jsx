@@ -1,31 +1,41 @@
 import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
+import { useLicense } from '../hooks/useLicense';
 import API from '../services/api';
 import GlowButton from './GlowButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop } from '@fortawesome/free-solid-svg-icons';
+import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop, faLock } from '@fortawesome/free-solid-svg-icons';
 import { getMT5Credentials } from '../services/encryption';
 import styles from './BotControls.module.scss';
 
 /**
  * Bot Controls Component
  * Manage trading bot start/stop, symbol selection, and adaptive parameters
+ * NOW WITH LICENSE-BASED RESTRICTIONS
  */
 const BotControls = () => {
   const { adaptiveParams, botStatus, refreshData } = useData();
-  const [symbols] = useState(['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']); // 24/7 TRADING! All 7 symbols
+  const { licenseStatus, getAvailableSymbols, isSymbolAvailable, getTierName } = useLicense();
   
-  // Load saved symbols from localStorage or use default
+  // Get all symbols (all 7 pairs)
+  const allSymbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+  
+  // Get available symbols based on license tier
+  const availableSymbols = getAvailableSymbols();
+  
+  // Load saved symbols from localStorage or use available symbols
   const [activeSymbols, setActiveSymbols] = useState(() => {
     const saved = localStorage.getItem('activeSymbols');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const savedSymbols = JSON.parse(saved);
+        // Filter saved symbols to only include available ones
+        return savedSymbols.filter(s => availableSymbols.includes(s));
       } catch (e) {
-        return ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+        return availableSymbols;
       }
     }
-    return ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+    return availableSymbols;
   });
   
   const [hours, setHours] = useState(4);
@@ -157,6 +167,12 @@ const BotControls = () => {
    * @param {string} symbol - Symbol to toggle
    */
   const toggleSymbol = (symbol) => {
+    // Check if symbol is available for current license
+    if (!isSymbolAvailable(symbol) && !activeSymbols.includes(symbol)) {
+      addLog(`⚠️ ${symbol} is not available in your license tier (${getTierName()})`, 'error');
+      return;
+    }
+    
     let newSymbols;
     if (activeSymbols.includes(symbol)) {
       newSymbols = activeSymbols.filter(s => s !== symbol);
@@ -210,47 +226,67 @@ const BotControls = () => {
         {/* Active Symbols */}
         <div className={styles.section}>
           <h2>Active Symbols</h2>
-          <p className={styles.sectionDescription}>Select which symbols to trade</p>
+          <p className={styles.sectionDescription}>
+            Select which symbols to trade • {getTierName()}
+          </p>
           
           <div className={styles.symbolGrid}>
-            {symbols.map(symbol => {
+            {allSymbols.map(symbol => {
               const params = adaptiveParams[symbol];
               const isEnabled = params?.enabled !== false;
               const isActive = activeSymbols.includes(symbol);
+              const isAvailable = isSymbolAvailable(symbol);
               const trades = params?.total_trades || 0;
               const accuracy = params?.accuracy || params?.win_rate || 0;
               
               return (
                 <button
                   key={symbol}
-                  className={`${styles.symbolChip} ${isActive ? styles.active : ''} ${!isEnabled ? styles.disabled : ''}`}
-                  onClick={() => toggleSymbol(symbol)}
-                  disabled={!isEnabled}
+                  className={`${styles.symbolChip} ${isActive ? styles.active : ''} ${!isEnabled || !isAvailable ? styles.disabled : ''}`}
+                  onClick={() => isAvailable && toggleSymbol(symbol)}
+                  disabled={!isEnabled || !isAvailable}
+                  title={!isAvailable ? `Upgrade to Monthly/Yearly to unlock ${symbol}` : ''}
                 >
                   <div className={styles.symbolName}>
-                    <span className={styles.symbolIcon}>{getSymbolIcon(symbol)}</span>
+                    <span className={styles.symbolIcon}>
+                      {!isAvailable ? <FontAwesomeIcon icon={faLock} /> : getSymbolIcon(symbol)}
+                    </span>
                     {symbol}
                   </div>
                   <div className={styles.symbolStats}>
-                    <span>{trades > 0 ? `${trades} trades` : 'No trades'}</span>
-                    {accuracy > 0 && (
-                      <span className={styles.accuracyContainer}>
-                        <span className={styles.accuracyLabel}>Accuracy:</span>{' '}
-                        <span 
-                          className={styles.accuracyStat}
-                          style={{ color: getAccuracyColor(accuracy) }}
-                          title={trades > 0 ? 'Live accuracy from trades' : 'Model accuracy from training'}
-                        >
-                          {accuracy.toFixed(1)}%
-                        </span>
-                      </span>
+                    {isAvailable ? (
+                      <>
+                        <span>{trades > 0 ? `${trades} trades` : 'No trades'}</span>
+                        {accuracy > 0 && (
+                          <span className={styles.accuracyContainer}>
+                            <span className={styles.accuracyLabel}>Accuracy:</span>{' '}
+                            <span 
+                              className={styles.accuracyStat}
+                              style={{ color: getAccuracyColor(accuracy) }}
+                              title={trades > 0 ? 'Live accuracy from trades' : 'Model accuracy from training'}
+                            >
+                              {accuracy.toFixed(1)}%
+                            </span>
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <span className={styles.lockedText}>🔒 Upgrade Required</span>
                     )}
                   </div>
-                  {!isEnabled && <div className={styles.symbolDisabledBadge}>DISABLED</div>}
+                  {!isAvailable && <div className={styles.symbolDisabledBadge}>LOCKED</div>}
+                  {isAvailable && !isEnabled && <div className={styles.symbolDisabledBadge}>DISABLED</div>}
                 </button>
               );
             })}
           </div>
+          
+          {licenseStatus && licenseStatus.license_tier === 'starter' && (
+            <div className={styles.upgradeNotice}>
+              <FontAwesomeIcon icon={faGem} />
+              <span>Upgrade to Monthly or Yearly to unlock all 7 trading pairs</span>
+            </div>
+          )}
         </div>
 
         {/* Duration & Start/Stop */}

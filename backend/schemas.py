@@ -163,14 +163,21 @@ class LicenseStatusResponse(BaseModel):
     """License status response"""
     license_active: bool
     license_expires_at: Optional[datetime]
-    license_type: str
+    license_tier: str  # "none", "starter", "monthly", "yearly"
+    has_purchased_starter: bool  # Track if user can still buy starter
     days_remaining: Optional[int]
+    
+    # Legacy compatibility
+    license_type: Optional[str] = None
 
 
 class LicenseCreateRequest(BaseModel):
     """Admin: Create new license keys"""
     count: int = Field(..., ge=1, le=100)
     duration_days: int = Field(..., ge=1)
-    license_type: str
+    license_tier: str  # "starter", "monthly", "yearly"
     price: float = 0.0
+    
+    # Legacy compatibility
+    license_type: Optional[str] = None
 

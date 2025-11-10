@@ -216,12 +216,31 @@ export const AdaptiveAPI = {
   updateParams: () => apiClient.post('/api/adaptive-params/update'),
 };
 
+/**
+ * License API
+ */
+export const LicenseAPI = {
+  /**
+   * Get current user's license status
+   * @returns {Promise} License status with tier and restrictions
+   */
+  getStatus: () => apiClient.get('/api/license/status'),
+
+  /**
+   * Activate a license key
+   * @param {string} licenseKey - License key to activate
+   * @returns {Promise} Activation response
+   */
+  activate: (licenseKey) => apiClient.post('/api/license/activate', { license_key: licenseKey }),
+};
+
 const API = {
   Account: AccountAPI,
   Trades: TradesAPI,
   Performance: PerformanceAPI,
   Bot: BotAPI,
   Adaptive: AdaptiveAPI,
+  License: LicenseAPI,
 };
 
 export default API;

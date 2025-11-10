@@ -23,11 +23,8 @@ try:
     ADVANCED_BOT_AVAILABLE = True
     print("[OK] Advanced Hybrid Scalping Strategy loaded!")
 except Exception as e:
-    print(f"[WARNING] Could not load advanced bot: {e}")
-    print(f"   Error type: {type(e).__name__}")
-    print("   Falling back to simple strategy")
-    import traceback
-    traceback.print_exc()
+    # Advanced bot not available (modules removed during cleanup)
+    # This is expected - we use Production Models instead
     ADVANCED_BOT_AVAILABLE = False
 
 # Try to load production model loader

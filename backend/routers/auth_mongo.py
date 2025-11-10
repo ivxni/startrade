@@ -1,6 +1,7 @@
 """
 Authentication Router - MongoDB Version
 User registration, login, and management using MongoDB
+WITH EMAIL VERIFICATION
 """
 
 from fastapi import APIRouter, HTTPException, Depends, status
@@ -11,6 +12,10 @@ import jwt
 import bcrypt
 from datetime import datetime, timedelta
 import os
+import json
+import secrets
+import string
+from pathlib import Path
 
 from models.user import User
 
@@ -22,11 +27,29 @@ SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 30
 
+# Verification codes file
+VERIFICATION_CODES_FILE = Path(__file__).parent.parent / "data" / "verification_codes.json"
+VERIFICATION_CODES_FILE.parent.mkdir(exist_ok=True)
+
+# Initialize verification codes file
+if not VERIFICATION_CODES_FILE.exists():
+    with open(VERIFICATION_CODES_FILE, 'w') as f:
+        json.dump({}, f)
+
 
 class UserRegister(BaseModel):
     name: str
     email: EmailStr
     password: str
+
+
+class EmailVerificationRequest(BaseModel):
+    email: EmailStr
+
+
+class VerifyCodeRequest(BaseModel):
+    email: EmailStr
+    code: str
 
 
 class UserLogin(BaseModel):
@@ -63,6 +86,45 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
+
+
+def load_verification_codes():
+    """Load verification codes from JSON file"""
+    try:
+        with open(VERIFICATION_CODES_FILE, 'r') as f:
+            return json.load(f)
+    except:
+        return {}
+
+
+def save_verification_codes(codes):
+    """Save verification codes to JSON file"""
+    with open(VERIFICATION_CODES_FILE, 'w') as f:
+        json.dump(codes, f, indent=2)
+
+
+def generate_verification_code():
+    """Generate a 6-digit verification code"""
+    return ''.join(secrets.choice(string.digits) for _ in range(6))
+
+
+def send_verification_email(email: str, code: str):
+    """
+    Send verification code via email
+    In production, use SendGrid, AWS SES, or similar
+    For now, just print to console
+    """
+    print(f"""
+    =====================================
+    EMAIL VERIFICATION CODE
+    =====================================
+    To: {email}
+    Code: {code}
+    
+    This code expires in 10 minutes.
+    =====================================
+    """)
+    return True
 
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -136,9 +198,110 @@ async def get_current_active_admin(current_user = Depends(get_current_user)):
     return current_user
 
 
+@router.post("/send-verification-code")
+async def send_verification_code(request: EmailVerificationRequest):
+    """
+    Send verification code to email
+    Step 1 of registration process
+    """
+    # Check if email already exists in MongoDB
+    existing_user = await User.find_one(User.email == request.email)
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email already registered"
+        )
+    
+    # Generate verification code
+    code = generate_verification_code()
+    
+    # Store code with expiration (10 minutes)
+    codes = load_verification_codes()
+    codes[request.email] = {
+        "code": code,
+        "expires_at": (datetime.utcnow() + timedelta(minutes=10)).isoformat(),
+        "attempts": 0,
+        "verified": False
+    }
+    save_verification_codes(codes)
+    
+    # Send email
+    send_verification_email(request.email, code)
+    
+    return {
+        "success": True,
+        "message": "Verification code sent to email",
+        "email": request.email
+    }
+
+
+@router.post("/verify-code")
+async def verify_code(request: VerifyCodeRequest):
+    """
+    Verify the code sent to email
+    Step 2 of registration process
+    """
+    codes = load_verification_codes()
+    
+    if request.email not in codes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No verification code found. Please request a new code."
+        )
+    
+    stored_data = codes[request.email]
+    
+    # Check expiration
+    if datetime.fromisoformat(stored_data["expires_at"]) < datetime.utcnow():
+        del codes[request.email]
+        save_verification_codes(codes)
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Verification code expired. Please request a new code."
+        )
+    
+    # Check attempts (max 5)
+    if stored_data["attempts"] >= 5:
+        del codes[request.email]
+        save_verification_codes(codes)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many failed attempts. Please request a new code."
+        )
+    
+    # Verify code
+    if stored_data["code"] != request.code:
+        stored_data["attempts"] += 1
+        codes[request.email] = stored_data
+        save_verification_codes(codes)
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid verification code"
+        )
+    
+    # Mark as verified
+    stored_data["verified"] = True
+    codes[request.email] = stored_data
+    save_verification_codes(codes)
+    
+    return {
+        "success": True,
+        "message": "Email verified successfully",
+        "email": request.email
+    }
+
+
 @router.post("/register")
 async def register(user_data: UserRegister):
-    """Register a new user"""
+    """Register a new user (Step 3 - requires email verification)"""
+    # Check if email was verified
+    codes = load_verification_codes()
+    if user_data.email not in codes or not codes[user_data.email].get("verified"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email not verified. Please verify your email first."
+        )
+    
     # Check if user already exists
     existing_user = await User.find_one(User.email == user_data.email)
     if existing_user:
@@ -172,6 +335,12 @@ async def register(user_data: UserRegister):
     )
     
     await new_user.save()
+    
+    # Clean up verification code
+    codes = load_verification_codes()
+    if user_data.email in codes:
+        del codes[user_data.email]
+        save_verification_codes(codes)
     
     # Create access token
     access_token = create_access_token(data={"sub": str(new_user.id)})

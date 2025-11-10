@@ -30,16 +30,18 @@ const DashboardPricing = () => {
       name: 'Starter',
       icon: faRocket,
       description: 'Perfect for testing',
+      onlyOnce: true,
       features: [
-        'All 7 Trading Pairs',
-        'Basic Risk Management',
+        '3 Trading Pairs (EUR, GBP, USD)',
+        'Default Risk Settings (Locked)',
         'Email Support',
         'Standard Analytics',
         'Community Access',
-        'Basic Documentation'
+        'Basic Documentation',
+        '⚠️ Can only be purchased once'
       ],
       prices: {
-        weekly: { amount: 49, savings: null },
+        weekly: { amount: 45, savings: null },
         monthly: { amount: null, savings: null },
         yearly: { amount: null, savings: null }
       },
@@ -51,17 +53,19 @@ const DashboardPricing = () => {
       name: 'Professional',
       icon: faCrown,
       description: 'Most popular',
+      renewable: true,
       features: [
-        'Everything in Starter',
+        'All 7 Trading Pairs',
         'Advanced Analytics',
         'Priority Support',
-        'Custom Settings',
-        'API Access',
-        'Video Tutorials'
+        'Custom Risk Management',
+        'Strategy Customization',
+        'Video Tutorials',
+        '✅ Can be renewed anytime'
       ],
       prices: {
         weekly: { amount: null, savings: null },
-        monthly: { amount: 149, savings: null },
+        monthly: { amount: 139, savings: null },
         yearly: { amount: null, savings: null }
       },
       popular: true,
@@ -72,18 +76,20 @@ const DashboardPricing = () => {
       name: 'Enterprise',
       icon: faBuilding,
       description: 'Best value',
+      renewable: true,
       features: [
-        'Everything in Pro',
+        'All 7 Trading Pairs',
         'VIP 1-on-1 Support',
         'Strategy Optimization',
         'Personal Setup Help',
         'Custom Features',
-        'Dedicated Manager'
+        'Dedicated Manager',
+        '✅ Can be renewed anytime'
       ],
       prices: {
         weekly: { amount: null, savings: null },
         monthly: { amount: null, savings: null },
-        yearly: { amount: 1299, savings: 'Save 27%' }
+        yearly: { amount: 1199, savings: 'Save 27%' }
       },
       popular: false,
       color: '#06b6d4',
@@ -118,7 +124,7 @@ const DashboardPricing = () => {
     
     return (
       <>
-        <span className={styles.currency}>$</span>
+        <span className={styles.currency}>€</span>
         <span className={styles.amount}>{price}</span>
         <span className={styles.period}>/{period}</span>
       </>

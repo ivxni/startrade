@@ -9,10 +9,13 @@ import {
   faBolt,
   faClock,
   faCoins,
-  faMicrochip
+  faMicrochip,
+  faLock,
+  faGem
 } from '@fortawesome/free-solid-svg-icons';
 import GlowButton from './GlowButton';
 import API from '../services/api';
+import { useLicense } from '../hooks/useLicense';
 import { 
   storeMT5Credentials, 
   getMT5Credentials, 
@@ -27,6 +30,7 @@ import styles from './Settings.module.scss';
  * APIs are handled server-side
  */
 const Settings = () => {
+  const { canCustomizeRiskSettings, getRiskRestrictionMessage, getTierName } = useLicense();
   const [mt5Account, setMt5Account] = useState('');
   const [mt5Password, setMt5Password] = useState('');
   const [mt5Server, setMt5Server] = useState('');
@@ -37,6 +41,9 @@ const Settings = () => {
   const [connectionStatus, setConnectionStatus] = useState('disconnected'); // disconnected, connected, error
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  
+  const canEditRisk = canCustomizeRiskSettings();
+  const riskRestrictionMsg = getRiskRestrictionMessage();
   
   // Load settings on component mount
   useEffect(() => {
@@ -187,16 +194,19 @@ const Settings = () => {
       }
 
       // Also sync risk settings to backend (for statistics)
-      try {
-        await API.Account.updateRiskSettings({
-          max_risk_per_trade: parseFloat(maxRiskPerTrade),
-          max_daily_loss: parseFloat(maxDailyLoss),
-          max_positions: parseInt(maxPositions),
-          min_confidence: parseFloat(minConfidence),
-        });
-      } catch (error) {
-        console.log('Could not sync risk settings to backend:', error);
-        // Non-critical, continue
+      // Only if user has permission to change risk settings
+      if (canEditRisk) {
+        try {
+          await API.Account.updateRiskSettings({
+            max_risk_per_trade: parseFloat(maxRiskPerTrade),
+            max_daily_loss: parseFloat(maxDailyLoss),
+            max_positions: parseInt(maxPositions),
+            min_confidence: parseFloat(minConfidence),
+          });
+        } catch (error) {
+          console.log('Could not sync risk settings to backend:', error);
+          // Non-critical, continue
+        }
       }
 
       setMessage('✅ Settings saved locally (encrypted)!');
@@ -318,8 +328,25 @@ const Settings = () => {
 
       {/* Risk Management */}
       <div className={styles.settingsCard}>
-        <h2>Risk Management</h2>
-        <p className={styles.cardDescription}>Control how much the bot risks per trade</p>
+        <h2>
+          Risk Management
+          {!canEditRisk && (
+            <span className={styles.lockedBadge}>
+              <FontAwesomeIcon icon={faLock} /> Locked ({getTierName()})
+            </span>
+          )}
+        </h2>
+        <p className={styles.cardDescription}>
+          Control how much the bot risks per trade
+          {!canEditRisk && ' • Default settings'}
+        </p>
+        
+        {!canEditRisk && riskRestrictionMsg && (
+          <div className={styles.restrictionNotice}>
+            <FontAwesomeIcon icon={faGem} />
+            <span>{riskRestrictionMsg}</span>
+          </div>
+        )}
         
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
@@ -331,10 +358,12 @@ const Settings = () => {
               type="range"
               className={styles.formSlider}
               value={maxRiskPerTrade}
-              onChange={(e) => setMaxRiskPerTrade(e.target.value)}
+              onChange={(e) => canEditRisk && setMaxRiskPerTrade(e.target.value)}
               min="0.25"
               max="5"
               step="0.25"
+              disabled={!canEditRisk}
+              style={{ opacity: canEditRisk ? 1 : 0.5, cursor: canEditRisk ? 'pointer' : 'not-allowed' }}
             />
             <span className={styles.formHint}>Recommended: 0.5-2% for conservative trading</span>
           </div>
@@ -348,10 +377,12 @@ const Settings = () => {
               type="range"
               className={styles.formSlider}
               value={maxDailyLoss}
-              onChange={(e) => setMaxDailyLoss(e.target.value)}
+              onChange={(e) => canEditRisk && setMaxDailyLoss(e.target.value)}
               min="3"
               max="20"
               step="0.5"
+              disabled={!canEditRisk}
+              style={{ opacity: canEditRisk ? 1 : 0.5, cursor: canEditRisk ? 'pointer' : 'not-allowed' }}
             />
             <span className={styles.formHint}>Bot stops trading after reaching this limit</span>
           </div>
@@ -367,10 +398,12 @@ const Settings = () => {
               type="range"
               className={styles.formSlider}
               value={maxPositions}
-              onChange={(e) => setMaxPositions(e.target.value)}
+              onChange={(e) => canEditRisk && setMaxPositions(e.target.value)}
               min="1"
               max="10"
               step="1"
+              disabled={!canEditRisk}
+              style={{ opacity: canEditRisk ? 1 : 0.5, cursor: canEditRisk ? 'pointer' : 'not-allowed' }}
             />
             <span className={styles.formHint}>Maximum concurrent open trades</span>
           </div>
@@ -384,10 +417,12 @@ const Settings = () => {
               type="range"
               className={styles.formSlider}
               value={minConfidence}
-              onChange={(e) => setMinConfidence(e.target.value)}
+              onChange={(e) => canEditRisk && setMinConfidence(e.target.value)}
               min="30"
               max="80"
               step="5"
+              disabled={!canEditRisk}
+              style={{ opacity: canEditRisk ? 1 : 0.5, cursor: canEditRisk ? 'pointer' : 'not-allowed' }}
             />
             <span className={styles.formHint}>Higher = fewer but higher quality trades</span>
           </div>

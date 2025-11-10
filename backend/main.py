@@ -49,11 +49,13 @@ app.add_middleware(
 from routers import auth_mongo
 app.include_router(auth_mongo.router)
 
-# Bot license system (original)
+# Bot license system (original) - for Desktop App
+print(f"[ROUTER] Loading license router with prefix: {license.router.prefix}")
 app.include_router(license.router)
 
-# Website license management (MongoDB-based)
+# Website license management (MongoDB-based) - for Web Dashboard
 from routers import licenses_mongo
+print(f"[ROUTER] Loading licenses_mongo router with prefix: {licenses_mongo.router.prefix}")
 app.include_router(licenses_mongo.router)
 
 app.include_router(account.router)

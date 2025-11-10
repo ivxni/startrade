@@ -21,6 +21,12 @@ import SEO from "../../components/seo/SEO";
 const RegisterNew = () => {
   const navigate = useNavigate(); 
 
+  // Step management: 1 = Email, 2 = Verify Code, 3 = Complete Registration
+  const [step, setStep] = useState(1);
+  const [email, setEmail] = useState("");
+  const [verificationCode, setVerificationCode] = useState("");
+  const [success, setSuccess] = useState("");
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -41,13 +47,75 @@ const RegisterNew = () => {
   ];
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
+    if (name === 'email') setEmail(value);
+    if (name === 'verificationCode') setVerificationCode(value);
+    
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
     setError("");
   };
 
+  // Step 1: Send verification code to email
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/send-verification-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        setSuccess(data.message);
+        setStep(2); // Move to verification step
+      } else {
+        setError(data.detail || 'Failed to send verification code.');
+      }
+    } catch (err) {
+      setError('Unable to connect to server. Please make sure the backend is running.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Step 2: Verify the code
+  const handleVerifyCode = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/verify-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, code: verificationCode })
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        setSuccess(data.message);
+        setFormData({ ...formData, email }); // Set email in formData
+        setStep(3); // Move to registration step
+      } else {
+        setError(data.detail || 'Failed to verify code.');
+      }
+    } catch (err) {
+      setError('Unable to connect to server.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Step 3: Complete registration
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -81,7 +149,7 @@ const RegisterNew = () => {
         },
         body: JSON.stringify({
           name: formData.name,
-          email: formData.email,
+          email: email, // Use verified email
           password: formData.password
         })
       });
@@ -93,7 +161,7 @@ const RegisterNew = () => {
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
         
-        // Redirect to home page
+        // Redirect to dashboard
         navigate(`/dashboard`);
       } else {
         setError(data.detail || 'Registration failed. Please try again.');
@@ -141,6 +209,21 @@ const RegisterNew = () => {
               <p>Start your AI trading journey today</p>
             </div>
 
+            {/* Step Indicator */}
+            {step > 1 && (
+              <div className={styles.StepIndicator}>
+                <div className={`${styles.Step} ${styles.Active}`}>
+                  <span>1</span> Email
+                </div>
+                <div className={`${styles.Step} ${step >= 2 ? styles.Active : ''}`}>
+                  <span>2</span> Verify
+                </div>
+                <div className={`${styles.Step} ${step >= 3 ? styles.Active : ''}`}>
+                  <span>3</span> Complete
+                </div>
+              </div>
+            )}
+
             <AnimatePresence mode="wait">
               {error && (
                 <motion.div 
@@ -152,9 +235,88 @@ const RegisterNew = () => {
                   {error}
                 </motion.div>
               )}
+              {success && (
+                <motion.div 
+                  className={styles.AuthSuccess}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
+                  {success}
+                </motion.div>
+              )}
             </AnimatePresence>
 
-            <form onSubmit={handleSubmit} className={styles.authForm}>
+            {/* Step 1: Email */}
+            {step === 1 && (
+              <form onSubmit={handleEmailSubmit} className={styles.authForm}>
+                <div className={styles.formGroup}>
+                  <label htmlFor="email">Email Address</label>
+                  <div className={styles.inputWrapper}>
+                    <FontAwesomeIcon icon={faEnvelope} />
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      required
+                      autoComplete="email"
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  variant="primary"
+                  label={isLoading ? "Sending Code..." : "Send Verification Code"}
+                  fullWidth
+                  disabled={isLoading}
+                  icon={!isLoading && faArrowRight}
+                />
+              </form>
+            )}
+
+            {/* Step 2: Verify Code */}
+            {step === 2 && (
+              <form onSubmit={handleVerifyCode} className={styles.authForm}>
+                <div className={styles.VerificationInfo}>
+                  <p>A 6-digit verification code has been sent to:</p>
+                  <strong>{email}</strong>
+                  <p className={styles.CodeNote}>Please check your inbox and spam folder.</p>
+                </div>
+                
+                <div className={styles.formGroup}>
+                  <label htmlFor="verificationCode">Verification Code</label>
+                  <div className={styles.inputWrapper}>
+                    <FontAwesomeIcon icon={faLock} />
+                    <input
+                      type="text"
+                      id="verificationCode"
+                      name="verificationCode"
+                      value={verificationCode}
+                      onChange={handleChange}
+                      placeholder="Enter 6-digit code"
+                      required
+                      maxLength={6}
+                      autoComplete="off"
+                    />
+                  </div>
+                </div>
+
+                <Button
+                  variant="primary"
+                  label={isLoading ? "Verifying..." : "Verify Code"}
+                  fullWidth
+                  disabled={isLoading}
+                  icon={!isLoading && faArrowRight}
+                />
+              </form>
+            )}
+
+            {/* Step 3: Complete Registration */}
+            {step === 3 && (
+              <form onSubmit={handleSubmit} className={styles.authForm}>
               <div className={styles.formGroup}>
                 <label htmlFor="name">Full Name</label>
                 <div className={styles.inputWrapper}>
@@ -278,6 +440,7 @@ const RegisterNew = () => {
                 icon={!isLoading && faArrowRight}
               />
             </form>
+            )}
 
             <div className={styles.divider}>
               <span>Already have an account?</span>

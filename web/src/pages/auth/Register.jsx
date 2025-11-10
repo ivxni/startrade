@@ -3,7 +3,7 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faLock, faUser, faRobot, faKey, faCheckCircle } from "@fortawesome/free-solid-svg-icons";
-import styles from "./Auth.module.scss";
+import styles from "./AuthNew.module.scss";
 import Button from "../../components/button/Button";
 import Input from "../../components/input/Input";
 import SEO from "../../components/seo/SEO";

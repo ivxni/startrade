@@ -288,22 +288,23 @@ const HomeNew = () => {
   const pricingPlans = [
     {
       name: "Starter",
-      price: "$49",
+      price: "€45",
       period: "week",
       description: "Perfect for testing",
       features: [
         "3 Trading Pairs (EUR, GBP, USD)",
-        "Default Risk Settings",
+        "Default Risk Settings (Locked)",
         "Email Support",
         "Standard Analytics",
         "Community Access",
         "Basic Documentation"
       ],
-      highlight: "Try Risk-Free"
+      highlight: "Try Risk-Free",
+      note: "⚠️ Can only be purchased once"
     },
     {
       name: "Professional",
-      price: "$149",
+      price: "€139",
       period: "month",
       description: "Most popular",
       features: [
@@ -315,15 +316,16 @@ const HomeNew = () => {
         "Video Tutorials"
       ],
       popular: true,
-      highlight: "Best for Growth"
+      highlight: "Best for Growth",
+      note: "✅ Can be renewed anytime"
     },
     {
       name: "Enterprise",
-      price: "$1299",
+      price: "€1199",
       period: "year",
       description: "Best value",
       features: [
-        "Everything in Pro",
+        "All 7 Trading Pairs",
         "VIP 1-on-1 Support",
         "Strategy Optimization",
         "Personal Setup Help",
@@ -331,7 +333,8 @@ const HomeNew = () => {
         "Dedicated Manager"
       ],
       savings: "Save 27%",
-      highlight: "Maximum Returns"
+      highlight: "Maximum Returns",
+      note: "✅ Can be renewed anytime"
     }
   ];
 

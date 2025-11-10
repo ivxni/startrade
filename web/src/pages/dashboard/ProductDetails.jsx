@@ -37,55 +37,59 @@ const ProductDetails = () => {
       name: 'Starter',
       icon: faRocket,
       tagline: 'Perfect for testing',
-      description: 'Get started with AI-powered trading and experience the power of machine learning in forex markets.',
+      description: 'Get started with AI-powered trading. Limited to 3 major pairs. Can only be purchased once per account.',
       color: '#6366f1',
+      onlyOnce: true,  // Can only be purchased once
+      restrictions: 'Limited to 3 Trading Pairs (EUR/USD, GBP/USD, USD/JPY)',
       prices: {
-        weekly: { amount: 49, period: 'week' },
+        weekly: { amount: 45, period: 'week' },
         monthly: { amount: null, period: 'month' },
         yearly: { amount: null, period: 'year' }
       },
       features: {
         core: [
-          { icon: faChartLine, text: 'All 7 Trading Pairs', highlight: true },
-          { icon: faShieldAlt, text: 'Basic Risk Management', highlight: true },
+          { icon: faChartLine, text: '3 Trading Pairs (EUR, GBP, USD)', highlight: true, warning: true },
+          { icon: faShieldAlt, text: 'Default Risk Settings (Locked)', highlight: true, warning: true },
           { icon: faHeadset, text: 'Email Support' },
           { icon: faChartLine, text: 'Standard Analytics' },
           { icon: faUser, text: 'Community Access' }
         ],
         support: [
-          { icon: faDownload, text: 'Lifetime Software Updates' },
+          { icon: faDownload, text: 'Software Updates' },
           { icon: faLock, text: 'Secure License System' },
           { icon: faBook, text: 'Basic Documentation' }
         ]
       },
       included: [
-        'All 7 Major Currency Pairs',
+        '3 Major Currency Pairs (EUR/USD, GBP/USD, USD/JPY)',
         'Pre-trained ML models',
         'Automated trade execution',
         'MetaTrader 5 integration',
         'Email support',
-        'Basic documentation'
+        'Basic documentation',
+        '⚠️ Can only be purchased once per account'
       ]
     },
     professional: {
       name: 'Professional',
       icon: faCrown,
       tagline: 'Most popular',
-      description: 'Scale your trading with advanced features and priority support designed for serious traders.',
+      description: 'Full access to all 7 trading pairs. Monthly subscription that can be renewed anytime.',
       color: '#8b5cf6',
       popular: true,
+      renewable: true,  // Can be purchased multiple times
       prices: {
         weekly: { amount: null, period: 'week' },
-        monthly: { amount: 149, period: 'month' },
+        monthly: { amount: 139, period: 'month' },
         yearly: { amount: null, period: 'year' }
       },
       features: {
         core: [
-          { icon: faChartLine, text: 'Everything in Starter', highlight: true },
+          { icon: faChartLine, text: 'All 7 Trading Pairs', highlight: true },
           { icon: faChartLine, text: 'Advanced Analytics', highlight: true },
           { icon: faHeadset, text: 'Priority Support' },
-          { icon: faShieldAlt, text: 'Custom Settings' },
-          { icon: faBolt, text: 'API Access', highlight: true }
+          { icon: faShieldAlt, text: 'Custom Risk Management', highlight: true },
+          { icon: faBolt, text: 'Strategy Customization' }
         ],
         support: [
           { icon: faDownload, text: 'Lifetime Software Updates' },
@@ -94,30 +98,31 @@ const ProductDetails = () => {
         ]
       },
       included: [
-        'Everything in Starter, plus:',
+        'All 7 Major Currency Pairs (EUR, GBP, USD, AUD, NZD, CAD, CHF)',
+        'Pre-trained ML models',
         'Advanced analytics dashboard',
-        'Priority email & chat support',
+        'Priority email support',
         'Custom risk management settings',
-        'API access for integrations',
         'Video tutorials',
-        'Priority feature requests'
+        '✅ Can be renewed/extended anytime'
       ]
     },
     enterprise: {
       name: 'Enterprise',
       icon: faBuilding,
-      tagline: 'Best value',
-      description: 'Maximum value with annual billing, VIP support, and premium features for committed traders.',
+      tagline: 'Best value - Save 27%',
+      description: 'Full access to all 7 trading pairs for a whole year. Best value with annual billing and VIP support.',
       color: '#06b6d4',
       enterprise: true,
+      renewable: true,  // Can be purchased multiple times
       prices: {
         weekly: { amount: null, period: 'week' },
         monthly: { amount: null, period: 'month' },
-        yearly: { amount: 1299, period: 'year', savings: 'Save 27%' }
+        yearly: { amount: 1199, period: 'year', savings: 'Save 27%' }
       },
       features: {
         core: [
-          { icon: faChartLine, text: 'Everything in Pro', highlight: true },
+          { icon: faChartLine, text: 'All 7 Trading Pairs', highlight: true },
           { icon: faHeadset, text: 'VIP 1-on-1 Support', highlight: true },
           { icon: faChartLine, text: 'Strategy Optimization' },
           { icon: faUser, text: 'Personal Setup Help', highlight: true },

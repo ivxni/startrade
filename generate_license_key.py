@@ -5,62 +5,57 @@ This script generates license keys and saves them to the MongoDB database.
 Can be used for testing or creating keys for customers.
 
 Usage:
-    python generate_license_key.py
-    
-    Or with custom parameters:
-    python generate_license_key.py --type PRO --duration 365 --count 10
+    python generate_license_key.py --type basic --duration 30 --count 1
+    python generate_license_key.py --list
 """
 
 import secrets
 import string
 import asyncio
-from datetime import datetime
+from datetime import datetime, timedelta
 import argparse
 import sys
+import os
+from pathlib import Path
 
 try:
     from motor.motor_asyncio import AsyncIOMotorClient
-    from beanie import init_beanie, Document
-    from pydantic import Field
-    from backend.models.license import License
-    from backend.config import get_settings
+    from dotenv import load_dotenv
 except ImportError as e:
     print(f"ERROR: Missing required packages: {e}")
-    print("\nPlease install backend requirements:")
-    print("  cd backend")
-    print("  pip install -r requirements.txt")
+    print("\nPlease install:")
+    print("  pip install motor python-dotenv")
     sys.exit(1)
 
 
-def generate_license_key(license_type: str) -> str:
-    """Generate a unique license key in format: STARTRADE-TYPE-RANDOMCODE"""
-    type_code = license_type.upper()[:4]
+# Load environment variables
+env_path = Path(__file__).parent / "backend" / ".env"
+load_dotenv(env_path)
+
+# Get MongoDB settings
+MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
+MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "startrade")
+
+
+def generate_license_key(license_tier: str) -> str:
+    """Generate a unique license key in format: STARTRADE-TIER-RANDOMCODE"""
+    # Map tier to code
+    tier_codes = {
+        'starter': 'STAR',
+        'monthly': 'MNTH',
+        'yearly': 'YEAR'
+    }
+    type_code = tier_codes.get(license_tier.lower(), license_tier.upper()[:4])
     random_code = ''.join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(12))
     return f"STARTRADE-{type_code}-{random_code}"
 
 
-async def init_database():
-    """Initialize database connection"""
-    settings = get_settings()
-    
-    client = AsyncIOMotorClient(settings.MONGODB_URL)
-    database = client[settings.MONGODB_DB_NAME]
-    
-    await init_beanie(
-        database=database,
-        document_models=[License]
-    )
-    
-    print(f"✅ Connected to MongoDB: {settings.MONGODB_DB_NAME}")
-    return client
-
-
-async def generate_keys(license_type: str, duration_days: int, price: float, count: int):
+async def generate_keys(license_tier: str, duration_days: int, price: float, count: int):
     """
     Generate license keys and save to database
     
     Args:
-        license_type: Type of license (TRIAL, BASIC, PRO, PREMIUM)
+        license_tier: Tier of license (STARTER, MONTHLY, YEARLY)
         duration_days: How many days the license is valid
         price: Price of the license (0 for free/test keys)
         count: Number of keys to generate
@@ -68,66 +63,77 @@ async def generate_keys(license_type: str, duration_days: int, price: float, cou
     print("\n" + "="*60)
     print("GENERATING LICENSE KEYS")
     print("="*60)
-    print(f"Type: {license_type}")
+    print(f"Tier: {license_tier}")
     print(f"Duration: {duration_days} days")
     print(f"Price: ${price}")
     print(f"Count: {count}")
     print("="*60 + "\n")
     
-    client = await init_database()
+    # Connect to MongoDB
+    client = AsyncIOMotorClient(MONGODB_URL)
+    db = client[MONGODB_DB_NAME]
+    licenses_collection = db.licenses
+    
+    print(f"[OK] Connected to MongoDB: {MONGODB_DB_NAME}\n")
     
     generated_keys = []
     
     try:
         for i in range(count):
-            key = generate_license_key(license_type)
+            key = generate_license_key(license_tier)
+            created_at = datetime.utcnow()
             
             # Create license document
-            license_doc = License(
-                license_key=key,
-                duration_days=duration_days,
-                license_type=license_type,
-                price=price,
-                is_used=False,
-                created_at=datetime.utcnow()
-            )
+            license_doc = {
+                "license_key": key,
+                "license_tier": license_tier.lower(),
+                "license_type": license_tier.lower(),  # Legacy compatibility
+                "duration_days": duration_days,
+                "price": price,
+                "is_used": False,
+                "used_by_user_id": None,
+                "created_at": created_at,
+            }
             
             # Save to database
-            await license_doc.insert()
+            await licenses_collection.insert_one(license_doc)
             
-            generated_keys.append(key)
+            generated_keys.append({
+                "key": key,
+                "tier": license_tier
+            })
             print(f"[{i+1}/{count}] Generated: {key}")
         
         print("\n" + "="*60)
-        print("✅ ALL KEYS GENERATED SUCCESSFULLY!")
+        print("[SUCCESS] ALL KEYS GENERATED SUCCESSFULLY!")
         print("="*60)
         print("\nGenerated Keys:")
         print("-" * 60)
-        for key in generated_keys:
-            print(f"  {key}")
+        for item in generated_keys:
+            print(f"  {item['key']} ({item['tier']})")
         print("-" * 60)
         
         # Save to file
-        filename = f"license_keys_{license_type}_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.txt"
+        filename = f"license_keys_{license_tier}_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.txt"
         with open(filename, 'w') as f:
             f.write(f"StarTrade License Keys\n")
             f.write(f"Generated: {datetime.utcnow().isoformat()}\n")
-            f.write(f"Type: {license_type}\n")
+            f.write(f"Tier: {license_tier}\n")
             f.write(f"Duration: {duration_days} days\n")
             f.write(f"Price: ${price}\n")
             f.write(f"\n{'='*60}\n\n")
-            for key in generated_keys:
-                f.write(f"{key}\n")
+            for item in generated_keys:
+                f.write(f"{item['key']}\n")
         
-        print(f"\n✅ Keys saved to file: {filename}")
+        print(f"\n[OK] Keys saved to file: {filename}")
         
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
+        print(f"\n[ERROR] {e}")
         raise
     
     finally:
         client.close()
-        print("\n✅ Database connection closed")
+        print("\n[OK] Database connection closed")
 
 
 async def list_existing_keys(used: bool = None, limit: int = 20):
@@ -136,30 +142,43 @@ async def list_existing_keys(used: bool = None, limit: int = 20):
     print("EXISTING LICENSE KEYS")
     print("="*60)
     
-    client = await init_database()
+    # Connect to MongoDB
+    client = AsyncIOMotorClient(MONGODB_URL)
+    db = client[MONGODB_DB_NAME]
+    licenses_collection = db.licenses
+    
+    print(f"[OK] Connected to MongoDB: {MONGODB_DB_NAME}\n")
     
     try:
         query = {}
         if used is not None:
             query["is_used"] = used
         
-        licenses = await License.find(query).limit(limit).to_list()
+        cursor = licenses_collection.find(query).limit(limit)
+        licenses = await cursor.to_list(length=limit)
         
         if not licenses:
             print("No licenses found.")
             return
         
-        print(f"\nFound {len(licenses)} license(s):\n")
-        print(f"{'Key':<35} {'Type':<10} {'Days':<8} {'Used':<8} {'Created':<20}")
-        print("-" * 90)
+        print(f"Found {len(licenses)} license(s):\n")
+        print(f"{'Key':<40} {'Tier':<10} {'Days':<8} {'Used':<8} {'Created':<20}")
+        print("-" * 100)
         
         for lic in licenses:
-            created = lic.created_at.strftime("%Y-%m-%d %H:%M") if lic.created_at else "N/A"
-            used_str = "✓" if lic.is_used else "✗"
-            print(f"{lic.license_key:<35} {lic.license_type:<10} {lic.duration_days:<8} {used_str:<8} {created:<20}")
+            key = lic.get('license_key', 'N/A')
+            license_tier = lic.get('license_tier', lic.get('license_type', 'N/A'))  # Fallback to license_type
+            duration_days = lic.get('duration_days', 0)
+            is_used = lic.get('is_used', False)
+            created_at = lic.get('created_at')
+            
+            created = created_at.strftime("%Y-%m-%d %H:%M") if created_at else "N/A"
+            used_str = "YES" if is_used else "NO"
+            
+            print(f"{key:<40} {license_tier:<10} {duration_days:<8} {used_str:<8} {created:<20}")
         
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
+        print(f"\n[ERROR] {e}")
         raise
     
     finally:
@@ -173,26 +192,25 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  # Generate 1 PRO license (365 days)
-  python generate_license_key.py --type PRO --duration 365
+  # Generate 1 MONTHLY license (30 days)
+  python generate_license_key.py --tier MONTHLY --duration 30
   
-  # Generate 10 TRIAL licenses (30 days)
-  python generate_license_key.py --type TRIAL --duration 30 --count 10
+  # Generate 10 STARTER licenses (7 days)
+  python generate_license_key.py --tier STARTER --duration 7 --count 10
   
   # List existing unused keys
   python generate_license_key.py --list --unused
   
-License Types:
-  - TRIAL:   Trial version (typically 7-30 days)
-  - BASIC:   Basic plan (1-3 months)
-  - PRO:     Pro plan (6-12 months)
-  - PREMIUM: Premium plan (12+ months)
+License Tiers:
+  - STARTER: Starter plan (7 days, 3 pairs, can only be purchased once)
+  - MONTHLY: Monthly plan (30 days, all 7 pairs, can be renewed)
+  - YEARLY:  Yearly plan (365 days, all 7 pairs, can be renewed)
         """
     )
     
-    parser.add_argument('--type', type=str, default='PRO',
-                        choices=['TRIAL', 'BASIC', 'PRO', 'PREMIUM'],
-                        help='License type (default: PRO)')
+    parser.add_argument('--tier', '--type', type=str, default='MONTHLY',
+                        choices=['STARTER', 'MONTHLY', 'YEARLY'],
+                        help='License tier (default: MONTHLY)')
     
     parser.add_argument('--duration', type=int, default=365,
                         help='License duration in days (default: 365)')
@@ -234,26 +252,25 @@ License Types:
         else:
             # Generate new keys
             asyncio.run(generate_keys(
-                license_type=args.type,
+                license_tier=args.tier,
                 duration_days=args.duration,
                 price=args.price,
                 count=args.count
             ))
     except KeyboardInterrupt:
-        print("\n\n⚠️  Operation cancelled by user")
+        print("\n\n[WARNING] Operation cancelled by user")
         sys.exit(0)
     except Exception as e:
-        print(f"\n\n❌ ERROR: {e}")
+        print(f"\n\n[ERROR] {e}")
+        import traceback
+        traceback.print_exc()
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    print("""
-    ╔══════════════════════════════════════════════════════════╗
-    ║        StarTrade License Key Generator v1.0             ║
-    ║                  WebLabs © 2025                         ║
-    ╚══════════════════════════════════════════════════════════╝
-    """)
+    print("\n" + "="*60)
+    print("StarTrade License Key Generator v1.0")
+    print("WebLabs (c) 2025")
+    print("="*60 + "\n")
     
     main()
-

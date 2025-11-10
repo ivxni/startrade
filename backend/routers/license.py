@@ -20,6 +20,12 @@ import string
 router = APIRouter(prefix="/api/license", tags=["License"])
 
 
+@router.get("/test")
+async def test_endpoint():
+    """Test endpoint - no auth required"""
+    return {"status": "ok", "message": "License router is working!"}
+
+
 def generate_license_key(license_type: str) -> str:
     """Generate a unique license key"""
     # Format: STARTRADE-TYPE-RANDOMCODE
@@ -31,21 +37,51 @@ def generate_license_key(license_type: str) -> str:
 @router.post("/activate")
 async def activate_license(
     request: LicenseActivateRequest,
-    current_user: User = Depends(get_current_user)
+    current_user_dict: dict = Depends(get_current_user)
 ):
     """
     Activate a license key for current user
     """
-    # Find license
-    license_doc = await License.find_one(
-        License.license_key == request.license_key.upper()
-    )
+    print(f"[LICENSE] Activate request received for key: {request.license_key}")
+    print(f"[LICENSE] Current user: {current_user_dict}")
     
-    if not license_doc:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Invalid license key"
+    # Get user ID from dict
+    user_id = current_user_dict["id"]
+    print(f"[LICENSE] User ID: {user_id}")
+    
+    # Load full user object from database
+    try:
+        current_user = await User.get(user_id)
+        print(f"[LICENSE] User loaded: {current_user}")
+        if not current_user:
+            print(f"[LICENSE] ERROR: User not found in database")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found"
+            )
+    except Exception as e:
+        print(f"[LICENSE] ERROR loading user: {e}")
+        raise
+    
+    # Find license
+    try:
+        print(f"[LICENSE] Searching for license key: {request.license_key.upper()}")
+        license_doc = await License.find_one(
+            License.license_key == request.license_key.upper()
         )
+        print(f"[LICENSE] License found: {license_doc}")
+        
+        if not license_doc:
+            print(f"[LICENSE] ERROR: License key not found in database")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Invalid license key"
+            )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[LICENSE] ERROR searching license: {e}")
+        raise
     
     if license_doc.is_used:
         raise HTTPException(
@@ -53,42 +89,93 @@ async def activate_license(
             detail="License key already used"
         )
     
+    # Get license tier (use license_tier if available, fallback to license_type)
+    license_tier = getattr(license_doc, 'license_tier', None) or getattr(license_doc, 'license_type', None)
+    
+    # VALIDATION RULES
+    # Rule 1: STARTER can only be purchased once
+    if license_tier == "starter":
+        if current_user.has_purchased_starter:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Starter license can only be purchased once per account"
+            )
+        
+        # Check if user ever had monthly/yearly (starter only for new users)
+        if current_user.license_tier in ["monthly", "yearly"]:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Starter license is only available for new users. You already have a subscription."
+            )
+    
+    # Rule 2: Can't buy STARTER after having MONTHLY or YEARLY
+    if license_tier == "starter" and hasattr(current_user, 'has_purchased_starter'):
+        if current_user.license_tier in ["monthly", "yearly"]:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Starter license is only available before purchasing a subscription"
+            )
+    
     # Mark license as used
     license_doc.is_used = True
-    license_doc.used_by_user_id = str(current_user.id)  # Convert ObjectId to string
+    license_doc.used_by_user_id = str(current_user.id)
     license_doc.used_at = datetime.utcnow()
     await license_doc.save()
     
-    # Update user license
-    # If user already has active license, extend it
-    if current_user.license_active and current_user.license_expires_at:
-        # Extend from current expiry date
-        new_expiry = current_user.license_expires_at + timedelta(days=license_doc.duration_days)
+    # Calculate new expiry date
+    # If user has active license, extend from expiry date
+    # Otherwise start from now
+    if hasattr(current_user, 'license_expires_at') and current_user.license_expires_at:
+        if current_user.license_expires_at > datetime.utcnow():
+            # Extend from current expiry (license still active)
+            new_expiry = current_user.license_expires_at + timedelta(days=license_doc.duration_days)
+        else:
+            # License expired, start from now
+            new_expiry = datetime.utcnow() + timedelta(days=license_doc.duration_days)
     else:
-        # Start from now
+        # First license, start from now
         new_expiry = datetime.utcnow() + timedelta(days=license_doc.duration_days)
     
+    # Update user object
     current_user.license_active = True
     current_user.license_expires_at = new_expiry
-    current_user.license_type = license_doc.license_type
+    current_user.license_tier = license_tier
+    
+    # Mark if this was a starter purchase
+    if license_tier == "starter":
+        current_user.has_purchased_starter = True
+    
+    # Legacy compatibility
+    current_user.license_type = license_tier
+    
     await current_user.save()
     
     days_remaining = (new_expiry - datetime.utcnow()).days
     
+    print(f"[LICENSE] License activated successfully!")
+    print(f"[LICENSE] Tier: {license_tier}, Days added: {license_doc.duration_days}, Days remaining: {days_remaining}")
+    
     return {
         "success": True,
         "message": f"License activated successfully! {license_doc.duration_days} days added.",
-        "license_type": license_doc.license_type,
+        "license_tier": license_tier,
         "expires_at": new_expiry,
         "days_remaining": days_remaining,
     }
 
 
 @router.get("/status", response_model=LicenseStatusResponse)
-async def get_license_status(current_user: User = Depends(get_current_user)):
+async def get_license_status(current_user_dict: dict = Depends(get_current_user)):
     """
     Get current user's license status
     """
+    # Load full user object
+    current_user = await User.get(current_user_dict["id"])
+    if not current_user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
     days_remaining = None
     
     if current_user.license_expires_at:
@@ -100,10 +187,16 @@ async def get_license_status(current_user: User = Depends(get_current_user)):
             await current_user.save()
             days_remaining = 0
     
+    # Get license tier (with fallback for legacy)
+    license_tier = getattr(current_user, 'license_tier', None) or getattr(current_user, 'license_type', 'none')
+    has_purchased_starter = getattr(current_user, 'has_purchased_starter', False)
+    
     return LicenseStatusResponse(
         license_active=current_user.license_active,
         license_expires_at=current_user.license_expires_at,
-        license_type=current_user.license_type,
+        license_tier=license_tier,
+        has_purchased_starter=has_purchased_starter,
+        license_type=license_tier,  # Legacy compatibility
         days_remaining=days_remaining,
     )
 
@@ -116,12 +209,13 @@ async def generate_license_keys(request: LicenseCreateRequest):
     generated_keys = []
     
     for _ in range(request.count):
-        key = generate_license_key(request.license_type)
+        key = generate_license_key(request.license_tier)
         
         license_doc = License(
             license_key=key,
             duration_days=request.duration_days,
-            license_type=request.license_type,
+            license_tier=request.license_tier,
+            license_type=request.license_tier,  # Legacy compatibility
             price=request.price,
         )
         
@@ -131,7 +225,7 @@ async def generate_license_keys(request: LicenseCreateRequest):
     return {
         "success": True,
         "count": len(generated_keys),
-        "license_type": request.license_type,
+        "license_tier": request.license_tier,
         "duration_days": request.duration_days,
         "keys": generated_keys,
     }
