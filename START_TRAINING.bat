@@ -47,11 +47,11 @@ if errorlevel 1 (
 REM Check dependencies
 echo.
 echo [1/3] Checking dependencies...
-python -c "import torch; import xgboost; import optuna; import pandas_ta; print('[OK] All dependencies installed')"
+python -c "import torch; import xgboost; import optuna; import pandas; import sklearn; print('[OK] All dependencies installed')"
 if errorlevel 1 (
     echo [ERROR] Missing dependencies!
     echo Installing...
-    pip install torch xgboost optuna pandas-ta
+    pip install torch xgboost optuna pandas scikit-learn scipy ta
 )
 
 echo.
