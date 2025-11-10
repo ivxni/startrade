@@ -29,9 +29,7 @@ const PrivacyPolicyStarTrade = () => {
                 <div style={{ color: '#0c5460' }}>
                   <p><strong>StarTrade</strong></p>
                   <p>Kastanienallee 17, 71638 Ludwigsburg, Germany</p>
-                  <p><strong>Email:</strong> privacy@startrade.ai</p>
-                  <p><strong>Data Protection Officer:</strong> dpo@startrade.ai</p>
-                  <p><strong>Phone:</strong> +49 152 21549784</p>
+                  <p><strong>Email:</strong> contact@startrade.ai</p>
                 </div>
               </div>
             </section>
@@ -445,10 +443,7 @@ const PrivacyPolicyStarTrade = () => {
                 <h3 style={{ color: '#0c5460', marginTop: 0 }}>Contact Us</h3>
                 <p style={{ color: '#0c5460' }}>For privacy-related questions, requests, or concerns:</p>
                 <div style={{ color: '#0c5460' }}>
-                  <p><strong>Email:</strong> privacy@startrade.ai</p>
-                  <p><strong>Data Protection Officer:</strong> dpo@startrade.ai</p>
-                  <p><strong>Mail:</strong> StarTrade - Privacy Department<br/>Kastanienallee 17, 71638 Ludwigsburg, Germany</p>
-                  <p><strong>Phone:</strong> +49 152 21549784</p>
+                  <p><strong>Email:</strong> contact@startrade.ai</p>
                 </div>
               </div>
 

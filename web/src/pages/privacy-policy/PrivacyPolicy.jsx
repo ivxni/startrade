@@ -183,39 +183,39 @@ const PrivacyPolicyStarTrade = () => {
               
               <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '15px' }}>
                 <thead>
-                  <tr style={{ background: '#f8f9fa', borderBottom: '2px solid #dee2e6' }}>
-                    <th style={{ padding: '12px', textAlign: 'left', borderRight: '1px solid #dee2e6' }}>Data Category</th>
-                    <th style={{ padding: '12px', textAlign: 'left' }}>Retention Period</th>
+                  <tr style={{ background: 'rgba(255, 255, 255, 0.05)', borderBottom: '2px solid rgba(255, 255, 255, 0.1)' }}>
+                    <th style={{ padding: '12px', textAlign: 'left', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Data Category</th>
+                    <th style={{ padding: '12px', textAlign: 'left', color: '#d4d4d4' }}>Retention Period</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Active account data</td>
-                    <td style={{ padding: '12px' }}>Duration of account + 30 days after cancellation</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Active account data</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>Duration of account + 30 days after cancellation</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Trading history & performance</td>
-                    <td style={{ padding: '12px' }}>3 years after account closure</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Trading history & performance</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>3 years after account closure</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Financial records & invoices</td>
-                    <td style={{ padding: '12px' }}>10 years (German tax law - AO § 147)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Financial records & invoices</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>10 years (German tax law - AO § 147)</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Marketing communications</td>
-                    <td style={{ padding: '12px' }}>Until you unsubscribe or request deletion</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Marketing communications</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>Until you unsubscribe or request deletion</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Support tickets</td>
-                    <td style={{ padding: '12px' }}>2 years after resolution</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Support tickets</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>2 years after resolution</td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Security logs</td>
-                    <td style={{ padding: '12px' }}>90 days (extended for fraud investigations)</td>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Security logs</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>90 days (extended for fraud investigations)</td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Anonymized analytics</td>
-                    <td style={{ padding: '12px' }}>Indefinitely (no personal identification possible)</td>
+                    <td style={{ padding: '12px', borderRight: '1px solid rgba(255, 255, 255, 0.1)', color: '#d4d4d4' }}>Anonymized analytics</td>
+                    <td style={{ padding: '12px', color: '#d4d4d4' }}>Indefinitely (no personal identification possible)</td>
                   </tr>
                 </tbody>
               </table>
