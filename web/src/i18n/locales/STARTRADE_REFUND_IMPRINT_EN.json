@@ -79,7 +79,7 @@
         "title": "6. How to Request a Refund",
         "content": "If you believe you qualify for a refund under Section 3 (Exceptions), follow these steps:",
         "steps": [
-          "Email support@startrade.ai with subject line: 'Refund Request - [Your Name]'",
+          "Email support@startrade.app with subject line: 'Refund Request - [Your Name]'",
           "Include your registered email address and subscription details",
           "Clearly state the reason for your refund request and which exception applies",
           "Provide supporting evidence (screenshots, error messages, timestamps, etc.)",
@@ -93,7 +93,7 @@
       },
       "chargebacks": {
         "title": "7. Chargebacks & Disputes",
-        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.ai. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
+        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.app. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
       }
     },
     "cancellation": {
@@ -108,7 +108,7 @@
           "Confirm cancellation when prompted",
           "You will receive email confirmation"
         ],
-        "alternative": "Alternatively, email support@startrade.ai with 'Cancellation Request' in the subject line."
+        "alternative": "Alternatively, email support@startrade.app with 'Cancellation Request' in the subject line."
       },
       "effectiveDate": {
         "title": "2. Cancellation Effective Date",
@@ -147,8 +147,8 @@
     "contact": {
       "title": "Contact for Refund/Cancellation Questions",
       "content": "If you have questions about refunds or cancellations:",
-      "email": "support@startrade.ai",
-      "billing": "billing@startrade.ai",
+      "email": "support@startrade.app",
+      "billing": "billing@startrade.app",
       "phone": "+49 152 21549784",
       "hours": "Monday-Friday, 9:00-18:00 CET",
       "response": "We aim to respond within 24-48 hours (business days)."
@@ -169,8 +169,8 @@
       },
       "contact": {
         "title": "Contact",
-        "email": "info@startrade.ai",
-        "support": "support@startrade.ai",
+        "email": "info@startrade.app",
+        "support": "support@startrade.app",
         "phone": "+49 152 21549784"
       },
       "representative": {

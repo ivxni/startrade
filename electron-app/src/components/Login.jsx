@@ -6,7 +6,7 @@ import GlowButton from './GlowButton';
 import styles from './Login.module.scss';
 import logoText from '../assets/img/logotext.png';
 
-const Login = ({ onSwitchToRegister }) => {
+const Login = () => {
   const { login } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -92,16 +92,8 @@ const Login = ({ onSwitchToRegister }) => {
             />
           </div>
 
-          <div className={styles.switchAuth}>
-            <span>Don't have an account?</span>
-            <button
-              type="button"
-              onClick={onSwitchToRegister}
-              className={styles.switchButton}
-              disabled={loading}
-            >
-              Create Account
-            </button>
+          <div className={styles.registerNote}>
+            <p>New users can register on our website at startrade.com</p>
           </div>
         </form>
 

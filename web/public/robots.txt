@@ -4,7 +4,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://trade.star-light.pro/sitemap.xml
+Sitemap: https://trade.startrade.app/sitemap.xml
 
 # Disallow admin and private pages
 Disallow: /admin/

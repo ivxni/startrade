@@ -62,7 +62,7 @@ const FooterNew = () => {
   };
 
   const socialLinks = [
-    { icon: faTiktok, href: "https://www.tiktok.com/@startrade.ai", label: "TikTok" },
+    { icon: faTiktok, href: "https://www.tiktok.com/@startrade.app", label: "TikTok" },
   ];
 
   return (
@@ -149,9 +149,9 @@ const FooterNew = () => {
               </p>
             </div>
             <div className={styles.contact}>
-              <a href="mailto:contact@star-light.pro">
+              <a href="mailto:contact@startrade.app">
                 <FontAwesomeIcon icon={faEnvelope} />
-                contact@star-light.pro
+                contact@startrade.app
               </a>
             </div>
           </div>

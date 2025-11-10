@@ -221,7 +221,7 @@ const DashboardPricing = () => {
                   variant={plan.popular ? "primary" : "secondary"}
                   label={plan.enterprise ? "Contact Sales" : "View Details"}
                   fullWidth
-                  onClick={() => plan.enterprise ? window.location.href = `mailto:support@startrade.ai` : handleSelectPlan(plan)}
+                  onClick={() => plan.enterprise ? window.location.href = `mailto:support@startrade.app` : handleSelectPlan(plan)}
                 />
               </div>
             </motion.div>

@@ -29,7 +29,7 @@ const PrivacyPolicyStarTrade = () => {
                 <div style={{ color: '#d4d4d4' }}>
                   <p><strong>StarTrade</strong></p>
                   <p>Kastanienallee 17, 71638 Ludwigsburg, Germany</p>
-                  <p><strong>Email:</strong> contact@startrade.ai</p>
+                  <p><strong>Email:</strong> contact@startrade.app</p>
                 </div>
               </div>
             </section>
@@ -255,7 +255,7 @@ const PrivacyPolicyStarTrade = () => {
               </div>
 
               <h3 style={{ marginTop: '25px' }}>How to Exercise Your Rights</h3>
-              <p>To exercise any rights, email us at <strong>privacy@startrade.ai</strong> with:</p>
+              <p>To exercise any rights, email us at <strong>privacy@startrade.app</strong> with:</p>
               <ul>
                 <li>Subject: 'GDPR Rights Request'</li>
                 <li>Your full name and registered email</li>
@@ -366,7 +366,7 @@ const PrivacyPolicyStarTrade = () => {
                   <li>Provide any personal information</li>
                 </ul>
                 <p style={{ color: '#d4d4d4' }}>
-                  If we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.ai.
+                  If we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.app.
                 </p>
               </div>
             </section>
@@ -381,7 +381,7 @@ const PrivacyPolicyStarTrade = () => {
 
 12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).
 
-12.4 Your Rights: You have the right to request human review of automated decisions, express your point of view, and contest the decision. Contact support@startrade.ai to exercise these rights.`}
+12.4 Your Rights: You have the right to request human review of automated decisions, express your point of view, and contest the decision. Contact support@startrade.app to exercise these rights.`}
               </p>
             </section>
 
@@ -443,7 +443,7 @@ const PrivacyPolicyStarTrade = () => {
                 <h3 style={{ color: '#d4d4d4', marginTop: 0 }}>Contact Us</h3>
                 <p style={{ color: '#d4d4d4' }}>For privacy-related questions, requests, or concerns:</p>
                 <div style={{ color: '#d4d4d4' }}>
-                  <p><strong>Email:</strong> contact@startrade.ai</p>
+                  <p><strong>Email:</strong> contact@startrade.app</p>
                 </div>
               </div>
 

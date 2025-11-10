@@ -203,7 +203,7 @@ const TosStarTrade = () => {
 • Duplicate charges or billing errors
 • Cancellation within 48 hours of subscription AND no Service usage
 
-9.5 Refund Process: Refund requests must be submitted to support@startrade.ai with detailed reasoning. We respond within 5-7 business days.
+9.5 Refund Process: Refund requests must be submitted to support@startrade.app with detailed reasoning. We respond within 5-7 business days.
 
 9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action.`}
               </p>
@@ -343,7 +343,7 @@ const TosStarTrade = () => {
             <section className={styles.Tos__section}>
               <h2>17. Dispute Resolution</h2>
               <p style={{ whiteSpace: 'pre-line' }}>
-                {`17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.ai to attempt informal resolution.
+                {`17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.app to attempt informal resolution.
 
 17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.
 
@@ -377,7 +377,7 @@ const TosStarTrade = () => {
 
 19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.
 
-19.5 Contact: All legal notices must be sent in writing to: legal@startrade.ai`}
+19.5 Contact: All legal notices must be sent in writing to: legal@startrade.app`}
               </p>
             </section>
 
@@ -389,8 +389,8 @@ const TosStarTrade = () => {
                 <p><strong>StarTrade</strong></p>
                 <p>Kastanienallee 17</p>
                 <p>71638 Ludwigsburg, Germany</p>
-                <p><strong>Email:</strong> support@startrade.ai</p>
-                <p><strong>Legal:</strong> legal@startrade.ai</p>
+                <p><strong>Email:</strong> support@startrade.app</p>
+                <p><strong>Legal:</strong> legal@startrade.app</p>
                 <p><strong>Phone:</strong> +49 152 21549784</p>
               </div>
             </section>

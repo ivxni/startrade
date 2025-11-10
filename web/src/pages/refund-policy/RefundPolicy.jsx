@@ -144,7 +144,7 @@ const RefundPolicyStarTrade = () => {
               <h2>6. How to Request a Refund</h2>
               <p>If you believe you qualify for a refund under Section 3 (Exceptions), follow these steps:</p>
               <ol>
-                <li>Email support@startrade.ai with subject line: 'Refund Request - [Your Name]'</li>
+                <li>Email support@startrade.app with subject line: 'Refund Request - [Your Name]'</li>
                 <li>Include your registered email address and subscription details</li>
                 <li>Clearly state the reason for your refund request and which exception applies</li>
                 <li>Provide supporting evidence (screenshots, error messages, timestamps, etc.)</li>
@@ -169,7 +169,7 @@ const RefundPolicyStarTrade = () => {
               <h2>7. Chargebacks & Disputes</h2>
               <div style={{ background: 'rgba(216, 59, 1, 0.15)', padding: '20px', borderRadius: '8px', border: '2px solid #d83b01' }}>
                 <p style={{ color: '#d4d4d4', fontWeight: 'bold' }}>
-                  ⚠️ Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.ai. Most issues can be resolved amicably.
+                  ⚠️ Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.app. Most issues can be resolved amicably.
                 </p>
                 <p style={{ color: '#d4d4d4', fontWeight: 'bold' }}>Filing an unauthorized or fraudulent chargeback will result in:</p>
                 <ul style={{ color: '#d4d4d4' }}>
@@ -202,7 +202,7 @@ const RefundPolicyStarTrade = () => {
                 <li>Confirm cancellation when prompted</li>
                 <li>You will receive email confirmation</li>
               </ol>
-              <p>Alternatively, email support@startrade.ai with 'Cancellation Request' in the subject line.</p>
+              <p>Alternatively, email support@startrade.app with 'Cancellation Request' in the subject line.</p>
 
               <h3 style={{ marginTop: '25px' }}>Cancellation Effective Date</h3>
               <p style={{ whiteSpace: 'pre-line' }}>
@@ -259,8 +259,8 @@ const RefundPolicyStarTrade = () => {
               <h2>Contact for Refund/Cancellation Questions</h2>
               <p>If you have questions about refunds or cancellations:</p>
               <div className={styles.RefundPolicy__contact}>
-                <p><strong>Email:</strong> support@startrade.ai</p>
-                <p><strong>Billing:</strong> billing@startrade.ai</p>
+                <p><strong>Email:</strong> support@startrade.app</p>
+                <p><strong>Billing:</strong> billing@startrade.app</p>
                 <p><strong>Phone:</strong> +49 152 21549784</p>
                 <p><strong>Hours:</strong> Monday-Friday, 9:00-18:00 CET</p>
                 <p><strong>Response Time:</strong> We aim to respond within 24-48 hours (business days)</p>

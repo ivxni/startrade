@@ -11,8 +11,8 @@
           "content": "The data controller responsible for your personal data is:",
           "company": "StarTrade",
           "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
-          "email": "privacy@startrade.ai",
-          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "email": "privacy@startrade.app",
+          "dpo": "Data Protection Officer: dpo@startrade.app",
           "phone": "+49 152 21549784"
         }
       },
@@ -248,7 +248,7 @@
         ],
         "exercise": {
           "title": "How to Exercise Your Rights",
-          "content": "To exercise any rights, email us at privacy@startrade.ai with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
+          "content": "To exercise any rights, email us at privacy@startrade.app with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
         }
       },
       "dataSecurity": {
@@ -333,11 +333,11 @@
       },
       "childrenPrivacy": {
         "title": "11. Children's Privacy",
-        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.ai."
+        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.app."
       },
       "automatedDecisions": {
         "title": "12. Automated Decision-Making & Profiling",
-        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.ai to exercise these rights."
+        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.app to exercise these rights."
       },
       "thirdPartyLinks": {
         "title": "13. Third-Party Links & Integrations",
@@ -356,8 +356,8 @@
         "data_protection": {
           "title": "Contact Us",
           "content": "For privacy-related questions, requests, or concerns:",
-          "email": "privacy@startrade.ai",
-          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "email": "privacy@startrade.app",
+          "dpo": "Data Protection Officer: dpo@startrade.app",
           "mail": "StarTrade - Privacy Department, Kastanienallee 17, 71638 Ludwigsburg, Germany",
           "phone": "+49 152 21549784"
         },

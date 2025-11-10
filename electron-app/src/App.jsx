@@ -6,7 +6,6 @@ import Dashboard from './components/Dashboard';
 import BotControls from './components/BotControls';
 import Settings from './components/Settings';
 import Login from './components/Login';
-import Register from './components/Register';
 import LicenseActivation from './components/LicenseActivation';
 import CleanBackground from './components/CleanBackground';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -17,7 +16,6 @@ import './styles/main.scss';
 function AppContent() {
   const { isAuthenticated, hasValidLicense, loading, logout, user } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [authView, setAuthView] = useState('login'); // 'login' or 'register'
 
   // Show loading state
   if (loading) {
@@ -32,17 +30,13 @@ function AppContent() {
     );
   }
 
-  // Not authenticated - show login/register
+  // Not authenticated - show login only
   if (!isAuthenticated) {
     return (
       <>
         <CleanBackground />
         <TitleBar />
-        {authView === 'login' ? (
-          <Login onSwitchToRegister={() => setAuthView('register')} />
-        ) : (
-          <Register onSwitchToLogin={() => setAuthView('login')} />
-        )}
+        <Login />
       </>
     );
   }

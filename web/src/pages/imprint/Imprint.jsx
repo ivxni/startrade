@@ -28,7 +28,7 @@ const ImprintStarTrade = () => {
             <section>
               <h3>Contact</h3>
               <div className={styles.Imprint__contact}>
-                <p><strong>Email:</strong> contact@startrade.ai</p>
+                <p><strong>Email:</strong> contact@startrade.app</p>
               </div>
             </section>
 
@@ -189,7 +189,7 @@ const ImprintStarTrade = () => {
               <h3>Contact for Legal Matters</h3>
               <p>For legal inquiries, compliance questions, or notice of legal violations:</p>
               <div className={styles.Imprint__contact}>
-                <p><strong>Email:</strong> legal@startrade.ai</p>
+                <p><strong>Email:</strong> legal@startrade.app</p>
                 <p><strong>Mail:</strong> StarTrade Legal Department<br/>Kastanienallee 17<br/>71638 Ludwigsburg<br/>Germany</p>
                 <p><strong>Phone:</strong> +49 152 21549784</p>
               </div>

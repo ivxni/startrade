@@ -149,7 +149,7 @@ const ProductDetails = () => {
     // Simulate redirect to Stripe
     setTimeout(() => {
       if (plan.enterprise) {
-        window.location.href = 'mailto:sales@startrade.ai?subject=Enterprise%20Plan%20Inquiry';
+        window.location.href = 'mailto:sales@startrade.app?subject=Enterprise%20Plan%20Inquiry';
       } else {
         // In production, this would redirect to Stripe checkout
         alert(`Redirecting to Stripe checkout for ${plan.name} plan - ${billingCycle} billing`);

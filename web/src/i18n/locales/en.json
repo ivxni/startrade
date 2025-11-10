@@ -677,7 +677,7 @@
       },
       "cancellationRefund": {
         "title": "9. Cancellation & Refund Policy",
-        "content": "9.1 Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period.\n\n9.2 No Pro-Rated Refunds: Subscriptions are non-refundable. If you cancel mid-period, you retain access until period end but NO refund is provided.\n\n9.3 Right of Withdrawal (EU Consumers): EU consumers have a 14-day statutory right of withdrawal under German Civil Code (BGB § 355). However, this right expires if you actively use the Service during this period with your express consent (BGB § 356 Para. 4).\n\n9.4 Exceptional Refunds: We may issue discretionary refunds only for:\n• Technical failures preventing Service access for >72 consecutive hours\n• Duplicate charges or billing errors\n• Cancellation within 48 hours of subscription AND no Service usage\n\n9.5 Refund Process: Refund requests must be submitted to support@startrade.ai with detailed reasoning. We respond within 5-7 business days.\n\n9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action."
+        "content": "9.1 Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period.\n\n9.2 No Pro-Rated Refunds: Subscriptions are non-refundable. If you cancel mid-period, you retain access until period end but NO refund is provided.\n\n9.3 Right of Withdrawal (EU Consumers): EU consumers have a 14-day statutory right of withdrawal under German Civil Code (BGB § 355). However, this right expires if you actively use the Service during this period with your express consent (BGB § 356 Para. 4).\n\n9.4 Exceptional Refunds: We may issue discretionary refunds only for:\n• Technical failures preventing Service access for >72 consecutive hours\n• Duplicate charges or billing errors\n• Cancellation within 48 hours of subscription AND no Service usage\n\n9.5 Refund Process: Refund requests must be submitted to support@startrade.app with detailed reasoning. We respond within 5-7 business days.\n\n9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action."
       },
       "intellectualProperty": {
         "title": "10. Intellectual Property Rights",
@@ -709,7 +709,7 @@
       },
       "disputeResolution": {
         "title": "17. Dispute Resolution",
-        "content": "17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.ai to attempt informal resolution.\n\n17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.\n\n17.3 Arbitration: We may offer arbitration for disputes at our discretion. Arbitration terms will be specified separately if offered.\n\n17.4 Class Action Waiver: You agree to resolve disputes individually. You waive any right to participate in class actions or representative proceedings (to the extent permitted by law)."
+        "content": "17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.app to attempt informal resolution.\n\n17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.\n\n17.3 Arbitration: We may offer arbitration for disputes at our discretion. Arbitration terms will be specified separately if offered.\n\n17.4 Class Action Waiver: You agree to resolve disputes individually. You waive any right to participate in class actions or representative proceedings (to the extent permitted by law)."
       },
       "modifications": {
         "title": "18. Modifications to Terms",
@@ -717,14 +717,14 @@
       },
       "miscellaneous": {
         "title": "19. Miscellaneous Provisions",
-        "content": "19.1 Entire Agreement: These Terms, together with our Privacy Policy and Refund Policy, constitute the entire agreement between you and StarTrade.\n\n19.2 Severability: If any provision is found invalid or unenforceable, the remaining provisions remain in full effect.\n\n19.3 No Waiver: Our failure to enforce any right or provision does not constitute a waiver of that right.\n\n19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.\n\n19.5 Third-Party Rights: These Terms do not confer rights on any third parties.\n\n19.6 Headings: Section headings are for convenience only and do not affect interpretation.\n\n19.7 Contact: All legal notices must be sent in writing to: legal@startrade.ai"
+        "content": "19.1 Entire Agreement: These Terms, together with our Privacy Policy and Refund Policy, constitute the entire agreement between you and StarTrade.\n\n19.2 Severability: If any provision is found invalid or unenforceable, the remaining provisions remain in full effect.\n\n19.3 No Waiver: Our failure to enforce any right or provision does not constitute a waiver of that right.\n\n19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.\n\n19.5 Third-Party Rights: These Terms do not confer rights on any third parties.\n\n19.6 Headings: Section headings are for convenience only and do not affect interpretation.\n\n19.7 Contact: All legal notices must be sent in writing to: legal@startrade.app"
       },
       "contact": {
         "title": "20. Contact Information",
         "content": "For questions, concerns, or notices regarding these Terms:",
         "company": "StarTrade",
-        "email": "support@startrade.ai",
-        "legal": "legal@startrade.ai",
+        "email": "support@startrade.app",
+        "legal": "legal@startrade.app",
         "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
         "phone": "+49 152 21549784"
       }
@@ -742,8 +742,8 @@
           "content": "The data controller responsible for your personal data is:",
           "company": "StarTrade",
           "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
-          "email": "privacy@startrade.ai",
-          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "email": "privacy@startrade.app",
+          "dpo": "Data Protection Officer: dpo@startrade.app",
           "phone": "+49 152 21549784"
         }
       },
@@ -979,7 +979,7 @@
         ],
         "exercise": {
           "title": "How to Exercise Your Rights",
-          "content": "To exercise any rights, email us at privacy@startrade.ai with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
+          "content": "To exercise any rights, email us at privacy@startrade.app with:\n• Subject: 'GDPR Rights Request'\n• Your full name and registered email\n• Specific right(s) you wish to exercise\n• Proof of identity (to prevent unauthorized access)\n\nWe respond within 30 days. Complex requests may take up to 60 days with notification."
         }
       },
       "dataSecurity": {
@@ -1064,11 +1064,11 @@
       },
       "childrenPrivacy": {
         "title": "11. Children's Privacy",
-        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.ai."
+        "content": "StarTrade is NOT intended for individuals under 18 years of age. We do not knowingly collect personal data from minors.\n\nIf you are under 18, you must NOT:\n• Create a StarTrade account\n• Use our trading services\n• Provide any personal information\n\nIf we discover that a minor has provided data, we will immediately delete it and terminate the account. Parents/guardians who believe their child has used StarTrade should contact us at privacy@startrade.app."
       },
       "automatedDecisions": {
         "title": "12. Automated Decision-Making & Profiling",
-        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.ai to exercise these rights."
+        "content": "12.1 Trading Signals: Our AI algorithms analyze market data and generate trading signals automatically. This constitutes automated decision-making under GDPR Art. 22.\n\n12.2 No Significant Decisions: However, these automated processes do NOT make legally significant decisions about you personally. You retain full control:\n• You choose whether to use our signals\n• You can enable/disable bots anytime\n• You set risk parameters and limits\n• Final trading decisions rest with you\n\n12.3 Fraud Detection: We use automated profiling to detect suspicious activity, unusual trading patterns, and potential security threats. This is necessary for platform security (legitimate interest).\n\n12.4 Your Rights: You have the right to:\n• Request human review of automated decisions\n• Express your point of view\n• Contest the decision\n\nContact support@startrade.app to exercise these rights."
       },
       "thirdPartyLinks": {
         "title": "13. Third-Party Links & Integrations",
@@ -1087,8 +1087,8 @@
         "data_protection": {
           "title": "Contact Us",
           "content": "For privacy-related questions, requests, or concerns:",
-          "email": "privacy@startrade.ai",
-          "dpo": "Data Protection Officer: dpo@startrade.ai",
+          "email": "privacy@startrade.app",
+          "dpo": "Data Protection Officer: dpo@startrade.app",
           "mail": "StarTrade - Privacy Department, Kastanienallee 17, 71638 Ludwigsburg, Germany",
           "phone": "+49 152 21549784"
         },
@@ -1127,8 +1127,8 @@
       },
       "contact": {
         "title": "Contact",
-        "email": "info@startrade.ai",
-        "support": "support@startrade.ai",
+        "email": "info@startrade.app",
+        "support": "support@startrade.app",
         "phone": "+49 152 21549784"
       },
       "representative": {
@@ -1251,7 +1251,7 @@
         "title": "6. How to Request a Refund",
         "content": "If you believe you qualify for a refund under Section 3 (Exceptions), follow these steps:",
         "steps": [
-          "Email support@startrade.ai with subject line: 'Refund Request - [Your Name]'",
+          "Email support@startrade.app with subject line: 'Refund Request - [Your Name]'",
           "Include your registered email address and subscription details",
           "Clearly state the reason for your refund request and which exception applies",
           "Provide supporting evidence (screenshots, error messages, timestamps, etc.)",
@@ -1265,7 +1265,7 @@
       },
       "chargebacks": {
         "title": "7. Chargebacks & Disputes",
-        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.ai. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
+        "content": "7.1 Contact Us First: Before initiating a chargeback with your bank/card issuer, please contact us at support@startrade.app. Most issues can be resolved amicably.\n\n7.2 Chargeback Consequences: Filing an unauthorized or fraudulent chargeback will result in:\n• Immediate termination of your StarTrade account\n• Loss of access to all services and data\n• Blacklisting of your email and payment method\n• Potential legal action for fraud\n• Collection efforts for owed amounts plus fees\n\n7.3 Legitimate Disputes: If you have a legitimate dispute (e.g., unauthorized charge, service not received), we will cooperate fully. Provide evidence and we will investigate.\n\n7.4 Chargeback Fees: If you initiate a chargeback and we successfully dispute it, you will be liable for chargeback fees ($25-50 USD) plus any outstanding subscription fees."
       }
     },
     "cancellation": {
@@ -1280,7 +1280,7 @@
           "Confirm cancellation when prompted",
           "You will receive email confirmation"
         ],
-        "alternative": "Alternatively, email support@startrade.ai with 'Cancellation Request' in the subject line."
+        "alternative": "Alternatively, email support@startrade.app with 'Cancellation Request' in the subject line."
       },
       "effectiveDate": {
         "title": "2. Cancellation Effective Date",
@@ -1319,8 +1319,8 @@
     "contact": {
       "title": "Contact for Refund/Cancellation Questions",
       "content": "If you have questions about refunds or cancellations:",
-      "email": "support@startrade.ai",
-      "billing": "billing@startrade.ai",
+      "email": "support@startrade.app",
+      "billing": "billing@startrade.app",
       "phone": "+49 152 21549784",
       "hours": "Monday-Friday, 9:00-18:00 CET",
       "response": "We aim to respond within 24-48 hours (business days)."

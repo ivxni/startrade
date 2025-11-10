@@ -73,7 +73,7 @@
       },
       "cancellationRefund": {
         "title": "9. Cancellation & Refund Policy",
-        "content": "9.1 Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period.\n\n9.2 No Pro-Rated Refunds: Subscriptions are non-refundable. If you cancel mid-period, you retain access until period end but NO refund is provided.\n\n9.3 Right of Withdrawal (EU Consumers): EU consumers have a 14-day statutory right of withdrawal under German Civil Code (BGB § 355). However, this right expires if you actively use the Service during this period with your express consent (BGB § 356 Para. 4).\n\n9.4 Exceptional Refunds: We may issue discretionary refunds only for:\n• Technical failures preventing Service access for >72 consecutive hours\n• Duplicate charges or billing errors\n• Cancellation within 48 hours of subscription AND no Service usage\n\n9.5 Refund Process: Refund requests must be submitted to support@startrade.ai with detailed reasoning. We respond within 5-7 business days.\n\n9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action."
+        "content": "9.1 Cancellation: You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period.\n\n9.2 No Pro-Rated Refunds: Subscriptions are non-refundable. If you cancel mid-period, you retain access until period end but NO refund is provided.\n\n9.3 Right of Withdrawal (EU Consumers): EU consumers have a 14-day statutory right of withdrawal under German Civil Code (BGB § 355). However, this right expires if you actively use the Service during this period with your express consent (BGB § 356 Para. 4).\n\n9.4 Exceptional Refunds: We may issue discretionary refunds only for:\n• Technical failures preventing Service access for >72 consecutive hours\n• Duplicate charges or billing errors\n• Cancellation within 48 hours of subscription AND no Service usage\n\n9.5 Refund Process: Refund requests must be submitted to support@startrade.app with detailed reasoning. We respond within 5-7 business days.\n\n9.6 Chargebacks: Unauthorized chargebacks will result in immediate account termination and potential legal action."
       },
       "intellectualProperty": {
         "title": "10. Intellectual Property Rights",
@@ -105,7 +105,7 @@
       },
       "disputeResolution": {
         "title": "17. Dispute Resolution",
-        "content": "17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.ai to attempt informal resolution.\n\n17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.\n\n17.3 Arbitration: We may offer arbitration for disputes at our discretion. Arbitration terms will be specified separately if offered.\n\n17.4 Class Action Waiver: You agree to resolve disputes individually. You waive any right to participate in class actions or representative proceedings (to the extent permitted by law)."
+        "content": "17.1 Informal Resolution: Before filing any legal claim, you agree to contact us at support@startrade.app to attempt informal resolution.\n\n17.2 EU Online Dispute Resolution: The European Commission provides an online dispute resolution platform at https://ec.europa.eu/consumers/odr. We are not obligated to participate in alternative dispute resolution proceedings.\n\n17.3 Arbitration: We may offer arbitration for disputes at our discretion. Arbitration terms will be specified separately if offered.\n\n17.4 Class Action Waiver: You agree to resolve disputes individually. You waive any right to participate in class actions or representative proceedings (to the extent permitted by law)."
       },
       "modifications": {
         "title": "18. Modifications to Terms",
@@ -113,14 +113,14 @@
       },
       "miscellaneous": {
         "title": "19. Miscellaneous Provisions",
-        "content": "19.1 Entire Agreement: These Terms, together with our Privacy Policy and Refund Policy, constitute the entire agreement between you and StarTrade.\n\n19.2 Severability: If any provision is found invalid or unenforceable, the remaining provisions remain in full effect.\n\n19.3 No Waiver: Our failure to enforce any right or provision does not constitute a waiver of that right.\n\n19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.\n\n19.5 Third-Party Rights: These Terms do not confer rights on any third parties.\n\n19.6 Headings: Section headings are for convenience only and do not affect interpretation.\n\n19.7 Contact: All legal notices must be sent in writing to: legal@startrade.ai"
+        "content": "19.1 Entire Agreement: These Terms, together with our Privacy Policy and Refund Policy, constitute the entire agreement between you and StarTrade.\n\n19.2 Severability: If any provision is found invalid or unenforceable, the remaining provisions remain in full effect.\n\n19.3 No Waiver: Our failure to enforce any right or provision does not constitute a waiver of that right.\n\n19.4 Assignment: You may not assign or transfer these Terms. We may assign these Terms without restriction.\n\n19.5 Third-Party Rights: These Terms do not confer rights on any third parties.\n\n19.6 Headings: Section headings are for convenience only and do not affect interpretation.\n\n19.7 Contact: All legal notices must be sent in writing to: legal@startrade.app"
       },
       "contact": {
         "title": "20. Contact Information",
         "content": "For questions, concerns, or notices regarding these Terms:",
         "company": "StarTrade",
-        "email": "support@startrade.ai",
-        "legal": "legal@startrade.ai",
+        "email": "support@startrade.app",
+        "legal": "legal@startrade.app",
         "address": "Kastanienallee 17, 71638 Ludwigsburg, Germany",
         "phone": "+49 152 21549784"
       }

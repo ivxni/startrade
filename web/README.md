@@ -34,8 +34,8 @@ SMTP_SECURE=false
 SMTP_USER=your-email@gmail.com
 SMTP_PASS=your-app-password
 SITE_NAME=StarTrade
-SITE_URL=https://startrade.ai
-CONTACT_EMAIL=support@startrade.ai
+SITE_URL=https://startrade.app
+CONTACT_EMAIL=support@startrade.app
 ```
 
 For detailed setup instructions, see [NETLIFY_ENV_SETUP.md](./NETLIFY_ENV_SETUP.md).

@@ -1335,7 +1335,7 @@ const HomeNew = () => {
                   </div>
                   <div>
                     <h4>Email Support</h4>
-                    <a href="mailto:support@startrade.ai">support@startrade.ai</a>
+                    <a href="mailto:support@startrade.app">support@startrade.app</a>
                     <p>Response within 24 hours</p>
                   </div>
                 </div>
