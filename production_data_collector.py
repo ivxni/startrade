@@ -164,6 +164,11 @@ class ProductionDataCollector:
                 if df is None or df.empty:
                     df = self._collect_from_yfinance(symbol, tf, years)
                 
+                # If still no data, try interpolation from higher timeframe
+                if (df is None or df.empty) and tf in ['5m', '15m']:
+                    logger.info(f"    🔄 Interpolating {tf} from 1h data...")
+                    df = self._interpolate_timeframe(market_data.get('1h'), tf)
+                
                 if df is not None and not df.empty:
                     market_data[tf] = df
                     logger.info(f"    ✅ {len(df)} bars collected")
@@ -174,6 +179,35 @@ class ProductionDataCollector:
                 logger.error(f"    ❌ Error collecting {tf}: {e}")
         
         return market_data
+    
+    def _interpolate_timeframe(self, df_source: Optional[pd.DataFrame], target_tf: str) -> Optional[pd.DataFrame]:
+        """Interpolate lower timeframe data from higher timeframe"""
+        if df_source is None or df_source.empty:
+            return None
+        
+        try:
+            # Map target timeframe to minutes
+            tf_minutes = {'5m': 5, '15m': 15}
+            if target_tf not in tf_minutes:
+                return None
+            
+            minutes = tf_minutes[target_tf]
+            
+            # Resample to target timeframe
+            df_resampled = df_source.resample(f'{minutes}min').agg({
+                'open': 'first',
+                'high': 'max',
+                'low': 'min',
+                'close': 'last',
+                'volume': 'sum'
+            }).dropna()
+            
+            logger.info(f"    ✅ Interpolated {len(df_resampled)} bars for {target_tf}")
+            return df_resampled
+            
+        except Exception as e:
+            logger.error(f"    ❌ Interpolation failed: {e}")
+            return None
     
     def _collect_from_mt5(self, symbol: str, timeframe: str, years: int) -> Optional[pd.DataFrame]:
         """Collect from MetaTrader 5"""
@@ -372,9 +406,9 @@ class ProductionDataCollector:
             base_currency = symbol[:3]
             
             # Collect COT data
-            df = self.cot_collector.get_cot_data(base_currency)
+            df = self.cot_collector.fetch_cot_data(base_currency, weeks_back=156)  # 3 years of weekly data
             
-            if not df.empty:
+            if df is not None and not df.empty:
                 logger.info(f"    ✅ {len(df)} COT reports")
                 return df
             else:
@@ -391,7 +425,7 @@ class ProductionDataCollector:
         
         # Key intermarket instruments
         instruments = {
-            'DXY': '^DXY',  # Dollar Index
+            'DXY': 'DX-Y.NYB',  # Dollar Index (ICE)
             'GOLD': 'GC=F',  # Gold Futures
             'OIL': 'CL=F',  # Crude Oil
             'SPX': '^GSPC',  # S&P 500

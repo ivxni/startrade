@@ -24,7 +24,7 @@ class MacroDataCollector:
             # Interest Rates
             'EUR_RATE': 'ECBDFR',  # ECB Deposit Facility Rate
             'USD_RATE': 'FEDFUNDS',  # Federal Funds Rate
-            'GBP_RATE': 'BOERUKQ',  # BoE Rate
+            'GBP_RATE': 'GBRCPIALLMINMEI',  # UK CPI (BoE Rate nicht mehr verfügbar)
             'JPY_RATE': 'INTDSRJPM193N',  # Japan Policy Rate
             'CAD_RATE': 'IRSTCI01CAM156N',  # Canada Policy Rate
             'AUD_RATE': 'IRSTCI01AUM156N',  # Australia Policy Rate
@@ -40,7 +40,8 @@ class MacroDataCollector:
             # Market Indicators
             'VIX': 'VIXCLS',  # Volatility Index
             'US_10Y': 'DGS10',  # 10-Year Treasury Yield
-            'GOLD': 'GOLDAMGBD228NLBM',  # Gold Price
+            'US_2Y': 'DGS2',  # 2-Year Treasury Yield
+            'DOLLAR_INDEX': 'DTWEXBGS',  # Dollar Index (Trade Weighted)
             'OIL': 'DCOILWTICO',  # WTI Oil Price
         }
     

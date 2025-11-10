@@ -173,7 +173,11 @@ class ProductionFeatureEngineer:
         for period in [5, 10, 20, 30, 50, 100, 200]:
             df[f'sma_{period}'] = ta.sma(df['close'], length=period)
             df[f'ema_{period}'] = ta.ema(df['close'], length=period)
-            df[f'wma_{period}'] = ta.wma(df['close'], length=period)
+            # WMA manually calculated (pandas_ta compatibility)
+            weights = np.arange(1, period + 1)
+            df[f'wma_{period}'] = df['close'].rolling(period).apply(
+                lambda x: np.dot(x, weights) / weights.sum(), raw=True
+            )
         
         # MA Crossovers
         df['sma_cross_50_200'] = (df['sma_50'] > df['sma_200']).astype(int)
