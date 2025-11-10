@@ -36,7 +36,7 @@ from data_collector import DataCollector
 from data_sources.macro_collector import MacroDataCollector
 from data_sources.news_collector import NewsCollector
 from cot_data import COTDataCollector
-from intermarket_correlation import IntermarketCorrelation
+from intermarket_correlation import IntermarketAnalyzer
 from economic_calendar import EconomicCalendar
 
 logging.basicConfig(

@@ -201,12 +201,19 @@ class ProductionFeatureEngineer:
         # Bollinger Bands - 8 features
         for period in [20, 50]:
             bbands = ta.bbands(df['close'], length=period, std=2)
-            if bbands is not None:
-                df[f'bb_upper_{period}'] = bbands[f'BBU_{period}_2.0']
-                df[f'bb_middle_{period}'] = bbands[f'BBM_{period}_2.0']
-                df[f'bb_lower_{period}'] = bbands[f'BBL_{period}_2.0']
-                df[f'bb_width_{period}'] = (df[f'bb_upper_{period}'] - df[f'bb_lower_{period}']) / df[f'bb_middle_{period}']
-                df[f'bb_position_{period}'] = (df['close'] - df[f'bb_lower_{period}']) / (df[f'bb_upper_{period}'] - df[f'bb_lower_{period}'])
+            if bbands is not None and not bbands.empty:
+                # Try different column name formats (pandas_ta compatibility)
+                bb_cols = bbands.columns.tolist()
+                upper_col = [c for c in bb_cols if 'BBU' in c or 'upper' in c.lower()]
+                middle_col = [c for c in bb_cols if 'BBM' in c or 'middle' in c.lower() or 'basis' in c.lower()]
+                lower_col = [c for c in bb_cols if 'BBL' in c or 'lower' in c.lower()]
+                
+                if upper_col and middle_col and lower_col:
+                    df[f'bb_upper_{period}'] = bbands[upper_col[0]]
+                    df[f'bb_middle_{period}'] = bbands[middle_col[0]]
+                    df[f'bb_lower_{period}'] = bbands[lower_col[0]]
+                    df[f'bb_width_{period}'] = (df[f'bb_upper_{period}'] - df[f'bb_lower_{period}']) / df[f'bb_middle_{period}']
+                    df[f'bb_position_{period}'] = (df['close'] - df[f'bb_lower_{period}']) / (df[f'bb_upper_{period}'] - df[f'bb_lower_{period}'])
         
         # Stochastic - 6 features
         stoch = ta.stoch(df['high'], df['low'], df['close'], k=14, d=3)

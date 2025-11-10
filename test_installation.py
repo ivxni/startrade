@@ -1,8 +1,10 @@
 """
-Test Script - Prüft ob alle wichtigen Packages installiert sind
+Test Script - Prueft ob alle wichtigen Packages installiert sind
 """
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
 
-print("🔍 Teste Installation...\n")
+print("Teste Installation...\n")
 
 # Test 1: Core Packages
 try:
