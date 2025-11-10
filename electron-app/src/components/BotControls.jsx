@@ -17,8 +17,8 @@ const BotControls = () => {
   const { adaptiveParams, botStatus, refreshData } = useData();
   const { licenseStatus, getAvailableSymbols, isSymbolAvailable, getTierName } = useLicense();
   
-  // Get all symbols (all 7 pairs)
-  const allSymbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+  // Get all symbols (all 7 pairs - matching trained models)
+  const allSymbols = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
   
   // Get available symbols based on license tier
   const availableSymbols = getAvailableSymbols();

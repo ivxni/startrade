@@ -1,0 +1,261 @@
+import React from 'react';
+import { useData } from '../context/DataContext';
+import { useLicense } from '../hooks/useLicense';
+import BalanceChart from './BalanceChart';
+import styles from './DashboardNew.module.scss';
+
+/**
+ * Professional Dashboard Component
+ * Clean, minimalist design with essential trading metrics
+ */
+const DashboardNew = () => {
+  const { accountInfo, mt5Trades, performance, initialLoading } = useData();
+  const { getTierName, licenseStatus } = useLicense();
+  
+  // All 7 trained models
+  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
+
+  if (initialLoading) {
+    return (
+      <div className={styles.dashboard}>
+        <div className={styles.loading}>
+          <div className={styles.spinner}></div>
+          <p>Loading Dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const pnl = accountInfo ? accountInfo.equity - accountInfo.balance : 0;
+  const pnlPercent = accountInfo ? (pnl / accountInfo.balance) * 100 : 0;
+  
+  // Get currency symbol
+  const getCurrencySymbol = (currency) => {
+    const symbols = {
+      'USD': '$', 'EUR': '€', 'GBP': '£', 'JPY': '¥',
+      'CHF': 'CHF', 'AUD': 'A$', 'CAD': 'C$', 'NZD': 'NZ$'
+    };
+    return symbols[currency] || currency || '$';
+  };
+  
+  // Format currency
+  const formatCurrency = (value, decimals = 2) => {
+    if (value === null || value === undefined) return '0.00';
+    const locale = accountInfo?.currency === 'EUR' ? 'de-DE' : 'en-US';
+    return value.toLocaleString(locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  };
+  
+  const currencySymbol = getCurrencySymbol(accountInfo?.currency);
+
+  // Calculate total trades and overall win rate
+  const totalStats = TRADING_SYMBOLS.reduce((acc, symbol) => {
+    const data = performance[symbol] || {};
+    acc.trades += data.total_trades || 0;
+    acc.wins += data.winning_trades || 0;
+    return acc;
+  }, { trades: 0, wins: 0 });
+  
+  const overallWinRate = totalStats.trades > 0 ? (totalStats.wins / totalStats.trades) * 100 : 0;
+
+  return (
+    <div className={styles.dashboard}>
+      {/* Header */}
+      <div className={styles.header}>
+        <div>
+          <h1>Dashboard</h1>
+          <p className={styles.subtitle}>Real-time trading overview</p>
+        </div>
+        <div className={styles.headerRight}>
+          <div className={styles.licenseBadge}>
+            {getTierName()}
+          </div>
+          <div className={styles.lastUpdate}>
+            {new Date().toLocaleTimeString()}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Stats Grid */}
+      <div className={styles.statsGrid}>
+        <div className={styles.statCard}>
+          <div className={styles.statHeader}>
+            <span className={styles.statLabel}>Balance</span>
+            <span className={styles.statCurrency}>{accountInfo?.currency || 'USD'}</span>
+          </div>
+          <div className={styles.statValue}>
+            {currencySymbol}{formatCurrency(accountInfo?.balance)}
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statHeader}>
+            <span className={styles.statLabel}>Equity</span>
+            <span className={styles.statInfo}>1:{accountInfo?.leverage || 50}</span>
+          </div>
+          <div className={styles.statValue}>
+            {currencySymbol}{formatCurrency(accountInfo?.equity)}
+          </div>
+        </div>
+
+        <div className={`${styles.statCard} ${pnl >= 0 ? styles.positive : styles.negative}`}>
+          <div className={styles.statHeader}>
+            <span className={styles.statLabel}>P&L</span>
+            <span className={styles.statPercent}>
+              {pnlPercent >= 0 ? '+' : ''}{formatCurrency(pnlPercent, 1)}%
+            </span>
+          </div>
+          <div className={styles.statValue}>
+            {pnl >= 0 ? '+' : ''}{currencySymbol}{formatCurrency(Math.abs(pnl))}
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statHeader}>
+            <span className={styles.statLabel}>Free Margin</span>
+            <span className={styles.statInfo}>Available</span>
+          </div>
+          <div className={styles.statValue}>
+            {currencySymbol}{formatCurrency(accountInfo?.free_margin)}
+          </div>
+        </div>
+      </div>
+
+      {/* Balance Chart */}
+      <div className={styles.chartSection}>
+        <div className={styles.sectionHeader}>
+          <h2>Balance History</h2>
+          <span className={styles.tradeCount}>{mt5Trades.length} trades</span>
+        </div>
+        <div className={styles.chartCard}>
+          <BalanceChart 
+            trades={mt5Trades} 
+            currentBalance={accountInfo?.balance || 0} 
+          />
+        </div>
+      </div>
+
+      {/* Trading Stats Overview */}
+      <div className={styles.overviewSection}>
+        <div className={styles.overviewCard}>
+          <span className={styles.overviewLabel}>Total Trades</span>
+          <span className={styles.overviewValue}>{totalStats.trades}</span>
+        </div>
+        <div className={styles.overviewCard}>
+          <span className={styles.overviewLabel}>Winning Trades</span>
+          <span className={styles.overviewValue}>{totalStats.wins}</span>
+        </div>
+        <div className={styles.overviewCard}>
+          <span className={styles.overviewLabel}>Overall Win Rate</span>
+          <span className={`${styles.overviewValue} ${overallWinRate >= 50 ? styles.positive : ''}`}>
+            {overallWinRate.toFixed(1)}%
+          </span>
+        </div>
+      </div>
+
+      {/* Performance by Symbol */}
+      <div className={styles.performanceSection}>
+        <h2>Performance by Currency Pair</h2>
+        <div className={styles.performanceTable}>
+          <div className={styles.tableHeader}>
+            <div>Symbol</div>
+            <div>Trades</div>
+            <div>Win Rate</div>
+            <div>Profit Factor</div>
+          </div>
+          {TRADING_SYMBOLS.map(symbol => {
+            const data = performance[symbol] || { total_trades: 0, win_rate: 0, profit_factor: 0 };
+            const winRate = data.win_rate || 0;
+            const profitFactor = data.profit_factor || 0;
+            
+            return (
+              <div key={symbol} className={styles.tableRow}>
+                <div className={styles.symbolCell}>
+                  <span className={styles.symbolName}>{symbol}</span>
+                </div>
+                <div className={styles.tradeCell}>{data.total_trades || 0}</div>
+                <div className={styles.winRateCell}>
+                  <div className={styles.progressBar}>
+                    <div 
+                      className={styles.progressFill} 
+                      style={{ 
+                        width: `${winRate}%`,
+                        backgroundColor: winRate >= 50 ? '#10b981' : winRate >= 40 ? '#f59e0b' : '#ef4444'
+                      }}
+                    />
+                  </div>
+                  <span>{winRate.toFixed(1)}%</span>
+                </div>
+                <div className={`${styles.pfCell} ${profitFactor >= 1 ? styles.positive : ''}`}>
+                  {profitFactor.toFixed(2)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Recent Trades */}
+      <div className={styles.tradesSection}>
+        <h2>Recent Trades</h2>
+        {mt5Trades.length === 0 ? (
+          <div className={styles.emptyState}>
+            <p>No trades recorded yet</p>
+            <span>Start the bot to see your trading history</span>
+          </div>
+        ) : (
+          <div className={styles.tradesTable}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Pair</th>
+                  <th>Type</th>
+                  <th>Direction</th>
+                  <th>Volume</th>
+                  <th>Price</th>
+                  <th>P&L</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mt5Trades.slice(0, 10).map((trade, index) => (
+                  <tr key={index}>
+                    <td>{new Date(trade.timestamp).toLocaleString('en-US', { 
+                      month: 'short', 
+                      day: 'numeric', 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    })}</td>
+                    <td className={styles.symbolCell}>{trade.symbol}</td>
+                    <td>
+                      <span className={`${styles.badge} ${trade.entry_type === 'ENTRY' ? styles.entry : styles.exit}`}>
+                        {trade.entry_type}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`${styles.badge} ${trade.direction === 'BUY' ? styles.buy : styles.sell}`}>
+                        {trade.direction}
+                      </span>
+                    </td>
+                    <td>{formatCurrency(trade.volume, 2)}</td>
+                    <td>{formatCurrency(trade.price, 5)}</td>
+                    <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
+                      {trade.entry_type === 'ENTRY' ? '—' : 
+                        `${trade.profit >= 0 ? '+' : ''}${currencySymbol}${formatCurrency(Math.abs(trade.profit))}`
+                      }
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default DashboardNew;
+

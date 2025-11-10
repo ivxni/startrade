@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 import TitleBar from './components/TitleBar';
-import Dashboard from './components/Dashboard';
+import DashboardNew from './components/DashboardNew';
 import BotControls from './components/BotControls';
 import Settings from './components/Settings';
 import Login from './components/Login';
@@ -103,7 +103,7 @@ function AppContent() {
 
         {/* Main Content */}
         <div className="main-content">
-          {activeTab === 'dashboard' && <Dashboard />}
+          {activeTab === 'dashboard' && <DashboardNew />}
           {activeTab === 'bot' && <BotControls />}
           {activeTab === 'settings' && <Settings />}
         </div>

@@ -10,8 +10,8 @@ import styles from './Dashboard.module.scss';
 const Dashboard = () => {
   const { accountInfo, mt5Trades, performance, initialLoading } = useData();
   
-  // 24/7 TRADING! All 7 symbols
-  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'];
+  // All 7 trained models
+  const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
 
   if (initialLoading) {
     return (

@@ -10,8 +10,8 @@ import API from '../services/api';
 const TIER_RESTRICTIONS = {
   'none': [],  // No license = no trading
   'starter': ['EURUSD', 'GBPUSD', 'USDJPY'],  // Starter: Only 3 pairs
-  'monthly': ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'],  // All 7 pairs
-  'yearly': ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD'],  // All 7 pairs
+  'monthly': ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'],  // All 7 pairs (trained models)
+  'yearly': ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'],  // All 7 pairs (trained models)
 };
 
 export const useLicense = () => {
