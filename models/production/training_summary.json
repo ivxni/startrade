@@ -1,0 +1,32 @@
+{
+  "EURUSD": {
+    "status": "failed",
+    "error": "No 1h data"
+  },
+  "GBPUSD": {
+    "status": "failed",
+    "error": "No 1h data"
+  },
+  "USDJPY": {
+    "status": "failed",
+    "error": "No 1h data"
+  },
+  "AUDUSD": {
+    "status": "failed",
+    "error": "No 1h data"
+  },
+  "USDCAD": {
+    "status": "failed",
+    "error": "No 1h data"
+  },
+  "NZDUSD": {
+    "symbol": "NZDUSD",
+    "status": "failed",
+    "error": "'BBU_20_2.0'"
+  },
+  "USDCHF": {
+    "symbol": "USDCHF",
+    "status": "failed",
+    "error": "'BBU_20_2.0'"
+  }
+}

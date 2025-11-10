@@ -65,7 +65,7 @@ class ProductionDataCollector:
         self.macro_collector = MacroDataCollector()
         self.news_collector = NewsCollector()
         self.cot_collector = COTDataCollector()
-        self.intermarket = IntermarketCorrelation()
+        self.intermarket = IntermarketAnalyzer()
         self.economic_calendar = EconomicCalendar()
         
         # Data storage
