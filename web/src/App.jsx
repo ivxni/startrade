@@ -11,9 +11,11 @@ import RefundPolicy from './pages/refund-policy/RefundPolicy';
 import Quote from './pages/quote/Quote';
 import LoginNew from './pages/auth/LoginNew';
 import RegisterNew from './pages/auth/RegisterNew';
-import DashboardNew from './pages/dashboard/DashboardNew';
+import DashboardProfessional from './pages/dashboard/DashboardProfessional';
 import DashboardPricing from './pages/dashboard/DashboardPricing';
 import ProductDetails from './pages/dashboard/ProductDetails';
+import PaymentSuccess from './pages/payment/PaymentSuccess';
+import PaymentCancel from './pages/payment/PaymentCancel';
 import ScrollToTop from './components/ScrollToTop';
 import StructuredData from './components/seo/StructuredData';
 import CookieConsent from './components/CookieConsent/CookieConsent';
@@ -52,13 +54,19 @@ function App() {
               <RegisterNew />
           } />
           <Route path="/dashboard" element={
-              <DashboardNew />
+              <DashboardProfessional />
           } />
           <Route path="/dashboard/pricing" element={
               <DashboardPricing />
           } />
           <Route path="/dashboard/product/:planId" element={
               <ProductDetails />
+          } />
+          <Route path="/payment/success" element={
+              <PaymentSuccess />
+          } />
+          <Route path="/payment/cancel" element={
+              <PaymentCancel />
           } />
         </Routes>
         <FooterNew />

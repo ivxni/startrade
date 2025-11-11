@@ -25,9 +25,8 @@ import SEO from "../../components/seo/SEO";
 
 const ProductDetails = () => {
   const navigate = useNavigate();
-  const { lang, planId } = useParams();
+  const { planId } = useParams();
   const [searchParams] = useSearchParams();
-  const currentLang = lang || 'en';
   const billingCycle = searchParams.get('billing') || 'monthly';
   
   const [isLoading, setIsLoading] = useState(false);
@@ -149,18 +148,56 @@ const ProductDetails = () => {
   const plan = plans[planId] || plans.starter;
   const currentPrice = plan.prices[billingCycle];
 
-  const handlePurchase = () => {
+  const handlePurchase = async () => {
     setIsLoading(true);
-    // Simulate redirect to Stripe
-    setTimeout(() => {
+    
+    try {
       if (plan.enterprise) {
         window.location.href = 'mailto:sales@startrade.app?subject=Enterprise%20Plan%20Inquiry';
-      } else {
-        // In production, this would redirect to Stripe checkout
-        alert(`Redirecting to Stripe checkout for ${plan.name} plan - ${billingCycle} billing`);
+        return;
       }
+      
+      const token = localStorage.getItem('auth_token');
+      if (!token) {
+        alert('Please login first');
+        navigate('/login');
+        return;
+      }
+      
+      // Call backend to create checkout session
+      const response = await fetch('http://localhost:8000/api/payment/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          plan_id: planId,
+          billing_cycle: billingCycle
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        alert(data.detail || 'Failed to create checkout session');
+        setIsLoading(false);
+        return;
+      }
+      
+      // In production, redirect to Stripe
+      // window.location.href = data.url;
+      
+      // For development, redirect to success page
+      if (data.dev_mode) {
+        window.location.href = data.url;
+      }
+      
+    } catch (error) {
+      console.error('Payment error:', error);
+      alert('An error occurred. Please try again.');
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -173,10 +210,7 @@ const ProductDetails = () => {
 
       {/* Background */}
       <div className={styles.productBackground}>
-        <div 
-          className={styles.gradientOrb}
-          style={{ background: `${plan.gradient.replace('linear-gradient', 'radial-gradient').replace('135deg', 'circle')}, transparent 70%)` }}
-        />
+        <div className={styles.gradientOrb} />
         <div className={styles.gridPattern} />
       </div>
 
@@ -189,7 +223,7 @@ const ProductDetails = () => {
         >
           <button
             className={styles.backButton}
-            onClick={() => navigate(`/${currentLang}/dashboard/pricing`)}
+            onClick={() => navigate('/dashboard/pricing')}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
             <span>Back to Pricing</span>
@@ -282,11 +316,11 @@ const ProductDetails = () => {
                 <div className={styles.billingCycle}>
                   <span>Available:</span>
                   <div className={styles.availablePlan}>
-                    {plan.prices.weekly?.amount && <span>Weekly: ${plan.prices.weekly.amount}</span>}
-                    {plan.prices.monthly?.amount && <span>Monthly: ${plan.prices.monthly.amount}</span>}
+                    {plan.prices.weekly?.amount && <span>Weekly: €{plan.prices.weekly.amount}</span>}
+                    {plan.prices.monthly?.amount && <span>Monthly: €{plan.prices.monthly.amount}</span>}
                     {plan.prices.yearly?.amount && (
                       <span>
-                        Yearly: ${plan.prices.yearly.amount}
+                        Yearly: €{plan.prices.yearly.amount}
                         {plan.prices.yearly.savings && ` (${plan.prices.yearly.savings})`}
                       </span>
                     )}
@@ -299,7 +333,7 @@ const ProductDetails = () => {
                   <span className={styles.customPrice}>Contact Sales</span>
                 ) : (
                   <>
-                    <span className={styles.currency}>$</span>
+                    <span className={styles.currency}>€</span>
                     <span className={styles.amount}>{currentPrice.amount}</span>
                     <span className={styles.period}>/{currentPrice.period}</span>
                   </>
@@ -338,7 +372,7 @@ const ProductDetails = () => {
 
             <div className={styles.needHelp}>
               <p>Need help choosing?</p>
-              <a href={`/${currentLang}/contact`}>Contact our sales team</a>
+              <a href="mailto:support@startrade.app">Contact our sales team</a>
             </div>
           </motion.div>
         </div>

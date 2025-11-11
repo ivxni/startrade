@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -20,8 +20,6 @@ import SEO from "../../components/seo/SEO";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
-  const { lang } = useParams();
-  const currentLang = lang || 'en';
   const [billingCycle] = useState('monthly'); // Default billing cycle
 
   const pricingPlans = [
@@ -99,7 +97,7 @@ const DashboardPricing = () => {
 
   const handleSelectPlan = (plan) => {
     // Navigate to product details page
-    navigate(`/${currentLang}/dashboard/product/${plan.id}?billing=${billingCycle}`);
+    navigate(`/dashboard/product/${plan.id}?billing=${billingCycle}`);
   };
 
   const getPriceDisplay = (plan) => {
@@ -155,7 +153,7 @@ const DashboardPricing = () => {
         >
           <button
             className={styles.backButton}
-            onClick={() => navigate(`/${currentLang}/dashboard`)}
+            onClick={() => navigate('/dashboard')}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
             <span>Back to Dashboard</span>
@@ -247,7 +245,7 @@ const DashboardPricing = () => {
               <div className={styles.comparisonIcon}>
                 <FontAwesomeIcon icon={faChartLine} />
               </div>
-              <h4>86.4% Accuracy</h4>
+              <h4>61.4% Accuracy</h4>
               <p>Advanced ML models trained on millions of data points</p>
             </div>
             <div className={styles.comparisonItem}>

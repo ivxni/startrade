@@ -58,6 +58,11 @@ from routers import licenses_mongo
 print(f"[ROUTER] Loading licenses_mongo router with prefix: {licenses_mongo.router.prefix}")
 app.include_router(licenses_mongo.router)
 
+# Payment system (Stripe Integration)
+from routers import payment
+print(f"[ROUTER] Loading payment router with prefix: {payment.router.prefix}")
+app.include_router(payment.router)
+
 app.include_router(account.router)
 app.include_router(settings_router.router)  # Settings router (MT5 connection test, risk settings)
 app.include_router(trades.router)
