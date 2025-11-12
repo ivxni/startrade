@@ -8,7 +8,6 @@ import {
   faHeadset,
   faCopy,
   faCheck,
-  faDollar,
   faHistory,
   faShieldAlt,
   faKey,

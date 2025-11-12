@@ -9,8 +9,6 @@ import {
   faLightbulb,
   faExternalLink,
   faRobot,
-  faChartLine,
-  faKey,
   faCircleCheck
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./Documentation.module.scss";
