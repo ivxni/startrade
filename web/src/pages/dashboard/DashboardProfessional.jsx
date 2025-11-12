@@ -14,7 +14,9 @@ import {
   faKey,
   faTags,
   faCalendarAlt,
-  faGem
+  faGem,
+  faLock,
+  faRocket
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardProfessional.module.scss";
 import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar";
@@ -214,7 +216,9 @@ const DashboardProfessional = () => {
               transition={{ delay: 0.1 }}
             >
               <div className={styles.bannerContent}>
-                <div className={styles.bannerIcon}>🚀</div>
+                <div className={styles.bannerIconWrapper}>
+                  <FontAwesomeIcon icon={faLock} />
+                </div>
                 <div className={styles.bannerText}>
                   <h3>No Active License</h3>
                   <p>Unlock all trading features now</p>
@@ -224,7 +228,8 @@ const DashboardProfessional = () => {
                 className={styles.buyNowBtn}
                 onClick={() => navigate('/dashboard/pricing')}
               >
-                Buy License Now
+                <FontAwesomeIcon icon={faRocket} />
+                Get License Now
               </button>
             </motion.div>
           )}
