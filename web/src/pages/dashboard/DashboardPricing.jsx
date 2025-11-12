@@ -87,6 +87,7 @@ const DashboardPricing = () => {
           onClick={() => navigate('/dashboard')}
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
           <span>Back to Dashboard</span>
@@ -96,7 +97,7 @@ const DashboardPricing = () => {
           className={styles.pricingHero}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.05 }}
+          transition={{ duration: 0.4, delay: 0.05, ease: "easeOut" }}
         >
           <div className={styles.badge}>
             <span>AI-Powered Forex Trading</span>
@@ -112,7 +113,12 @@ const DashboardPricing = () => {
               className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + index * 0.05 }}
+              transition={{ 
+                duration: 0.4, 
+                delay: 0.15 + index * 0.05, 
+                ease: "easeOut"
+              }}
+              style={{ willChange: 'auto' }}
             >
               {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
               {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
