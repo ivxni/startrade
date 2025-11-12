@@ -121,7 +121,7 @@ const FooterNew = () => {
           </div>
         </div>
 
-        {/* Newsletter Section */}
+        {/* Newsletter Section
         <div className={styles.newsletter}>
           <div className={styles.newsletterContent}>
             <div>
@@ -137,7 +137,7 @@ const FooterNew = () => {
               <button type="submit">Subscribe</button>
             </form>
           </div>
-        </div>
+        </div>*/}
 
         {/* Bottom Bar */}
         <div className={styles.bottomBar}>

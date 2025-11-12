@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
 import HomeNew from './pages/home/HomeNew';
@@ -13,7 +13,9 @@ import LoginNew from './pages/auth/LoginNew';
 import RegisterNew from './pages/auth/RegisterNew';
 import DashboardProfessional from './pages/dashboard/DashboardProfessional';
 import DashboardPricing from './pages/dashboard/DashboardPricing';
+import DashboardSettings from './pages/dashboard/DashboardSettings';
 import ProductDetails from './pages/dashboard/ProductDetails';
+import Documentation from './pages/docs/Documentation';
 import PaymentSuccess from './pages/payment/PaymentSuccess';
 import PaymentCancel from './pages/payment/PaymentCancel';
 import ScrollToTop from './components/ScrollToTop';
@@ -22,14 +24,16 @@ import CookieConsent from './components/CookieConsent/CookieConsent';
 
 import './styles/main.scss';
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const isDashboardRoute = location.pathname.startsWith('/dashboard');
+
   return (
-    <HelmetProvider>
-      <div className="App">
-        <StructuredData />
-        <ScrollToTop />
-        <CookieConsent />
-        <Header />
+    <>
+      <StructuredData />
+      <ScrollToTop />
+      <CookieConsent />
+      {!isDashboardRoute && <Header />}
         <Routes>
           <Route path="/" element={<HomeNew />} />
           <Route path="/imprint" element={
@@ -59,8 +63,14 @@ function App() {
           <Route path="/dashboard/pricing" element={
               <DashboardPricing />
           } />
+          <Route path="/dashboard/settings" element={
+              <DashboardSettings />
+          } />
           <Route path="/dashboard/product/:planId" element={
               <ProductDetails />
+          } />
+          <Route path="/docs" element={
+              <Documentation />
           } />
           <Route path="/payment/success" element={
               <PaymentSuccess />
@@ -69,7 +79,16 @@ function App() {
               <PaymentCancel />
           } />
         </Routes>
-        <FooterNew />
+        {!isDashboardRoute && <FooterNew />}
+      </>
+  );
+}
+
+function App() {
+  return (
+    <HelmetProvider>
+      <div className="App">
+        <AppContent />
       </div>
     </HelmetProvider>
   );

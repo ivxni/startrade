@@ -111,14 +111,14 @@ const CookieConsent = () => {
                 <div className={styles.cookieIcon}>
                   <FontAwesomeIcon icon={faCookie} />
                 </div>
-                <h3>Wir verwenden Cookies</h3>
+                <h3>We Use Cookies</h3>
               </div>
 
               <div className={styles.cookieBody}>
                 <p>
-                  Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung zu bieten. Weitere Infos in unserer{' '}
+                  We use cookies to provide you with the best possible experience. More information in our{' '}
                   <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-                    Datenschutzerklärung
+                    Privacy Policy
                   </a>.
                 </p>
               </div>
@@ -129,20 +129,20 @@ const CookieConsent = () => {
                   onClick={() => setShowSettings(true)}
                 >
                   <FontAwesomeIcon icon={faCog} />
-                  Einstellungen
+                  Settings
                 </button>
                 <button 
                   className={styles.btnNecessary}
                   onClick={handleAcceptNecessary}
                 >
-                  Nur Notwendige
+                  Necessary Only
                 </button>
                 <button 
                   className={styles.btnAccept}
                   onClick={handleAcceptAll}
                 >
                   <FontAwesomeIcon icon={faCheck} />
-                  Alle akzeptieren
+                  Accept All
                 </button>
               </div>
             </>
@@ -150,7 +150,7 @@ const CookieConsent = () => {
             // Settings Panel
             <>
               <div className={styles.settingsHeader}>
-                <h3>Cookie-Einstellungen</h3>
+                <h3>Cookie Settings</h3>
                 <button 
                   className={styles.btnClose}
                   onClick={() => setShowSettings(false)}
@@ -161,7 +161,7 @@ const CookieConsent = () => {
 
               <div className={styles.settingsBody}>
                 <p className={styles.settingsIntro}>
-                  Wir verwenden verschiedene Arten von Cookies. Sie können Ihre Einwilligung für jede Kategorie einzeln anpassen.
+                  We use different types of cookies. You can customize your consent for each category individually.
                 </p>
 
                 {/* Necessary Cookies */}
@@ -170,9 +170,9 @@ const CookieConsent = () => {
                     <div className={styles.categoryInfo}>
                       <h4>
                         <FontAwesomeIcon icon={faShieldAlt} />
-                        Notwendige Cookies
+                        Necessary Cookies
                       </h4>
-                      <span className={styles.categoryBadge}>Immer aktiv</span>
+                      <span className={styles.categoryBadge}>Always Active</span>
                     </div>
                     <label className={`${styles.switch} ${styles.disabled}`}>
                       <input 
@@ -184,7 +184,7 @@ const CookieConsent = () => {
                     </label>
                   </div>
                   <p className={styles.categoryDescription}>
-                    Erforderlich für grundlegende Funktionen wie Navigation und Authentifizierung.
+                    Required for basic functionality such as navigation and authentication.
                   </p>
                 </div>
 
@@ -192,7 +192,7 @@ const CookieConsent = () => {
                 <div className={styles.cookieCategory}>
                   <div className={styles.categoryHeader}>
                     <div className={styles.categoryInfo}>
-                      <h4>Funktionale Cookies</h4>
+                      <h4>Functional Cookies</h4>
                     </div>
                     <label className={styles.switch}>
                       <input 
@@ -204,7 +204,7 @@ const CookieConsent = () => {
                     </label>
                   </div>
                   <p className={styles.categoryDescription}>
-                    Speichern Ihre Präferenzen und Einstellungen für ein besseres Nutzererlebnis.
+                    Store your preferences and settings for a better user experience.
                   </p>
                 </div>
 
@@ -212,7 +212,7 @@ const CookieConsent = () => {
                 <div className={styles.cookieCategory}>
                   <div className={styles.categoryHeader}>
                     <div className={styles.categoryInfo}>
-                      <h4>Analyse-Cookies</h4>
+                      <h4>Analytics Cookies</h4>
                     </div>
                     <label className={styles.switch}>
                       <input 
@@ -224,7 +224,7 @@ const CookieConsent = () => {
                     </label>
                   </div>
                   <p className={styles.categoryDescription}>
-                    Helfen uns, die Website-Nutzung zu verstehen und kontinuierlich zu verbessern.
+                    Help us understand website usage and continuously improve our services.
                   </p>
                 </div>
 
@@ -232,7 +232,7 @@ const CookieConsent = () => {
                 <div className={styles.cookieCategory}>
                   <div className={styles.categoryHeader}>
                     <div className={styles.categoryInfo}>
-                      <h4>Marketing-Cookies</h4>
+                      <h4>Marketing Cookies</h4>
                     </div>
                     <label className={styles.switch}>
                       <input 
@@ -244,7 +244,7 @@ const CookieConsent = () => {
                     </label>
                   </div>
                   <p className={styles.categoryDescription}>
-                    Ermöglichen personalisierte Werbung und Messung von Kampagnen-Effektivität.
+                    Enable personalized advertising and measurement of campaign effectiveness.
                   </p>
                 </div>
               </div>
@@ -254,20 +254,20 @@ const CookieConsent = () => {
                   className={styles.btnNecessary}
                   onClick={handleAcceptNecessary}
                 >
-                  Nur Notwendige
+                  Necessary Only
                 </button>
                 <button 
                   className={styles.btnSave}
                   onClick={handleSavePreferences}
                 >
                   <FontAwesomeIcon icon={faCheck} />
-                  Auswahl speichern
+                  Save Selection
                 </button>
                 <button 
                   className={styles.btnAccept}
                   onClick={handleAcceptAll}
                 >
-                  Alle akzeptieren
+                  Accept All
                 </button>
               </div>
             </>

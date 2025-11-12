@@ -1,22 +1,8 @@
 .pricingPage {
   min-height: 100vh;
-  background: #0f0f23;
   color: #f8fafc;
-  padding: 6.5rem 0 5rem;
+  padding: 2.5rem 0 4rem;
   position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1400px;
-    height: 600px;
-    background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
-    pointer-events: none;
-  }
 }
 
 .pricingContainer {
@@ -126,34 +112,40 @@
 }
 
 .pricingCard {
-  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+    rgba(0, 0, 0, 0.03) 0%,
+    rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 2.25rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  backdrop-filter: blur(10px);
+  will-change: border-color, box-shadow;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-font-smoothing: subpixel-antialiased;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 
   &:hover {
-    transform: translateY(-6px) translateZ(0);
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   &.popular {
-    background: rgba(99, 102, 241, 0.05);
-    border: 2px solid #6366f1;
-    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
-    transform: scale(1.02) translateZ(0);
+    background: linear-gradient(135deg,
+      rgba(99, 102, 241, 0.04) 0%,
+      rgba(139, 92, 246, 0.04) 100%);
+    border: 2px solid rgba(99, 102, 241, 0.6);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     &:hover {
-      transform: scale(1.02) translateY(-6px) translateZ(0);
+      border-color: rgba(99, 102, 241, 0.8);
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
   }
 }
@@ -272,6 +264,69 @@
   }
 }
 
+// Carousel Styles
+.pricingCarousel {
+  display: none;
+
+  @media (max-width: 968px) {
+    display: block;
+  }
+}
+
+.pricingGrid {
+  @media (max-width: 968px) {
+    display: none;
+  }
+}
+
+.embla {
+  overflow: hidden;
+  margin: 0 -1rem;
+}
+
+.embla__container {
+  display: flex;
+  gap: 0;
+}
+
+.embla__slide {
+  flex: 0 0 85%;
+  min-width: 0;
+  padding: 0 0.75rem;
+
+  @media (max-width: 640px) {
+    flex: 0 0 90%;
+  }
+}
+
+.embla__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.embla__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+
+  &.is_selected {
+    background: #6366f1;
+    width: 24px;
+    border-radius: 4px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
 @media (max-width: 768px) {
   .pricingPage {
     padding: 6rem 0 4rem;
@@ -284,10 +339,6 @@
   .pricingHero {
     margin-bottom: 3rem;
     gap: 1.25rem;
-  }
-
-  .pricingGrid {
-    gap: 1.5rem;
   }
 
   .pricingCard {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -6,12 +6,39 @@ import {
   faCheck,
   faArrowLeft
 } from "@fortawesome/free-solid-svg-icons";
+import useEmblaCarousel from 'embla-carousel-react';
 import styles from "./DashboardPricing.module.scss";
 import Button from "../../components/button/Button";
+import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
+
+  // Embla Carousel for Mobile
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'center',
+    containScroll: 'trimSnaps',
+    slidesToScroll: 1,
+    startIndex: 1, // Start with Professional (most popular)
+    loop: false,
+    dragFree: false,
+  });
+
+  const [selectedIndex, setSelectedIndex] = useState(1);
+
+  const onSelect = useCallback((emblaApi) => {
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    emblaApi.on('select', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi, onSelect]);
 
   const pricingPlans = [
     {
@@ -75,6 +102,7 @@ const DashboardPricing = () => {
 
   return (
     <div className={styles.pricingPage}>
+      <CleanBackground />
       <SEO 
         title="Choose Your Plan - StarTrade AI"
         description="Select the perfect trading bot license for your needs."
@@ -106,6 +134,7 @@ const DashboardPricing = () => {
           <p>Get started with StarTrade AI and unlock professional trading automation. No credit card required to explore.</p>
         </motion.div>
 
+        {/* Desktop Grid */}
         <div className={styles.pricingGrid}>
           {pricingPlans.map((plan, index) => (
             <motion.div 
@@ -155,6 +184,65 @@ const DashboardPricing = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Mobile Carousel */}
+        <div className={styles.pricingCarousel}>
+          <div className={styles.embla} ref={emblaRef}>
+            <div className={styles.embla__container}>
+              {pricingPlans.map((plan, index) => (
+                <div className={styles.embla__slide} key={plan.id}>
+                  <div className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''}`}>
+                    {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+                    {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
+
+                    <div className={styles.cardHeader}>
+                      <h3>{plan.name}</h3>
+                      <p className={styles.tagline}>{plan.tagline}</p>
+                    </div>
+
+                    <div className={styles.priceSection}>
+                      <div className={styles.price}>
+                        <span className={styles.currency}>€</span>
+                        <span className={styles.amount}>{plan.price}</span>
+                        <span className={styles.period}>/ {plan.period}</span>
+                      </div>
+                    </div>
+
+                    <Button
+                      variant={plan.popular ? "primary" : "secondary"}
+                      label="Get Started"
+                      fullWidth
+                      onClick={() => handleSelectPlan(plan)}
+                    />
+
+                    <div className={styles.features}>
+                      <ul>
+                        {plan.features.map((feature, idx) => (
+                          <li key={idx}>
+                            <FontAwesomeIcon icon={faCheck} />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Carousel Dots */}
+          <div className={styles.embla__dots}>
+            {pricingPlans.map((_, index) => (
+              <button
+                key={index}
+                className={`${styles.embla__dot} ${index === selectedIndex ? styles.is_selected : ''}`}
+                type="button"
+                onClick={() => emblaApi && emblaApi.scrollTo(index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>

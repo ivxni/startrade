@@ -1,0 +1,93 @@
+import { useNavigate, useLocation } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faChartLine,
+  faGear,
+  faLifeRing,
+  faRightFromBracket,
+  faDollar,
+  faHome
+} from "@fortawesome/free-solid-svg-icons";
+import styles from "./DashboardSidebar.module.scss";
+
+const DashboardSidebar = ({ user }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogout = () => {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user');
+    navigate('/login');
+  };
+
+  const getInitials = (name) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  };
+
+  const isActive = (path) => location.pathname === path;
+
+  return (
+    <aside className={styles.sidebar}>
+      <div className={styles.sidebarUser}>
+        <div className={styles.userAvatar}>
+          {getInitials(user?.name || user?.username)}
+        </div>
+        <div className={styles.userInfo}>
+          <h3>{user?.name || user?.username || 'User'}</h3>
+          <span className={styles.userBadge}>Pro</span>
+        </div>
+      </div>
+
+      <nav className={styles.sidebarNav}>
+        <h4>Main Menu</h4>
+        <button 
+          onClick={() => navigate('/dashboard')}
+          className={`${styles.navItem} ${isActive('/dashboard') ? styles.active : ''}`}
+        >
+          <FontAwesomeIcon icon={faChartLine} />
+          <span>Dashboard</span>
+        </button>
+        <button 
+          onClick={() => navigate('/dashboard/pricing')}
+          className={`${styles.navItem} ${isActive('/dashboard/pricing') ? styles.active : ''}`}
+        >
+          <FontAwesomeIcon icon={faDollar} />
+          <span>Pricing</span>
+        </button>
+        <button 
+          onClick={() => navigate('/')}
+          className={styles.navItem}
+        >
+          <FontAwesomeIcon icon={faHome} />
+          <span>Homepage</span>
+        </button>
+      </nav>
+
+      <div className={styles.sidebarFooter}>
+        <h4>Settings & Help</h4>
+        <button 
+          onClick={() => navigate('/dashboard/settings')}
+          className={`${styles.navItem} ${isActive('/dashboard/settings') ? styles.active : ''}`}
+        >
+          <FontAwesomeIcon icon={faGear} />
+          <span>Settings</span>
+        </button>
+        <a 
+          href="mailto:support@startrade.app"
+          className={styles.navItem}
+        >
+          <FontAwesomeIcon icon={faLifeRing} />
+          <span>Support</span>
+        </a>
+        <button className={styles.navItem} onClick={handleLogout}>
+          <FontAwesomeIcon icon={faRightFromBracket} />
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+  );
+};
+
+export default DashboardSidebar;
+
