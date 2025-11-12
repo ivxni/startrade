@@ -117,7 +117,7 @@ const LicenseActivation = () => {
 
           <div className={styles.footer}>
             <p>Don't have a license key?</p>
-            <a href="https://weblabs.com/startrade" target="_blank" rel="noopener noreferrer" className={styles.purchaseLink}>
+            <a href="https://startrade.app#pricing" target="_blank" rel="noopener noreferrer" className={styles.purchaseLink}>
               Purchase License
             </a>
           </div>
