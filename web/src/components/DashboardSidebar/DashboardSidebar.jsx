@@ -6,7 +6,8 @@ import {
   faLifeRing,
   faRightFromBracket,
   faDollar,
-  faHome
+  faHome,
+  faBook
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardSidebar.module.scss";
 
@@ -54,6 +55,13 @@ const DashboardSidebar = ({ user }) => {
         >
           <FontAwesomeIcon icon={faDollar} />
           <span>Pricing</span>
+        </button>
+        <button 
+          onClick={() => navigate('/docs')}
+          className={`${styles.navItem} ${isActive('/docs') ? styles.active : ''}`}
+        >
+          <FontAwesomeIcon icon={faBook} />
+          <span>Docs</span>
         </button>
         <button 
           onClick={() => navigate('/')}

@@ -450,10 +450,10 @@ const DashboardProfessional = () => {
                   <h2>Quick Links</h2>
                 </div>
                 <div className={styles.quickLinksGrid}>
-                  <a href="#" className={styles.quickLink}>
+                  <button onClick={() => navigate('/docs')} className={styles.quickLink}>
                     <FontAwesomeIcon icon={faBook} />
                     <span>Docs</span>
-                  </a>
+                  </button>
                   <a href="mailto:support@startrade.app" className={styles.quickLink}>
                     <FontAwesomeIcon icon={faHeadset} />
                     <span>Support</span>

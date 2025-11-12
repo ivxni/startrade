@@ -2,9 +2,17 @@
 .docsPage {
   min-height: 100vh;
   color: #f8fafc;
-  padding: 2.5rem 0 4.5rem;
+  padding: 6.5rem 0 4.5rem;
   position: relative;
   overflow-x: hidden;
+
+  @media (max-width: 768px) {
+    padding-top: 5.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding-top: 5rem;
+  }
 }
 
 .docsContainer {
