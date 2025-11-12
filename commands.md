@@ -3,7 +3,7 @@
 ## Backend starten
 ```bash
 cd backend
-..\venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000 --no-reload
+..\venv\Scripts\activate python -m uvicorn main:app --host 0.0.0.0 --port 8000 --no-reload
 ```
 
 ## License Keys generieren (EUR Preise)

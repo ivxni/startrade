@@ -4,15 +4,7 @@ import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faCheck,
-  faArrowLeft,
-  faRocket,
-  faCrown,
-  faBuilding,
-  faBolt,
-  faShieldAlt,
-  faChartLine,
-  faHeadset,
-  faClock
+  faArrowLeft
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardPricing.module.scss";
 import Button from "../../components/button/Button";
@@ -20,113 +12,65 @@ import SEO from "../../components/seo/SEO";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
-  const [billingCycle] = useState('monthly'); // Default billing cycle
 
   const pricingPlans = [
     {
       id: 'starter',
       name: 'Starter',
-      icon: faRocket,
-      description: 'Perfect for testing',
-      onlyOnce: true,
+      tagline: 'For small to medium sized business that have a smaller target audience',
+      price: 45,
+      period: 'week',
+      billingCycle: 'weekly',
       features: [
         '3 Trading Pairs (EUR, GBP, USD)',
         'Default Risk Settings (Locked)',
         'Email Support',
         'Standard Analytics',
         'Community Access',
-        'Basic Documentation',
-        '⚠️ Can only be purchased once'
+        'Basic Documentation'
       ],
-      prices: {
-        weekly: { amount: 45, savings: null },
-        monthly: { amount: null, savings: null },
-        yearly: { amount: null, savings: null }
-      },
-      popular: false,
-      color: '#6366f1'
+      popular: false
     },
     {
       id: 'professional',
       name: 'Professional',
-      icon: faCrown,
-      description: 'Most popular',
-      renewable: true,
+      tagline: 'For larger more dynamic businesses that have more than 100k active users',
+      price: 139,
+      period: 'month',
+      billingCycle: 'monthly',
       features: [
         'All 7 Trading Pairs',
         'Advanced Analytics',
         'Priority Support',
         'Custom Risk Management',
         'Strategy Customization',
-        'Video Tutorials',
-        '✅ Can be renewed anytime'
+        'Video Tutorials'
       ],
-      prices: {
-        weekly: { amount: null, savings: null },
-        monthly: { amount: 139, savings: null },
-        yearly: { amount: null, savings: null }
-      },
-      popular: true,
-      color: '#8b5cf6'
+      popular: true
     },
     {
       id: 'enterprise',
       name: 'Enterprise',
-      icon: faBuilding,
-      description: 'Best value',
-      renewable: true,
+      tagline: 'For major institutions that have millions of transactions each month',
+      price: 1199,
+      period: 'year',
+      billingCycle: 'yearly',
+      savings: 'Save 27%',
       features: [
         'All 7 Trading Pairs',
         'VIP 1-on-1 Support',
         'Strategy Optimization',
         'Personal Setup Help',
         'Custom Features',
-        'Dedicated Manager',
-        '✅ Can be renewed anytime'
+        'Dedicated Manager'
       ],
-      prices: {
-        weekly: { amount: null, savings: null },
-        monthly: { amount: null, savings: null },
-        yearly: { amount: 1199, savings: 'Save 27%' }
-      },
       popular: false,
-      color: '#06b6d4',
       enterprise: true
     }
   ];
 
   const handleSelectPlan = (plan) => {
-    // Navigate to product details page
-    navigate(`/dashboard/product/${plan.id}?billing=${billingCycle}`);
-  };
-
-  const getPriceDisplay = (plan) => {
-    // Find the first available price
-    let price = null;
-    let period = '';
-    
-    if (plan.prices.weekly?.amount) {
-      price = plan.prices.weekly.amount;
-      period = 'week';
-    } else if (plan.prices.monthly?.amount) {
-      price = plan.prices.monthly.amount;
-      period = 'month';
-    } else if (plan.prices.yearly?.amount) {
-      price = plan.prices.yearly.amount;
-      period = 'year';
-    }
-    
-    if (!price) {
-      return <span className={styles.customPrice}>Contact Sales</span>;
-    }
-    
-    return (
-      <>
-        <span className={styles.currency}>€</span>
-        <span className={styles.amount}>{price}</span>
-        <span className={styles.period}>/{period}</span>
-      </>
-    );
+    navigate(`/dashboard/product/${plan.id}?billing=${plan.billingCycle}`);
   };
 
   return (
@@ -137,141 +81,75 @@ const DashboardPricing = () => {
         keywords="pricing, trading bot license, subscription plans"
       />
 
-      {/* Background */}
-      <div className={styles.pricingBackground}>
-        <div className={styles.gradientOrb1} />
-        <div className={styles.gradientOrb2} />
-        <div className={styles.gridPattern} />
-      </div>
-
       <div className={styles.pricingContainer}>
-        {/* Header */}
-        <motion.div 
-          className={styles.pricingHeader}
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
+        <motion.button
+          className={styles.backButton}
+          onClick={() => navigate('/dashboard')}
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
         >
-          <button
-            className={styles.backButton}
-            onClick={() => navigate('/dashboard')}
-          >
-            <FontAwesomeIcon icon={faArrowLeft} />
-            <span>Back to Dashboard</span>
-          </button>
+          <FontAwesomeIcon icon={faArrowLeft} />
+          <span>Back to Dashboard</span>
+        </motion.button>
 
-          <div className={styles.headerContent}>
-            <h1>Choose Your Trading Plan</h1>
-            <p>Unlock the power of AI-driven trading with our flexible license options</p>
-          </div>
-        </motion.div>
-
-        {/* Pricing Cards */}
         <motion.div 
-          className={styles.pricingGrid}
+          className={styles.pricingHero}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.05 }}
         >
+          <div className={styles.badge}>
+            <span>AI-Powered Forex Trading</span>
+          </div>
+          <h1>Choose the perfect plan for your trading needs</h1>
+          <p>Get started with StarTrade AI and unlock professional trading automation. No credit card required to explore.</p>
+        </motion.div>
+
+        <div className={styles.pricingGrid}>
           {pricingPlans.map((plan, index) => (
             <motion.div 
               key={plan.id}
-              className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''} ${plan.enterprise ? styles.enterprise : ''}`}
+              className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + index * 0.1 }}
+              transition={{ delay: 0.15 + index * 0.05 }}
             >
-              {plan.popular && (
-                <div className={styles.popularBadge}>
-                  <FontAwesomeIcon icon={faBolt} />
-                  Most Popular
-                </div>
-              )}
+              {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+              {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
 
               <div className={styles.cardHeader}>
-                <div 
-                  className={styles.planIcon}
-                  style={{ backgroundColor: plan.color }}
-                >
-                  <FontAwesomeIcon icon={plan.icon} />
-                </div>
-                <h3 className={styles.planName}>{plan.name}</h3>
-                <p className={styles.planDescription}>{plan.description}</p>
+                <h3>{plan.name}</h3>
+                <p className={styles.tagline}>{plan.tagline}</p>
               </div>
 
               <div className={styles.priceSection}>
-                <div className={styles.priceDisplay}>
-                  {getPriceDisplay(plan)}
+                <div className={styles.price}>
+                  <span className={styles.currency}>€</span>
+                  <span className={styles.amount}>{plan.price}</span>
+                  <span className={styles.period}>/ {plan.period}</span>
                 </div>
-                {plan.prices.yearly?.savings && billingCycle === 'yearly' && (
-                  <div className={styles.savings}>
-                    {plan.prices.yearly.savings}
-                  </div>
-                )}
               </div>
 
-              <div className={styles.featuresSection}>
-                <ul className={styles.featuresList}>
+              <Button
+                variant={plan.popular ? "primary" : "secondary"}
+                label="Get Started"
+                fullWidth
+                onClick={() => handleSelectPlan(plan)}
+              />
+
+              <div className={styles.features}>
+                <ul>
                   {plan.features.map((feature, idx) => (
-                    <li key={idx} className={styles.featureItem}>
-                      <FontAwesomeIcon icon={faCheck} className={styles.checkIcon} />
+                    <li key={idx}>
+                      <FontAwesomeIcon icon={faCheck} />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-              <div className={styles.cardAction}>
-                <Button
-                  variant={plan.popular ? "primary" : "secondary"}
-                  label={plan.enterprise ? "Contact Sales" : "View Details"}
-                  fullWidth
-                  onClick={() => plan.enterprise ? window.location.href = `mailto:support@startrade.app` : handleSelectPlan(plan)}
-                />
-              </div>
             </motion.div>
           ))}
-        </motion.div>
-
-        {/* Comparison Features */}
-        <motion.div 
-          className={styles.comparisonSection}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <h2>Why Choose StarTrade AI?</h2>
-          <div className={styles.comparisonGrid}>
-            <div className={styles.comparisonItem}>
-              <div className={styles.comparisonIcon}>
-                <FontAwesomeIcon icon={faChartLine} />
-              </div>
-              <h4>61.4% Accuracy</h4>
-              <p>Advanced ML models trained on millions of data points</p>
-            </div>
-            <div className={styles.comparisonItem}>
-              <div className={styles.comparisonIcon}>
-                <FontAwesomeIcon icon={faShieldAlt} />
-              </div>
-              <h4>Secure & Reliable</h4>
-              <p>Bank-grade security with 99.9% uptime guarantee</p>
-            </div>
-            <div className={styles.comparisonItem}>
-              <div className={styles.comparisonIcon}>
-                <FontAwesomeIcon icon={faHeadset} />
-              </div>
-              <h4>24/7 Support</h4>
-              <p>Expert team ready to help you succeed</p>
-            </div>
-            <div className={styles.comparisonItem}>
-              <div className={styles.comparisonIcon}>
-                <FontAwesomeIcon icon={faClock} />
-              </div>
-              <h4>Instant Setup</h4>
-              <p>Start trading in minutes with our easy installation</p>
-            </div>
-          </div>
-        </motion.div>
-
+        </div>
       </div>
     </div>
   );

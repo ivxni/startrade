@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { 
+import {
   faArrowLeft,
   faCheck,
   faShieldAlt,
@@ -38,7 +38,8 @@ const ProductDetails = () => {
       tagline: 'Perfect for testing',
       description: 'Get started with AI-powered trading. Limited to 3 major pairs. Can only be purchased once per account.',
       color: '#6366f1',
-      onlyOnce: true,  // Can only be purchased once
+      highlight: 'Try Risk-Free',
+      onlyOnce: true,
       restrictions: 'Limited to 3 Trading Pairs (EUR/USD, GBP/USD, USD/JPY)',
       prices: {
         weekly: { amount: 45, period: 'week' },
@@ -47,8 +48,8 @@ const ProductDetails = () => {
       },
       features: {
         core: [
-          { icon: faChartLine, text: '3 Trading Pairs (EUR, GBP, USD)', highlight: true, warning: true },
-          { icon: faShieldAlt, text: 'Default Risk Settings (Locked)', highlight: true, warning: true },
+          { icon: faChartLine, text: '3 Trading Pairs (EUR, GBP, USD)', highlight: true },
+          { icon: faShieldAlt, text: 'Default Risk Settings (Locked)', highlight: true },
           { icon: faHeadset, text: 'Email Support' },
           { icon: faChartLine, text: 'Standard Analytics' },
           { icon: faUser, text: 'Community Access' }
@@ -65,8 +66,7 @@ const ProductDetails = () => {
         'Automated trade execution',
         'MetaTrader 5 integration',
         'Email support',
-        'Basic documentation',
-        '⚠️ Can only be purchased once per account'
+        'Basic documentation'
       ]
     },
     professional: {
@@ -75,8 +75,7 @@ const ProductDetails = () => {
       tagline: 'Most popular',
       description: 'Full access to all 7 trading pairs. Monthly subscription that can be renewed anytime.',
       color: '#8b5cf6',
-      popular: true,
-      renewable: true,  // Can be purchased multiple times
+      highlight: 'Best for Growth',
       prices: {
         weekly: { amount: null, period: 'week' },
         monthly: { amount: 139, period: 'month' },
@@ -102,18 +101,16 @@ const ProductDetails = () => {
         'Advanced analytics dashboard',
         'Priority email support',
         'Custom risk management settings',
-        'Video tutorials',
-        '✅ Can be renewed/extended anytime'
+        'Video tutorials'
       ]
     },
     enterprise: {
       name: 'Enterprise',
       icon: faBuilding,
-      tagline: 'Best value - Save 27%',
-      description: 'Full access to all 7 trading pairs for a whole year. Best value with annual billing and VIP support.',
+      tagline: 'Best value – Save 27%',
+      description: 'Full access to all 7 trading pairs for a whole year with VIP support and priority development.',
       color: '#06b6d4',
-      enterprise: true,
-      renewable: true,  // Can be purchased multiple times
+      highlight: 'Maximum Returns',
       prices: {
         weekly: { amount: null, period: 'week' },
         monthly: { amount: null, period: 'month' },
@@ -139,20 +136,35 @@ const ProductDetails = () => {
         'Custom strategy optimization',
         'Personal onboarding & setup',
         'Priority feature development',
-        'Dedicated account manager',
-        'Best value - Annual billing'
+        'Dedicated account manager'
       ]
     }
   };
 
   const plan = plans[planId] || plans.starter;
-  const currentPrice = plan.prices[billingCycle];
+
+  const getFirstAvailablePrice = () => {
+    const order = ['weekly', 'monthly', 'yearly'];
+    for (const key of order) {
+      const price = plan.prices[key];
+      if (price?.amount) {
+        return price;
+      }
+    }
+    return null;
+  };
+
+  const availablePrices = Object.entries(plan.prices)
+    .filter(([, value]) => value?.amount)
+    .map(([key, value]) => ({ key, ...value }));
+
+  const currentPrice = plan.prices[billingCycle] || getFirstAvailablePrice() || { custom: true };
 
   const handlePurchase = async () => {
     setIsLoading(true);
     
     try {
-      if (plan.enterprise) {
+      if (planId === 'enterprise') {
         window.location.href = 'mailto:sales@startrade.app?subject=Enterprise%20Plan%20Inquiry';
         return;
       }
@@ -164,7 +176,6 @@ const ProductDetails = () => {
         return;
       }
       
-      // Call backend to create checkout session
       const response = await fetch('http://localhost:8000/api/payment/create-checkout-session', {
         method: 'POST',
         headers: {
@@ -185,10 +196,6 @@ const ProductDetails = () => {
         return;
       }
       
-      // In production, redirect to Stripe
-      // window.location.href = data.url;
-      
-      // For development, redirect to success page
       if (data.dev_mode) {
         window.location.href = data.url;
       }
@@ -208,90 +215,41 @@ const ProductDetails = () => {
         keywords={`${plan.name.toLowerCase()} plan, trading bot license, forex trading`}
       />
 
-      {/* Background */}
-      <div className={styles.productBackground}>
-        <div className={styles.gradientOrb} />
-        <div className={styles.gridPattern} />
-      </div>
-
       <div className={styles.productContainer}>
-        {/* Header */}
-        <motion.div 
-          className={styles.productHeader}
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
+        <motion.button
+          className={styles.backButton}
+          onClick={() => navigate('/dashboard/pricing')}
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
         >
-          <button
-            className={styles.backButton}
-            onClick={() => navigate('/dashboard/pricing')}
+          <FontAwesomeIcon icon={faArrowLeft} />
+          <span>Back to Pricing</span>
+        </motion.button>
+
+        <div className={styles.topRow}>
+          <motion.section
+            className={styles.summaryCard}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
           >
-            <FontAwesomeIcon icon={faArrowLeft} />
-            <span>Back to Pricing</span>
-          </button>
-
-          {plan.popular && (
-            <div className={styles.popularBadge}>
-              <FontAwesomeIcon icon={faBolt} />
-              Most Popular Choice
-            </div>
-          )}
-        </motion.div>
-
-        <div className={styles.productContent}>
-          {/* Left Column - Plan Info */}
-          <motion.div 
-            className={styles.planInfo}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <div 
-              className={styles.planIcon}
-              style={{ backgroundColor: plan.color }}
-            >
-              <FontAwesomeIcon icon={plan.icon} />
+            <div className={styles.planHeading}>
+              <span className={styles.planIcon} style={{ color: plan.color }}>
+                <FontAwesomeIcon icon={plan.icon} />
+              </span>
+              <div>
+                <h1>{plan.name}</h1>
+                <p className={styles.tagline}>{plan.tagline}</p>
+              </div>
             </div>
 
-            <h1 className={styles.planName}>{plan.name}</h1>
-            <p className={styles.planTagline}>{plan.tagline}</p>
-            <p className={styles.planDescription}>{plan.description}</p>
+            <p className={styles.description}>{plan.description}</p>
+            {plan.highlight && <span className={styles.highlight}>{plan.highlight}</span>}
+            {plan.onlyOnce && <span className={styles.note}>⚠️ Can only be purchased once per account.</span>}
 
-            <div className={styles.featuresSection}>
-              <h3>Core Features</h3>
-              <ul className={styles.featuresList}>
-                {plan.features.core.map((feature, index) => (
-                  <li key={index} className={`${styles.featureItem} ${feature.highlight ? styles.highlight : ''}`}>
-                    <div className={styles.featureIcon}>
-                      <FontAwesomeIcon icon={feature.icon} />
-                    </div>
-                    <span>{feature.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.featuresSection}>
-              <h3>Support & Services</h3>
-              <ul className={styles.featuresList}>
-                {plan.features.support.map((feature, index) => (
-                  <li key={index} className={`${styles.featureItem} ${feature.highlight ? styles.highlight : ''}`}>
-                    <div className={styles.featureIcon}>
-                      <FontAwesomeIcon icon={feature.icon} />
-                    </div>
-                    <div>
-                      <span>{feature.text}</span>
-                      {feature.description && (
-                        <p className={styles.featureDescription}>{feature.description}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.includedSection}>
-              <h3>What's Included</h3>
-              <ul className={styles.includedList}>
+            <div className={styles.includedBlock}>
+              <h3>Includes</h3>
+              <ul>
                 {plan.included.map((item, index) => (
                   <li key={index}>
                     <FontAwesomeIcon icon={faCheck} />
@@ -300,37 +258,19 @@ const ProductDetails = () => {
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </motion.section>
 
-          {/* Right Column - Purchase Card */}
-          <motion.div 
+          <motion.aside
             className={styles.purchaseCard}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
           >
-            <div className={styles.priceSection}>
-              <h2>Complete Your Purchase</h2>
-              
-              {(plan.prices.weekly?.amount || plan.prices.monthly?.amount || plan.prices.yearly?.amount) && (
-                <div className={styles.billingCycle}>
-                  <span>Available:</span>
-                  <div className={styles.availablePlan}>
-                    {plan.prices.weekly?.amount && <span>Weekly: €{plan.prices.weekly.amount}</span>}
-                    {plan.prices.monthly?.amount && <span>Monthly: €{plan.prices.monthly.amount}</span>}
-                    {plan.prices.yearly?.amount && (
-                      <span>
-                        Yearly: €{plan.prices.yearly.amount}
-                        {plan.prices.yearly.savings && ` (${plan.prices.yearly.savings})`}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-
+            <div className={styles.priceHeader}>
+              <h2>Complete your purchase</h2>
               <div className={styles.priceDisplay}>
                 {currentPrice.custom ? (
-                  <span className={styles.customPrice}>Contact Sales</span>
+                  <span className={styles.contactPrice}>Contact Sales</span>
                 ) : (
                   <>
                     <span className={styles.currency}>€</span>
@@ -339,24 +279,38 @@ const ProductDetails = () => {
                   </>
                 )}
               </div>
-
               {currentPrice.savings && (
-                <div className={styles.savings}>
-                  You save {currentPrice.savings} with {billingCycle} billing
-                </div>
+                <span className={styles.savings}>{currentPrice.savings}</span>
               )}
             </div>
 
-            <div className={styles.purchaseDetails}>
-              <div className={styles.detailItem}>
+            {availablePrices.length > 0 && (
+              <div className={styles.priceOptions}>
+                <span>Billing options</span>
+                <ul>
+                  {availablePrices.map((option) => (
+                    <li key={option.key}>
+                      <FontAwesomeIcon icon={faCheck} />
+                      <span>
+                        {option.key.charAt(0).toUpperCase() + option.key.slice(1)} • €{option.amount}{' '}
+                        <small>/ {option.period}</small>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className={styles.checkoutInfo}>
+              <div>
                 <FontAwesomeIcon icon={faShieldAlt} />
                 <span>Secure checkout with Stripe</span>
               </div>
-              <div className={styles.detailItem}>
+              <div>
                 <FontAwesomeIcon icon={faClock} />
                 <span>Instant activation</span>
               </div>
-              <div className={styles.detailItem}>
+              <div>
                 <FontAwesomeIcon icon={faCreditCard} />
                 <span>All major cards accepted</span>
               </div>
@@ -364,34 +318,69 @@ const ProductDetails = () => {
 
             <Button
               variant="primary"
-              label={plan.enterprise ? "Contact Sales Team" : isLoading ? "Processing..." : "Proceed to Checkout"}
+              label={planId === 'enterprise' ? "Contact Sales" : isLoading ? "Processing..." : "Proceed to Checkout"}
               fullWidth
               onClick={handlePurchase}
               disabled={isLoading}
             />
 
-            <div className={styles.needHelp}>
-              <p>Need help choosing?</p>
-              <a href="mailto:support@startrade.app">Contact our sales team</a>
+            <div className={styles.helpLink}>
+              <p>Need help deciding?</p>
+              <a href="mailto:support@startrade.app">Talk to our team</a>
             </div>
-          </motion.div>
+          </motion.aside>
         </div>
 
-        {/* Testimonial */}
-        <motion.div 
-          className={styles.testimonialSection}
+        <div className={styles.featuresGrid}>
+          <motion.section
+            className={styles.featureColumn}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+          >
+            <h3>Core capabilities</h3>
+            <ul>
+              {plan.features.core.map((feature, index) => (
+                <li key={index} className={feature.highlight ? styles.highlight : ''}>
+                  <FontAwesomeIcon icon={feature.icon} />
+                  <span>{feature.text}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+
+          <motion.section
+            className={styles.featureColumn}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <h3>Support & services</h3>
+            <ul>
+              {plan.features.support.map((feature, index) => (
+                <li key={index} className={feature.highlight ? styles.highlight : ''}>
+                  <FontAwesomeIcon icon={feature.icon} />
+                  <span>{feature.text}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+        </div>
+
+        <motion.section
+          className={styles.testimonial}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.25 }}
         >
-          <div className={styles.testimonialCard}>
-            <p>"StarTrade AI has transformed my trading. The {plan.name} plan gives me everything I need to trade confidently with AI assistance."</p>
-            <cite>
-              <strong>Michael Chen</strong>
-              <span>Professional Trader, Singapore</span>
-            </cite>
-          </div>
-        </motion.div>
+          <p>
+            “StarTrade AI has transformed my trading. The {plan.name} plan delivers everything I need to trade confidently with automation.”
+          </p>
+          <cite>
+            <strong>Michael Chen</strong>
+            <span>Professional Trader, Singapore</span>
+          </cite>
+        </motion.section>
       </div>
     </div>
   );

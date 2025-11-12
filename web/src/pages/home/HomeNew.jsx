@@ -288,7 +288,7 @@ const HomeNew = () => {
   const pricingPlans = [
     {
       name: "Starter",
-      price: "€45",
+      price: "45",
       period: "week",
       description: "Perfect for testing",
       features: [
@@ -304,7 +304,7 @@ const HomeNew = () => {
     },
     {
       name: "Professional",
-      price: "€139",
+      price: "139",
       period: "month",
       description: "Most popular",
       features: [
@@ -321,7 +321,7 @@ const HomeNew = () => {
     },
     {
       name: "Enterprise",
-      price: "€1199",
+      price: "1199",
       period: "year",
       description: "Best value",
       features: [
@@ -1113,7 +1113,7 @@ const HomeNew = () => {
                 </div>
                 
                 <div className={styles.price}>
-                  <span className={styles.currency}>$</span>
+                  <span className={styles.currency}>€</span>
                   <span className={styles.amount}>{plan.price.replace('$', '')}</span>
                   <span className={styles.period}>/{plan.period}</span>
                 </div>
@@ -1137,7 +1137,14 @@ const HomeNew = () => {
                     variant={plan.popular ? "primary" : "secondary"}
                     label="Get Started"
                     fullWidth
-                    onClick={() => navigate('/register')}
+                    onClick={() => {
+                      const token = localStorage.getItem('auth_token');
+                      if (token) {
+                        navigate('/dashboard/pricing');
+                      } else {
+                        navigate('/register');
+                      }
+                    }}
                   />
                 </div>
               </motion.div>
@@ -1185,7 +1192,14 @@ const HomeNew = () => {
                           variant={plan.popular ? "primary" : "secondary"}
                           label="Get Started"
                           fullWidth
-                          onClick={() => navigate('/register')}
+                          onClick={() => {
+                            const token = localStorage.getItem('auth_token');
+                            if (token) {
+                              navigate('/dashboard/pricing');
+                            } else {
+                              navigate('/register');
+                            }
+                          }}
                         />
                       </div>
                     </div>

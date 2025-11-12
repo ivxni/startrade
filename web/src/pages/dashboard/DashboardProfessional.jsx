@@ -187,6 +187,30 @@ const DashboardProfessional = () => {
           </div>
         </motion.div>
 
+        {/* No Active License - Buy Now Banner */}
+        {!isActive && (
+          <motion.div 
+            className={styles.buyLicenseBanner}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+          >
+            <div className={styles.bannerContent}>
+              <div className={styles.bannerIcon}>🚀</div>
+              <div className={styles.bannerText}>
+                <h3>No Active License</h3>
+                <p>Get started with StarTrade AI and unlock all trading features</p>
+              </div>
+            </div>
+            <button 
+              className={styles.buyNowBtn}
+              onClick={() => navigate('/dashboard/pricing')}
+            >
+              Buy License Now
+            </button>
+          </motion.div>
+        )}
+
         {/* Main Grid Layout */}
         <div className={styles.mainGrid}>
           {/* Left Column */}
