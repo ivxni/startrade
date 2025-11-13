@@ -14,6 +14,20 @@ import SEO from "../../components/seo/SEO";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
+  const [userStatus, setUserStatus] = useState(null);
+
+  // Load user status on mount
+  useEffect(() => {
+    const token = localStorage.getItem('auth_token');
+    if (token) {
+      fetch('http://localhost:8000/api/license/status', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(res => res.json())
+        .then(data => setUserStatus(data))
+        .catch(err => console.error('Failed to load user status:', err));
+    }
+  }, []);
 
   // Embla Carousel for Mobile
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -96,7 +110,49 @@ const DashboardPricing = () => {
     }
   ];
 
+  // Check if Starter plan should be disabled
+  const isStarterDisabled = () => {
+    if (!userStatus) return false;
+    
+    // Starter disabled if:
+    // 1. User already purchased Starter
+    // 2. User has/had Professional or Enterprise
+    return userStatus.has_purchased_starter || 
+           ['monthly', 'yearly'].includes(userStatus.license_tier);
+  };
+
+  const getStarterDisabledMessage = () => {
+    if (!userStatus) return '';
+    
+    if (userStatus.has_purchased_starter) {
+      return 'Already purchased - Starter can only be bought once';
+    }
+    if (['monthly', 'yearly'].includes(userStatus.license_tier)) {
+      return 'Starter is only available for new users';
+    }
+    return '';
+  };
+
+  // Check if user is already subscribed to this plan
+  const isCurrentPlan = (planId) => {
+    if (!userStatus) return false;
+    
+    const planTierMap = {
+      'starter': 'starter',
+      'professional': 'monthly',
+      'enterprise': 'yearly'
+    };
+    
+    return userStatus.license_tier === planTierMap[planId];
+  };
+
   const handleSelectPlan = (plan) => {
+    // Block Starter if user already has it or has higher tier
+    if (plan.id === 'starter' && isStarterDisabled()) {
+      alert(getStarterDisabledMessage());
+      return;
+    }
+    
     navigate(`/dashboard/product/${plan.id}?billing=${plan.billingCycle}`);
   };
 
@@ -115,7 +171,8 @@ const DashboardPricing = () => {
           onClick={() => navigate('/dashboard')}
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          style={{ willChange: 'auto' }}
         >
           <FontAwesomeIcon icon={faArrowLeft} />
           <span>Back to Dashboard</span>
@@ -132,45 +189,57 @@ const DashboardPricing = () => {
           </div>
           <h1>Choose the perfect plan for your trading needs</h1>
           <p>Get started with StarTrade AI and unlock professional trading automation. No credit card required to explore.</p>
+          
+          {userStatus?.license_active && (
+            <div className={styles.upgradeNotice}>
+              <strong>💡 Upgrade Notice:</strong> When upgrading to a higher-tier plan, you start a fresh billing cycle immediately. Remaining time from your current plan is not carried over.
+            </div>
+          )}
         </motion.div>
 
         {/* Desktop Grid */}
         <div className={styles.pricingGrid}>
-          {pricingPlans.map((plan, index) => (
-            <motion.div 
-              key={plan.id}
-              className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''}`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ 
-                duration: 0.4, 
-                delay: 0.15 + index * 0.05, 
-                ease: "easeOut"
-              }}
-              style={{ willChange: 'auto' }}
-            >
-              {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
-              {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
+          {pricingPlans.map((plan, index) => {
+            const isDisabled = plan.id === 'starter' && isStarterDisabled();
+            const isCurrent = isCurrentPlan(plan.id);
+            
+            return (
+              <motion.div 
+                key={plan.id}
+                className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''} ${isDisabled ? styles.disabled : ''}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ 
+                  duration: 0.4, 
+                  delay: 0.15 + index * 0.05, 
+                  ease: "easeOut"
+                }}
+                style={{ willChange: 'auto' }}
+              >
+                {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+                {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
+                {isDisabled && <span className={styles.disabledBadge}>Not Available</span>}
 
-              <div className={styles.cardHeader}>
-                <h3>{plan.name}</h3>
-                <p className={styles.tagline}>{plan.tagline}</p>
-              </div>
-
-              <div className={styles.priceSection}>
-                <div className={styles.price}>
-                  <span className={styles.currency}>€</span>
-                  <span className={styles.amount}>{plan.price}</span>
-                  <span className={styles.period}>/ {plan.period}</span>
+                <div className={styles.cardHeader}>
+                  <h3>{plan.name}</h3>
+                  <p className={styles.tagline}>{plan.tagline}</p>
                 </div>
-              </div>
 
-              <Button
-                variant={plan.popular ? "primary" : "secondary"}
-                label="Get Started"
-                fullWidth
-                onClick={() => handleSelectPlan(plan)}
-              />
+                <div className={styles.priceSection}>
+                  <div className={styles.price}>
+                    <span className={styles.currency}>€</span>
+                    <span className={styles.amount}>{plan.price}</span>
+                    <span className={styles.period}>/ {plan.period}</span>
+                  </div>
+                </div>
+
+                <Button
+                  variant={plan.popular ? "primary" : "secondary"}
+                  label={isCurrent ? "✓ Current Plan" : isDisabled ? "Not Available" : "Get Started"}
+                  fullWidth
+                  onClick={() => handleSelectPlan(plan)}
+                  disabled={isDisabled || isCurrent}
+                />
 
               <div className={styles.features}>
                 <ul>
@@ -183,17 +252,23 @@ const DashboardPricing = () => {
                 </ul>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Mobile Carousel */}
         <div className={styles.pricingCarousel}>
           <div className={styles.embla} ref={emblaRef}>
             <div className={styles.embla__container}>
-              {pricingPlans.map((plan, index) => (
-                <div className={styles.embla__slide} key={plan.id}>
-                  <div className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''}`}>
-                    {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+              {pricingPlans.map((plan, index) => {
+                const isDisabled = plan.id === 'starter' && isStarterDisabled();
+                const isCurrent = isCurrentPlan(plan.id);
+                
+                return (
+                  <div className={styles.embla__slide} key={plan.id}>
+                    <div className={`${styles.pricingCard} ${plan.popular ? styles.popular : ''} ${isDisabled ? styles.disabled : ''}`}>
+                      {plan.popular && <span className={styles.popularBadge}>Most Popular</span>}
+                      {isDisabled && <span className={styles.disabledBadge}>Not Available</span>}
                     {plan.savings && <span className={styles.savingsBadge}>{plan.savings}</span>}
 
                     <div className={styles.cardHeader}>
@@ -211,9 +286,10 @@ const DashboardPricing = () => {
 
                     <Button
                       variant={plan.popular ? "primary" : "secondary"}
-                      label="Get Started"
+                      label={isCurrent ? "Current Plan" : isDisabled ? "Not Available" : "Get Started"}
                       fullWidth
                       onClick={() => handleSelectPlan(plan)}
+                      disabled={isDisabled || isCurrent}
                     />
 
                     <div className={styles.features}>
@@ -228,7 +304,8 @@ const DashboardPricing = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

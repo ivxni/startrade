@@ -6,16 +6,14 @@ import {
   faDownload,
   faBook,
   faHeadset,
-  faCopy,
-  faCheck,
   faHistory,
   faShieldAlt,
-  faKey,
   faTags,
   faCalendarAlt,
   faGem,
   faLock,
-  faRocket
+  faRocket,
+  faCog
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardProfessional.module.scss";
 import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar";
@@ -26,13 +24,7 @@ const DashboardProfessional = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [licenseStatus, setLicenseStatus] = useState(null);
-  const [licenses, setLicenses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [redeemKey, setRedeemKey] = useState("");
-  const [isRedeeming, setIsRedeeming] = useState(false);
-  const [redeemMessage, setRedeemMessage] = useState({ type: '', text: '' });
-  const [copiedKey, setCopiedKey] = useState(null);
-  const [showAllKeys, setShowAllKeys] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('auth_token');
@@ -55,6 +47,18 @@ const DashboardProfessional = () => {
 
   const fetchDashboardData = async (token) => {
     try {
+      // Fetch user data from backend (includes purchased_licenses)
+      const userResponse = await fetch('http://localhost:8000/api/auth/me', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (userResponse.ok) {
+        const freshUserData = await userResponse.json();
+        setUser(freshUserData);  // Update user state with fresh data from DB
+        // Update localStorage too
+        localStorage.setItem('user', JSON.stringify(freshUserData));
+      }
+      
+      // Fetch license status
       const statusResponse = await fetch('http://localhost:8000/api/license/status', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -62,64 +66,11 @@ const DashboardProfessional = () => {
         const statusData = await statusResponse.json();
         setLicenseStatus(statusData);
       }
-
-      const licensesResponse = await fetch('http://localhost:8000/api/licenses/my-licenses', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if (licensesResponse.ok) {
-        const licensesData = await licensesResponse.json();
-        setLicenses(licensesData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)));
-      }
     } catch (error) {
       console.error('Failed to fetch dashboard data:', error);
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleRedeemKey = async () => {
-    if (!redeemKey.trim()) {
-      setRedeemMessage({ type: 'error', text: 'Please enter a license key' });
-      return;
-    }
-
-    setIsRedeeming(true);
-    setRedeemMessage({ type: '', text: '' });
-
-    try {
-      const token = localStorage.getItem('auth_token');
-      const response = await fetch('http://localhost:8000/api/licenses/redeem', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ license_key: redeemKey.trim() })
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setRedeemMessage({ 
-          type: 'success', 
-          text: `Success! ${data.duration_added_days} days added` 
-        });
-        setRedeemKey("");
-        fetchDashboardData(token);
-      } else {
-        setRedeemMessage({ type: 'error', text: data.detail || 'Failed to redeem key' });
-      }
-    } catch (error) {
-      setRedeemMessage({ type: 'error', text: 'An error occurred' });
-    } finally {
-      setIsRedeeming(false);
-    }
-  };
-
-  const handleCopyKey = (key) => {
-    navigator.clipboard.writeText(key);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   const formatDate = (dateString) => {
@@ -130,11 +81,36 @@ const DashboardProfessional = () => {
     });
   };
 
+  const handleManageSubscription = async () => {
+    try {
+      const token = localStorage.getItem('auth_token');
+      const response = await fetch('http://localhost:8000/api/payment/create-portal-session', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Redirect to Stripe Customer Portal
+        window.location.href = data.url;
+      } else {
+        const error = await response.json();
+        alert(error.detail || 'Failed to open subscription management');
+      }
+    } catch (error) {
+      console.error('Error opening subscription management:', error);
+      alert('Failed to open subscription management. Please try again.');
+    }
+  };
+
   if (isLoading) {
     return (
       <div className={styles.dashboard}>
         <CleanBackground />
-        <DashboardSidebar user={user} />
+        <DashboardSidebar user={{...user, license_tier: licenseStatus?.license_tier}} />
         <div className={styles.mainContent}>
           <div className={styles.loading}>
             <div className={styles.spinner}></div>
@@ -147,8 +123,41 @@ const DashboardProfessional = () => {
 
   const isActive = licenseStatus?.license_active || false;
   const daysRemaining = licenseStatus?.days_remaining || 0;
-  const tierName = licenseStatus?.license_tier || 'none';
+  const tier = licenseStatus?.license_tier || 'none';
   const expiresAt = licenseStatus?.license_expires_at;
+
+  // Format tier name properly
+  const getTierName = (tier) => {
+    const tierMap = {
+      'starter': 'Starter',
+      'monthly': 'Professional',
+      'yearly': 'Enterprise',
+      'none': 'No License'
+    };
+    return tierMap[tier] || 'No License';
+  };
+
+  // Get total days for each plan
+  const getTotalDays = (tier) => {
+    const daysMap = {
+      'starter': 7,      // Weekly
+      'monthly': 30,     // Monthly
+      'yearly': 365,     // Yearly
+      'none': 0
+    };
+    return daysMap[tier] || 30; // Default to 30 if unknown
+  };
+
+  const tierName = getTierName(tier);
+  const totalDays = getTotalDays(tier);
+
+  // Get dynamic greeting based on time
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
+  };
 
   return (
     <div className={styles.dashboard}>
@@ -158,7 +167,7 @@ const DashboardProfessional = () => {
         description="Manage your AI trading bot"
       />
 
-      <DashboardSidebar user={user} />
+      <DashboardSidebar user={{...user, license_tier: licenseStatus?.license_tier}} />
 
       <div className={styles.mainContent}>
         <div className={styles.container}>
@@ -168,8 +177,8 @@ const DashboardProfessional = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <p className={styles.greeting}>Good morning</p>
-            <h1>Welcome Back !</h1>
+            <p className={styles.greeting}>{getGreeting()}</p>
+            <h1>Welcome Back, {user?.username || 'Trader'}!</h1>
           </motion.div>
 
           {/* Stats Row */}
@@ -201,7 +210,7 @@ const DashboardProfessional = () => {
             <div className={styles.statCard}>
               <div className={styles.statLabel}>Pairs</div>
               <div className={styles.statValue}>
-                {tierName === 'starter' ? '3' : tierName !== 'none' ? '7' : '0'}
+                {tier === 'starter' ? '3' : tier !== 'none' ? '7' : '0'}
               </div>
             </div>
           </motion.div>
@@ -270,7 +279,7 @@ const DashboardProfessional = () => {
                   <div>
                     <div className={styles.statLabel}>Trading Pairs</div>
                     <div className={styles.statNumber}>
-                      {tierName === 'starter' ? '3' : tierName !== 'none' ? '7' : '0'}
+                      {tier === 'starter' ? '3' : tier !== 'none' ? '7' : '0'}
                     </div>
                   </div>
                 </div>
@@ -279,12 +288,12 @@ const DashboardProfessional = () => {
               <div className={styles.progressBarModern}>
                 <div className={styles.progressLabels}>
                   <span>License Duration</span>
-                  <span>{Math.min(Math.round((daysRemaining / 365) * 100), 100)}%</span>
+                  <span>{totalDays > 0 ? Math.min(Math.round((daysRemaining / totalDays) * 100), 100) : 0}%</span>
                 </div>
                 <div className={styles.progressTrack}>
                   <div 
                     className={styles.progressFillModern}
-                    style={{ width: `${Math.min((daysRemaining / 365) * 100, 100)}%` }}
+                    style={{ width: `${totalDays > 0 ? Math.min((daysRemaining / totalDays) * 100, 100) : 0}%` }}
                   />
                 </div>
               </div>
@@ -294,80 +303,47 @@ const DashboardProfessional = () => {
                 {expiresAt ? `Expires on ${formatDate(expiresAt)}` : 'No expiry date'}
               </div>
 
-              {/* Redeem Key Section */}
-              <div className={styles.redeemSection}>
-                <h3>
-                  <FontAwesomeIcon icon={faKey} />
-                  Redeem License Key
-                </h3>
-                <div className={styles.redeemFormInline}>
-                  <input
-                    type="text"
-                    placeholder="Enter license key..."
-                    value={redeemKey}
-                    onChange={(e) => setRedeemKey(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleRedeemKey()}
-                  />
-                  <button 
-                    onClick={handleRedeemKey}
-                    disabled={isRedeeming}
-                  >
-                    {isRedeeming ? 'Activating...' : 'Activate'}
-                  </button>
-                </div>
-
-                {redeemMessage.text && (
-                  <div className={`${styles.messageInline} ${styles[redeemMessage.type]}`}>
-                    {redeemMessage.text}
-                  </div>
-                )}
-              </div>
-
-              {/* License History - Collapsible */}
-              <div className={styles.historySection}>
+              {/* Manage Subscription Button - Only shown when user has active subscription */}
+              {isActive && (
                 <button 
-                  className={styles.historyToggle}
-                  onClick={() => setShowAllKeys(!showAllKeys)}
+                  className={styles.manageSubscriptionBtn}
+                  onClick={handleManageSubscription}
                 >
-                  <FontAwesomeIcon icon={faHistory} />
-                  <span>License History ({licenses.length})</span>
-                  <FontAwesomeIcon icon={showAllKeys ? faCheck : faKey} />
+                  <FontAwesomeIcon icon={faCog} />
+                  Manage Subscription
                 </button>
+              )}
 
-                {showAllKeys && (
-                  <div className={styles.historyList}>
-                    {licenses.length > 0 ? (
-                      licenses.slice(0, 5).map((license) => (
-                        <div key={license.id} className={styles.historyItem}>
-                          <div className={styles.historyItemInfo}>
-                            <div className={styles.historyKey}>{license.key}</div>
-                            <div className={styles.historyMeta}>
-                              <span className={styles.historyTier}>{license.tier || 'Standard'}</span>
-                              <span className={styles.historyDate}>{formatDate(license.created_at)}</span>
-                            </div>
+              {/* Purchase History */}
+              <div className={styles.historySection}>
+                <h3>
+                  <FontAwesomeIcon icon={faHistory} />
+                  Purchase History
+                </h3>
+                <div className={styles.purchaseHistory}>
+                  {user?.purchased_licenses && user.purchased_licenses.length > 0 ? (
+                    user.purchased_licenses.slice(0, 3).map((purchase, index) => (
+                      <div key={index} className={styles.purchaseItem}>
+                        <div className={styles.purchaseInfo}>
+                          <div className={styles.purchaseTier}>
+                            {purchase.tier?.charAt(0).toUpperCase() + purchase.tier?.slice(1) || 'Plan'}
                           </div>
-                          <div className={styles.historyActions}>
-                            <span className={`${styles.historyStatus} ${license.is_active ? styles.active : styles.inactive}`}>
-                              {license.is_active ? 'Active' : 'Used'}
-                            </span>
-                            <button 
-                              className={styles.historyCopy}
-                              onClick={() => handleCopyKey(license.key)}
-                              title="Copy"
-                            >
-                              <FontAwesomeIcon icon={copiedKey === license.key ? faCheck : faCopy} />
-                            </button>
+                          <div className={styles.purchaseDate}>
+                            {formatDate(purchase.purchased_at)}
                           </div>
                         </div>
-                      ))
-                    ) : (
-                      <div className={styles.historyEmpty}>
-                        <FontAwesomeIcon icon={faKey} />
-                        <p>No license keys yet</p>
+                        <div className={styles.purchasePrice}>
+                          €{purchase.price?.toFixed(2) || '0.00'}
+                        </div>
                       </div>
-                    )}
-                  </div>
-                )}
+                    ))
+                  ) : (
+                    <div className={styles.historyEmpty}>
+                      <FontAwesomeIcon icon={faHistory} />
+                      <p>No purchases yet</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.div>
 

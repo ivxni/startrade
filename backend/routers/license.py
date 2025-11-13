@@ -177,13 +177,21 @@ async def get_license_status(current_user_dict: dict = Depends(get_current_user)
             detail="User not found"
         )
     days_remaining = None
+    now = datetime.utcnow()
     
     if current_user.license_expires_at:
-        days_remaining = (current_user.license_expires_at - datetime.utcnow()).days
+        days_remaining = (current_user.license_expires_at - now).days
         
         # Update license status if expired
         if days_remaining <= 0:
             current_user.license_active = False
+            
+            # Check if there's a pending tier change (downgrade)
+            if current_user.pending_tier_change and current_user.pending_tier_change.get('new_tier'):
+                print(f"[LICENSE] Applying pending tier change: {current_user.license_tier} → {current_user.pending_tier_change['new_tier']}")
+                current_user.license_tier = current_user.pending_tier_change['new_tier']
+                current_user.pending_tier_change = None  # Clear pending change
+            
             await current_user.save()
             days_remaining = 0
     

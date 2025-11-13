@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     api_port: int = 8000
     cors_origins: str = "http://localhost:3000,http://localhost:3001,http://localhost:8000"  # Comma-separated string
     
+    # Stripe
+    stripe_secret_key: str = ""  # Set in .env
+    stripe_publishable_key: str = ""  # Set in .env
+    stripe_webhook_secret: str = ""  # Set in .env
+    frontend_url: str = "http://localhost:3001"
+    
     class Config:
         env_file = ".env"
         case_sensitive = False

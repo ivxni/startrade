@@ -4,7 +4,7 @@ User Model for MongoDB
 
 from beanie import Document
 from pydantic import EmailStr, Field
-from typing import Optional
+from typing import Optional, List, Dict, Any
 from datetime import datetime
 
 
@@ -34,6 +34,12 @@ class User(Document):
     license_expires_at: Optional[datetime] = None
     license_tier: str = "none"  # "none", "starter", "monthly", "yearly"
     has_purchased_starter: bool = False  # Track if user ever bought starter (can only buy once)
+    
+    # Pending Tier Change (for downgrades)
+    pending_tier_change: Optional[Dict[str, Any]] = None  # {"new_tier": "monthly", "effective_date": datetime, "purchased_at": datetime}
+    
+    # Purchase History
+    purchased_licenses: Optional[List[Dict[str, Any]]] = []  # List of purchased license keys
     
     # Legacy field for compatibility
     license_type: Optional[str] = None

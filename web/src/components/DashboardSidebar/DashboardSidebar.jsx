@@ -26,6 +26,23 @@ const DashboardSidebar = ({ user }) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
 
+  // Get tier badge text
+  const getTierBadge = () => {
+    // Don't show anything if license_tier is not loaded yet
+    if (!user || user.license_tier === undefined) {
+      return '...'; // Loading state
+    }
+    
+    const tier = user.license_tier || 'none';
+    const tierMap = {
+      'starter': 'Starter',
+      'monthly': 'Pro',
+      'yearly': 'Enterprise',
+      'none': 'Free'
+    };
+    return tierMap[tier] || 'Free';
+  };
+
   const isActive = (path) => location.pathname === path;
 
   return (
@@ -36,7 +53,7 @@ const DashboardSidebar = ({ user }) => {
         </div>
         <div className={styles.userInfo}>
           <h3>{user?.name || user?.username || 'User'}</h3>
-          <span className={styles.userBadge}>Pro</span>
+          <span className={styles.userBadge}>{getTierBadge()}</span>
         </div>
       </div>
 

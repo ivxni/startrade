@@ -414,6 +414,17 @@ async def get_me(current_user = Depends(get_current_user)):
             detail="User not found"
         )
     
+    # Format purchased_licenses with proper date serialization
+    purchased_licenses = []
+    for license in getattr(user, 'purchased_licenses', []):
+        formatted_license = dict(license)
+        # Convert datetime objects to ISO strings
+        if 'purchased_at' in formatted_license and hasattr(formatted_license['purchased_at'], 'isoformat'):
+            formatted_license['purchased_at'] = formatted_license['purchased_at'].isoformat()
+        if 'expires_at' in formatted_license and hasattr(formatted_license['expires_at'], 'isoformat'):
+            formatted_license['expires_at'] = formatted_license['expires_at'].isoformat()
+        purchased_licenses.append(formatted_license)
+    
     return {
         "id": str(user.id),
         "name": user.full_name or user.username,
@@ -422,6 +433,10 @@ async def get_me(current_user = Depends(get_current_user)):
         "license_active": user.license_active,
         "license_expires_at": user.license_expires_at.isoformat() if user.license_expires_at else None,
         "license_type": user.license_type,
+        "license_tier": getattr(user, 'license_tier', 'none'),
+        "has_purchased_starter": getattr(user, 'has_purchased_starter', False),
+        "purchased_licenses": purchased_licenses,
+        "pending_tier_change": getattr(user, 'pending_tier_change', None),
         "created_at": user.created_at.isoformat()
     }
 

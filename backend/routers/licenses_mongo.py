@@ -32,7 +32,7 @@ class RedeemLicenseRequest(BaseModel):
 @router.get("/my-licenses")
 async def get_my_licenses(current_user = Depends(get_current_user)) -> List[LicenseResponse]:
     """
-    Get all licenses redeemed by the current user
+    Get all licenses purchased or redeemed by the current user
     Returns a list of licenses in the format expected by the frontend
     """
     # Get user from MongoDB
@@ -43,15 +43,15 @@ async def get_my_licenses(current_user = Depends(get_current_user)) -> List[Lice
             detail="User not found"
         )
     
-    # Get all licenses used by this user
-    licenses = await License.find(
+    response_licenses = []
+    
+    # 1. Get all licenses that have been redeemed/used by this user
+    redeemed_licenses = await License.find(
         License.used_by_user_id == str(user.id),
         License.is_used == True
     ).to_list()
     
-    # Convert to response format
-    response_licenses = []
-    for license in licenses:
+    for license in redeemed_licenses:
         # Calculate expiry date based on when the license was used
         if license.used_at:
             expires_at = license.used_at + timedelta(days=license.duration_days)
@@ -65,12 +65,35 @@ async def get_my_licenses(current_user = Depends(get_current_user)) -> List[Lice
             id=str(license.id),
             user_id=str(user.id),
             license_key=license.license_key,
-            plan_type=license.license_type.upper(),  # WEEK, MONTH, YEAR
+            plan_type=license.license_type.upper() if license.license_type else license.license_tier.upper(),
             created_at=license.used_at.isoformat() if license.used_at else license.created_at.isoformat(),
             expires_at=expires_at.isoformat(),
             machine_id=None,  # Not tracked in current system
             is_active=is_active
         ))
+    
+    # 2. Get all licenses that have been purchased but not yet redeemed
+    if user.purchased_licenses:
+        # Get license keys from purchased_licenses that aren't already in response_licenses
+        redeemed_keys = {lic.license_key for lic in response_licenses}
+        
+        for purchase in user.purchased_licenses:
+            license_key = purchase.get("license_key")
+            if license_key and license_key not in redeemed_keys:
+                # Fetch the license document to get full details
+                license_doc = await License.find_one(License.license_key == license_key)
+                if license_doc:
+                    # This is a purchased but unredeemed license
+                    response_licenses.append(LicenseResponse(
+                        id=str(license_doc.id),
+                        user_id=str(user.id),
+                        license_key=license_key,
+                        plan_type=license_doc.license_tier.upper(),
+                        created_at=license_doc.created_at.isoformat(),
+                        expires_at=None,  # Not redeemed yet, so no expiry
+                        machine_id=None,
+                        is_active=False  # Not active until redeemed
+                    ))
     
     # Sort by created_at (newest first)
     response_licenses.sort(key=lambda x: x.created_at, reverse=True)
@@ -131,7 +154,17 @@ async def redeem_license(
     user.license_active = True
     user.license_expires_at = new_expiry
     user.license_type = license.license_type
+    user.license_tier = license.license_tier
     user.updated_at = now
+    
+    # Mark license as redeemed in purchased_licenses
+    if user.purchased_licenses:
+        for purchase in user.purchased_licenses:
+            if purchase.get("license_key") == request.license_key:
+                purchase["redeemed"] = True
+                purchase["redeemed_at"] = now
+                break
+    
     await user.save()
     
     return {

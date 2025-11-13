@@ -1,121 +1,122 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
-import styles from "./PaymentSuccess.module.scss";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCheckCircle, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import styles from "./Payment.module.scss";
+import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
 
 const PaymentSuccess = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [status, setStatus] = useState("loading"); // loading, success, error
   const [licenseKey, setLicenseKey] = useState("");
-  const [planName, setPlanName] = useState("");
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const key = searchParams.get("license_key");
-    const plan = searchParams.get("plan");
+    const sessionId = searchParams.get("session_id");
+    const tier = searchParams.get("tier");
     
-    if (key) setLicenseKey(key);
-    if (plan) setPlanName(plan);
+    if (tier) {
+      // Development mode or direct activation - subscription activated
+      setStatus("success");
+      return;
+    }
+    
+    if (!sessionId) {
+      setStatus("error");
+      return;
+    }
+    
+    // Fetch session status from backend
+    const fetchSessionStatus = async () => {
+      try {
+        const token = localStorage.getItem("auth_token");
+        const response = await fetch(
+          `http://localhost:8000/api/payment/session-status/${sessionId}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+        
+        const data = await response.json();
+        
+        if (response.ok && data.payment_status === "paid") {
+          setStatus("success");
+          // Subscription is now active!
+        } else {
+          setStatus("error");
+        }
+      } catch (error) {
+        console.error("Error fetching session status:", error);
+        setStatus("error");
+      }
+    };
+    
+    fetchSessionStatus();
   }, [searchParams]);
 
-  const handleCopyKey = () => {
-    navigator.clipboard.writeText(licenseKey);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleGoToDashboard = () => {
+    navigate("/dashboard");
   };
 
   return (
     <div className={styles.paymentPage}>
-      <SEO 
-        title="Payment Successful - StarTrade AI"
+      <CleanBackground />
+      <SEO
+        title="Payment Successful - StarTrade"
         description="Your payment was successful"
       />
 
       <div className={styles.container}>
-        <motion.div 
-          className={styles.successCard}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className={styles.successIcon}>
-            <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" stroke="#10b981" strokeWidth="2"/>
-              <path d="M8 12l2 2 4-4" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-
-          <h1>Payment Successful!</h1>
-          <p className={styles.subtitle}>
-            Your {planName} license has been activated successfully
-          </p>
-
-          {licenseKey && (
-            <div className={styles.licenseSection}>
-              <h2>Your License Key</h2>
-              <p className={styles.licenseDesc}>
-                Save this key for your records. You can also find it in your dashboard.
-              </p>
-              
-              <div className={styles.licenseKeyBox}>
-                <code>{licenseKey}</code>
-                <button 
-                  className={styles.copyBtn}
-                  onClick={handleCopyKey}
-                >
-                  {copied ? "✓ Copied!" : "📋 Copy"}
-                </button>
+        <div className={styles.card}>
+          {status === "loading" && (
+            <>
+              <div className={styles.iconWrapper}>
+                <FontAwesomeIcon icon={faSpinner} spin className={styles.icon} />
               </div>
-            </div>
+              <h1>Processing Payment...</h1>
+              <p>Please wait while we confirm your payment.</p>
+            </>
           )}
 
-          <div className={styles.nextSteps}>
-            <h3>Next Steps</h3>
-            <ol className={styles.stepsList}>
-              <li>
-                <span className={styles.stepNumber}>1</span>
-                <div>
-                  <h4>Download the Trading Bot</h4>
-                  <p>Get the latest version from your dashboard</p>
-                </div>
-              </li>
-              <li>
-                <span className={styles.stepNumber}>2</span>
-                <div>
-                  <h4>Install & Activate</h4>
-                  <p>Follow the setup guide to get started</p>
-                </div>
-              </li>
-              <li>
-                <span className={styles.stepNumber}>3</span>
-                <div>
-                  <h4>Connect MT5</h4>
-                  <p>Link your MetaTrader 5 account and start trading</p>
-                </div>
-              </li>
-            </ol>
-          </div>
+          {status === "success" && (
+            <>
+              <div className={styles.iconWrapper}>
+                <FontAwesomeIcon icon={faCheckCircle} className={styles.successIcon} />
+              </div>
+              <h1>Payment Successful!</h1>
+              <p>Thank you for your purchase. Your subscription is now active!</p>
+              <p className={styles.subtitle}>
+                You can now access all features of your plan.
+              </p>
+              
+              <button onClick={handleGoToDashboard} className={styles.primaryButton}>
+                Go to Dashboard
+              </button>
+            </>
+          )}
 
-          <div className={styles.actions}>
-            <button 
-              className={styles.primaryBtn}
-              onClick={() => navigate('/dashboard')}
-            >
-              Go to Dashboard
-            </button>
-            <button 
-              className={styles.secondaryBtn}
-              onClick={() => navigate('/')}
-            >
-              Back to Home
-            </button>
-          </div>
-        </motion.div>
+          {status === "error" && (
+            <>
+              <div className={styles.iconWrapper}>
+                <FontAwesomeIcon icon={faCheckCircle} className={styles.errorIcon} />
+              </div>
+              <h1>Payment Processing</h1>
+              <p>
+                Your payment is being processed. Please check your email and dashboard
+                for your license key.
+              </p>
+              <button onClick={handleGoToDashboard} className={styles.primaryButton}>
+                Go to Dashboard
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
 };
 
 export default PaymentSuccess;
-

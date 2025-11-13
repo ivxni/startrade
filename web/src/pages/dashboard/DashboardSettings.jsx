@@ -18,6 +18,7 @@ import SEO from "../../components/seo/SEO";
 const DashboardSettings = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [licenseStatus, setLicenseStatus] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: ''
@@ -50,6 +51,14 @@ const DashboardSettings = () => {
         name: userData.name || userData.username || '',
         email: userData.email || ''
       });
+
+      // Fetch license status
+      fetch('http://localhost:8000/api/license/status', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(res => res.json())
+        .then(data => setLicenseStatus(data))
+        .catch(err => console.error('Failed to load license status:', err));
     } catch (e) {
       console.error('Failed to parse user data');
     }
@@ -175,7 +184,7 @@ const DashboardSettings = () => {
         description="Manage your account settings"
       />
       
-      <DashboardSidebar user={user} />
+      <DashboardSidebar user={{...user, license_tier: licenseStatus?.license_tier}} />
 
       <div className={styles.settingsPage}>
         <div className={styles.container}>

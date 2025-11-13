@@ -31,8 +31,9 @@
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   margin-bottom: 3rem;
+  will-change: auto;
 
   &:hover {
     background: rgba(255, 255, 255, 0.05);
@@ -97,6 +98,24 @@
   }
 }
 
+.upgradeNotice {
+  width: 100%;
+  max-width: 650px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  
+  strong {
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+}
+
 
 .pricingGrid {
   display: grid;
@@ -148,6 +167,19 @@
                   inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
   }
+
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.5);
+    
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+
 }
 
 .popularBadge {
@@ -180,6 +212,23 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+.disabledBadge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 
 .cardHeader {
   h3 {

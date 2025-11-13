@@ -33,7 +33,10 @@ import {
   faNewspaper,
   faChartArea,
   faMicrochip,
-  faComments
+  faComments,
+  faDesktop,
+  faWallet,
+  faInfoCircle
 } from "@fortawesome/free-solid-svg-icons";
 
 // Import images
@@ -843,6 +846,144 @@ const HomeNew = () => {
               icon={faArrowRight}
               onClick={() => navigate('/register')}
             />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Requirements Section */}
+      <section className={styles.requirements}>
+        <div className={styles.requirementsContainer}>
+          <motion.div 
+            className={styles.sectionHeader}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className={styles.badge}>
+              <FontAwesomeIcon icon={faRocket} />
+              <span>Ready to Launch</span>
+            </div>
+            <h2>What You'll <span className={styles.gradient}>Need</span></h2>
+            <p>Quick checklist to get your AI trading bot running in minutes</p>
+          </motion.div>
+
+          {/* Central Hub Design */}
+          <div className={styles.requirementsHub}>
+            {/* Center Circle */}
+            <motion.div 
+              className={styles.centerHub}
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, type: "spring" }}
+            >
+              <div className={styles.centerContent}>
+                <div className={styles.centerIcon}>
+                  <FontAwesomeIcon icon={faRocket} />
+                </div>
+                <h3>StarTrade AI</h3>
+                <p>Ready to Trade</p>
+              </div>
+              <div className={styles.pulseRing} />
+              <div className={styles.pulseRing2} />
+            </motion.div>
+
+            {/* Requirement Nodes */}
+            {[
+              {
+                icon: faDesktop,
+                title: "System",
+                items: ["Windows 10/11", "4GB RAM", "Stable Internet"],
+                position: "top"
+              },
+              {
+                icon: faChartLine,
+                title: "MT5",
+                items: ["Platform Installed", "Broker Account", "API Access"],
+                position: "right"
+              },
+              {
+                icon: faWallet,
+                title: "Capital",
+                items: ["$100+ Deposit", "Forex Broker", "Low Spreads"],
+                position: "bottom"
+              },
+              {
+                icon: faShieldAlt,
+                title: "Security",
+                items: ["Firewall Config", "Antivirus Exception", "Updates"],
+                position: "left"
+              }
+            ].map((req, index) => (
+              <motion.div
+                key={index}
+                className={styles.reqNode}
+                data-position={req.position}
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.3 + index * 0.15,
+                  type: "spring",
+                  stiffness: 80
+                }}
+              >
+                <div className={styles.nodeConnector} />
+                <div className={styles.nodeCard}>
+                  <div className={styles.nodeIcon}>
+                    <FontAwesomeIcon icon={req.icon} />
+                  </div>
+                  <h4>{req.title}</h4>
+                  <ul>
+                    {req.items.map((item, i) => (
+                      <motion.li
+                        key={i}
+                        initial={{ opacity: 0, x: -5 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.5 + index * 0.15 + i * 0.05 }}
+                      >
+                        <FontAwesomeIcon icon={faCheck} />
+                        {item}
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Bottom CTA */}
+          <motion.div 
+            className={styles.requirementsCTA}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1 }}
+          >
+            <div className={styles.ctaContent}>
+              <div className={styles.ctaText}>
+                <h4>All Set? Let's Get Started!</h4>
+                <p>Our step-by-step guide will walk you through the complete setup process</p>
+              </div>
+              <div className={styles.ctaButtons}>
+                <button 
+                  className={styles.primaryCTA}
+                  onClick={() => navigate('/docs')}
+                >
+                  <FontAwesomeIcon icon={faCode} />
+                  Setup Guide
+                </button>
+                <button 
+                  className={styles.secondaryCTA}
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  <FontAwesomeIcon icon={faHeadset} />
+                  Get Help
+                </button>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>

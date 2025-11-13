@@ -158,19 +158,33 @@ const TosStarTrade = () => {
             <section className={styles.Tos__section}>
               <h2>7. Subscription & Payment Terms</h2>
               <p style={{ whiteSpace: 'pre-line' }}>
-                {`7.1 Pricing: Subscription fees are displayed on our website in Euros (€) or USD ($). Prices are subject to change with 30 days notice.
+                {`7.1 Pricing: Subscription fees are displayed on our website in Euros (€). Prices are subject to change with 30 days notice.
 
-7.2 Billing: Subscriptions are billed monthly or annually in advance. Payment is due immediately upon subscription.
+7.2 Billing: Subscriptions are billed on a recurring basis (weekly, monthly, or yearly) depending on your selected plan. Payment is due immediately upon subscription.
 
-7.3 Auto-Renewal: Subscriptions automatically renew unless cancelled at least 24 hours before the renewal date.
+7.3 Auto-Renewal: All subscriptions automatically renew at the end of each billing cycle unless cancelled through the Stripe Customer Portal at least 24 hours before the next renewal date.
 
-7.4 Payment Methods: We accept credit cards, PayPal, and other payment methods via Stripe. Your payment provider's terms apply.
+7.4 Payment Processing: All payments are processed securely through Stripe. We do not store your payment card details. Your payment provider's terms and conditions apply.
 
-7.5 Taxes: All prices exclude VAT and other applicable taxes. You are responsible for any taxes in your jurisdiction.
+7.5 Subscription Management: You can manage your subscription (cancel, update payment method, view invoices) through the Stripe Customer Portal accessible from your dashboard.
 
-7.6 Late Payment: Failure to pay may result in immediate suspension or termination of your access.
+7.6 Cancellation: You may cancel your subscription at any time through the Customer Portal. Upon cancellation, you will retain access until the end of your current billing period. No refunds are provided for partial billing periods.
 
-7.7 Currency Fluctuations: Prices in non-EUR currencies may vary based on exchange rates.`}
+7.7 Plan Upgrades & Downgrades: 
+
+Upgrades: When you upgrade to a higher-tier plan (e.g., from Professional to Enterprise), your new plan takes effect immediately and you start a fresh billing cycle. Any remaining time from your previous plan is NOT carried over or credited. Your previous subscription will be automatically cancelled immediately to avoid duplicate charges.
+
+Downgrades: When you downgrade to a lower-tier plan (e.g., from Enterprise to Professional), your current plan remains active until its expiration date. The new lower-tier plan will automatically activate when your current plan expires. Your current subscription will be set to cancel at the end of its billing period.
+
+Renewals: When you renew the same plan, additional time is added to your existing subscription period.
+
+7.8 Starter Plan Limitation: The Starter plan is a one-time purchase available only to new users. Once purchased, it cannot be purchased again, and upgrading to a higher tier will make the Starter plan permanently unavailable to you.
+
+7.9 Taxes: All prices exclude VAT and other applicable taxes. You are responsible for any taxes in your jurisdiction.
+
+7.10 Failed Payments: If a recurring payment fails, Stripe will retry the payment. After multiple failed attempts, your subscription will be automatically cancelled and your access suspended.
+
+7.11 Currency: All prices are listed in Euros (€). Currency conversion is handled by your payment provider and their exchange rates apply.`}
               </p>
             </section>
 

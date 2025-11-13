@@ -64,15 +64,18 @@ const PrivacyPolicyStarTrade = () => {
                 </p>
               </div>
 
-              <h3>2.3 Payment Information</h3>
+              <h3>2.3 Payment & Subscription Information</h3>
               <ul>
                 <li>Billing name and address</li>
-                <li>Payment method (last 4 digits of card)</li>
+                <li>Payment method (last 4 digits of card, stored by Stripe)</li>
+                <li>Subscription plan and billing cycle (weekly, monthly, yearly)</li>
+                <li>Subscription status (active, cancelled, expired)</li>
                 <li>Transaction history and invoices</li>
+                <li>Stripe Customer ID for subscription management</li>
                 <li>VAT/Tax ID (if provided)</li>
               </ul>
               <p style={{ fontStyle: 'italic', color: '#666' }}>
-                Note: Full payment details are processed and stored by Stripe (our payment processor). We never store complete credit card numbers.
+                Note: All payment processing is handled by Stripe (PCI-DSS Level 1 certified). We never store complete credit card numbers or CVV codes. Subscription management (cancellations, updates) is performed through the Stripe Customer Portal.
               </p>
 
               <h3>2.4 Technical & Usage Data</h3>
@@ -123,16 +126,21 @@ const PrivacyPolicyStarTrade = () => {
                 <li>Providing and operating the StarTrade platform and services</li>
                 <li>Executing automated trades via MT5 broker integration</li>
                 <li>Generating AI-powered trading signals and analysis</li>
-                <li>Processing subscription payments and billing</li>
-                <li>Sending service-related notifications (trade executions, risk alerts)</li>
+                <li>Processing recurring subscription payments and billing through Stripe</li>
+                <li>Managing subscription lifecycle (activation, renewal, cancellation)</li>
+                <li>Creating and managing Stripe Customer Portal sessions for subscription management</li>
+                <li>Sending service-related notifications (trade executions, risk alerts, payment confirmations)</li>
                 <li>Providing customer support and responding to inquiries</li>
                 <li>Improving our AI algorithms and platform features (anonymized data)</li>
-                <li>Detecting and preventing fraud, security threats, and abuse</li>
+                <li>Detecting and preventing fraud, security threats, and subscription abuse</li>
                 <li>Complying with legal obligations and regulatory requirements</li>
                 <li>Sending marketing emails (opt-out available)</li>
                 <li>Analyzing platform usage and user behavior for optimization</li>
                 <li>Enforcing our Terms of Service and policies</li>
               </ul>
+              <p style={{ fontStyle: 'italic', color: '#666', marginTop: '15px' }}>
+                Note: Subscription data (plan type, billing cycle, payment history) is stored to provide continuous service access and for compliance with tax and accounting regulations.
+              </p>
             </section>
 
             {/* Section 5 */}
@@ -198,6 +206,10 @@ const PrivacyPolicyStarTrade = () => {
                   <tr style={{ borderBottom: '1px solid #dee2e6' }}>
                     <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Financial records & invoices</td>
                     <td style={{ padding: '12px' }}>10 years (German tax law - AO § 147)</td>
+                  </tr>
+                  <tr style={{ borderBottom: '1px solid #dee2e6' }}>
+                    <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Subscription history & upgrades</td>
+                    <td style={{ padding: '12px' }}>Duration of account + 3 years for compliance</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #dee2e6' }}>
                     <td style={{ padding: '12px', borderRight: '1px solid #dee2e6' }}>Marketing communications</td>

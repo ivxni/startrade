@@ -6,10 +6,17 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { 
   faEnvelope, 
-  faChevronRight
+  faChevronRight,
+  faBuildingColumns
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./FooterNew.module.scss";
 import logoText from "../../assets/img/logotext.png";
+import PayPal from "../../assets/img/Paypal.png";
+import Mastercard from "../../assets/img/Mastercard.svg";
+import Visa from "../../assets/img/Visa.png";
+import Crypto from "../../assets/img/Bitcoin.svg";
+import Stripe from "../../assets/img/Stripe.svg";
+import Klarna from "../../assets/img/Klarna.png";
 
 const FooterNew = () => {
   const navigate = useNavigate();
@@ -139,7 +146,22 @@ const FooterNew = () => {
           </div>
         </div>*/}
 
+        {/* Payment Methods */}
+        <div className={styles.separator} />
+        <div className={styles.paymentMethods}>
+          <Link to="https://stripe.com/" target="_blank" rel="noopener noreferrer">
+            <img src={Stripe} alt="Stripe" className={styles.paymentIcon} />
+          </Link>
+          <img src={PayPal} alt="PayPal" className={styles.paymentIcon} />
+          <img src={Mastercard} alt="Mastercard" className={styles.paymentIcon} />
+          <img src={Visa} alt="Visa" className={styles.paymentIcon} />
+          <FontAwesomeIcon icon={faBuildingColumns} className={styles.paymentIconFA} />
+          <img src={Klarna} alt="Klarna" className={styles.paymentIcon} />
+          <img src={Crypto} alt="Bitcoin" className={styles.paymentIcon} />
+        </div>
+
         {/* Bottom Bar */}
+        <div className={styles.separator} />
         <div className={styles.bottomBar}>
           <div className={styles.bottomContent}>
             <div className={styles.copyright}>

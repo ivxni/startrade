@@ -23,6 +23,7 @@ import styles from "./ProductDetails.module.scss";
 import Button from "../../components/button/Button";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
+import FooterNew from "../../components/footer/FooterNew";
 
 const ProductDetails = () => {
   const navigate = useNavigate();
@@ -165,11 +166,6 @@ const ProductDetails = () => {
     setIsLoading(true);
     
     try {
-      if (planId === 'enterprise') {
-        window.location.href = 'mailto:sales@startrade.app?subject=Enterprise%20Plan%20Inquiry';
-        return;
-      }
-      
       const token = localStorage.getItem('auth_token');
       if (!token) {
         alert('Please login first');
@@ -197,8 +193,12 @@ const ProductDetails = () => {
         return;
       }
       
-      if (data.dev_mode) {
+      // Redirect to Stripe Checkout or dev URL
+      if (data.url) {
         window.location.href = data.url;
+      } else {
+        alert('Failed to create checkout session');
+        setIsLoading(false);
       }
       
     } catch (error) {
@@ -381,7 +381,7 @@ const ProductDetails = () => {
 
             <Button
               variant="primary"
-              label={planId === 'enterprise' ? "Contact Sales" : isLoading ? "Processing..." : "Proceed to Checkout"}
+              label={isLoading ? "Processing..." : "Proceed to Checkout"}
               fullWidth
               onClick={handlePurchase}
               disabled={isLoading}
@@ -404,7 +404,7 @@ const ProductDetails = () => {
 
             <div className={styles.helpSection}>
               <p>Need help?</p>
-              <a href="mailto:support@startrade.app">
+              <a href="mailto:contact@startrade.app">
                 <FontAwesomeIcon icon={faHeadset} />
                 Contact Support
               </a>
@@ -412,6 +412,8 @@ const ProductDetails = () => {
           </motion.aside>
         </div>
       </div>
+      
+      <FooterNew />
     </div>
   );
 };
