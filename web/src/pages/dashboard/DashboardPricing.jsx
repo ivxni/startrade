@@ -11,6 +11,7 @@ import styles from "./DashboardPricing.module.scss";
 import Button from "../../components/button/Button";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
+import FooterNew from "../../components/footer/FooterNew";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
@@ -322,6 +323,8 @@ const DashboardPricing = () => {
           </div>
         </div>
       </div>
+      
+      <FooterNew />
     </div>
   );
 };

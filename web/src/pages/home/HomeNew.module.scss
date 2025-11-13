@@ -1578,7 +1578,7 @@
         margin: 0;
         
         @media (max-width: 768px) {
-          font-size: 1.125rem;
+          font-size: 0.9375rem;
         }
       }
       
@@ -1589,7 +1589,7 @@
         font-weight: 500;
         
         @media (max-width: 768px) {
-          font-size: 0.8125rem;
+          font-size: 0.75rem;
         }
       }
     }
@@ -3151,7 +3151,7 @@
       z-index: 1;
       
       @media (max-width: 480px) {
-        top: 0.875rem;
+        top: -0.875rem;
         padding: 0.3125rem 1rem;
         font-size: 0.625rem;
       }
@@ -3182,7 +3182,7 @@
       box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
       
       @media (max-width: 480px) {
-        top: 0.875rem;
+        top: -0.875rem;
         right: 0.875rem;
         font-size: 0.625rem;
         padding: 0.25rem 0.75rem;
@@ -3194,7 +3194,7 @@
       margin-top: 2rem;
       
       @media (max-width: 480px) {
-        margin-top: 1.5rem;
+        margin-top: 0rem;
       }
       
       h3 {
@@ -3385,7 +3385,6 @@
   
   &__selected {
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    width: 30px;
     border-radius: 5px;
   }
 }

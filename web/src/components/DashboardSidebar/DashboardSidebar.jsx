@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -7,13 +8,16 @@ import {
   faRightFromBracket,
   faDollar,
   faHome,
-  faBook
+  faBook,
+  faBars,
+  faTimes
 } from "@fortawesome/free-solid-svg-icons";
 import styles from "./DashboardSidebar.module.scss";
 
 const DashboardSidebar = ({ user }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     localStorage.removeItem('auth_token');
@@ -45,9 +49,36 @@ const DashboardSidebar = ({ user }) => {
 
   const isActive = (path) => location.pathname === path;
 
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleNavigation = (path) => {
+    navigate(path);
+    closeMobileMenu();
+  };
+
   return (
-    <aside className={styles.sidebar}>
-      <div className={styles.sidebarUser}>
+    <>
+      {/* Mobile Menu Toggle */}
+      <button 
+        className={styles.mobileMenuToggle}
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        aria-label="Toggle menu"
+      >
+        <FontAwesomeIcon icon={isMobileMenuOpen ? faTimes : faBars} />
+      </button>
+
+      {/* Mobile Overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className={styles.mobileOverlay}
+          onClick={closeMobileMenu}
+        />
+      )}
+
+      <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.mobileOpen : ''}`}>
+        <div className={styles.sidebarUser}>
         <div className={styles.userAvatar}>
           {getInitials(user?.name || user?.username)}
         </div>
@@ -60,28 +91,28 @@ const DashboardSidebar = ({ user }) => {
       <nav className={styles.sidebarNav}>
         <h4>Main Menu</h4>
         <button 
-          onClick={() => navigate('/dashboard')}
+          onClick={() => handleNavigation('/dashboard')}
           className={`${styles.navItem} ${isActive('/dashboard') ? styles.active : ''}`}
         >
           <FontAwesomeIcon icon={faChartLine} />
           <span>Dashboard</span>
         </button>
         <button 
-          onClick={() => navigate('/dashboard/pricing')}
+          onClick={() => handleNavigation('/dashboard/pricing')}
           className={`${styles.navItem} ${isActive('/dashboard/pricing') ? styles.active : ''}`}
         >
           <FontAwesomeIcon icon={faDollar} />
           <span>Pricing</span>
         </button>
         <button 
-          onClick={() => navigate('/docs')}
+          onClick={() => handleNavigation('/docs')}
           className={`${styles.navItem} ${isActive('/docs') ? styles.active : ''}`}
         >
           <FontAwesomeIcon icon={faBook} />
           <span>Docs</span>
         </button>
         <button 
-          onClick={() => navigate('/')}
+          onClick={() => handleNavigation('/')}
           className={styles.navItem}
         >
           <FontAwesomeIcon icon={faHome} />
@@ -92,7 +123,7 @@ const DashboardSidebar = ({ user }) => {
       <div className={styles.sidebarFooter}>
         <h4>Settings & Help</h4>
         <button 
-          onClick={() => navigate('/dashboard/settings')}
+          onClick={() => handleNavigation('/dashboard/settings')}
           className={`${styles.navItem} ${isActive('/dashboard/settings') ? styles.active : ''}`}
         >
           <FontAwesomeIcon icon={faGear} />
@@ -101,16 +132,24 @@ const DashboardSidebar = ({ user }) => {
         <a 
           href="mailto:support@startrade.app"
           className={styles.navItem}
+          onClick={closeMobileMenu}
         >
           <FontAwesomeIcon icon={faLifeRing} />
           <span>Support</span>
         </a>
-        <button className={styles.navItem} onClick={handleLogout}>
+        <button 
+          className={styles.navItem} 
+          onClick={() => {
+            handleLogout();
+            closeMobileMenu();
+          }}
+        >
           <FontAwesomeIcon icon={faRightFromBracket} />
           <span>Logout</span>
         </button>
       </div>
     </aside>
+    </>
   );
 };
 
