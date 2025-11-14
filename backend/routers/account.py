@@ -4,7 +4,6 @@ MT5 account info, settings management
 """
 
 from fastapi import APIRouter, Depends, HTTPException
-import MetaTrader5 as mt5
 from routers.auth_mongo import get_current_user
 from models.user import User
 from schemas import (
@@ -13,6 +12,14 @@ from schemas import (
     RiskSettingsUpdate,
     RiskSettingsResponse,
 )
+
+# MT5 is optional (only works on Windows)
+try:
+    import MetaTrader5 as mt5
+    MT5_AVAILABLE = True
+except ImportError:
+    MT5_AVAILABLE = False
+    print("⚠️ MetaTrader5 not available (not on Windows). MT5 endpoints will be disabled.")
 
 
 router = APIRouter(prefix="/api", tags=["Account"])
@@ -26,7 +33,11 @@ async def get_account_info(
     """
     Get MT5 account information
     IMPORTANT: Credentials are sent from frontend (localStorage), never stored in DB!
+    NOTE: This endpoint only works on Windows (where MT5 is installed)
     """
+    if not MT5_AVAILABLE:
+        raise HTTPException(status_code=503, detail="MT5 not available on this server. Use Windows client.")
+    
     # Initialize MT5
     if not mt5.initialize():
         raise HTTPException(status_code=500, detail="Failed to initialize MT5")
@@ -74,7 +85,11 @@ async def test_mt5_connection(
     """
     Test MT5 connection with provided credentials
     IMPORTANT: Credentials come from frontend, are not stored!
+    NOTE: This endpoint only works on Windows (where MT5 is installed)
     """
+    if not MT5_AVAILABLE:
+        raise HTTPException(status_code=503, detail="MT5 not available on this server. Use Windows client.")
+    
     print(f"[TEST CONNECTION] Received credentials: account={credentials.account}, server={credentials.server}")
     
     if not credentials.account or not credentials.password:

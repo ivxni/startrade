@@ -1,9 +1,9 @@
 """
 Trading Bot Core Logic
 Uses the advanced Hybrid Scalping Strategy from src/
+NOTE: This bot is designed to run on Windows (with MT5) in the Electron app, not on the server!
 """
 import asyncio
-import MetaTrader5 as mt5
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -12,6 +12,14 @@ import pickle
 import os
 import sys
 from trading_sessions import is_optimal_time_for_symbol, get_symbol_priority, get_active_symbols
+
+# MT5 is optional (only works on Windows)
+try:
+    import MetaTrader5 as mt5
+    MT5_AVAILABLE = True
+except ImportError:
+    MT5_AVAILABLE = False
+    print("⚠️ MetaTrader5 not available (not on Windows). Trading bot will not function.")
 
 # Add src/ and project root to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))

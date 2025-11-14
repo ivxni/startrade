@@ -6,12 +6,19 @@ Get trades history from database AND MT5
 from fastapi import APIRouter, Depends, Query, HTTPException
 from typing import List
 from datetime import datetime, timedelta
-import MetaTrader5 as mt5
 
 from routers.auth_mongo import get_current_user
 from models.user import User
 from models.trade import Trade
 from schemas import TradeResponse, MT5ConnectionRequest
+
+# MT5 is optional (only works on Windows)
+try:
+    import MetaTrader5 as mt5
+    MT5_AVAILABLE = True
+except ImportError:
+    MT5_AVAILABLE = False
+    print("⚠️ MetaTrader5 not available (not on Windows). MT5 history endpoints will be disabled.")
 
 
 router = APIRouter(prefix="/api/trades", tags=["Trades"])
@@ -139,7 +146,11 @@ async def get_mt5_trade_history(
     Works for ALL trades, not just bot trades!
     NOTE: Credentials come from frontend (localStorage), not stored in DB!
     WARNING: This endpoint may fail if bot is running (MT5 connection conflict)!
+    NOTE: This endpoint only works on Windows (where MT5 is installed)
     """
+    if not MT5_AVAILABLE:
+        raise HTTPException(status_code=503, detail="MT5 not available on this server. Use Windows client.")
+    
     if not credentials.account or not credentials.password:
         raise HTTPException(status_code=400, detail="MT5 credentials required")
     

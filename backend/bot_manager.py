@@ -1,14 +1,22 @@
 """
 Bot Manager
 Manages trading bot lifecycle for each user
+NOTE: This is designed to run on Windows (with MT5) in the Electron app, not on the server!
 """
 import asyncio
-import MetaTrader5 as mt5
 from datetime import datetime
 from typing import Dict, Optional
 from models import User, Trade
 from beanie import PydanticObjectId
 from trading_bot import TradingBot
+
+# MT5 is optional (only works on Windows)
+try:
+    import MetaTrader5 as mt5
+    MT5_AVAILABLE = True
+except ImportError:
+    MT5_AVAILABLE = False
+    print("⚠️ MetaTrader5 not available (not on Windows). Bot manager will not function.")
 
 
 class BotInstance:
