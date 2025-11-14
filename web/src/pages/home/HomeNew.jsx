@@ -8,6 +8,7 @@ import GlowButton from "../../components/button/glow-button/GlowButton";
 import Dropdown from "../../components/dropdown/Dropdown";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import SEO from "../../components/seo/SEO";
+import API_URL from "../../config/api";
 import { 
   faChartLine, 
   faShieldAlt,
@@ -160,7 +161,7 @@ const HomeNew = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/.netlify/functions/contact', {
+      const response = await fetch(`${API_URL}/api/contact/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
