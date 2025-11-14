@@ -18,6 +18,7 @@ import string
 from pathlib import Path
 
 from models.user import User
+from services.email_service import email_service
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 security = HTTPBearer()
@@ -108,12 +109,11 @@ def generate_verification_code():
     return ''.join(secrets.choice(string.digits) for _ in range(6))
 
 
-def send_verification_email(email: str, code: str):
+async def send_verification_email(email: str, code: str, username: str = "User"):
     """
-    Send verification code via email
-    In production, use SendGrid, AWS SES, or similar
-    For now, just print to console
+    Send verification code via email using SMTP
     """
+    # Print to console for debugging
     print(f"""
     =====================================
     EMAIL VERIFICATION CODE
@@ -124,7 +124,18 @@ def send_verification_email(email: str, code: str):
     This code expires in 10 minutes.
     =====================================
     """)
-    return True
+    
+    # Send actual email via SMTP
+    try:
+        success = await email_service.send_verification_email(email, username, code)
+        if success:
+            print(f"✅ Email sent successfully to {email}")
+        else:
+            print(f"❌ Failed to send email to {email}")
+        return success
+    except Exception as e:
+        print(f"❌ Email service error: {e}")
+        return False
 
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -226,7 +237,7 @@ async def send_verification_code(request: EmailVerificationRequest):
     save_verification_codes(codes)
     
     # Send email
-    send_verification_email(request.email, code)
+    await send_verification_email(request.email, code, request.email.split('@')[0])
     
     return {
         "success": True,
