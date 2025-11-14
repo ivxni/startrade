@@ -12,6 +12,7 @@ import Button from "../../components/button/Button";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
 import FooterNew from "../../components/footer/FooterNew";
+import API_URL from "../../config/api";
 
 const DashboardPricing = () => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const DashboardPricing = () => {
   useEffect(() => {
     const token = localStorage.getItem('auth_token');
     if (token) {
-      fetch('http://localhost:8000/api/license/status', {
+      fetch(`${API_URL}/api/license/status`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.json())

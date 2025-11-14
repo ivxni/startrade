@@ -15,6 +15,7 @@ import {
 import styles from "./AuthNew.module.scss";
 import Button from "../../components/button/Button";
 import SEO from "../../components/seo/SEO";
+import API_URL from "../../config/api";
 
 const LoginNew = () => {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ const LoginNew = () => {
     console.log('[LOGIN] Attempting login with:', formData.email);
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/login', {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

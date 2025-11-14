@@ -24,6 +24,7 @@ import Button from "../../components/button/Button";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
 import FooterNew from "../../components/footer/FooterNew";
+import API_URL from "../../config/api";
 
 const ProductDetails = () => {
   const navigate = useNavigate();
@@ -173,7 +174,7 @@ const ProductDetails = () => {
         return;
       }
       
-      const response = await fetch('http://localhost:8000/api/payment/create-checkout-session', {
+      const response = await fetch(`${API_URL}/api/payment/create-checkout-session`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -18,6 +18,7 @@ import {
 import styles from "./DashboardProfessional.module.scss";
 import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
+import API_URL from "../../config/api";
 import SEO from "../../components/seo/SEO";
 
 const DashboardProfessional = () => {
@@ -48,7 +49,7 @@ const DashboardProfessional = () => {
   const fetchDashboardData = async (token) => {
     try {
       // Fetch user data from backend (includes purchased_licenses)
-      const userResponse = await fetch('http://localhost:8000/api/auth/me', {
+      const userResponse = await fetch(`${API_URL}/api/auth/me`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (userResponse.ok) {
@@ -59,7 +60,7 @@ const DashboardProfessional = () => {
       }
       
       // Fetch license status
-      const statusResponse = await fetch('http://localhost:8000/api/license/status', {
+      const statusResponse = await fetch(`${API_URL}/api/license/status`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (statusResponse.ok) {
@@ -84,7 +85,7 @@ const DashboardProfessional = () => {
   const handleManageSubscription = async () => {
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch('http://localhost:8000/api/payment/create-portal-session', {
+      const response = await fetch(`${API_URL}/api/payment/create-portal-session`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

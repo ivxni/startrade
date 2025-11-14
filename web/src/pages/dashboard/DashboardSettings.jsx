@@ -14,6 +14,7 @@ import styles from "./DashboardSettings.module.scss";
 import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
+import API_URL from "../../config/api";
 
 const DashboardSettings = () => {
   const navigate = useNavigate();
@@ -53,7 +54,7 @@ const DashboardSettings = () => {
       });
 
       // Fetch license status
-      fetch('http://localhost:8000/api/license/status', {
+      fetch(`${API_URL}/api/license/status`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.json())
@@ -74,7 +75,7 @@ const DashboardSettings = () => {
 
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch('http://localhost:8000/api/user/profile', {
+      const response = await fetch(`${API_URL}/api/user/profile`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -124,7 +125,7 @@ const DashboardSettings = () => {
 
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch('http://localhost:8000/api/user/change-password', {
+      const response = await fetch(`${API_URL}/api/user/change-password`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -157,7 +158,7 @@ const DashboardSettings = () => {
   const handleDeleteAccount = async () => {
     try {
       const token = localStorage.getItem('auth_token');
-      const response = await fetch('http://localhost:8000/api/user/delete', {
+      const response = await fetch(`${API_URL}/api/user/delete`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

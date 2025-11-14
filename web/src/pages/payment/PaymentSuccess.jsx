@@ -5,6 +5,7 @@ import { faCheckCircle, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import styles from "./Payment.module.scss";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
 import SEO from "../../components/seo/SEO";
+import API_URL from "../../config/api";
 
 const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
@@ -32,7 +33,7 @@ const PaymentSuccess = () => {
       try {
         const token = localStorage.getItem("auth_token");
         const response = await fetch(
-          `http://localhost:8000/api/payment/session-status/${sessionId}`,
+          `${API_URL}/api/payment/session-status/${sessionId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

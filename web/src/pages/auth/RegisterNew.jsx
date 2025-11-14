@@ -17,6 +17,7 @@ import {
 import styles from "./AuthNew.module.scss";
 import Button from "../../components/button/Button";
 import SEO from "../../components/seo/SEO";
+import API_URL from "../../config/api";
 
 const RegisterNew = () => {
   const navigate = useNavigate(); 
@@ -66,7 +67,7 @@ const RegisterNew = () => {
     setSuccess("");
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-verification-code', {
+      const response = await fetch(`${API_URL}/api/auth/send-verification-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -94,7 +95,7 @@ const RegisterNew = () => {
     setSuccess("");
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-code', {
+      const response = await fetch(`${API_URL}/api/auth/verify-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code: verificationCode })
@@ -142,7 +143,7 @@ const RegisterNew = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/register', {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
