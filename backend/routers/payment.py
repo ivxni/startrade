@@ -211,22 +211,22 @@ async def create_checkout_session(
                 "name": "StarTrade Starter",
                 "price": 45.00,
                 "tier": "starter",
-                "product_id": "prod_TPvRJ3ABgiK0ie",
-                "price_id": "price_1ST5atQY0qxc3VwFSLhb53Pn"
+                "product_id": "prod_TPxMo6MDBoUAzw",
+                "price_id": "price_1ST7RxHLpreM8cS3OlJcyEXM"
             },
             ("professional", "monthly"): {
                  "name": "StarTrade Professional",
                  "price": 139.00,
                  "tier": "monthly",
-                 "product_id": "prod_TPyCKROVGKoaBZ",
-                 "price_id": "price_1ST8FkQY0qxc3VwF4ikiL64G"
+                 "product_id": "prod_TPxTZAJVRpHYjl",
+                 "price_id": "price_1ST7YPHLpreM8cS3szpe7mfq"
             },
             ("enterprise", "yearly"): {
                  "name": "StarTrade Enterprise",
                  "price": 1199.00,
                  "tier": "yearly",
-                 "product_id": "prod_TPyV7brEYW00C7",
-                 "price_id": "price_1ST8YbQY0qxc3VwFZzpUYTVj"
+                 "product_id": "prod_TPxXZVog78juDB",
+                 "price_id": "price_1ST7c0HLpreM8cS3fmWjoMuS"
             },
         }
         
