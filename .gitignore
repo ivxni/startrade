@@ -28,6 +28,7 @@ wheels/
 venv/
 ENV/
 /weblabs/
+/backend/.env.production
 
 # IDE
 .vscode/
