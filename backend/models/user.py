@@ -20,6 +20,11 @@ class User(Document):
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
     
+    # Email Verification
+    email_verified: bool = False
+    verification_code: Optional[str] = None
+    verification_code_expires: Optional[datetime] = None
+    
     # MT5 Credentials are NEVER stored in database!
     # They are stored encrypted in client's localStorage only.
     

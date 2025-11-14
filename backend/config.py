@@ -30,6 +30,14 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = ""  # Set in .env
     frontend_url: str = "http://localhost:3001"
     
+    # Email (SMTP)
+    smtp_host: str = "smtp.ionos.de"
+    smtp_port: int = 587
+    smtp_user: str = ""  # Set in .env
+    smtp_password: str = ""  # Set in .env
+    smtp_from_email: str = "noreply@startrade.app"
+    smtp_from_name: str = "StarTrade AI"
+    
     class Config:
         env_file = ".env"
         case_sensitive = False

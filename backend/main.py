@@ -70,6 +70,10 @@ app.include_router(performance.router)
 app.include_router(bot.router)
 app.include_router(adaptive.router)
 
+# Contact form
+from routers import contact
+app.include_router(contact.router)
+
 
 @app.get("/")
 async def root():
