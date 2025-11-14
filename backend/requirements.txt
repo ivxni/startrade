@@ -27,7 +27,7 @@ stripe==11.3.0
 # Pydantic & Validation
 pydantic==2.10.5
 pydantic-settings==2.7.1
-email-validator==2.1.0
+email-validator==2.2.0
 
 # Note: MetaTrader5 is NOT installed here - it only runs on Windows (local Electron app)
 # MetaTrader5==5.0.5388  # Install only on Windows PC, not on Linux server
