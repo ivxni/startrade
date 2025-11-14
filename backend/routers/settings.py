@@ -8,7 +8,14 @@ from routers.auth_mongo import get_current_user
 from models.user import User
 from schemas import MT5ConnectionRequest, RiskSettingsUpdate, RiskSettingsResponse
 from datetime import datetime
-import MetaTrader5 as mt5
+
+# MT5 is optional (only works on Windows)
+try:
+    import MetaTrader5 as mt5
+    MT5_AVAILABLE = True
+except ImportError:
+    MT5_AVAILABLE = False
+    print("⚠️ MetaTrader5 not available (not on Windows). MT5 connection test will be disabled.")
 
 
 router = APIRouter(prefix="/api/settings", tags=["Settings"])
@@ -22,7 +29,11 @@ async def test_mt5_connection(
     """
     Test MT5 connection with provided credentials
     NOTE: Credentials are NOT stored, only tested!
+    NOTE: This endpoint only works on Windows (where MT5 is installed)
     """
+    if not MT5_AVAILABLE:
+        raise HTTPException(status_code=503, detail="MT5 not available on this server. Use Windows client.")
+    
     print(f"[MT5] Testing connection for user: {current_user['username']}")
     print(f"[MT5] Account: {credentials.account}, Server: {credentials.server}")
     
