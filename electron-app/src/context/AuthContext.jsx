@@ -4,7 +4,9 @@ import { clearAllEncryptedData } from '../services/encryption';
 
 const AuthContext = createContext(null);
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use environment variable for API URL
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+console.log('[AUTH] Using API Base URL:', API_BASE_URL);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);

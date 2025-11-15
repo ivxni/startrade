@@ -74,7 +74,25 @@
       "node_modules/**/*",
       "public/electron.js",
       "public/preload.js",
-      "public/icon.*"
+      "public/icon.*",
+      "python-bot/**/*",
+      "!python-bot/__pycache__",
+      "!python-bot/**/__pycache__",
+      "!python-bot/**/*.pyc",
+      "!python-bot/**/*.pyo"
+    ],
+    "extraFiles": [
+      {
+        "from": "python-bot",
+        "to": "python-bot",
+        "filter": [
+          "**/*",
+          "!venv/**/*",
+          "!__pycache__",
+          "!**/__pycache__",
+          "!**/*.pyc"
+        ]
+      }
     ],
     "directories": {
       "buildResources": "public"

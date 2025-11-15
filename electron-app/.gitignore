@@ -21,3 +21,19 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Electron
+/dist
+
+# Python Bot
+/python-bot/venv
+/python-bot/__pycache__
+/python-bot/**/__pycache__
+/python-bot/**/*.pyc
+/python-bot/**/*.pyo
+/python-bot/**/*.pyd
+/python-bot/.Python
+/python-bot/pip-log.txt
+/python-bot/pip-delete-this-directory.txt
+/python-bot/.pytest_cache
+/python-bot/logs

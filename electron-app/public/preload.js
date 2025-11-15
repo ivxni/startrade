@@ -12,6 +12,44 @@ contextBridge.exposeInMainWorld('electron', {
   closeWindow: () => ipcRenderer.send('window-close'),
   
   // Check if maximized
-  isMaximized: () => ipcRenderer.invoke('window-is-maximized')
+  isMaximized: () => ipcRenderer.invoke('window-is-maximized'),
+  
+  // ====================================================================
+  // TRADING BOT API
+  // ====================================================================
+  
+  // Start the Python trading bot
+  botStart: (config) => ipcRenderer.invoke('bot-start', config),
+  
+  // Stop the Python trading bot
+  botStop: () => ipcRenderer.invoke('bot-stop'),
+  
+  // Get bot status
+  botStatus: () => ipcRenderer.invoke('bot-status'),
+  
+  // Get bot logs
+  botLogs: (limit) => ipcRenderer.invoke('bot-logs', limit),
+  
+  // Listen for bot logs (real-time)
+  onBotLog: (callback) => {
+    const subscription = (event, log) => callback(log);
+    ipcRenderer.on('bot-log', subscription);
+    
+    // Return unsubscribe function
+    return () => {
+      ipcRenderer.removeListener('bot-log', subscription);
+    };
+  },
+  
+  // Listen for bot stopped event
+  onBotStopped: (callback) => {
+    const subscription = (event, data) => callback(data);
+    ipcRenderer.on('bot-stopped', subscription);
+    
+    // Return unsubscribe function
+    return () => {
+      ipcRenderer.removeListener('bot-stopped', subscription);
+    };
+  }
 });
 

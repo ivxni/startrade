@@ -1,8 +1,11 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const isDev = require('electron-is-dev');
+const { spawn } = require('child_process');
 
 let mainWindow;
+let botProcess = null;
+let botLogs = [];
 
 function createWindow() {
   // Determine icon path based on platform
@@ -86,8 +89,235 @@ app.whenReady().then(() => {
 });
 
 app.on('window-all-closed', () => {
+  // Stop bot process when app closes
+  if (botProcess) {
+    console.log('[ELECTRON] Stopping bot process...');
+    botProcess.kill();
+    botProcess = null;
+  }
+  
   if (process.platform !== 'darwin') {
     app.quit();
   }
+});
+
+// ====================================================================
+// PYTHON BOT INTEGRATION
+// ====================================================================
+
+/**
+ * Start the Python trading bot
+ */
+ipcMain.handle('bot-start', async (event, config) => {
+  try {
+    console.log('[ELECTRON] Starting bot with config:', config);
+    
+    // Stop existing bot if running
+    if (botProcess) {
+      console.log('[ELECTRON] Stopping existing bot...');
+      botProcess.kill();
+      botProcess = null;
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    
+    // Clear previous logs
+    botLogs = [];
+    
+    // Determine Python path
+    const pythonBotPath = isDev
+      ? path.join(__dirname, '../../python-bot')
+      : path.join(process.resourcesPath, 'python-bot');
+    
+    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+    const botScript = path.join(pythonBotPath, 'bot_main.py');
+    
+    console.log('[ELECTRON] Python path:', pythonPath);
+    console.log('[ELECTRON] Bot script:', botScript);
+    
+    // Check if Python venv exists
+    const fs = require('fs');
+    if (!fs.existsSync(pythonPath)) {
+      throw new Error('Python virtual environment not found! Run setup first.');
+    }
+    
+    // Build command arguments
+    const args = [
+      botScript,
+      '--symbols', config.symbols.join(','),
+      '--account', config.mt5Account,
+      '--password', config.mt5Password,
+      '--server', config.mt5Server,
+      '--max-risk', config.maxRisk?.toString() || '0.75',
+      '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
+      '--max-positions', config.maxPositions?.toString() || '5',
+      '--min-confidence', config.minConfidence?.toString() || '55.0'
+    ];
+    
+    console.log('[ELECTRON] Starting bot process...');
+    
+    // Spawn Python process
+    botProcess = spawn(pythonPath, args, {
+      cwd: pythonBotPath,
+      env: { ...process.env }
+    });
+    
+    // Handle bot stdout (JSON logs)
+    botProcess.stdout.on('data', (data) => {
+      const output = data.toString();
+      console.log('[BOT OUTPUT]', output);
+      
+      // Parse JSON logs
+      try {
+        const lines = output.split('\n').filter(line => line.trim());
+        for (const line of lines) {
+          try {
+            const logEntry = JSON.parse(line);
+            botLogs.push(logEntry);
+            
+            // Keep only last 1000 logs
+            if (botLogs.length > 1000) {
+              botLogs.shift();
+            }
+            
+            // Send log to frontend in real-time
+            if (mainWindow) {
+              mainWindow.webContents.send('bot-log', logEntry);
+            }
+          } catch (parseError) {
+            // Not JSON, treat as plain text
+            const plainLog = {
+              timestamp: new Date().toISOString(),
+              level: 'info',
+              message: line.trim()
+            };
+            botLogs.push(plainLog);
+            if (mainWindow) {
+              mainWindow.webContents.send('bot-log', plainLog);
+            }
+          }
+        }
+      } catch (error) {
+        console.error('[ELECTRON] Error parsing bot output:', error);
+      }
+    });
+    
+    // Handle bot stderr
+    botProcess.stderr.on('data', (data) => {
+      const errorOutput = data.toString();
+      console.error('[BOT ERROR]', errorOutput);
+      
+      const errorLog = {
+        timestamp: new Date().toISOString(),
+        level: 'error',
+        message: errorOutput.trim()
+      };
+      botLogs.push(errorLog);
+      
+      if (mainWindow) {
+        mainWindow.webContents.send('bot-log', errorLog);
+      }
+    });
+    
+    // Handle bot exit
+    botProcess.on('exit', (code, signal) => {
+      console.log(`[ELECTRON] Bot process exited with code ${code}, signal ${signal}`);
+      
+      const exitLog = {
+        timestamp: new Date().toISOString(),
+        level: code === 0 ? 'info' : 'error',
+        message: `Bot stopped (exit code: ${code})`
+      };
+      botLogs.push(exitLog);
+      
+      if (mainWindow) {
+        mainWindow.webContents.send('bot-stopped', { code, signal });
+        mainWindow.webContents.send('bot-log', exitLog);
+      }
+      
+      botProcess = null;
+    });
+    
+    // Handle bot errors
+    botProcess.on('error', (error) => {
+      console.error('[ELECTRON] Bot process error:', error);
+      
+      const errorLog = {
+        timestamp: new Date().toISOString(),
+        level: 'error',
+        message: `Failed to start bot: ${error.message}`
+      };
+      botLogs.push(errorLog);
+      
+      if (mainWindow) {
+        mainWindow.webContents.send('bot-log', errorLog);
+      }
+      
+      throw error;
+    });
+    
+    return { success: true, message: 'Bot started successfully' };
+    
+  } catch (error) {
+    console.error('[ELECTRON] Error starting bot:', error);
+    return { success: false, error: error.message };
+  }
+});
+
+/**
+ * Stop the Python trading bot
+ */
+ipcMain.handle('bot-stop', async () => {
+  try {
+    console.log('[ELECTRON] Stopping bot...');
+    
+    if (!botProcess) {
+      return { success: false, error: 'Bot is not running' };
+    }
+    
+    // Kill bot process
+    botProcess.kill('SIGTERM');
+    
+    // Wait for process to exit
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Force kill if still running
+    if (botProcess && !botProcess.killed) {
+      console.log('[ELECTRON] Force killing bot...');
+      botProcess.kill('SIGKILL');
+    }
+    
+    botProcess = null;
+    
+    const stopLog = {
+      timestamp: new Date().toISOString(),
+      level: 'info',
+      message: '🛑 Bot stopped by user'
+    };
+    botLogs.push(stopLog);
+    
+    return { success: true, message: 'Bot stopped successfully' };
+    
+  } catch (error) {
+    console.error('[ELECTRON] Error stopping bot:', error);
+    return { success: false, error: error.message };
+  }
+});
+
+/**
+ * Get bot status
+ */
+ipcMain.handle('bot-status', async () => {
+  return {
+    running: botProcess !== null,
+    pid: botProcess?.pid || null
+  };
+});
+
+/**
+ * Get bot logs
+ */
+ipcMain.handle('bot-logs', async (event, limit = 100) => {
+  const logs = botLogs.slice(-limit);
+  return logs;
 });
 

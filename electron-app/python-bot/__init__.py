@@ -1,0 +1,2 @@
+# StarTrade Trading Bot Package
+
