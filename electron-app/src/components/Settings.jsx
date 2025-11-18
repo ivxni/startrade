@@ -97,38 +97,40 @@ const Settings = () => {
     setMessage('');
     
     try {
+      // Check if we're in Electron environment
+      if (!window.electron) {
+        setConnectionStatus('error');
+        setMessage('❌ MT5 is only available in the desktop app!');
+        setLoading(false);
+        return;
+      }
+
+      // Save credentials locally first
       const credentials = {
         account: String(mt5Account).trim(),
         password: String(mt5Password).trim(),
         server: String(mt5Server).trim(),
       };
+
+      const saveResult = storeMT5Credentials(credentials);
       
-      const response = await API.Account.testMT5Connection(credentials);
-      
-      if (response.data.success) {
-        setConnectionStatus('connected');
-        setMessage(`✅ Connection successful! Account: ${response.data.account_number || mt5Account}`);
-      } else {
+      if (!saveResult.success) {
         setConnectionStatus('error');
-        const msg = response.data?.message || 'Connection failed';
-        setMessage(`❌ ${msg}`);
+        setMessage(`❌ Failed to save credentials: ${saveResult.error}`);
+        setLoading(false);
+        return;
       }
+
+      // Success - credentials are saved locally
+      // The actual MT5 connection test will happen when the bot starts
+      setConnectionStatus('connected');
+      setMessage('✅ Credentials saved! Start the trading bot to test connection.');
+      
     } catch (error) {
       setConnectionStatus('error');
-      let errorMsg = 'Connection failed';
+      let errorMsg = 'Failed to save credentials';
       
-      // Handle different error formats
-      if (error.response?.data?.detail) {
-        const detail = error.response.data.detail;
-        if (Array.isArray(detail)) {
-          // Pydantic validation errors (array of objects)
-          errorMsg = detail.map(err => err.msg || JSON.stringify(err)).join(', ');
-        } else if (typeof detail === 'string') {
-          errorMsg = detail;
-        } else {
-          errorMsg = JSON.stringify(detail);
-        }
-      } else if (error?.message) {
+      if (error?.message) {
         errorMsg = error.message;
       }
       

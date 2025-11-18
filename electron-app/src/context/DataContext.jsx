@@ -40,92 +40,38 @@ export const DataProvider = ({ children }) => {
       const mt5Creds = getMT5Credentials();
       
       if (!mt5Creds) {
-        console.log('No MT5 credentials found in localStorage');
+        console.log('⚠️ No MT5 credentials found - user needs to connect MT5');
         setInitialLoading(false);
         return;
       }
 
-      // Fetch account info (with credentials from localStorage)
-      try {
-        const accountRes = await API.Account.getAccountInfo(mt5Creds);
-        setAccountInfo(accountRes.data);
-      } catch (err) {
-        console.log('Could not fetch account info:', err);
-        setAccountInfo(null);
+      // Check if we're in Electron environment
+      if (!window.electron) {
+        console.log('⚠️ Not running in Electron - MT5 features disabled');
+        setInitialLoading(false);
+        return;
       }
 
-      // Fetch MT5 history
-      // Strategy: Try bot's MT5 connection first (if running), then direct MT5
+      // Get LOCAL bot status (from Electron IPC, not backend)
       try {
-        // Check if bot is running
-        const botStatus = await API.Bot.getStatus();
-        
-        if (botStatus.data.running) {
-          // Bot is running - use bot's MT5 connection (NO CONFLICT!)
-          console.log('🤖 Bot is running - using bot\'s MT5 connection');
-          try {
-            const botMt5Res = await API.Bot.getMT5History(7);
-            console.log('📊 MT5 History from Bot:', botMt5Res.data);
-            if (botMt5Res.data.success) {
-              console.log(`✅ Loaded ${botMt5Res.data.trades.length} trades from bot's MT5`);
-              if (botMt5Res.data.trades.length > 0) {
-                console.log('📅 Newest trade:', botMt5Res.data.trades[0]);
-              }
-              setMt5Trades(botMt5Res.data.trades);
-            }
-          } catch (botErr) {
-            console.error('❌ Bot MT5 history failed:', botErr);
-            setMt5Trades([]);
-          }
-        } else {
-          // Bot not running - use direct MT5 connection
-          console.log('🔌 Bot not running - using direct MT5 connection');
-          const mt5Res = await API.Trades.getMT5History(mt5Creds, 7);
-          console.log('📊 MT5 History Response:', mt5Res.data);
-          if (mt5Res.data.success) {
-            console.log(`✅ Loaded ${mt5Res.data.trades.length} trades from MT5`);
-            if (mt5Res.data.trades.length > 0) {
-              console.log('📅 Newest trade:', mt5Res.data.trades[0]);
-            }
-            setMt5Trades(mt5Res.data.trades);
-          }
-        }
+        const localBotStatus = await window.electron.botStatus();
+        console.log('🤖 Local bot status:', localBotStatus);
+        setBotStatus(localBotStatus);
       } catch (err) {
-        console.error('❌ MT5 history error:', err.message);
-        setMt5Trades([]);
+        console.log('❌ Could not get local bot status:', err);
+        setBotStatus({ running: false, symbols: [], message: 'Bot not available' });
       }
 
-      // Fetch performance for each symbol
-      const perfData = {};
-      for (const symbol of TRADING_SYMBOLS) {
-        try {
-          const perfRes = await API.Performance.getPerformanceStats(symbol);
-          perfData[symbol] = perfRes.data;
-        } catch (err) {
-          perfData[symbol] = { total_trades: 0, win_rate: 0, profit_factor: 0 };
-        }
-      }
-      setPerformance(perfData);
-
-      // Fetch adaptive params
-      try {
-        const adaptiveRes = await API.Adaptive.getAllParams();
-        setAdaptiveParams(adaptiveRes.data);
-      } catch (err) {
-        console.log('Adaptive params not available:', err);
-      }
-
-      // Fetch bot status
-      try {
-        const botRes = await API.Bot.getStatus();
-        setBotStatus(botRes.data);
-      } catch (err) {
-        console.log('Bot status not available:', err);
-      }
+      // TODO: Get account info, trades, performance from LOCAL Python bot
+      // For now, just set initial state
+      setAccountInfo(null);
+      setMt5Trades([]);
+      setPerformance({});
+      setAdaptiveParams({});
 
       setInitialLoading(false);
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error('❌ Error fetching data:', error);
       setInitialLoading(false);
     }
   };
