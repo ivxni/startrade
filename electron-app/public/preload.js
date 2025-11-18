@@ -50,6 +50,16 @@ contextBridge.exposeInMainWorld('electron', {
     return () => {
       ipcRenderer.removeListener('bot-stopped', subscription);
     };
-  }
+  },
+  
+  // ====================================================================
+  // MT5 DATA FETCHING (without bot)
+  // ====================================================================
+  
+  // Get MT5 account info (balance, equity, etc.)
+  mt5GetAccountInfo: (credentials) => ipcRenderer.invoke('mt5-get-account-info', credentials),
+  
+  // Get MT5 trade history
+  mt5GetTrades: (credentials, days) => ipcRenderer.invoke('mt5-get-trades', credentials, days)
 });
 

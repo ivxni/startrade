@@ -9,11 +9,20 @@ import styles from './DashboardNew.module.scss';
  * Clean, minimalist design with essential trading metrics
  */
 const DashboardNew = () => {
-  const { accountInfo, mt5Trades, performance, initialLoading } = useData();
+  const { accountInfo, mt5Trades, performance, botStatus, initialLoading } = useData();
   const { getTierName, licenseStatus } = useLicense();
+  
+  // Debug trades (DIRECT - not in useEffect)
+  console.log('🎯🎯🎯 DashboardNew RENDER - Trades count:', mt5Trades?.length || 0);
+  if (mt5Trades && mt5Trades.length > 0) {
+    console.log('🎯🎯🎯 First trade in DashboardNew:', mt5Trades[0]);
+  }
   
   // All 7 trained models
   const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
+  
+  // Check if bot is running
+  const isBotRunning = botStatus?.running || false;
 
   if (initialLoading) {
     return (
@@ -115,7 +124,9 @@ const DashboardNew = () => {
         <div className={styles.statCard}>
           <div className={styles.statHeader}>
             <span className={styles.statLabel}>Free Margin</span>
-            <span className={styles.statInfo}>Available</span>
+            <span className={`${styles.statInfo} ${accountInfo?.free_margin < 0 ? styles.loss : ''}`}>
+              {accountInfo?.free_margin < 0 ? 'Margin Call Risk' : 'Available'}
+            </span>
           </div>
           <div className={styles.statValue}>
             {currencySymbol}{formatCurrency(accountInfo?.free_margin)}
@@ -220,34 +231,46 @@ const DashboardNew = () => {
                 </tr>
               </thead>
               <tbody>
-                {mt5Trades.slice(0, 10).map((trade, index) => (
-                  <tr key={index}>
-                    <td>{new Date(trade.timestamp).toLocaleString('en-US', { 
-                      month: 'short', 
-                      day: 'numeric', 
-                      hour: '2-digit', 
-                      minute: '2-digit' 
-                    })}</td>
-                    <td className={styles.symbolCell}>{trade.symbol}</td>
-                    <td>
-                      <span className={`${styles.badge} ${trade.entry_type === 'ENTRY' ? styles.entry : styles.exit}`}>
-                        {trade.entry_type}
-                      </span>
-                    </td>
-                    <td>
-                      <span className={`${styles.badge} ${trade.direction === 'BUY' ? styles.buy : styles.sell}`}>
-                        {trade.direction}
-                      </span>
-                    </td>
-                    <td>{formatCurrency(trade.volume, 2)}</td>
-                    <td>{formatCurrency(trade.price, 5)}</td>
-                    <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
-                      {trade.entry_type === 'ENTRY' ? '—' : 
-                        `${trade.profit >= 0 ? '+' : ''}${currencySymbol}${formatCurrency(Math.abs(trade.profit))}`
-                      }
-                    </td>
-                  </tr>
-                ))}
+                {mt5Trades.slice(0, 10).map((trade, index) => {
+                  // Parse date safely
+                  const tradeDate = trade.time ? new Date(trade.time) : null;
+                  const dateStr = tradeDate && !isNaN(tradeDate.getTime()) 
+                    ? tradeDate.toLocaleString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric', 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                      })
+                    : 'Unknown';
+                  
+                  // Debug rendering
+                  const entryText = trade.entry === 'IN' ? 'ENTRY' : (trade.entry === 'OUT' ? 'EXIT' : `[${trade.entry}]`);
+                  const typeText = trade.type === 'BUY' ? 'BUY' : (trade.type === 'SELL' ? 'SELL' : `[${trade.type}]`);
+                  
+                  return (
+                    <tr key={index}>
+                      <td>{dateStr}</td>
+                      <td className={styles.symbolCell}>{trade.symbol || '-'}</td>
+                      <td>
+                        <span className={`${styles.badge} ${trade.entry === 'IN' ? styles.entry : styles.exit}`}>
+                          {entryText}
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`${styles.badge} ${trade.type === 'BUY' ? styles.buy : styles.sell}`}>
+                          {typeText}
+                        </span>
+                      </td>
+                      <td>{formatCurrency(trade.volume, 2)}</td>
+                      <td>{formatCurrency(trade.price, 5)}</td>
+                      <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
+                        {trade.entry === 'IN' ? '—' : 
+                          `${trade.profit >= 0 ? '+' : ''}${currencySymbol}${formatCurrency(Math.abs(trade.profit))}`
+                        }
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

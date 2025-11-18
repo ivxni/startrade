@@ -8,7 +8,17 @@ import styles from './Dashboard.module.scss';
  * Displays account info, performance stats, and recent trades
  */
 const Dashboard = () => {
-  const { accountInfo, mt5Trades, performance, initialLoading } = useData();
+  const { accountInfo, mt5Trades, performance, botStatus, initialLoading } = useData();
+  
+  // Debug trades (DIRECT - not in useEffect)
+  console.log('🎯🎯🎯 Dashboard RENDER - Trades count:', mt5Trades?.length || 0);
+  if (mt5Trades && mt5Trades.length > 0) {
+    console.log('🎯🎯🎯 First trade:', mt5Trades[0]);
+  }
+  
+  React.useEffect(() => {
+    console.log('🎯 useEffect triggered - Trades count:', mt5Trades?.length || 0);
+  }, [mt5Trades]);
   
   // All 7 trained models
   const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
@@ -20,6 +30,9 @@ const Dashboard = () => {
       </div>
     );
   }
+
+  // Check if bot is running
+  const isBotRunning = botStatus?.running || false;
 
   const pnl = accountInfo ? accountInfo.equity - accountInfo.balance : 0;
   const pnlPercent = accountInfo ? (pnl / accountInfo.balance) * 100 : 0;
@@ -96,13 +109,15 @@ const Dashboard = () => {
           <div className={styles.statValue}>
             {currencySymbol}{formatCurrency(accountInfo?.free_margin)}
           </div>
-          <div className={styles.statSub}>Available</div>
+          <div className={`${styles.statSub} ${accountInfo?.free_margin < 0 ? styles.loss : ''}`}>
+            {accountInfo?.free_margin < 0 ? 'Margin Call Risk' : 'Available'}
+          </div>
         </div>
       </div>
 
       {/* Balance Chart */}
       <div className={styles.balanceChartSection}>
-        <h2>Account Balance History</h2>
+        <h2>Balance History</h2>
         <div className={styles.balanceChartCard}>
           <BalanceChart 
             trades={mt5Trades} 
@@ -145,7 +160,13 @@ const Dashboard = () => {
         <h2>Recent Trades</h2>
         
         {mt5Trades.length === 0 ? (
-          <div className={styles.noTrades}>No trade history found.</div>
+          <div className={styles.noTrades}>
+            {!isBotRunning ? (
+              <>No trades yet. Start the <strong>Trading Bot</strong> to begin automated trading.</>
+            ) : (
+              <>Trading bot is running. Waiting for trade opportunities...</>
+            )}
+          </div>
         ) : (
           <div className={styles.tradesTable}>
             <table>
@@ -162,32 +183,54 @@ const Dashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {mt5Trades.map((trade, index) => (
-                  <tr key={index}>
-                    <td>{new Date(trade.timestamp).toLocaleString()}</td>
-                    <td>{trade.symbol}</td>
-                    <td>
-                      <span className={`${styles.badge} ${trade.entry_type === 'ENTRY' ? styles.entry : styles.exit}`}>
-                        {trade.entry_type}
-                      </span>
-                    </td>
-                    <td>
-                      <span className={`${styles.badge} ${trade.direction === 'BUY' ? styles.buy : styles.sell}`}>
-                        {trade.direction}
-                      </span>
-                    </td>
-                    <td>{formatCurrency(trade.volume)}</td>
-                    <td>{formatCurrency(trade.price, 5)}</td>
-                    <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
-                      {trade.entry_type === 'ENTRY' ? '-' : `${currencySymbol}${formatCurrency(trade.profit)}`}
-                    </td>
-                    <td className={styles.comment}>{trade.comment || '-'}</td>
-                  </tr>
-                ))}
+                {mt5Trades.map((trade, index) => {
+                  // Debug first trade
+                  if (index === 0) {
+                    console.log('🔍 First trade debug:', {
+                      time: trade.time,
+                      entry: trade.entry,
+                      type: trade.type,
+                      symbol: trade.symbol
+                    });
+                  }
+                  
+                  // Parse date safely
+                  const tradeDate = trade.time ? new Date(trade.time) : null;
+                  const dateStr = tradeDate && !isNaN(tradeDate.getTime()) 
+                    ? tradeDate.toLocaleString() 
+                    : 'Unknown';
+                  
+                  // Debug rendering
+                  const entryText = trade.entry === 'IN' ? 'ENTRY' : (trade.entry === 'OUT' ? 'EXIT' : `[${trade.entry}]`);
+                  const typeText = trade.type === 'BUY' ? 'BUY' : (trade.type === 'SELL' ? 'SELL' : `[${trade.type}]`);
+                  
+                  return (
+                    <tr key={index}>
+                      <td>{dateStr}</td>
+                      <td>{trade.symbol || '-'}</td>
+                      <td>
+                        <span className={`${styles.badge} ${trade.entry === 'IN' ? styles.entry : styles.exit}`}>
+                          {entryText}
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`${styles.badge} ${trade.type === 'BUY' ? styles.buy : styles.sell}`}>
+                          {typeText}
+                        </span>
+                      </td>
+                      <td>{formatCurrency(trade.volume)}</td>
+                      <td>{formatCurrency(trade.price, 5)}</td>
+                      <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
+                        {trade.entry === 'IN' ? '-' : `${currencySymbol}${formatCurrency(trade.profit)}`}
+                      </td>
+                      <td className={styles.comment}>{trade.comment || '-'}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

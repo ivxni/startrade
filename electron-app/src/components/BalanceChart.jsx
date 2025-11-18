@@ -18,16 +18,16 @@ const BalanceChart = ({ trades, currentBalance }) => {
       return [];
     }
 
-    // Sort trades by timestamp (oldest first)
+    // Sort trades by time (oldest first)
     const sortedTrades = [...trades].sort((a, b) => 
-      new Date(a.timestamp) - new Date(b.timestamp)
+      new Date(a.time) - new Date(b.time)
     );
 
     // Calculate starting balance (work backwards from current)
     let totalPL = 0;
     sortedTrades.forEach(trade => {
-      // Only count EXIT trades (they have the actual P&L)
-      if (trade.entry_type === 'EXIT') {
+      // Only count OUT/EXIT trades (they have the actual P&L)
+      if (trade.entry === 'OUT') {
         totalPL += trade.profit || 0;
       }
     });
@@ -35,14 +35,14 @@ const BalanceChart = ({ trades, currentBalance }) => {
     const startingBalance = currentBalance - totalPL;
 
     // Build balance history
-    const history = [{ timestamp: sortedTrades[0].timestamp, balance: startingBalance }];
+    const history = [{ timestamp: sortedTrades[0].time, balance: startingBalance }];
     let runningBalance = startingBalance;
 
     sortedTrades.forEach(trade => {
-      if (trade.entry_type === 'EXIT') {
+      if (trade.entry === 'OUT') {
         runningBalance += trade.profit || 0;
         history.push({
-          timestamp: trade.timestamp,
+          timestamp: trade.time,
           balance: runningBalance
         });
       }

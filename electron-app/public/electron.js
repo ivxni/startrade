@@ -125,7 +125,7 @@ ipcMain.handle('bot-start', async (event, config) => {
     
     // Determine Python path
     const pythonBotPath = isDev
-      ? path.join(__dirname, '../../python-bot')
+      ? path.join(__dirname, '../python-bot')
       : path.join(process.resourcesPath, 'python-bot');
     
     const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
@@ -319,5 +319,112 @@ ipcMain.handle('bot-status', async () => {
 ipcMain.handle('bot-logs', async (event, limit = 100) => {
   const logs = botLogs.slice(-limit);
   return logs;
+});
+
+// ====================================================================
+// MT5 DATA FETCHING (without bot)
+// ====================================================================
+
+/**
+ * Get MT5 account info
+ */
+ipcMain.handle('mt5-get-account-info', async (event, credentials) => {
+  try {
+    const pythonBotPath = isDev
+      ? path.join(__dirname, '../python-bot')
+      : path.join(process.resourcesPath, 'python-bot');
+    
+    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+    const fetchScript = path.join(pythonBotPath, 'fetch_account_info.py');
+    
+    // Check if Python venv exists
+    const fs = require('fs');
+    if (!fs.existsSync(pythonPath)) {
+      throw new Error('Python virtual environment not found! Run setup first.');
+    }
+    
+    // Run Python script to fetch account info
+    const args = [
+      fetchScript,
+      '--account', credentials.account,
+      '--password', credentials.password,
+      '--server', credentials.server
+    ];
+    
+    return new Promise((resolve, reject) => {
+      const { execFile } = require('child_process');
+      execFile(pythonPath, args, { cwd: pythonBotPath }, (error, stdout, stderr) => {
+        if (error) {
+          console.error('[MT5 DATA] Error:', stderr);
+          reject(new Error(`Failed to fetch account info: ${stderr || error.message}`));
+          return;
+        }
+        
+        try {
+          const data = JSON.parse(stdout);
+          resolve(data);
+        } catch (parseError) {
+          console.error('[MT5 DATA] Parse error:', stdout);
+          reject(new Error('Failed to parse account info'));
+        }
+      });
+    });
+    
+  } catch (error) {
+    console.error('[ELECTRON] Error fetching MT5 account info:', error);
+    throw error;
+  }
+});
+
+/**
+ * Get MT5 trade history
+ */
+ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
+  try {
+    const pythonBotPath = isDev
+      ? path.join(__dirname, '../python-bot')
+      : path.join(process.resourcesPath, 'python-bot');
+    
+    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+    const fetchScript = path.join(pythonBotPath, 'fetch_trades.py');
+    
+    // Check if Python venv exists
+    const fs = require('fs');
+    if (!fs.existsSync(pythonPath)) {
+      throw new Error('Python virtual environment not found! Run setup first.');
+    }
+    
+    // Run Python script to fetch trades
+    const args = [
+      fetchScript,
+      '--account', credentials.account,
+      '--password', credentials.password,
+      '--server', credentials.server,
+      '--days', days.toString()
+    ];
+    
+    return new Promise((resolve, reject) => {
+      const { execFile } = require('child_process');
+      execFile(pythonPath, args, { cwd: pythonBotPath }, (error, stdout, stderr) => {
+        if (error) {
+          console.error('[MT5 DATA] Error:', stderr);
+          reject(new Error(`Failed to fetch trades: ${stderr || error.message}`));
+          return;
+        }
+        
+        try {
+          const data = JSON.parse(stdout);
+          resolve(data);
+        } catch (parseError) {
+          console.error('[MT5 DATA] Parse error:', stdout);
+          reject(new Error('Failed to parse trades'));
+        }
+      });
+    });
+    
+  } catch (error) {
+    console.error('[ELECTRON] Error fetching MT5 trades:', error);
+    throw error;
+  }
 });
 

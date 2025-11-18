@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import API from '../services/api';
 import { getMT5Credentials } from '../services/encryption';
 
 const DataContext = createContext();
@@ -16,12 +15,11 @@ export const DataProvider = ({ children }) => {
   const [accountInfo, setAccountInfo] = useState(null);
   const [mt5Trades, setMt5Trades] = useState([]);
   const [performance, setPerformance] = useState({});
-  const [adaptiveParams, setAdaptiveParams] = useState({});
   const [botStatus, setBotStatus] = useState({ running: false, symbols: [], message: '' });
   const [initialLoading, setInitialLoading] = useState(true);
 
   const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF']; // All 7 trained models
-  const UPDATE_INTERVAL = 5000; // 5 seconds
+  const UPDATE_INTERVAL = 2000; // 2 seconds - faster updates for trades
 
   useEffect(() => {
     // Initial data fetch
@@ -53,8 +51,9 @@ export const DataProvider = ({ children }) => {
       }
 
       // Get LOCAL bot status (from Electron IPC, not backend)
+      let localBotStatus = null;
       try {
-        const localBotStatus = await window.electron.botStatus();
+        localBotStatus = await window.electron.botStatus();
         console.log('🤖 Local bot status:', localBotStatus);
         setBotStatus(localBotStatus);
       } catch (err) {
@@ -62,12 +61,76 @@ export const DataProvider = ({ children }) => {
         setBotStatus({ running: false, symbols: [], message: 'Bot not available' });
       }
 
-      // TODO: Get account info, trades, performance from LOCAL Python bot
-      // For now, just set initial state
-      setAccountInfo(null);
-      setMt5Trades([]);
-      setPerformance({});
-      setAdaptiveParams({});
+      // Fetch MT5 account info (always, independent of bot status)
+      try {
+        console.log('📊 Fetching MT5 account info...');
+        const accountData = await window.electron.mt5GetAccountInfo({
+          account: mt5Creds.account,
+          password: mt5Creds.password,
+          server: mt5Creds.server
+        });
+        
+        if (accountData.success) {
+          console.log('✅ Account info received:', accountData);
+          setAccountInfo({
+            account_number: accountData.account_number,
+            balance: accountData.balance,
+            equity: accountData.equity,
+            profit: accountData.profit,
+            margin: accountData.margin,
+            free_margin: accountData.free_margin,
+            margin_level: accountData.margin_level,
+            leverage: accountData.leverage,
+            currency: accountData.currency,
+            server: accountData.server,
+            name: accountData.name,
+            company: accountData.company
+          });
+        } else {
+          console.error('❌ Failed to fetch account info:', accountData.error);
+          setAccountInfo({
+            balance: 0,
+            equity: 0,
+            free_margin: 0,
+            leverage: 50,
+            currency: 'USD'
+          });
+        }
+      } catch (err) {
+        console.error('❌ Error fetching account info:', err);
+        setAccountInfo({
+          balance: 0,
+          equity: 0,
+          free_margin: 0,
+          leverage: 50,
+          currency: 'USD'
+        });
+      }
+
+      // Fetch MT5 trade history (always, independent of bot status)
+      try {
+        console.log('📈 Fetching MT5 trade history...');
+        const tradesData = await window.electron.mt5GetTrades({
+          account: mt5Creds.account,
+          password: mt5Creds.password,
+          server: mt5Creds.server
+        }, 30); // Last 30 days
+        
+        if (tradesData.success) {
+          console.log('✅ Trades received:', tradesData.total_trades, 'trades');
+          console.log('📊 First trade sample:', tradesData.trades[0]);
+          setMt5Trades(tradesData.trades || []);
+          setPerformance(tradesData.performance || {});
+        } else {
+          console.error('❌ Failed to fetch trades:', tradesData.error);
+          setMt5Trades([]);
+          setPerformance({});
+        }
+      } catch (err) {
+        console.error('❌ Error fetching trades:', err);
+        setMt5Trades([]);
+        setPerformance({});
+      }
 
       setInitialLoading(false);
     } catch (error) {
@@ -84,7 +147,6 @@ export const DataProvider = ({ children }) => {
     accountInfo,
     mt5Trades,
     performance,
-    adaptiveParams,
     botStatus,
     initialLoading,
     refreshData,
