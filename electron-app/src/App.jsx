@@ -3,7 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 import TitleBar from './components/TitleBar';
 import DashboardNew from './components/DashboardNew';
-import BotControls from './components/BotControls';
+import BotControls from './components/BotControls-electron';
 import Settings from './components/Settings';
 import Login from './components/Login';
 import LicenseActivation from './components/LicenseActivation';

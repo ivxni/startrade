@@ -1,0 +1,20 @@
+{
+  "symbol": "NZDUSD",
+  "status": "success",
+  "timestamp": "2025-11-10T07:30:10.264245",
+  "duration_seconds": 1525.971293,
+  "data": {
+    "train_samples": 14847,
+    "test_samples": 3712,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.5665409482758621,
+    "random_forest": 0.5541487068965517,
+    "gradient_boosting": 0.5813577586206896,
+    "deep_learning": null,
+    "ensemble": 0.5813577586206896
+  },
+  "best_model": "gradient_boosting",
+  "model_dir": "models/production/NZDUSD"
+}

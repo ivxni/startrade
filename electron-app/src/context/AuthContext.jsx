@@ -17,8 +17,24 @@ export const AuthProvider = ({ children }) => {
   // Load token from localStorage on mount
   useEffect(() => {
     const savedToken = localStorage.getItem('auth_token');
-    if (savedToken) {
+    const savedUser = localStorage.getItem('user');
+    
+    if (savedToken && savedUser) {
       setToken(savedToken);
+      // Load cached user data immediately to prevent flash
+      try {
+        const cachedUser = JSON.parse(savedUser);
+        setUser(cachedUser);
+        setLicenseStatus({
+          license_active: cachedUser.license_active,
+          license_expires_at: cachedUser.license_expires_at,
+          license_type: cachedUser.license_type,
+          license_tier: cachedUser.license_tier,
+        });
+      } catch (e) {
+        console.error('Failed to parse cached user:', e);
+      }
+      // Then fetch fresh data
       fetchUserData(savedToken);
     } else {
       setLoading(false);
@@ -32,11 +48,18 @@ export const AuthProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${authToken}` },
       });
       console.log('[AUTH] User data received:', response.data);
+      
+      // Save to state
       setUser(response.data);
+      
+      // Cache user data in localStorage
+      localStorage.setItem('user', JSON.stringify(response.data));
+      
       setLicenseStatus({
         license_active: response.data.license_active,
         license_expires_at: response.data.license_expires_at,
         license_type: response.data.license_type,
+        license_tier: response.data.license_tier,
       });
       console.log('[AUTH] License status set:', {
         license_active: response.data.license_active,
@@ -48,6 +71,7 @@ export const AuthProvider = ({ children }) => {
       console.error('[AUTH] Error response:', error.response?.data);
       // Token invalid, clear it
       localStorage.removeItem('auth_token');
+      localStorage.removeItem('user');
       setToken(null);
       setUser(null);
     } finally {

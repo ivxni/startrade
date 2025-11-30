@@ -1,0 +1,20 @@
+{
+  "symbol": "USDCAD",
+  "status": "success",
+  "timestamp": "2025-11-10T07:04:44.266214",
+  "duration_seconds": 1452.565235,
+  "data": {
+    "train_samples": 14852,
+    "test_samples": 3713,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.615405332615136,
+    "random_forest": 0.5838944249932669,
+    "gradient_boosting": 0.6105575006733099,
+    "deep_learning": null,
+    "ensemble": 0.6162133046054403
+  },
+  "best_model": "ensemble",
+  "model_dir": "models/production/USDCAD"
+}

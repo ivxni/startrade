@@ -1,0 +1,20 @@
+{
+  "symbol": "GBPUSD",
+  "status": "success",
+  "timestamp": "2025-11-10T05:52:45.802672",
+  "duration_seconds": 1956.428998,
+  "data": {
+    "train_samples": 14845,
+    "test_samples": 3712,
+    "num_features": 223
+  },
+  "accuracies": {
+    "xgboost": 0.6077586206896551,
+    "random_forest": 0.5835129310344828,
+    "gradient_boosting": 0.5670797413793104,
+    "deep_learning": null,
+    "ensemble": 0.607489224137931
+  },
+  "best_model": "xgboost",
+  "model_dir": "models/production/GBPUSD"
+}

@@ -13,8 +13,6 @@ import {
   faLock,
   faGem
 } from '@fortawesome/free-solid-svg-icons';
-import GlowButton from './GlowButton';
-import API from '../services/api';
 import { useLicense } from '../hooks/useLicense';
 import { 
   storeMT5Credentials, 
@@ -57,7 +55,7 @@ const Settings = () => {
       if (mt5Creds) {
         setMt5Account(mt5Creds.account || '');
         setMt5Server(mt5Creds.server || '');
-        setMt5Password(mt5Creds.password || ''); // Only in memory, never sent to DB
+        setMt5Password(mt5Creds.password || '');
         setConnectionStatus('connected');
       }
 
@@ -68,19 +66,6 @@ const Settings = () => {
         setMaxDailyLoss(riskSettings.max_daily_loss?.toString() || '8.0');
         setMaxPositions(riskSettings.max_positions?.toString() || '5');
         setMinConfidence(riskSettings.min_confidence?.toString() || '40');
-      } else {
-        // Load from backend if not in localStorage
-        try {
-          const riskResponse = await API.Account.getRiskSettings();
-          if (riskResponse.data) {
-            setMaxRiskPerTrade(riskResponse.data.max_risk_per_trade.toString());
-            setMaxDailyLoss(riskResponse.data.max_daily_loss.toString());
-            setMaxPositions(riskResponse.data.max_positions.toString());
-            setMinConfidence(riskResponse.data.min_confidence.toString());
-          }
-        } catch (error) {
-          console.log('Using default risk settings');
-        }
       }
     } catch (error) {
       console.error('Failed to load settings:', error);
@@ -153,16 +138,12 @@ const Settings = () => {
         password: mt5Password,
       });
 
-      console.log('MT5 Creds Result:', mt5CredsResult);
-
       if (!mt5CredsResult.success) {
         let errorMsg = 'Failed to save MT5 credentials';
         if (mt5CredsResult.error) {
-          if (typeof mt5CredsResult.error === 'string') {
-            errorMsg = mt5CredsResult.error;
-          } else {
-            errorMsg = JSON.stringify(mt5CredsResult.error);
-          }
+          errorMsg = typeof mt5CredsResult.error === 'string' 
+            ? mt5CredsResult.error 
+            : JSON.stringify(mt5CredsResult.error);
         }
         console.error('MT5 Save Error:', errorMsg);
         setMessage(`❌ ${errorMsg}`);
@@ -178,38 +159,24 @@ const Settings = () => {
         min_confidence: parseFloat(minConfidence),
       });
 
-      console.log('Risk Settings Result:', riskSettingsResult);
-
       if (!riskSettingsResult.success) {
         let errorMsg = 'Failed to save risk settings';
         if (riskSettingsResult.error) {
-          if (typeof riskSettingsResult.error === 'string') {
-            errorMsg = riskSettingsResult.error;
-          } else {
-            errorMsg = JSON.stringify(riskSettingsResult.error);
-          }
+          errorMsg = typeof riskSettingsResult.error === 'string' 
+            ? riskSettingsResult.error 
+            : JSON.stringify(riskSettingsResult.error);
         }
         console.error('Risk Save Error:', errorMsg);
         setMessage(`❌ ${errorMsg}`);
         setLoading(false);
         return;
       }
-
-      // Also sync risk settings to backend (for statistics)
-      // Only if user has permission to change risk settings
-      if (canEditRisk) {
-        try {
-          await API.Account.updateRiskSettings({
-            max_risk_per_trade: parseFloat(maxRiskPerTrade),
-            max_daily_loss: parseFloat(maxDailyLoss),
-            max_positions: parseInt(maxPositions),
-            min_confidence: parseFloat(minConfidence),
-          });
-        } catch (error) {
-          console.log('Could not sync risk settings to backend:', error);
-          // Non-critical, continue
-        }
-      }
+      
+      // Also store in plain localStorage for bot to read easily
+      localStorage.setItem('maxRisk', maxRiskPerTrade);
+      localStorage.setItem('maxDailyLoss', maxDailyLoss);
+      localStorage.setItem('maxPositions', maxPositions);
+      localStorage.setItem('minConfidence', minConfidence);
 
       setMessage('✅ Settings saved locally (encrypted)!');
       setConnectionStatus('connected');
@@ -228,7 +195,21 @@ const Settings = () => {
     setMaxDailyLoss('8.0');
     setMaxPositions('5');
     setMinConfidence('40');
-    setMessage('Reset to default values');
+    
+    // Save defaults to localStorage immediately
+    const defaultRisk = {
+      max_risk_per_trade: 0.75,
+      max_daily_loss: 8.0,
+      max_positions: 5,
+      min_confidence: 40,
+    };
+    storeRiskSettings(defaultRisk);
+    localStorage.setItem('maxRisk', '0.75');
+    localStorage.setItem('maxDailyLoss', '8.0');
+    localStorage.setItem('maxPositions', '5');
+    localStorage.setItem('minConfidence', '40');
+    
+    setMessage('✅ Reset to default values');
   };
 
   // Format message for display (ensure it's always a string)
@@ -283,7 +264,7 @@ const Settings = () => {
               className={styles.formInput}
               value={mt5Account}
               onChange={(e) => setMt5Account(e.target.value)}
-              placeholder="e.g., 702816"
+              placeholder="e.g., 12345678"
             />
           </div>
 
@@ -294,7 +275,7 @@ const Settings = () => {
               className={styles.formInput}
               value={mt5Server}
               onChange={(e) => setMt5Server(e.target.value)}
-              placeholder="e.g., BlackBullMarkets-Demo"
+              placeholder="e.g., YourBroker-Demo"
             />
           </div>
         </div>
@@ -308,7 +289,7 @@ const Settings = () => {
             onChange={(e) => setMt5Password(e.target.value)}
             placeholder="Enter your MT5 password"
           />
-          <span className={styles.formHint}>Your password is encrypted and stored securely</span>
+          <span className={styles.formHint}>Your password is encrypted and stored locally on your device</span>
         </div>
 
         <div className={`${styles.infoBox} ${styles.warning}`}>
@@ -490,11 +471,13 @@ const Settings = () => {
 
       {/* Actions */}
       <div className={styles.actionButtons}>
-        <GlowButton 
-          label={loading ? "Saving..." : "Save Settings"} 
+        <button 
+          className={`${styles.btn} ${styles.btnPrimary}`}
           onClick={handleSave}
           disabled={loading}
-        />
+        >
+          {loading ? "Saving..." : "Save Settings"}
+        </button>
         <button 
           className={`${styles.btn} ${styles.btnSecondary}`} 
           onClick={handleReset}

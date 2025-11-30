@@ -10,15 +10,16 @@ import styles from './GlowButton.module.scss';
  * @param {string} label - Button text
  * @param {function} onClick - Click handler
  * @param {boolean} disabled - Disabled state
+ * @param {string} variant - Color variant: 'primary' (default) or 'success' (green)
  */
-const GlowButton = ({ label, onClick, disabled }) => {
+const GlowButton = ({ label, onClick, disabled, variant = 'primary' }) => {
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${variant === 'success' ? styles.wrapperSuccess : ''}`}>
       <div className={styles.gradient}></div>
-      <div className={styles.gradientBlur}></div>
+      <div className={`${styles.gradientBlur} ${variant === 'success' ? styles.gradientBlurSuccess : ''}`}></div>
       <div className={styles.content}>
         <button 
-          className={styles.GlowButton} 
+          className={`${styles.GlowButton} ${variant === 'success' ? styles.GlowButtonSuccess : ''}`}
           onClick={onClick} 
           disabled={disabled}
         >

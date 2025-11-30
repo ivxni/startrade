@@ -13,7 +13,7 @@ import styles from './BotControls.module.scss';
  * Bot runs as Python subprocess on user's Windows PC
  */
 const BotControls = () => {
-  const { adaptiveParams, botStatus, refreshData } = useData();
+  const { refreshData } = useData();
   const { licenseStatus, getAvailableSymbols, isSymbolAvailable, getTierName } = useLicense();
   
   // Check if running in Electron
@@ -25,7 +25,7 @@ const BotControls = () => {
   // Get available symbols based on license tier
   const availableSymbols = getAvailableSymbols();
   
-  // Load saved symbols from localStorage
+  // Load saved symbols from localStorage (re-load on mount)
   const [activeSymbols, setActiveSymbols] = useState(() => {
     const saved = localStorage.getItem('activeSymbols');
     if (saved) {
@@ -39,6 +39,21 @@ const BotControls = () => {
     return availableSymbols;
   });
   
+  // Re-load selections from localStorage when component mounts or becomes visible
+  useEffect(() => {
+    const saved = localStorage.getItem('activeSymbols');
+    if (saved) {
+      try {
+        const savedSymbols = JSON.parse(saved);
+        const validSymbols = savedSymbols.filter(s => availableSymbols.includes(s));
+        setActiveSymbols(validSymbols);
+      } catch (e) {
+        console.error('Failed to load saved symbols:', e);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Run once on mount
+  
   const [loading, setLoading] = useState(false);
   const [autoTrade, setAutoTrade] = useState(() => {
     const saved = localStorage.getItem('autoTrade');
@@ -47,13 +62,19 @@ const BotControls = () => {
   const [consoleLogs, setConsoleLogs] = useState([]);
   const [isRunning, setIsRunning] = useState(false);
   const consoleEndRef = useRef(null);
+  
+  // Get risk settings from localStorage or use defaults
+  const [maxRisk] = useState(() => parseFloat(localStorage.getItem('maxRisk')) || 0.75);
+  const [maxDailyLoss] = useState(() => parseFloat(localStorage.getItem('maxDailyLoss')) || 8.0);
+  const [maxPositions] = useState(() => parseInt(localStorage.getItem('maxPositions')) || 5);
+  const [minConfidence] = useState(() => parseFloat(localStorage.getItem('minConfidence')) || 55.0);
 
-  // Auto-scroll to bottom when new logs arrive
+  // Auto-scroll to bottom when new logs arrive (only when bot is running)
   useEffect(() => {
-    if (consoleEndRef.current) {
+    if (consoleEndRef.current && isRunning) {
       consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [consoleLogs]);
+  }, [consoleLogs, isRunning]);
 
   // Subscribe to real-time bot logs (Electron IPC)
   useEffect(() => {
@@ -82,6 +103,7 @@ const BotControls = () => {
       if (unsubscribeLogs) unsubscribeLogs();
       if (unsubscribeStopped) unsubscribeStopped();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isElectron]);
 
   // Check bot status
@@ -101,7 +123,7 @@ const BotControls = () => {
     const newValue = !autoTrade;
     setAutoTrade(newValue);
     localStorage.setItem('autoTrade', JSON.stringify(newValue));
-    addLog(`${newValue ? 'Auto-Trade ENABLED' : 'Signals Only Mode'}`, 'info');
+    // Don't add log to prevent auto-scroll
   };
 
   // Add log to console
@@ -135,12 +157,6 @@ const BotControls = () => {
     addLog(`Trading symbols: ${activeSymbols.join(', ')}`, 'info');
     
     try {
-      // Get risk settings from localStorage or use defaults
-      const maxRisk = parseFloat(localStorage.getItem('maxRisk')) || 0.75;
-      const maxDailyLoss = parseFloat(localStorage.getItem('maxDailyLoss')) || 8.0;
-      const maxPositions = parseInt(localStorage.getItem('maxPositions')) || 5;
-      const minConfidence = parseFloat(localStorage.getItem('minConfidence')) || 55.0;
-
       const config = {
         symbols: activeSymbols,
         mt5Account: mt5Creds.account,
@@ -198,7 +214,7 @@ const BotControls = () => {
    */
   const toggleSymbol = (symbol) => {
     if (!isSymbolAvailable(symbol) && !activeSymbols.includes(symbol)) {
-      addLog(`⚠️ ${symbol} is not available in your license tier (${getTierName()})`, 'error');
+      // Don't add log for unavailable symbols to prevent scroll
       return;
     }
     
@@ -208,8 +224,14 @@ const BotControls = () => {
     } else {
       newSymbols = [...activeSymbols, symbol];
     }
-    setActiveSymbols(newSymbols);
+    
+    // Save immediately to localStorage
     localStorage.setItem('activeSymbols', JSON.stringify(newSymbols));
+    
+    // Update state
+    setActiveSymbols(newSymbols);
+    
+    // Don't log selection changes to prevent auto-scroll
   };
 
   /**
@@ -222,17 +244,39 @@ const BotControls = () => {
 
   // Helper function for accuracy color
   const getAccuracyColor = (acc) => {
-    if (acc < 50) return '#d83b01';
-    if (acc < 55) return '#ff8c00';
-    if (acc < 65) return '#ffd700';
-    if (acc < 75) return '#90ee90';
-    return '#10b981';
+    if (acc < 50) return '#ef4444'; // Red - Bad
+    if (acc < 55) return '#f97316'; // Orange - Below average
+    if (acc < 60) return '#fbbf24'; // Yellow/Gold - Average
+    if (acc < 65) return '#84cc16'; // Light green - Good
+    return '#10b981'; // Full green - Excellent
   };
 
   // Helper function to get symbol icon
   const getSymbolIcon = (symbol) => {
-    if (symbol === 'XAUUSD') return '🥇';
-    return '💱';
+    const icons = {
+      'EURUSD': '€',
+      'GBPUSD': '£',
+      'USDJPY': '¥',
+      'AUDUSD': 'A$',
+      'USDCAD': 'C$',
+      'NZDUSD': 'NZ$',
+      'USDCHF': 'CHF'
+    };
+    return icons[symbol] || '💱';
+  };
+  
+  // Get model accuracy from production models
+  const getModelAccuracy = (symbol) => {
+    const accuracies = {
+      'EURUSD': 60.4,
+      'GBPUSD': 60.8,
+      'USDJPY': 60.6,
+      'AUDUSD': 60.5,
+      'USDCAD': 61.6,
+      'NZDUSD': 58.1,
+      'USDCHF': 58.1
+    };
+    return accuracies[symbol] || 60.0;
   };
 
   // Show warning if not in Electron
@@ -252,140 +296,203 @@ const BotControls = () => {
     <div className={styles.botControls}>
       {/* Header */}
       <div className={styles.header}>
-        <div className={styles.titleSection}>
-          <FontAwesomeIcon icon={faRobot} className={styles.icon} />
-          <h2>Trading Bot</h2>
-          {licenseStatus && (
-            <span className={`${styles.badge} ${styles[`badge${licenseStatus.license_tier}`]}`}>
+        <h1>Bot Control</h1>
+        <div className={`${styles.statusBadge} ${isRunning ? styles.running : styles.stopped}`}>
+          <span className={styles.dot}></span>
+          {isRunning ? 'Running' : 'Stopped'}
+        </div>
+      </div>
+      
+      {/* Main Control Container */}
+      <div className={styles.mainControl}>
+
+        {/* Active Symbols */}
+        <div className={styles.section}>
+          <h2>Active Symbols</h2>
+          <p className={styles.sectionDescription}>
+            Select which symbols to trade • {getTierName()}
+          </p>
+          
+          <div className={styles.symbolGrid}>
+            {allSymbols.map(symbol => {
+              const isActive = activeSymbols.includes(symbol);
+              const isAvailable = isSymbolAvailable(symbol);
+              const accuracy = getModelAccuracy(symbol);
+              
+              return (
+                <button
+                  key={symbol}
+                  className={`${styles.symbolChip} ${isActive ? styles.active : ''} ${!isAvailable ? styles.disabled : ''}`}
+                  onClick={() => isAvailable && toggleSymbol(symbol)}
+                  disabled={!isAvailable}
+                  title={!isAvailable ? `Upgrade to Monthly/Yearly to unlock ${symbol}` : ''}
+                >
+                  <div className={styles.symbolName}>
+                    <span className={styles.symbolIcon}>
+                      {!isAvailable ? <FontAwesomeIcon icon={faLock} /> : getSymbolIcon(symbol)}
+                    </span>
+                    {symbol}
+                  </div>
+                  <div className={styles.symbolStats}>
+                    {isAvailable ? (
+                      <>
+                        <span>AI Model Ready</span>
+                        <span className={styles.accuracyContainer}>
+                          <span className={styles.accuracyLabel}>Accuracy:</span>{' '}
+                          <span 
+                            className={styles.accuracyStat}
+                            style={{ color: getAccuracyColor(accuracy) }}
+                            title="Model accuracy from training"
+                          >
+                            {accuracy.toFixed(1)}%
+                          </span>
+                        </span>
+                      </>
+                    ) : (
+                      <span className={styles.lockedText}>🔒 Upgrade Required</span>
+                    )}
+                  </div>
+                  {!isAvailable && <div className={styles.symbolDisabledBadge}>LOCKED</div>}
+                </button>
+              );
+            })}
+          </div>
+          
+          {licenseStatus && licenseStatus.license_tier === 'starter' && (
+            <div className={styles.upgradeNotice}>
               <FontAwesomeIcon icon={faGem} />
-              {getTierName()}
-            </span>
+              <span>Upgrade to Monthly or Yearly to unlock all 7 trading pairs</span>
+            </div>
           )}
         </div>
-        <div className={styles.statusIndicator}>
-          <div className={`${styles.statusDot} ${isRunning ? styles.running : styles.stopped}`} />
-          <span>{isRunning ? 'Running' : 'Stopped'}</span>
-        </div>
-      </div>
 
-      {/* Symbol Selection */}
-      <div className={styles.section}>
-        <h3>
-          <FontAwesomeIcon icon={faChartLine} />
-          Trading Symbols
-        </h3>
-        <div className={styles.symbolGrid}>
-          {allSymbols.map((symbol) => {
-            const isActive = activeSymbols.includes(symbol);
-            const isAvailable = isSymbolAvailable(symbol);
-            const params = adaptiveParams?.[symbol];
-
-            return (
-              <div
-                key={symbol}
-                className={`${styles.symbolCard} ${isActive ? styles.active : ''} ${!isAvailable ? styles.locked : ''}`}
-                onClick={() => toggleSymbol(symbol)}
-              >
-                {!isAvailable && (
-                  <div className={styles.lockOverlay}>
-                    <FontAwesomeIcon icon={faLock} />
-                  </div>
-                )}
-                <div className={styles.symbolHeader}>
-                  <span className={styles.symbolIcon}>{getSymbolIcon(symbol)}</span>
-                  <span className={styles.symbolName}>{symbol}</span>
-                </div>
-                {params && (
-                  <div className={styles.stats}>
-                    <div className={styles.statRow}>
-                      <span>Accuracy:</span>
-                      <span style={{ color: getAccuracyColor(params.accuracy * 100) }}>
-                        {(params.accuracy * 100).toFixed(1)}%
-                      </span>
-                    </div>
-                    <div className={styles.statRow}>
-                      <span>Trades:</span>
-                      <span>{params.total_trades}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Auto-Trade Toggle */}
-      <div className={styles.section}>
-        <div className={styles.autoTradeToggle}>
-          <label>
-            <input
-              type="checkbox"
-              checked={autoTrade}
-              onChange={toggleAutoTrade}
-              disabled={isRunning}
-            />
-            <span>Auto-Execute Trades</span>
-          </label>
-          <p className={styles.help}>
-            {autoTrade
-              ? '✓ Bot will automatically execute trades'
-              : '⚠️ Signals only mode (no trade execution)'}
+        {/* Trading Mode */}
+        <div className={styles.section}>
+          <h2>Trading Mode</h2>
+          <p className={styles.sectionDescription}>
+            Choose between automatic trading or signals only
           </p>
+          
+          <div className={styles.modeToggle}>
+            <button
+              className={`${styles.modeButton} ${autoTrade ? styles.active : ''}`}
+              onClick={() => !autoTrade && toggleAutoTrade()}
+              disabled={isRunning}
+            >
+              <span className={styles.modeIcon}>
+                <FontAwesomeIcon icon={faRobot} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>Auto-Trade</span>
+                <span className={styles.modeDesc}>Execute trades automatically</span>
+              </div>
+            </button>
+            
+            <button
+              className={`${styles.modeButton} ${!autoTrade ? styles.active : ''}`}
+              onClick={() => autoTrade && toggleAutoTrade()}
+              disabled={isRunning}
+            >
+              <span className={styles.modeIcon}>
+                <FontAwesomeIcon icon={faChartLine} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>Signals Only</span>
+                <span className={styles.modeDesc}>Show signals without trading</span>
+              </div>
+            </button>
+          </div>
         </div>
-      </div>
+        
+        {/* Risk Settings Info */}
+        <div className={styles.section}>
+          <h2>Current Risk Settings</h2>
+          <p className={styles.sectionDescription}>
+            Configure in Settings • {licenseStatus?.license_tier === 'starter' ? 'Locked for Starter tier' : 'Customizable'}
+          </p>
+          
+          <div className={styles.riskGrid}>
+            <div className={styles.riskItem}>
+              <span className={styles.riskLabel}>Max Risk per Trade</span>
+              <span className={styles.riskValue}>{maxRisk.toFixed(2)}%</span>
+            </div>
+            <div className={styles.riskItem}>
+              <span className={styles.riskLabel}>Max Daily Loss</span>
+              <span className={styles.riskValue}>{maxDailyLoss.toFixed(1)}%</span>
+            </div>
+            <div className={styles.riskItem}>
+              <span className={styles.riskLabel}>Max Positions</span>
+              <span className={styles.riskValue}>{maxPositions}</span>
+            </div>
+            <div className={styles.riskItem}>
+              <span className={styles.riskLabel}>Min Confidence</span>
+              <span className={styles.riskValue}>{minConfidence.toFixed(0)}%</span>
+            </div>
+          </div>
+        </div>
 
-      {/* Control Buttons */}
-      <div className={styles.controls}>
-        {!isRunning ? (
-          <GlowButton
-            onClick={startBot}
-            disabled={loading || activeSymbols.length === 0}
-            className={styles.startButton}
-          >
-            <FontAwesomeIcon icon={faRobot} />
-            {loading ? 'Starting...' : 'Start Bot'}
-          </GlowButton>
-        ) : (
-          <button
-            onClick={stopBot}
-            disabled={loading}
-            className={styles.stopButton}
-          >
-            <FontAwesomeIcon icon={faStop} />
-            {loading ? 'Stopping...' : 'Stop Bot'}
-          </button>
-        )}
-      </div>
+        {/* Control Buttons */}
+        <div className={styles.section}>
+          <div className={styles.controlRow}>
+            <div className={styles.actionSection}>
+              {!isRunning ? (
+                <GlowButton
+                  label={loading ? 'Starting...' : 'Start Bot'}
+                  onClick={startBot}
+                  disabled={loading || isRunning || activeSymbols.length === 0}
+                  variant="success"
+                />
+              ) : (
+                <button
+                  className={`${styles.btn} ${styles.btnDanger}`}
+                  onClick={stopBot}
+                  disabled={loading}
+                >
+                  <FontAwesomeIcon icon={faStop} className={styles.btnIcon} />
+                  {loading ? 'Stopping...' : 'Stop Bot'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
 
-      {/* Console Logs */}
-      <div className={styles.section}>
+      </div>
+      
+      {/* Trading Console */}
+      <div className={styles.consoleSection}>
         <div className={styles.consoleHeader}>
-          <h3>
-            <FontAwesomeIcon icon={faFileLines} />
-            Console
-          </h3>
-          <button onClick={clearLogs} className={styles.clearButton}>
+          <h2>Trading Console</h2>
+          <button 
+            className={styles.clearButton}
+            onClick={clearLogs}
+            disabled={consoleLogs.length === 0}
+          >
             <FontAwesomeIcon icon={faTrash} />
             Clear
           </button>
         </div>
-        <div className={styles.console}>
+        
+        <div className={styles.consoleOutput}>
           {consoleLogs.length === 0 ? (
-            <div className={styles.emptyConsole}>
-              <p>No logs yet. Start the bot to see activity.</p>
+            <div className={styles.consoleEmpty}>
+              <FontAwesomeIcon icon={faFileLines} className={styles.consoleEmptyIcon} />
+              <span>No logs yet. Start the bot to see activity...</span>
             </div>
           ) : (
-            consoleLogs.map((log, i) => (
-              <div key={i} className={`${styles.logLine} ${styles[`log${log.level}`]}`}>
-                <span className={styles.timestamp}>
-                  {new Date(log.timestamp).toLocaleTimeString()}
-                </span>
-                <span className={styles.message}>{log.message}</span>
-              </div>
-            ))
+            <>
+              {consoleLogs.map((log, index) => {
+                const time = log.timestamp ? new Date(log.timestamp).toLocaleTimeString() : '';
+                
+                return (
+                  <div key={index} className={`${styles.consoleLog} ${styles[log.level]}`}>
+                    <span className={styles.consoleTimestamp}>{time}</span>
+                    <span className={styles.consoleMessage}>{log.message}</span>
+                  </div>
+                );
+              })}
+              <div ref={consoleEndRef} />
+            </>
           )}
-          <div ref={consoleEndRef} />
         </div>
       </div>
     </div>

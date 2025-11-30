@@ -46,6 +46,11 @@
     }
 }
 
+// Success variant - Green glow
+.gradientBlurSuccess {
+    background-image: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #34d399, #10b981);
+}
+
 @keyframes gradientShift {
     0%, 100% {
         background-position: 0% 50%;
@@ -130,6 +135,15 @@
 
     &:hover:not(:disabled) {
         background-color: rgba(10, 10, 10, 0.9);
+    }
+}
+
+// Success variant - Green glow but white text
+.GlowButtonSuccess {
+    color: white;
+    
+    .GlowButton__icon {
+        color: white;
     }
 }
 

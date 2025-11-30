@@ -91,7 +91,7 @@ class TradingBot:
         
         try:
             # Initialize production model loader
-            models_dir = os.path.join(os.path.dirname(__file__), '..', 'models', 'production')
+            models_dir = os.path.join(os.path.dirname(__file__), 'models', 'production')
             self.production_loader = ProductionModelLoader(models_dir)
             
             # Load models for our symbols

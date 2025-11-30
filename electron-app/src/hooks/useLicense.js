@@ -15,30 +15,54 @@ const TIER_RESTRICTIONS = {
 };
 
 export const useLicense = () => {
-  const [licenseStatus, setLicenseStatus] = useState(null);
+  // Try to load cached license status from localStorage first
+  const [licenseStatus, setLicenseStatus] = useState(() => {
+    const cached = localStorage.getItem('licenseStatus');
+    if (cached) {
+      try {
+        return JSON.parse(cached);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchLicenseStatus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchLicenseStatus = async () => {
     try {
       setLoading(true);
       const response = await API.License.getStatus();
-      setLicenseStatus(response.data);
+      const newStatus = response.data;
+      
+      // Update state
+      setLicenseStatus(newStatus);
+      
+      // Cache in localStorage for instant load next time
+      localStorage.setItem('licenseStatus', JSON.stringify(newStatus));
+      
       setError(null);
     } catch (err) {
       console.error('Failed to fetch license status:', err);
       setError(err.response?.data?.detail || 'Failed to load license status');
-      // Set default to 'none' if there's an error
-      setLicenseStatus({
-        license_active: false,
-        license_tier: 'none',
-        has_purchased_starter: false,
-        days_remaining: 0
-      });
+      
+      // Only set default if no cached data exists
+      if (!licenseStatus) {
+        const defaultStatus = {
+          license_active: false,
+          license_tier: 'none',
+          has_purchased_starter: false,
+          days_remaining: 0
+        };
+        setLicenseStatus(defaultStatus);
+        localStorage.setItem('licenseStatus', JSON.stringify(defaultStatus));
+      }
     } finally {
       setLoading(false);
     }
