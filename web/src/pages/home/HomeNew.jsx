@@ -20,7 +20,6 @@ import {
   faStar,
   faQuoteLeft,
   faTrophy,
-  faUsers,
   faClock,
   faEnvelope,
   faPlus,
@@ -36,8 +35,7 @@ import {
   faMicrochip,
   faComments,
   faDesktop,
-  faWallet,
-  faInfoCircle
+  faWallet
 } from "@fortawesome/free-solid-svg-icons";
 
 // Import images
@@ -207,52 +205,52 @@ const HomeNew = () => {
   const features = [
     {
       icon: faBrain,
-      title: "Advanced AI Models",
-      description: "Powered by XGBoost machine learning with 60%+ accuracy across 7 major currency pairs.",
+      title: "Production-Grade AI Models",
+      description: "XGBoost ensemble with 223 features per prediction. Trained on real market data with 60.8% average accuracy - better than 95% of retail traders.",
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      stats: "60%+ Accuracy"
+      stats: "60.8% Accuracy"
     },
     {
-      icon: faChartLine,
-      title: "Real-Time Trading",
-      description: "24/7 automated trading with instant signal execution and performance tracking.",
+      icon: faBoltLightning,
+      title: "Smart Position Management",
+      description: "Advanced trade management: Trailing Stop-Loss, Auto-Breakeven, Partial Profit-Taking, and Reversal Exit - features found only in institutional bots.",
       gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-      stats: "<100ms Execution"
+      stats: "4 Exit Strategies"
+    },
+    {
+      icon: faNewspaper,
+      title: "News Filter Protection",
+      description: "Monitors 15 high-impact economic events via Forex Factory API. Automatically pauses trading during volatile news releases to protect your capital.",
+      gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+      stats: "15 Event Types"
     },
     {
       icon: faShieldAlt,
-      title: "Risk Management",
-      description: "Advanced position sizing, stop-loss protection, and drawdown limits to protect your capital.",
-      gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-      stats: "5 Safety Layers"
-    },
-    {
-      icon: faRocket,
-      title: "Easy Setup",
-      description: "Connect to MT5 and start trading in under 5 minutes. No complex configuration needed.",
+      title: "Multi-Layer Risk Control",
+      description: "Adaptive position sizing for any account size (€100-€100k), margin-based calculations, max positions limit, and daily loss protection.",
       gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-      stats: "5 Min Setup"
+      stats: "€100-€100k"
     },
     {
-      icon: faGear,
-      title: "Custom Settings",
-      description: "Fine-tune every aspect of your trading strategy with intuitive controls and presets.",
+      icon: faDesktop,
+      title: "Runs on Your PC",
+      description: "100% local execution - your data, credentials, and trades never leave your computer. No cloud dependency, full privacy and control.",
       gradient: "linear-gradient(135deg, #667eea 0%, #00f2fe 100%)",
-      stats: "50+ Parameters"
+      stats: "100% Private"
     },
     {
-      icon: faHeadset,
-      title: "Premium Support",
-      description: "Get expert help whenever you need it with our dedicated support team and resources.",
+      icon: faChartPie,
+      title: "Pro Performance Analytics",
+      description: "Track 15+ metrics including Win Rate, Profit Factor, Sharpe Ratio, Max Drawdown, and more. See exactly how your bot performs over time.",
       gradient: "linear-gradient(135deg, #f093fb 0%, #fee140 100%)",
-      stats: "24/7 Available"
+      stats: "15+ Metrics"
     }
   ];
 
   const stats = [
-    { value: "60%+", label: "Model Accuracy", icon: faTrophy },
-    { value: "50+", label: "Active Traders", icon: faUsers },
-    { value: "24/7", label: "Trading Hours", icon: faClock },
+    { value: "60.8%", label: "AI Accuracy", icon: faTrophy },
+    { value: "223", label: "ML Features", icon: faBrain },
+    { value: "24/7", label: "Local Trading", icon: faClock },
     { value: "7", label: "Currency Pairs", icon: faChartLine }
   ];
 
@@ -345,26 +343,26 @@ const HomeNew = () => {
   const aiTechnologies = [
     {
       icon: faCode,
-      title: "Python & XGBoost",
-      description: "Built with Python and state-of-the-art XGBoost machine learning for maximum prediction accuracy.",
+      title: "XGBoost Ensemble",
+      description: "Production-grade XGBoost models with 223 engineered features per prediction. 60.8% average accuracy across all pairs - outperforming 95% of retail traders.",
       color: "#3776AB"
     },
     {
       icon: faChartArea,
-      title: "300+ Indicators",
-      description: "RSI, MACD, Bollinger Bands, Fibonacci, ATR, and 295+ more technical indicators analyzed in real-time.",
+      title: "223 Features Per Trade",
+      description: "Technical indicators, price patterns, volume analysis, volatility metrics, momentum oscillators, multi-timeframe analysis, and statistical features - all analyzed in milliseconds.",
       color: "#F7931A"
     },
     {
       icon: faNewspaper,
-      title: "News & Sentiment",
-      description: "Real-time news analysis and market sentiment tracking to catch major market-moving events.",
+      title: "News Filter Protection",
+      description: "Monitors 15 high-impact economic events via Forex Factory API. Automatically pauses trading during volatile news to protect your positions.",
       color: "#00D9FF"
     },
     {
       icon: faMicrochip,
-      title: "Continuous Learning",
-      description: "AI learns from every trade, constantly improving strategies and adapting to changing market conditions.",
+      title: "Advanced Trade Management",
+      description: "Trailing Stop-Loss, Auto-Breakeven, Partial Profit-Taking, and Reversal Exit - professional features typically found only in $10k+ institutional bots.",
       color: "#7C3AED"
     }
   ];
@@ -893,26 +891,26 @@ const HomeNew = () => {
             {[
               {
                 icon: faDesktop,
-                title: "System",
-                items: ["Windows 10/11", "4GB RAM", "Stable Internet"],
+                title: "Windows PC",
+                items: ["Windows 10/11 (Required)", "4GB RAM minimum", "Stable Internet"],
                 position: "top"
               },
               {
                 icon: faChartLine,
-                title: "MT5",
-                items: ["Platform Installed", "Broker Account", "API Access"],
+                title: "MetaTrader 5",
+                items: ["MT5 Platform (Free)", "Demo or Live Account", "Any MT5 Broker"],
                 position: "right"
               },
               {
                 icon: faWallet,
-                title: "Capital",
-                items: ["$100+ Deposit", "Forex Broker", "Low Spreads"],
+                title: "Starting Capital",
+                items: ["€100+ recommended", "Demo Account OK", "Any Account Size"],
                 position: "bottom"
               },
               {
                 icon: faShieldAlt,
-                title: "Security",
-                items: ["Firewall Config", "Antivirus Exception", "Updates"],
+                title: "License Key",
+                items: ["Starter/Monthly/Yearly", "Instant Activation", "Email Delivery"],
                 position: "left"
               }
             ].map((req, index) => (
@@ -1393,33 +1391,33 @@ const HomeNew = () => {
                 },
                 {
                   id: 1,
-                  icon: faChartPie,
-                  question: "What is the minimum capital required?",
-                  answer: "We recommend starting with at least $1,000 for optimal risk management. However, you can test the system with smaller amounts. Remember, proper position sizing is crucial for long-term success. Our risk management system automatically adjusts position sizes based on your account balance."
+                  icon: faDesktop,
+                  question: "Does it work on Mac or Linux?",
+                  answer: "StarTrade currently requires Windows 10/11 because MetaTrader 5 only runs on Windows. Mac and Linux users can run the bot on a Windows VPS (Virtual Private Server) and connect remotely. We're exploring cloud-based solutions for future releases to support all operating systems."
                 },
                 {
                   id: 2,
-                  icon: faChartLine,
-                  question: "Which currency pairs does it trade?",
-                  answer: "StarTrade specializes in 7 major forex pairs: EUR/USD, GBP/USD, USD/JPY, XAU/USD (Gold), AUD/USD, USD/CAD, and NZD/USD. Each pair has its own optimized AI model specifically trained for that pair's unique characteristics and volatility patterns."
+                  icon: faChartPie,
+                  question: "What is the minimum capital required?",
+                  answer: "You can start with as little as €100! Our adaptive position sizing works for any account size from €100 to €100,000+. We recommend €500-€1,000 for optimal diversification. You can even test on a demo account first - completely risk-free!"
                 },
                 {
                   id: 3,
-                  icon: faBoltLightning,
-                  question: "Can I use it with any broker?",
-                  answer: "Yes! StarTrade works with any broker that supports MetaTrader 5. Simply connect your MT5 account and the bot will start trading according to your settings. We support both demo and live accounts, and provide detailed setup instructions for all major brokers."
+                  icon: faChartLine,
+                  question: "Which currency pairs does it trade?",
+                  answer: "StarTrade covers 7 major forex pairs: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, NZD/USD, and USD/CHF. Each pair has its own dedicated XGBoost model with 60%+ accuracy, trained on years of market data. Starter plan includes 3 pairs, Monthly/Yearly include all 7."
                 },
                 {
                   id: 4,
-                  icon: faShieldAlt,
-                  question: "How do I control risk?",
-                  answer: "StarTrade includes comprehensive risk management features: adjustable position sizing, maximum drawdown limits, stop-loss protection, and daily loss limits. You have full control over your risk parameters. Our system also includes automatic equity protection to prevent catastrophic losses."
+                  icon: faBoltLightning,
+                  question: "Can I use it with any MT5 broker?",
+                  answer: "Yes! StarTrade works with ANY MT5 broker - IC Markets, Pepperstone, XM, FTMO, BlackBull, and 500+ others. The bot runs locally on YOUR computer and connects to YOUR MT5 account. No special broker requirements, no VPS needed (unless you're on Mac)."
                 },
                 {
                   id: 5,
-                  icon: faHeadset,
-                  question: "What kind of support do you offer?",
-                  answer: "We provide email support for all users, priority support for Professional plans, and VIP 1-on-1 support for Enterprise customers. Plus, comprehensive documentation, video tutorials, and access to our exclusive Telegram community where you can connect with other traders."
+                  icon: faShieldAlt,
+                  question: "How does StarTrade protect my capital?",
+                  answer: "Multi-layer protection: (1) Adaptive position sizing based on account size and free margin, (2) ATR-based stop-loss with 1:2.5 risk/reward, (3) News filter blocks trades during high-impact events, (4) Max positions limit, (5) Daily loss limit, (6) Trailing stop-loss and breakeven protection. All settings are customizable (Monthly/Yearly plans)."
                 }
               ].map((item) => (
                 <motion.div

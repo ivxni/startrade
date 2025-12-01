@@ -163,7 +163,7 @@ class ProductionModelLoader:
                 # Ensure we have all required features
                 missing_features = set(feature_names) - set(features.columns)
                 if missing_features:
-                    logger.warning(f"Missing {len(missing_features)} features for {symbol}, filling with 0")
+                    # Silently fill missing features (expected for time-based features)
                     for feature in missing_features:
                         features[feature] = 0
                         

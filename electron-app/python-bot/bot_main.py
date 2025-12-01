@@ -14,16 +14,16 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 try:
     from trading_bot import TradingBot
-    print("[BOT] ✅ Trading bot module imported successfully")
+    print("[BOT] OK Trading bot module imported successfully")
 except ImportError as e:
-    print(f"[BOT] ❌ Failed to import trading bot: {e}")
+    print(f"[BOT] ERROR Failed to import trading bot: {e}")
     sys.exit(1)
 
 
 def print_json_log(level: str, message: str, data: dict = None):
     """Print JSON-formatted log for Electron to parse"""
     log_entry = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now().isoformat(),  # Use local time to match Electron
         "level": level,
         "message": message,
     }
@@ -51,7 +51,7 @@ async def main():
     # Parse symbols
     symbols = [s.strip().upper() for s in args.symbols.split(',')]
     
-    print_json_log("info", "🤖 StarTrade Bot Starting...", {
+    print_json_log("info", "StarTrade Bot Starting...", {
         "symbols": symbols,
         "account": args.account,
         "server": args.server
@@ -65,7 +65,7 @@ async def main():
         'min_confidence': args.min_confidence
     }
     
-    print_json_log("info", "⚙️ Risk Settings Applied", risk_settings)
+    print_json_log("info", "Risk Settings Applied", risk_settings)
     
     # Initialize bot
     try:
@@ -78,24 +78,30 @@ async def main():
             symbols=symbols
         )
         
-        print_json_log("success", "✅ Bot initialized successfully")
+        print_json_log("success", "Bot initialized successfully")
         
     except Exception as e:
-        print_json_log("error", f"❌ Failed to initialize bot: {str(e)}")
+        print_json_log("error", f"Failed to initialize bot: {str(e)}")
         sys.exit(1)
     
     # Main bot loop
     scan_count = 0
     try:
+        # Start Position Manager in parallel if available
+        position_manager_task = None
+        if bot.position_manager:
+            position_manager_task = asyncio.create_task(bot.position_manager.start())
+            print_json_log("success", "Position Manager running in background")
+        
         while True:
             scan_count += 1
-            print_json_log("info", f"🔍 Scan #{scan_count} - Checking markets...")
+            print_json_log("info", f"Scan #{scan_count} - Checking markets...")
             
             # Scan for signals
             signals = await bot.scan_for_signals()
             
             if signals:
-                print_json_log("success", f"📊 Found {len(signals)} signal(s)!", {
+                print_json_log("success", f"Found {len(signals)} signal(s)!", {
                     "count": len(signals),
                     "signals": [
                         {
@@ -107,30 +113,36 @@ async def main():
                 })
                 
                 for signal in signals:
-                    print_json_log("info", f"💡 Signal: {signal['symbol']} {signal['direction']}")
+                    print_json_log("info", f"Signal: {signal['symbol']} {signal['direction']}")
                     
                     # Place trade
                     trade_result = await bot.place_trade(signal)
                     
                     if trade_result:
-                        print_json_log("success", f"✅ Trade placed: {signal['symbol']}", {
+                        print_json_log("success", f"Trade placed: {signal['symbol']}", {
                             "symbol": signal['symbol'],
                             "direction": signal['direction'],
                             "entry_price": trade_result['entry_price'],
                             "lot_size": trade_result['volume']
                         })
                     else:
-                        print_json_log("warning", f"⚠️ Trade skipped (risk management)")
+                        print_json_log("warning", f"Trade skipped (risk management)")
             else:
-                print_json_log("info", "✓ No signals found")
+                print_json_log("info", "No signals found")
             
             # Wait 30 seconds before next scan
             await asyncio.sleep(30)
             
     except KeyboardInterrupt:
-        print_json_log("info", "🛑 Bot stopped by user")
+        print_json_log("info", "Bot stopped by user")
+        if bot.position_manager:
+            bot.position_manager.stop()
+        if position_manager_task:
+            position_manager_task.cancel()
     except Exception as e:
-        print_json_log("error", f"❌ Bot error: {str(e)}")
+        print_json_log("error", f"Bot error: {str(e)}")
+        if bot.position_manager:
+            bot.position_manager.stop()
         sys.exit(1)
 
 
@@ -138,8 +150,8 @@ if __name__ == '__main__':
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_json_log("info", "👋 Bot shutdown complete")
+        print_json_log("info", "Bot shutdown complete")
     except Exception as e:
-        print_json_log("error", f"❌ Fatal error: {str(e)}")
+        print_json_log("error", f"Fatal error: {str(e)}")
         sys.exit(1)
 

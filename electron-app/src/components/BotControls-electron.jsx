@@ -85,13 +85,13 @@ const BotControls = () => {
 
     // Subscribe to bot logs
     unsubscribeLogs = window.electron.onBotLog((log) => {
-      setConsoleLogs(prev => [...prev, log].slice(-100)); // Keep last 100 logs
+      setConsoleLogs(prev => [...prev, log].slice(-1000)); // Keep last 1000 logs
     });
 
     // Subscribe to bot stopped event
     unsubscribeStopped = window.electron.onBotStopped((data) => {
       setIsRunning(false);
-      addLog(`Bot stopped (exit code: ${data.code})`, data.code === 0 ? 'info' : 'error');
+      // Don't add log here - already sent from electron.js
       refreshData();
     });
 
@@ -133,8 +133,28 @@ const BotControls = () => {
       level,
       message
     };
-    setConsoleLogs(prev => [...prev, log].slice(-100));
+    setConsoleLogs(prev => [...prev, log].slice(-1000));
   };
+
+  /**
+   * Load existing logs on mount
+   */
+  useEffect(() => {
+    const loadLogs = async () => {
+      try {
+        const logs = await window.electron.botLogs(1000); // Load last 1000 logs
+        if (logs && logs.length > 0) {
+          setConsoleLogs(logs);
+        }
+      } catch (error) {
+        console.error('Failed to load logs:', error);
+      }
+    };
+    
+    if (isElectron) {
+      loadLogs();
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /**
    * Start the trading bot (Electron IPC)
@@ -197,7 +217,7 @@ const BotControls = () => {
       
       if (result.success) {
         setIsRunning(false);
-        addLog('Bot stopped successfully', 'success');
+        // Log already sent via IPC from electron.js
         refreshData();
       } else {
         addLog(`Error: ${result.error}`, 'error');

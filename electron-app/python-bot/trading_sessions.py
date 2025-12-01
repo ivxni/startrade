@@ -203,7 +203,7 @@ if __name__ == "__main__":
     for symbol in test_symbols:
         is_optimal, reason = is_optimal_time_for_symbol(symbol)
         priority = get_symbol_priority(symbol)
-        status = "✅ TRADE NOW" if is_optimal else "⏸️  WAIT"
+        status = "[OK] TRADE NOW" if is_optimal else "[PAUSE]  WAIT"
         
         print(f"{symbol:10s} {status:15s} Priority: {priority}/10 | {reason}")
     

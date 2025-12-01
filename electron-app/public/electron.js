@@ -123,40 +123,65 @@ ipcMain.handle('bot-start', async (event, config) => {
     // Clear previous logs
     botLogs = [];
     
-    // Determine Python path
-    const pythonBotPath = isDev
-      ? path.join(__dirname, '../python-bot')
-      : path.join(process.resourcesPath, 'python-bot');
-    
-    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
-    const botScript = path.join(pythonBotPath, 'bot_main.py');
-    
-    console.log('[ELECTRON] Python path:', pythonPath);
-    console.log('[ELECTRON] Bot script:', botScript);
-    
-    // Check if Python venv exists
+    // Determine bot executable path
     const fs = require('fs');
-    if (!fs.existsSync(pythonPath)) {
-      throw new Error('Python virtual environment not found! Run setup first.');
-    }
+    let botExecutable, args, pythonBotPath;
     
-    // Build command arguments
-    const args = [
-      botScript,
-      '--symbols', config.symbols.join(','),
-      '--account', config.mt5Account,
-      '--password', config.mt5Password,
-      '--server', config.mt5Server,
-      '--max-risk', config.maxRisk?.toString() || '0.75',
-      '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
-      '--max-positions', config.maxPositions?.toString() || '5',
-      '--min-confidence', config.minConfidence?.toString() || '55.0'
-    ];
+    if (isDev) {
+      // DEVELOPMENT MODE: Use Python interpreter
+      pythonBotPath = path.join(__dirname, '../python-bot');
+      const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+      const botScript = path.join(pythonBotPath, 'bot_main.py');
+      
+      console.log('[ELECTRON] DEV MODE - Python path:', pythonPath);
+      console.log('[ELECTRON] DEV MODE - Bot script:', botScript);
+      
+      // Check if Python venv exists
+      if (!fs.existsSync(pythonPath)) {
+        throw new Error('Python virtual environment not found! Run setup first.');
+      }
+      
+      botExecutable = pythonPath;
+      args = [
+        botScript,
+        '--symbols', config.symbols.join(','),
+        '--account', config.mt5Account,
+        '--password', config.mt5Password,
+        '--server', config.mt5Server,
+        '--max-risk', config.maxRisk?.toString() || '0.75',
+        '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
+        '--max-positions', config.maxPositions?.toString() || '5',
+        '--min-confidence', config.minConfidence?.toString() || '55.0'
+      ];
+    } else {
+      // PRODUCTION MODE: Use compiled .exe (no Python needed!)
+      pythonBotPath = path.join(process.resourcesPath, 'python-bot');
+      botExecutable = path.join(pythonBotPath, 'dist', 'StarTradeBot.exe');
+      
+      console.log('[ELECTRON] PRODUCTION MODE - Bot executable:', botExecutable);
+      
+      // Check if bot executable exists
+      if (!fs.existsSync(botExecutable)) {
+        throw new Error('StarTradeBot.exe not found! Please rebuild the app.');
+      }
+      
+      // Arguments for standalone .exe
+      args = [
+        '--symbols', config.symbols.join(','),
+        '--account', config.mt5Account,
+        '--password', config.mt5Password,
+        '--server', config.mt5Server,
+        '--max-risk', config.maxRisk?.toString() || '0.75',
+        '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
+        '--max-positions', config.maxPositions?.toString() || '5',
+        '--min-confidence', config.minConfidence?.toString() || '55.0'
+      ];
+    }
     
     console.log('[ELECTRON] Starting bot process...');
     
-    // Spawn Python process
-    botProcess = spawn(pythonPath, args, {
+    // Spawn bot process
+    botProcess = spawn(botExecutable, args, {
       cwd: pythonBotPath,
       env: { ...process.env }
     });
@@ -222,15 +247,29 @@ ipcMain.handle('bot-start', async (event, config) => {
     botProcess.on('exit', (code, signal) => {
       console.log(`[ELECTRON] Bot process exited with code ${code}, signal ${signal}`);
       
+      // Determine exit message based on code
+      let message;
+      let level;
+      
+      if (code === null || code === 0) {
+        // Normal exit (user stopped or clean shutdown)
+        message = 'Bot stopped successfully';
+        level = 'success';
+      } else {
+        // Error exit
+        message = `Bot stopped with error (code: ${code})`;
+        level = 'error';
+      }
+      
       const exitLog = {
         timestamp: new Date().toISOString(),
-        level: code === 0 ? 'info' : 'error',
-        message: `Bot stopped (exit code: ${code})`
+        level: level,
+        message: message
       };
       botLogs.push(exitLog);
       
       if (mainWindow) {
-        mainWindow.webContents.send('bot-stopped', { code, signal });
+        mainWindow.webContents.send('bot-stopped', { code: code || 0, signal });
         mainWindow.webContents.send('bot-log', exitLog);
       }
       
@@ -316,7 +355,7 @@ ipcMain.handle('bot-status', async () => {
 /**
  * Get bot logs
  */
-ipcMain.handle('bot-logs', async (event, limit = 100) => {
+ipcMain.handle('bot-logs', async (event, limit = 1000) => {
   const logs = botLogs.slice(-limit);
   return logs;
 });

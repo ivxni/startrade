@@ -19,7 +19,7 @@ try:
     MT5_AVAILABLE = True
 except ImportError:
     MT5_AVAILABLE = False
-    print("⚠️ MetaTrader5 not available (not on Windows). Trading bot will not function.")
+    print("[WARNING] MetaTrader5 not available (not on Windows). Trading bot will not function.")
 
 # Add src/ and project root to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
@@ -45,6 +45,24 @@ except Exception as e:
     print(f"[INFO] Production models not available: {e}")
     PRODUCTION_MODELS_AVAILABLE = False
 
+# Try to load Position Manager
+try:
+    from position_manager import PositionManager
+    POSITION_MANAGER_AVAILABLE = True
+    print("[OK] Position Manager available!")
+except Exception as e:
+    POSITION_MANAGER_AVAILABLE = False
+    print(f"[INFO] Position Manager not available: {e}")
+
+# Try to load News Filter
+try:
+    from news_filter import NewsFilter
+    NEWS_FILTER_AVAILABLE = True
+    print("[OK] News Filter available!")
+except Exception as e:
+    NEWS_FILTER_AVAILABLE = False
+    print(f"[INFO] News Filter not available: {e}")
+
 
 class TradingBot:
     """Core trading bot logic"""
@@ -63,7 +81,7 @@ class TradingBot:
         
         # Trading symbols (from frontend or default all)
         self.symbols = symbols if symbols else ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
-        print(f"🎯 Bot will trade ONLY these symbols: {', '.join(self.symbols)}")
+        print(f"[TARGET] Bot will trade ONLY these symbols: {', '.join(self.symbols)}")
         
         # Trade cooldown tracker (prevent overtrading same symbol)
         self.last_trade_time = {}  # {symbol: datetime}
@@ -74,6 +92,7 @@ class TradingBot:
         self.hybrid_strategy = None
         self.production_loader = None
         self.production_engineer = None
+        self.position_manager = None
         
         # Try production models first (NEW!)
         if PRODUCTION_MODELS_AVAILABLE:
@@ -82,6 +101,47 @@ class TradingBot:
             self._init_advanced_bot()
         else:
             self._load_models()
+        
+        # Initialize Position Manager
+        if POSITION_MANAGER_AVAILABLE:
+            self.position_manager = PositionManager(self)
+            print("[OK] Position Manager initialized - Trade Management ACTIVE!")
+        
+        # Initialize News Filter
+        if NEWS_FILTER_AVAILABLE:
+            self.news_filter = NewsFilter()
+            print("[OK] News Filter initialized - High-Impact News Protection ACTIVE!")
+        
+        # Initialize MT5 connection at startup
+        self._init_mt5_connection()
+    
+    def _init_mt5_connection(self):
+        """Initialize MT5 connection on bot startup"""
+        if not MT5_AVAILABLE:
+            print("[ERROR] MetaTrader5 not available on this system")
+            return False
+        
+        # Shutdown any existing connection
+        mt5.shutdown()
+        
+        # Initialize MT5
+        if not mt5.initialize():
+            print("[ERROR] Failed to initialize MT5")
+            return False
+        
+        # Login to MT5 account
+        authorized = mt5.login(
+            login=int(self.mt5_account),
+            password=self.mt5_password,
+            server=self.mt5_server
+        )
+        
+        if not authorized:
+            print(f"[ERROR] MT5 login failed for account {self.mt5_account}")
+            return False
+        
+        print(f"[OK] MT5 connected - Account: {self.mt5_account}, Server: {self.mt5_server}")
+        return True
     
     def _init_production_models(self):
         """Initialize NEW production models (trained with TRAIN_PRODUCTION_MODELS.py)"""
@@ -90,8 +150,11 @@ class TradingBot:
         print("="*80)
         
         try:
-            # Initialize production model loader
-            models_dir = os.path.join(os.path.dirname(__file__), 'models', 'production')
+            # Initialize production model loader - FIXED PATH
+            # __file__ is bot_main.py or trading_bot.py in python-bot/
+            bot_dir = os.path.dirname(os.path.abspath(__file__))
+            models_dir = os.path.join(bot_dir, 'models', 'production')
+            print(f"[DEBUG] Loading models from: {models_dir}")
             self.production_loader = ProductionModelLoader(models_dir)
             
             # Load models for our symbols
@@ -142,9 +205,7 @@ class TradingBot:
             action_map = {0: 'HOLD', 1: 'BUY', 2: 'SELL'}
             action = action_map.get(prediction, 'HOLD')
             
-            if action == 'HOLD':
-                return None
-                
+            # Always return signal data (even HOLD) so we can log it
             return {
                 'action': action,
                 'confidence': confidence,
@@ -183,7 +244,7 @@ class TradingBot:
                 latest_model = sorted(model_files)[-1]
                 model_path = os.path.join(abs_models_dir, latest_model)
                 models_dict[symbol] = model_path
-                print(f"✅ Found model for {symbol}: {latest_model}")
+                print(f"[OK] Found model for {symbol}: {latest_model}")
         
         # Initialize Hybrid Strategy with all models
         try:
@@ -194,9 +255,9 @@ class TradingBot:
             if os.path.exists(config_path):
                 with open(config_path, 'r') as f:
                     full_config = yaml.safe_load(f)
-                print(f"📄 Loaded config from: {config_path}")
+                print(f" Loaded config from: {config_path}")
             else:
-                print(f"⚠️  Config not found at {config_path}, using defaults")
+                print(f"[WARNING]  Config not found at {config_path}, using defaults")
                 full_config = {}
             
             # Override with user risk settings
@@ -210,17 +271,17 @@ class TradingBot:
                 config=full_config
             )
             
-            print(f"\n🎯 ADVANCED BOT READY!")
+            print(f"\n[TARGET] ADVANCED BOT READY!")
             print(f"   - {len(models_dict)} ML models loaded")
             print(f"   - Using Ultimate Feature Engineering V3")
             print(f"   - Hybrid Scalping Strategy active")
             print("="*80 + "\n")
             
         except Exception as e:
-            print(f"❌ Error initializing advanced bot: {e}")
+            print(f"[ERROR] Error initializing advanced bot: {e}")
             import traceback
             traceback.print_exc()
-            print("⚠️ Falling back to simple strategy...")
+            print("[WARNING] Falling back to simple strategy...")
             self.hybrid_strategy = None
             self._load_models()
     
@@ -230,17 +291,17 @@ class TradingBot:
         
         # Get absolute path
         abs_models_dir = os.path.abspath(models_dir)
-        print(f"🔍 Looking for models in: {abs_models_dir}")
+        print(f"[SCAN] Looking for models in: {abs_models_dir}")
         
         if not os.path.exists(abs_models_dir):
-            print(f"❌ Models directory not found: {abs_models_dir}")
+            print(f"[ERROR] Models directory not found: {abs_models_dir}")
             return
         
         all_files = os.listdir(abs_models_dir)
-        print(f"📂 Found {len(all_files)} total files in models directory")
+        print(f" Found {len(all_files)} total files in models directory")
         
         for symbol in self.symbols:
-            print(f"🔍 Loading model for {symbol}...")
+            print(f"[SCAN] Loading model for {symbol}...")
             
             # Find latest model (prefer scalping_5m, fallback to ultimate_v3)
             scalping_files = [f for f in all_files
@@ -259,15 +320,15 @@ class TradingBot:
                 try:
                     with open(model_path, 'rb') as f:
                         self.models[symbol] = pickle.load(f)
-                    print(f"   ✅ SUCCESS: Loaded model for {symbol}")
+                    print(f"   [OK] SUCCESS: Loaded model for {symbol}")
                 except Exception as e:
-                    print(f"   ❌ ERROR loading {symbol}: {e}")
+                    print(f"   [ERROR] ERROR loading {symbol}: {e}")
                     import traceback
                     traceback.print_exc()
             else:
-                print(f"   ⚠️  No v3 ultimate model found for {symbol}")
+                print(f"   [WARNING]  No v3 ultimate model found for {symbol}")
         
-        print(f"\n📊 Total models loaded: {len(self.models)}/{len(self.symbols)}")
+        print(f"\n[STATS] Total models loaded: {len(self.models)}/{len(self.symbols)}")
         print(f"   Loaded symbols: {list(self.models.keys())}")
     
     def _ensure_mt5_connection(self) -> bool:
@@ -279,11 +340,11 @@ class TradingBot:
         terminal_info = mt5.terminal_info()
         if terminal_info is None:
             # MT5 not initialized - try to initialize and login
-            print("⚠️  MT5 not initialized, attempting to reconnect...")
+            print("[WARNING]  MT5 not initialized, attempting to reconnect...")
             mt5.shutdown()  # Clean shutdown first
             
             if not mt5.initialize():
-                print("❌ Failed to initialize MT5")
+                print("[ERROR] Failed to initialize MT5")
                 return False
             
             # Try to login
@@ -295,16 +356,16 @@ class TradingBot:
             
             if not authorized:
                 error = mt5.last_error()
-                print(f"❌ MT5 login failed: {error}")
+                print(f"[ERROR] MT5 login failed: {error}")
                 return False
             
-            print("✅ MT5 reconnected successfully!")
+            print("[OK] MT5 reconnected successfully!")
             return True
         
         # MT5 is initialized, check if logged in
         account_info = mt5.account_info()
         if account_info is None:
-            print("⚠️  Not logged into MT5, attempting to reconnect...")
+            print("[WARNING]  Not logged into MT5, attempting to reconnect...")
             authorized = mt5.login(
                 int(self.mt5_account),
                 password=self.mt5_password,
@@ -313,31 +374,36 @@ class TradingBot:
             
             if not authorized:
                 error = mt5.last_error()
-                print(f"❌ MT5 login failed: {error}")
+                print(f"[ERROR] MT5 login failed: {error}")
                 return False
             
-            print("✅ MT5 reconnected successfully!")
+            print("[OK] MT5 reconnected successfully!")
         
         return True
     
     async def scan_for_signals(self) -> List[Dict]:
         """
-        Scan all symbols for trading signals using Advanced Hybrid Strategy or fallback
+        Scan all symbols for trading signals using Production Models, Advanced Hybrid Strategy, or fallback
         """
         # CRITICAL: Ensure MT5 is connected before scanning!
         if not self._ensure_mt5_connection():
-            print("❌ Cannot scan - MT5 not connected!")
+            print("[ERROR] Cannot scan - MT5 not connected!")
             return []
         
         signals = []
         
-        # Use Advanced Bot if available
+        # Priority 1: Use Production Models (BEST)
+        if self.production_loader and self.production_engineer:
+            print("[PRODUCTION] Using Production ML Models (XGBoost, 223 features)")
+            return await self._scan_with_production_models()
+        
+        # Priority 2: Use Advanced Hybrid Strategy
         if self.hybrid_strategy:
-            print("🤖 Using Advanced Hybrid Scalping Strategy for signal generation")
+            print("[BOT] Using Advanced Hybrid Scalping Strategy for signal generation")
             return await self._scan_with_advanced_bot()
         
-        # Fallback to simple strategy
-        print("⚠️ Using simple fallback strategy")
+        # Priority 3: Fallback to simple strategy
+        print("[WARNING] Using simple fallback strategy")
         for symbol in self.symbols:
             try:
                 # Get current market data
@@ -390,12 +456,87 @@ class TradingBot:
         
         return signals
     
+    async def _scan_with_production_models(self) -> List[Dict]:
+        """
+        Scan all symbols using PRODUCTION ML MODELS (XGBoost, Random Forest, etc.)
+        This is the BEST and most accurate method!
+        """
+        signals = []
+        
+        for symbol in self.symbols:
+            try:
+                # Get current market data
+                rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 200)
+                
+                if rates is None or len(rates) < 100:
+                    continue
+                
+                df = pd.DataFrame(rates)
+                df['time'] = pd.to_datetime(df['time'], unit='s')
+                
+                # Ensure volume column exists
+                if 'tick_volume' in df.columns:
+                    df['volume'] = df['tick_volume']
+                elif 'real_volume' in df.columns:
+                    df['volume'] = df['real_volume']
+                else:
+                    df['volume'] = 0
+                
+                # Get ML model prediction using Production Models
+                signal_data = self._get_production_signal(df, symbol)
+                
+                if signal_data:
+                    confidence = signal_data.get('confidence', 0.5)
+                    action = signal_data.get('action')
+                    
+                    # Log what ML found
+                    if action == 'HOLD':
+                        print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
+                        continue
+                    
+                    # Check confidence threshold for BUY/SELL
+                    if confidence < (self.min_confidence / 100.0):
+                        print(f"[SKIP] {symbol} {action}: {confidence*100:.1f}% (need {self.min_confidence}%)")
+                        continue
+                    
+                    print(f"[SIGNAL] Signal: {symbol} {action} (Confidence: {confidence*100:.1f}%)")
+                    
+                    # Check News Filter
+                    if hasattr(self, 'news_filter') and self.news_filter:
+                        can_trade, reason = self.news_filter.can_trade(symbol)
+                        if not can_trade:
+                            print(f"[NEWS BLOCK] {symbol}: {reason}")
+                            continue
+                        else:
+                            news_events = self.news_filter.get_upcoming_events(hours=2)
+                            print(f"[NEWS] Loaded {len(news_events)} high-impact news events")
+                    
+                    current_price = df['close'].iloc[-1]
+                    
+                    # Create signal based on direction
+                    if signal_data['action'] == 'BUY':
+                        signal = self._create_buy_signal(symbol, current_price, df, confidence)
+                        if signal:
+                            signals.append(signal)
+                    elif signal_data['action'] == 'SELL':
+                        signal = self._create_sell_signal(symbol, current_price, df, confidence)
+                        if signal:
+                            signals.append(signal)
+                
+            except Exception as e:
+                print(f"Error scanning {symbol}: {e}")
+                import traceback
+                traceback.print_exc()
+                continue
+        
+        return signals
+    
     async def _scan_with_advanced_bot(self) -> List[Dict]:
         """Use the Advanced Hybrid Strategy to scan for signals"""
         signals = []
         
         print(f"\n{'='*80}")
-        print(f"🔍 SCANNING {len(self.symbols)} SYMBOLS WITH AI MODELS")
+        print(f"[SCAN] SCANNING {len(self.symbols)} SYMBOLS WITH AI MODELS")
         print(f"{'='*80}")
         
         # STEP 1: Load ALL MAJOR SYMBOLS for multi-asset correlations
@@ -413,7 +554,7 @@ class TradingBot:
             except:
                 pass
         
-        print(f"✅ Loaded {len(multi_symbol_data)}/{len(all_major_symbols)} major pairs for correlation analysis\n")
+        print(f"[OK] Loaded {len(multi_symbol_data)}/{len(all_major_symbols)} major pairs for correlation analysis\n")
         
         # STEP 2: Filter symbols by trading session
         active_symbols = []
@@ -421,15 +562,15 @@ class TradingBot:
             is_optimal, reason = is_optimal_time_for_symbol(symbol)
             if is_optimal:
                 active_symbols.append(symbol)
-                print(f"✅ {symbol}: Active ({reason})")
+                print(f"[OK] {symbol}: Active ({reason})")
             else:
-                print(f"⏸️  {symbol}: Inactive ({reason})")
+                print(f"[PAUSE]  {symbol}: Inactive ({reason})")
         
         if not active_symbols:
-            print("\n⚠️  No symbols optimal for current trading session!")
+            print("\n[WARNING]  No symbols optimal for current trading session!")
             return []
         
-        print(f"\n🎯 Trading {len(active_symbols)}/{len(self.symbols)} symbols in current session\n")
+        print(f"\n[TARGET] Trading {len(active_symbols)}/{len(self.symbols)} symbols in current session\n")
         
         # STEP 3: Scan each ACTIVE symbol with full multi-asset context
         for symbol in active_symbols:
@@ -439,11 +580,11 @@ class TradingBot:
                 
                 if rates is None:
                     error = mt5.last_error()
-                    print(f"⚠️  {symbol}: MT5 error - {error}")
+                    print(f"[WARNING]  {symbol}: MT5 error - {error}")
                     continue
                 
                 if len(rates) < 200:
-                    print(f"⚠️  {symbol}: Insufficient data (got {len(rates)} bars, need 200+)")
+                    print(f"[WARNING]  {symbol}: Insufficient data (got {len(rates)} bars, need 200+)")
                     continue
                 
                 df = pd.DataFrame(rates)
@@ -462,7 +603,7 @@ class TradingBot:
                 else:
                     df['volume'] = 0
                 
-                print(f"\n📊 {symbol} @ ${current_price:.5f}")
+                print(f"\n[STATS] {symbol} @ ${current_price:.5f}")
                 
                 # Use Production Models if available, otherwise Hybrid Strategy
                 if self.production_loader and self.production_engineer:
@@ -480,12 +621,12 @@ class TradingBot:
                     reason = signal_data.get('reason', 'UNKNOWN')
                     
                     # Log ML prediction details
-                    print(f"   🤖 AI Model: {signal_data['action']} | Confidence: {confidence*100:.1f}%")
-                    print(f"   📈 Reason: {reason}")
+                    print(f"   [BOT] AI Model: {signal_data['action']} | Confidence: {confidence*100:.1f}%")
+                    print(f"   [TRAILING] Reason: {reason}")
                     
                     # Check confidence threshold
                     if confidence < (self.min_confidence / 100.0):
-                        print(f"   ❌ Rejected: Confidence {confidence*100:.1f}% < {self.min_confidence}% threshold")
+                        print(f"   [ERROR] Rejected: Confidence {confidence*100:.1f}% < {self.min_confidence}% threshold")
                         continue
                     
                     # Create signal with proper SL/TP
@@ -496,19 +637,19 @@ class TradingBot:
                     
                     if signal:
                         signals.append(signal)
-                        print(f"   ✅ SIGNAL GENERATED: {signal_data['action']} @ {current_price:.5f}")
+                        print(f"   [OK] SIGNAL GENERATED: {signal_data['action']} @ {current_price:.5f}")
                         print(f"      SL: {signal['stop_loss']:.5f} | TP: {signal['take_profit']:.5f} | Lot: {signal['lot_size']:.2f}")
                     else:
-                        print(f"   ⚠️  Signal rejected by risk management")
+                        print(f"   [WARNING]  Signal rejected by risk management")
                 else:
-                    print(f"   ⏸️  No signal (market not optimal)")
+                    print(f"   [PAUSE]  No signal (market not optimal)")
                 
             except Exception as e:
-                print(f"   ❌ Error scanning {symbol}: {e}")
+                print(f"   [ERROR] Error scanning {symbol}: {e}")
                 continue
         
         print(f"\n{'='*80}")
-        print(f"📊 SCAN COMPLETE: {len(signals)} signal(s) found")
+        print(f"[STATS] SCAN COMPLETE: {len(signals)} signal(s) found")
         print(f"{'='*80}\n")
         
         return signals
@@ -529,25 +670,29 @@ class TradingBot:
         if atr == 0:
             return None
         
-        # Calculate SL and TP based on ATR (tighter stops for risk management)
-        sl_distance = 1.5 * atr
+        # IMPROVED: Calculate SL based on ATR with wider stops (2.5x instead of 1.5x)
+        # Reason: Bot was hitting SL too often with tight stops
+        sl_distance = 2.5 * atr
         
-        # CRITICAL: Cap SL distance based on symbol type!
+        # Symbol-specific adjustments (but MORE FLEXIBLE than before)
         if 'XAU' in symbol or 'GOLD' in symbol:
-            # Gold: Max 15 points SL (= $150 risk per 0.1 lot)
-            max_sl_points = 15.0
-            sl_distance = min(sl_distance, max_sl_points)
+            # Gold: Min 10 points, Max 40 points (more breathing room)
+            min_sl_points = 10.0
+            max_sl_points = 40.0
+            sl_distance = max(min_sl_points, min(sl_distance, max_sl_points))
         elif 'JPY' in symbol:
-            # JPY pairs: Max 30 pips SL
-            max_sl_pips = 0.30  # 30 pips
-            sl_distance = min(sl_distance, max_sl_pips)
+            # JPY pairs: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
+            min_sl_pips = 0.20  # 20 pips minimum
+            max_sl_pips = 0.60  # 60 pips maximum
+            sl_distance = max(min_sl_pips, min(sl_distance, max_sl_pips))
         else:
-            # Other forex: Max 0.003 (30 pips for most pairs)
-            max_sl_distance = 0.003
-            sl_distance = min(sl_distance, max_sl_distance)
+            # Other forex: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
+            min_sl_distance = 0.002  # 20 pips minimum
+            max_sl_distance = 0.006  # 60 pips maximum
+            sl_distance = max(min_sl_distance, min(sl_distance, max_sl_distance))
         
         sl = current_price - sl_distance
-        tp = current_price + (sl_distance * 2.0)  # 1:2 Risk/Reward
+        tp = current_price + (sl_distance * 2.5)  # IMPROVED: 1:2.5 Risk/Reward (was 1:2)
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
@@ -563,7 +708,7 @@ class TradingBot:
             'take_profit': tp,
             'lot_size': lot_size,
             'confidence': confidence,
-            'timestamp': datetime.utcnow()
+            'timestamp': datetime.now()
         }
     
     def _create_sell_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float) -> Optional[Dict]:
@@ -573,25 +718,29 @@ class TradingBot:
         if atr == 0:
             return None
         
-        # Calculate SL and TP based on ATR (tighter stops for risk management)
-        sl_distance = 1.5 * atr
+        # IMPROVED: Calculate SL based on ATR with wider stops (2.5x instead of 1.5x)
+        # Reason: Bot was hitting SL too often with tight stops
+        sl_distance = 2.5 * atr
         
-        # CRITICAL: Cap SL distance based on symbol type!
+        # Symbol-specific adjustments (but MORE FLEXIBLE than before)
         if 'XAU' in symbol or 'GOLD' in symbol:
-            # Gold: Max 15 points SL (= $150 risk per 0.1 lot)
-            max_sl_points = 15.0
-            sl_distance = min(sl_distance, max_sl_points)
+            # Gold: Min 10 points, Max 40 points (more breathing room)
+            min_sl_points = 10.0
+            max_sl_points = 40.0
+            sl_distance = max(min_sl_points, min(sl_distance, max_sl_points))
         elif 'JPY' in symbol:
-            # JPY pairs: Max 30 pips SL
-            max_sl_pips = 0.30  # 30 pips
-            sl_distance = min(sl_distance, max_sl_pips)
+            # JPY pairs: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
+            min_sl_pips = 0.20  # 20 pips minimum
+            max_sl_pips = 0.60  # 60 pips maximum
+            sl_distance = max(min_sl_pips, min(sl_distance, max_sl_pips))
         else:
-            # Other forex: Max 0.003 (30 pips for most pairs)
-            max_sl_distance = 0.003
-            sl_distance = min(sl_distance, max_sl_distance)
+            # Other forex: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
+            min_sl_distance = 0.002  # 20 pips minimum
+            max_sl_distance = 0.006  # 60 pips maximum
+            sl_distance = max(min_sl_distance, min(sl_distance, max_sl_distance))
         
         sl = current_price + sl_distance
-        tp = current_price - (sl_distance * 2.0)  # 1:2 Risk/Reward
+        tp = current_price - (sl_distance * 2.5)  # IMPROVED: 1:2.5 Risk/Reward (was 1:2)
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
@@ -607,7 +756,7 @@ class TradingBot:
             'take_profit': tp,
             'lot_size': lot_size,
             'confidence': confidence,
-            'timestamp': datetime.utcnow()
+            'timestamp': datetime.now()
         }
     
     def _calculate_atr(self, df: pd.DataFrame, period: int = 14) -> float:
@@ -626,86 +775,218 @@ class TradingBot:
         return atr if not pd.isna(atr) else 0.0
     
     def _calculate_lot_size(self, symbol: str, entry_price: float, sl_price: float) -> float:
-        """Calculate lot size based on risk management AND available margin"""
+        """
+        IMPROVED LOT SIZE CALCULATION
+        - Works correctly for ALL account sizes (100€ to 100,000€)
+        - Uses ACTUAL margin requirements from MT5
+        - Considers leverage, free margin, and open positions
+        - Adaptive based on account size
+        """
         account_info = mt5.account_info()
         
         if account_info is None:
             return 0.01  # Default minimum
         
         balance = account_info.balance
-        free_margin = account_info.margin_free
         equity = account_info.equity
+        free_margin = account_info.margin_free
+        used_margin = account_info.margin if account_info.margin else 0
+        leverage = account_info.leverage if account_info.leverage else 100
         
         # Get symbol info
         symbol_info = mt5.symbol_info(symbol)
         if symbol_info is None:
             return 0.01
         
-        # === STEP 1: Calculate pip values (for validation later) ===
+        # === STEP 1: Calculate SL Distance in Pips ===
         point = symbol_info.point
-        pip_value = point * 10  # Standard pip value
-        sl_distance = abs(entry_price - sl_price) / pip_value
         
-        if sl_distance == 0:
-            return 0.01
-        
-        # === STEP 2: Calculate LOT based on FREE MARGIN (AGGRESSIVE) ===
-        # Strategy: Use MORE margin when we have it, scale down only when running low!
-        
-        # Estimate required margin for 1 lot
-        if 'XAU' in symbol or 'GOLD' in symbol:
-            estimated_margin_per_lot = 2500  # Gold requires more margin
+        # Calculate pip value correctly for different symbol types
+        if 'JPY' in symbol:
+            # JPY pairs: 1 pip = 0.01 (2 decimal places)
+            pip_size = 0.01
+        elif 'XAU' in symbol or 'GOLD' in symbol:
+            # Gold: 1 pip = 0.1 (1 decimal place)
+            pip_size = 0.1
         else:
-            estimated_margin_per_lot = 1000  # Forex pairs
+            # Standard Forex: 1 pip = 0.0001 (4 decimal places)
+            pip_size = 0.0001
         
-        # Calculate FREE MARGIN PERCENTAGE (how much margin we have left)
-        margin_level = (equity / account_info.margin * 100) if account_info.margin > 0 else 999
-        free_margin_pct = (free_margin / balance * 100) if balance > 0 else 0
+        sl_distance_price = abs(entry_price - sl_price)
+        sl_distance_pips = sl_distance_price / pip_size
         
-        # SAFE LOT SIZING based on RISK PERCENTAGE (not margin!)
-        # Use max_risk_per_trade % of balance, divided by SL distance
-        # This ensures we never risk more than user's configured risk per trade
+        if sl_distance_pips == 0:
+            return symbol_info.volume_min
         
-        # Calculate risk amount in account currency
-        risk_amount = balance * (self.max_risk_per_trade / 100.0)  # e.g. 1% of balance
+        print(f"\n[PROFIT] LOT SIZE CALCULATION for {symbol}")
+        print(f"{'='*60}")
+        print(f"Account Info:")
+        print(f"   Balance: ${balance:.2f} | Equity: ${equity:.2f}")
+        print(f"   Free Margin: ${free_margin:.2f} | Used Margin: ${used_margin:.2f}")
+        print(f"   Leverage: 1:{leverage}")
         
-        # Calculate lot size based on risk and SL distance
-        # Formula: Lot = Risk Amount / (SL Distance in pips * Pip Value per lot)
-        # For most forex pairs: 1 lot = $10/pip, 0.01 lot = $0.10/pip
+        # === STEP 2: Calculate Risk Amount ===
+        # This is the MAXIMUM we want to lose on this trade
+        risk_amount = balance * (self.max_risk_per_trade / 100.0)
         
-        if 'XAU' in symbol or 'GOLD' in symbol:
-            pip_value_per_lot = 1.0  # Gold: $1 per pip per lot
-        elif 'JPY' in symbol:
-            pip_value_per_lot = 10.0  # JPY pairs: $10 per pip per lot (at standard leverage)
+        print(f"\nRisk Settings:")
+        print(f"   Max Risk per Trade: {self.max_risk_per_trade}%")
+        print(f"   Risk Amount: ${risk_amount:.2f}")
+        print(f"   SL Distance: {sl_distance_pips:.1f} pips ({sl_distance_price:.5f} price)")
+        
+        # === STEP 3: Get ACTUAL Margin Requirements from MT5 ===
+        # This is MUCH more accurate than hardcoded estimates!
+        try:
+            # Calculate margin for 1.0 lot using MT5's calc_margin function
+            margin_for_1_lot = mt5.order_calc_margin(
+                mt5.ORDER_TYPE_BUY,
+                symbol,
+                1.0,  # 1 lot
+                entry_price
+            )
+            
+            if margin_for_1_lot is None or margin_for_1_lot == 0:
+                # Fallback to estimated margin
+                if 'XAU' in symbol or 'GOLD' in symbol:
+                    margin_for_1_lot = entry_price * 100 / leverage  # Gold contract size = 100 oz
+                else:
+                    margin_for_1_lot = 100000 / leverage  # Standard lot = 100,000 units
+                print(f"   [WARNING] Using estimated margin: ${margin_for_1_lot:.2f} per lot")
+            else:
+                print(f"   [OK] MT5 Margin Requirement: ${margin_for_1_lot:.2f} per lot")
+        except:
+            # Fallback calculation
+            if 'XAU' in symbol or 'GOLD' in symbol:
+                margin_for_1_lot = entry_price * 100 / leverage
+            else:
+                margin_for_1_lot = 100000 / leverage
+            print(f"   [WARNING] Using estimated margin: ${margin_for_1_lot:.2f} per lot")
+        
+        # === STEP 4: Calculate Pip Value per Lot ===
+        # How much $ we lose/gain per pip for 1.0 lot
+        try:
+            # Use MT5's order_calc_profit to calculate pip value
+            # Calculate profit for 1 pip movement on 1 lot
+            profit_for_1_pip = mt5.order_calc_profit(
+                mt5.ORDER_TYPE_BUY,
+                symbol,
+                1.0,  # 1 lot
+                entry_price,
+                entry_price + pip_size  # 1 pip movement
+            )
+            
+            if profit_for_1_pip is None or profit_for_1_pip == 0:
+                # Fallback to standard pip values
+                if 'XAU' in symbol or 'GOLD' in symbol:
+                    pip_value_per_lot = 1.0  # $1 per pip per lot for Gold
+                elif 'JPY' in symbol:
+                    pip_value_per_lot = 1000 / entry_price  # Approx $9-10/pip
+                else:
+                    pip_value_per_lot = 10.0  # $10/pip for standard forex
+                print(f"   [WARNING] Using estimated pip value: ${pip_value_per_lot:.2f}/pip/lot")
+            else:
+                pip_value_per_lot = abs(profit_for_1_pip)
+                print(f"   [OK] MT5 Pip Value: ${pip_value_per_lot:.2f}/pip/lot")
+        except:
+            # Fallback
+            if 'XAU' in symbol or 'GOLD' in symbol:
+                pip_value_per_lot = 1.0
+            elif 'JPY' in symbol:
+                pip_value_per_lot = 1000 / entry_price
+            else:
+                pip_value_per_lot = 10.0
+            print(f"   [WARNING] Using estimated pip value: ${pip_value_per_lot:.2f}/pip/lot")
+        
+        # === STEP 5: Calculate Risk-Based Lot Size ===
+        # Formula: Lot Size = Risk Amount / (SL Distance in Pips × Pip Value per Lot)
+        risk_based_lot = risk_amount / (sl_distance_pips * pip_value_per_lot)
+        
+        print(f"\nCalculations:")
+        print(f"   Risk-based Lot: {risk_based_lot:.3f} lots")
+        print(f"      Would risk: ${risk_based_lot * sl_distance_pips * pip_value_per_lot:.2f}")
+        print(f"      Would use margin: ${risk_based_lot * margin_for_1_lot:.2f}")
+        
+        # === STEP 6: Apply Margin-Based Cap (ADAPTIVE) ===
+        # CRITICAL: Adjust % based on account size to prevent over/under-leveraging
+        
+        # Get current open positions count
+        positions = mt5.positions_get()
+        open_positions_count = len(positions) if positions else 0
+        
+        # Calculate how much of our Free Margin to use PER TRADE
+        # This adapts based on account size and open positions
+        if balance < 500:
+            # Small accounts (< 500€): More conservative
+            # Use 5-10% of free margin per trade
+            max_free_margin_pct = 0.05 + (0.05 * (1 - open_positions_count / self.max_positions))
+        elif balance < 5000:
+            # Medium accounts (500€ - 5000€): Moderate
+            # Use 8-15% of free margin per trade
+            max_free_margin_pct = 0.08 + (0.07 * (1 - open_positions_count / self.max_positions))
         else:
-            pip_value_per_lot = 10.0  # Standard forex: $10 per pip per lot
+            # Large accounts (> 5000€): Less conservative
+            # Use 10-20% of free margin per trade
+            max_free_margin_pct = 0.10 + (0.10 * (1 - open_positions_count / self.max_positions))
         
-        # Calculate lot size based on risk
-        risk_based_lot = risk_amount / (sl_distance * pip_value_per_lot)
+        # Cap at available free margin
+        max_margin_to_use = free_margin * max_free_margin_pct
+        margin_based_lot = max_margin_to_use / margin_for_1_lot
         
-        # Apply conservative cap: never use more than 3% of free margin per trade
-        max_margin_usage = free_margin * 0.03  # Max 3% of free margin per trade
-        margin_cap_lot = max_margin_usage / estimated_margin_per_lot
+        print(f"   Margin-based Lot: {margin_based_lot:.3f} lots")
+        print(f"      Open Positions: {open_positions_count}/{self.max_positions}")
+        print(f"      Using {max_free_margin_pct*100:.1f}% of free margin")
+        print(f"      Max Margin to use: ${max_margin_to_use:.2f}")
         
-        # Use the SMALLER of risk-based and margin-cap lot sizes (safest!)
-        lot_size = min(risk_based_lot, margin_cap_lot)
+        # === STEP 7: Use the SMALLER (Safer) ===
+        lot_size = min(risk_based_lot, margin_based_lot)
         
-        print(f"   💡 Risk-based lot: {risk_based_lot:.2f} (risk: ${risk_amount:.2f})")
-        print(f"   💡 Margin-cap lot: {margin_cap_lot:.2f} (max {max_margin_usage:.2f}€ margin)")
-        print(f"   ✅ Using safer option: {lot_size:.2f} lots")
+        print(f"\n   Selected: {lot_size:.3f} lots (safer option)")
         
-        # Round to valid lot size
-        lot_size = round(lot_size, 2)
+        # === STEP 8: Apply Symbol Min/Max and Round ===
+        # Round to valid lot step (usually 0.01)
+        lot_step = symbol_info.volume_step if symbol_info.volume_step else 0.01
+        lot_size = round(lot_size / lot_step) * lot_step
         
-        # Min/Max lot size
+        # Ensure within symbol limits
         lot_size = max(symbol_info.volume_min, min(lot_size, symbol_info.volume_max))
         
-        # === LOGGING ===
-        print(f"💰 Lot Size Calculation for {symbol}:")
-        print(f"   Balance: ${balance:.2f} | Risk per trade: {self.max_risk_per_trade}% = ${risk_amount:.2f}")
-        print(f"   SL Distance: {sl_distance:.1f} pips | Free Margin: ${free_margin:.2f}")
-        print(f"   ✅ Final lot size: {lot_size:.2f} (uses ~${lot_size * estimated_margin_per_lot:.2f} margin)")
-        print(f"   💰 Remaining after trade: ${free_margin - (lot_size * estimated_margin_per_lot):.2f}")
+        # === STEP 9: Final Safety Checks ===
+        # Make sure we're not using too much margin
+        required_margin = lot_size * margin_for_1_lot
+        margin_level_after = (equity / (used_margin + required_margin) * 100) if (used_margin + required_margin) > 0 else 999
+        
+        if margin_level_after < 200:
+            # Would drop margin level below 200% - reduce lot size
+            print(f"   WARNING: Margin level would drop to {margin_level_after:.0f}% - REDUCING lot size")
+            # Calculate safe lot size that keeps margin level above 200%
+            safe_margin_usage = (equity / 2) - used_margin  # Keep at least 200% margin level
+            if safe_margin_usage > 0:
+                lot_size = min(lot_size, safe_margin_usage / margin_for_1_lot)
+                lot_size = round(lot_size / lot_step) * lot_step
+                lot_size = max(symbol_info.volume_min, lot_size)
+            else:
+                print(f"   ERROR: Not enough margin for safe trade!")
+                return 0.0
+        
+        # === FINAL OUTPUT ===
+        actual_risk = lot_size * sl_distance_pips * pip_value_per_lot
+        actual_margin = lot_size * margin_for_1_lot
+        remaining_margin = free_margin - actual_margin
+        
+        print(f"\n{'='*60}")
+        print(f"FINAL LOT SIZE: {lot_size:.2f} lots")
+        print(f"{'='*60}")
+        print(f"Risk Analysis:")
+        print(f"   Max Risk: ${risk_amount:.2f} ({self.max_risk_per_trade}%)")
+        print(f"   Actual Risk: ${actual_risk:.2f} ({actual_risk/balance*100:.2f}%)")
+        print(f"\nMargin Analysis:")
+        print(f"   Required Margin: ${actual_margin:.2f}")
+        print(f"   Free Margin After: ${remaining_margin:.2f}")
+        print(f"   Margin Level After: {margin_level_after:.0f}%")
+        print(f"\nProfit Potential:")
+        print(f"   If TP Hit: ${lot_size * sl_distance_pips * 2.5 * pip_value_per_lot:.2f} (R/R 1:2.5)")
+        print(f"   If SL Hit: -${actual_risk:.2f}")
+        print(f"{'='*60}\n")
         
         return lot_size
     
@@ -731,23 +1012,31 @@ class TradingBot:
         direction = signal['direction']
         confidence = signal.get('confidence', 0.5)
         
-        print(f"💡 Signal: {symbol} {direction} (Confidence: {confidence*100:.1f}%)")
+        print(f"[SIGNAL] Signal: {symbol} {direction} (Confidence: {confidence*100:.1f}%)")
         
-        # 0. Check cooldown period (prevent overtrading same symbol)
+        # 0. Check News/Event Filter (NEW!)
+        if NEWS_FILTER_AVAILABLE and self.news_filter:
+            is_safe, reason = await self.news_filter.is_safe_to_trade(symbol, minutes_before=30, minutes_after=30)
+            if not is_safe:
+                print(f"[NEWS] NEWS BLOCK: {symbol} - {reason}")
+                print(f"   Skipping trade to avoid high-impact news volatility")
+                return None
+        
+        # 1. Check cooldown period (prevent overtrading same symbol)
         from datetime import datetime, timedelta
         now = datetime.now()
         
         # Check if we already have an OPEN position for this symbol
         positions = mt5.positions_get(symbol=symbol)
         if positions and len(positions) > 0:
-            print(f"⏸️ Already have {len(positions)} open position(s) for {symbol} - Skip to diversify!")
+            print(f"[PAUSE] Already have {len(positions)} open position(s) for {symbol} - Skip to diversify!")
             return None
         
         # Check in-memory cooldown tracker
         if symbol in self.last_trade_time:
             time_since_last = (now - self.last_trade_time[symbol]).total_seconds() / 60
             if time_since_last < self.cooldown_minutes:
-                print(f"⏸️ Cooldown active: {self.cooldown_minutes - time_since_last:.1f} min remaining")
+                print(f"[PAUSE] Cooldown active: {self.cooldown_minutes - time_since_last:.1f} min remaining")
                 return None
         
         # Check recent closed trades (last 5 minutes) to prevent re-entering after quick exit
@@ -761,13 +1050,13 @@ class TradingBot:
                 last_entry_time = datetime.fromtimestamp(last_entry.time)
                 time_since_last_entry = (now - last_entry_time).total_seconds() / 60
                 if time_since_last_entry < self.cooldown_minutes:
-                    print(f"⏸️ Recent {symbol} entry {time_since_last_entry:.1f} min ago - Cooldown active!")
+                    print(f"[PAUSE] Recent {symbol} entry {time_since_last_entry:.1f} min ago - Cooldown active!")
                     return None
         
         # 1. Check max positions limit
         positions = mt5.positions_get()
         if positions and len(positions) >= self.max_positions:
-            print(f"⚠️ Max positions reached ({len(positions)}/{self.max_positions})")
+            print(f"[WARNING] Max positions reached ({len(positions)}/{self.max_positions})")
             return None
         
         # 2. Check account info (margin, balance) - retry if fails
@@ -779,27 +1068,27 @@ class TradingBot:
             account_info = mt5.account_info()
             
             if account_info is None:
-                print(f"❌ Cannot get account info")
+                print(f"[ERROR] Cannot get account info")
                 return None
         
         # 3. Check free margin (warn if very low, but don't block - lot size will be adjusted)
         margin_level = (account_info.equity / account_info.margin * 100) if account_info.margin > 0 else 999
         if margin_level < 150:  # Less than 150% margin level is dangerous
-            print(f"⚠️ WARNING: Low margin level: {margin_level:.0f}% (Free: ${account_info.margin_free:.2f})")
+            print(f"[WARNING] WARNING: Low margin level: {margin_level:.0f}% (Free: ${account_info.margin_free:.2f})")
             print(f"   Trade will use REDUCED lot size to protect account!")
         
         # Block only if margin level is critically low (under 120%)
         if margin_level < 120:
-            print(f"❌ BLOCKED: Margin level too low ({margin_level:.0f}%) - Cannot open new positions!")
+            print(f"[ERROR] BLOCKED: Margin level too low ({margin_level:.0f}%) - Cannot open new positions!")
             return None
         
         # 4. Check daily loss limit
         today_profit = self._calculate_today_profit()
         if today_profit < 0 and abs(today_profit) >= (account_info.balance * (self.max_daily_loss / 100)):
-            print(f"⚠️ Daily loss limit reached: ${today_profit:.2f}")
+            print(f"[WARNING] Daily loss limit reached: ${today_profit:.2f}")
             return None
         
-        print(f"✅ Risk checks passed: {len(positions) if positions else 0}/{self.max_positions} positions, Free margin: ${account_info.margin_free:.2f}")
+        print(f"[OK] Risk checks passed: {len(positions) if positions else 0}/{self.max_positions} positions, Free margin: ${account_info.margin_free:.2f}")
         
         # ===== PLACE TRADE =====
         symbol = signal['symbol']
@@ -831,14 +1120,14 @@ class TradingBot:
         result = mt5.order_send(request)
         
         if result is None:
-            print(f"❌ Order failed: No result")
+            print(f"[ERROR] Order failed: No result")
             return None
         
         if result.retcode != mt5.TRADE_RETCODE_DONE:
-            print(f"❌ Order failed: {result.retcode} - {result.comment}")
+            print(f"[ERROR] Order failed: {result.retcode} - {result.comment}")
             return None
         
-        print(f"✅ Trade placed: {symbol} {direction} @ {entry_price:.5f}")
+        print(f"[OK] Trade placed: {symbol} {direction} @ {entry_price:.5f}")
         
         # Update cooldown tracker
         self.last_trade_time[symbol] = datetime.now()
@@ -853,7 +1142,7 @@ class TradingBot:
             'take_profit': tp,
             'mt5_ticket': result.order,
             'model_confidence': signal.get('confidence', 0.5),
-            'timestamp': datetime.utcnow()
+            'timestamp': datetime.now()
         }
     
     def _calculate_features(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -903,7 +1192,7 @@ class TradingBot:
             return prediction, confidence
             
         except Exception as e:
-            print(f"❌ ML prediction error for {symbol}: {e}")
+            print(f"[ERROR] ML prediction error for {symbol}: {e}")
             return 0, 0.0
     
     def _get_technical_signal(self, df: pd.DataFrame) -> tuple:
@@ -949,6 +1238,6 @@ class TradingBot:
                 return None, 0.0
                 
         except Exception as e:
-            print(f"❌ Technical analysis error: {e}")
+            print(f"[ERROR] Technical analysis error: {e}")
             return None, 0.0
 

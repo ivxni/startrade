@@ -144,7 +144,7 @@ class ProductionDataCollector:
         self._save_data(symbol, all_data)
         
         logger.info("\n" + "="*80)
-        logger.info(f"✅ ALL DATA COLLECTED FOR {symbol}")
+        logger.info(f"[OK] ALL DATA COLLECTED FOR {symbol}")
         logger.info("="*80)
         
         return all_data
@@ -166,17 +166,17 @@ class ProductionDataCollector:
                 
                 # If still no data, try interpolation from higher timeframe
                 if (df is None or df.empty) and tf in ['5m', '15m']:
-                    logger.info(f"    🔄 Interpolating {tf} from 1h data...")
+                    logger.info(f"    [REVERSAL] Interpolating {tf} from 1h data...")
                     df = self._interpolate_timeframe(market_data.get('1h'), tf)
                 
                 if df is not None and not df.empty:
                     market_data[tf] = df
-                    logger.info(f"    ✅ {len(df)} bars collected")
+                    logger.info(f"    [OK] {len(df)} bars collected")
                 else:
-                    logger.warning(f"    ⚠️ No data for {tf}")
+                    logger.warning(f"    [WARNING] No data for {tf}")
                     
             except Exception as e:
-                logger.error(f"    ❌ Error collecting {tf}: {e}")
+                logger.error(f"    [ERROR] Error collecting {tf}: {e}")
         
         return market_data
     
@@ -202,11 +202,11 @@ class ProductionDataCollector:
                 'volume': 'sum'
             }).dropna()
             
-            logger.info(f"    ✅ Interpolated {len(df_resampled)} bars for {target_tf}")
+            logger.info(f"    [OK] Interpolated {len(df_resampled)} bars for {target_tf}")
             return df_resampled
             
         except Exception as e:
-            logger.error(f"    ❌ Interpolation failed: {e}")
+            logger.error(f"    [ERROR] Interpolation failed: {e}")
             return None
     
     def _collect_from_mt5(self, symbol: str, timeframe: str, years: int) -> Optional[pd.DataFrame]:
@@ -340,14 +340,14 @@ class ProductionDataCollector:
             
             if events:
                 df = pd.DataFrame(events)
-                logger.info(f"    ✅ {len(df)} calendar events")
+                logger.info(f"    [OK] {len(df)} calendar events")
                 return df
             else:
-                logger.warning("    ⚠️ No calendar events")
+                logger.warning("    [WARNING] No calendar events")
                 return pd.DataFrame()
                 
         except Exception as e:
-            logger.error(f"    ❌ Calendar error: {e}")
+            logger.error(f"    [ERROR] Calendar error: {e}")
             return pd.DataFrame()
     
     def _collect_news_sentiment(self, symbol: str) -> pd.DataFrame:
@@ -357,14 +357,14 @@ class ProductionDataCollector:
             df = self.news_collector.get_forex_news(symbol, days=30)
             
             if not df.empty:
-                logger.info(f"    ✅ {len(df)} news articles")
+                logger.info(f"    [OK] {len(df)} news articles")
                 return df
             else:
-                logger.warning("    ⚠️ No news data")
+                logger.warning("    [WARNING] No news data")
                 return pd.DataFrame()
                 
         except Exception as e:
-            logger.error(f"    ❌ News error: {e}")
+            logger.error(f"    [ERROR] News error: {e}")
             return pd.DataFrame()
     
     def _collect_macro_indicators(self, symbol: str) -> Dict[str, pd.DataFrame]:
@@ -408,7 +408,7 @@ class ProductionDataCollector:
             except Exception as e:
                 logger.debug(f"Failed to collect {indicator}: {e}")
         
-        logger.info(f"    ✅ {len(macro_data)} macro indicators")
+        logger.info(f"    [OK] {len(macro_data)} macro indicators")
         return macro_data
     
     def _collect_cot_data(self, symbol: str) -> pd.DataFrame:
@@ -421,14 +421,14 @@ class ProductionDataCollector:
             df = self.cot_collector.fetch_cot_data(base_currency, weeks_back=156)  # 3 years of weekly data
             
             if df is not None and not df.empty:
-                logger.info(f"    ✅ {len(df)} COT reports")
+                logger.info(f"    [OK] {len(df)} COT reports")
                 return df
             else:
-                logger.warning("    ⚠️ No COT data")
+                logger.warning("    [WARNING] No COT data")
                 return pd.DataFrame()
                 
         except Exception as e:
-            logger.error(f"    ❌ COT error: {e}")
+            logger.error(f"    [ERROR] COT error: {e}")
             return pd.DataFrame()
     
     def _collect_intermarket_data(self, years: int) -> Dict[str, pd.DataFrame]:
@@ -462,7 +462,7 @@ class ProductionDataCollector:
             except Exception as e:
                 logger.debug(f"Failed to collect {name}: {e}")
         
-        logger.info(f"    ✅ {len(intermarket_data)} intermarket instruments")
+        logger.info(f"    [OK] {len(intermarket_data)} intermarket instruments")
         return intermarket_data
     
     def _collect_central_bank_data(self, symbol: str) -> Dict:
@@ -498,7 +498,7 @@ class ProductionDataCollector:
                 except Exception as e:
                     logger.debug(f"Failed to collect rate for {currency}: {e}")
         
-        logger.info(f"    ✅ Central bank data collected")
+        logger.info(f"    [OK] Central bank data collected")
         return central_bank_data
     
     def _save_data(self, symbol: str, all_data: Dict):
@@ -544,7 +544,7 @@ class ProductionDataCollector:
                         filename = f"{currency}_{key}.csv"
                         df.to_csv(os.path.join(cb_dir, filename))
         
-        logger.info(f"    ✅ Data saved to {symbol_dir}")
+        logger.info(f"    [OK] Data saved to {symbol_dir}")
     
     def collect_all_symbols(self, years: int = 3):
         """Collect data for all 7 symbols"""
@@ -564,7 +564,7 @@ class ProductionDataCollector:
                     'data_types': list(data.keys())
                 }
             except Exception as e:
-                logger.error(f"❌ Failed to collect {symbol}: {e}")
+                logger.error(f"[ERROR] Failed to collect {symbol}: {e}")
                 results[symbol] = {
                     'status': 'failed',
                     'error': str(e)
@@ -583,9 +583,9 @@ class ProductionDataCollector:
         
         for symbol, result in results.items():
             if result['status'] == 'success':
-                logger.info(f"  ✅ {symbol}: {', '.join(result['data_types'])}")
+                logger.info(f"  [OK] {symbol}: {', '.join(result['data_types'])}")
             else:
-                logger.info(f"  ❌ {symbol}: {result['error']}")
+                logger.info(f"  [ERROR] {symbol}: {result['error']}")
         
         logger.info("="*80)
         

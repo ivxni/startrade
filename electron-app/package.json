@@ -45,7 +45,8 @@
     "eject": "react-scripts eject",
     "electron": "electron .",
     "electron-dev": "concurrently \"cross-env BROWSER=none npm start\" \"wait-on http://localhost:3000 && electron .\"",
-    "electron-pack": "npm run build && electron-builder build --win"
+    "build-bot": "cd python-bot && venv\\Scripts\\pyinstaller.exe bot.spec",
+    "electron-pack": "npm run build && npm run build-bot && electron-builder build --win"
   },
   "eslintConfig": {
     "extends": [
@@ -69,28 +70,20 @@
     "appId": "com.weblabs.startrade",
     "productName": "StarTrade",
     "copyright": "Copyright © 2025 WebLabs",
+    "npmRebuild": false,
     "files": [
       "build/**/*",
       "node_modules/**/*",
       "public/electron.js",
       "public/preload.js",
-      "public/icon.*",
-      "python-bot/**/*",
-      "!python-bot/__pycache__",
-      "!python-bot/**/__pycache__",
-      "!python-bot/**/*.pyc",
-      "!python-bot/**/*.pyo"
+      "public/icon.*"
     ],
     "extraFiles": [
       {
-        "from": "python-bot",
-        "to": "python-bot",
+        "from": "python-bot/dist",
+        "to": "python-bot/dist",
         "filter": [
-          "**/*",
-          "!venv/**/*",
-          "!__pycache__",
-          "!**/__pycache__",
-          "!**/*.pyc"
+          "StarTradeBot.exe"
         ]
       }
     ],

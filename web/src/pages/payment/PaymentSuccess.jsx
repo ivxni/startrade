@@ -11,7 +11,6 @@ const PaymentSuccess = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [status, setStatus] = useState("loading"); // loading, success, error
-  const [licenseKey, setLicenseKey] = useState("");
 
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
