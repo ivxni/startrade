@@ -45,7 +45,7 @@
     "eject": "react-scripts eject",
     "electron": "electron .",
     "electron-dev": "concurrently \"cross-env BROWSER=none npm start\" \"wait-on http://localhost:3000 && electron .\"",
-    "build-bot": "cd python-bot && venv\\Scripts\\pyinstaller.exe bot.spec",
+    "build-bot": "cd python-bot && venv\\Scripts\\pyinstaller.exe bot.spec && venv\\Scripts\\pyinstaller.exe mt5_helper.spec",
     "electron-pack": "npm run build && npm run build-bot && electron-builder build --win"
   },
   "eslintConfig": {
@@ -71,6 +71,7 @@
     "productName": "StarTrade",
     "copyright": "Copyright © 2025 WebLabs",
     "npmRebuild": false,
+    "asar": false,
     "files": [
       "build/**/*",
       "node_modules/**/*",
@@ -80,22 +81,32 @@
     ],
     "extraFiles": [
       {
-        "from": "python-bot/dist",
-        "to": "python-bot/dist",
-        "filter": [
-          "StarTradeBot.exe"
-        ]
+        "from": "python-bot/dist/StarTradeBot.exe",
+        "to": "bot/StarTradeBot.exe"
+      },
+      {
+        "from": "python-bot/dist/MT5Helper",
+        "to": "bot/MT5Helper"
       }
     ],
     "directories": {
-      "buildResources": "public"
+      "buildResources": "public",
+      "output": "dist",
+      "app": "."
     },
     "win": {
       "target": [
-        "nsis"
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
       ],
-      "icon": "public/icon.ico"
+      "icon": "public/icon.ico",
+      "artifactName": "${productName}-${version}.${ext}",
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false
     },
+    "forceCodeSigning": false,
     "mac": {
       "category": "public.app-category.finance",
       "icon": "public/icon.icns"

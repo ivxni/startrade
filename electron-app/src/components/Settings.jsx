@@ -106,10 +106,37 @@ const Settings = () => {
         return;
       }
 
-      // Success - credentials are saved locally
-      // The actual MT5 connection test will happen when the bot starts
-      setConnectionStatus('connected');
-      setMessage('✅ Credentials saved! Start the trading bot to test connection.');
+      // Test actual MT5 connection (only works in dev mode with Python)
+      try {
+        const accountInfo = await window.electron.mt5GetAccountInfo(credentials);
+        
+        // Check if this is production mode (test not available)
+        if (accountInfo && accountInfo.isProduction) {
+          setConnectionStatus('connected');
+          setMessage('✅ MT5 credentials saved! Connection will be verified when you start the trading bot.');
+          return;
+        }
+        
+        // Check for errors in response
+        if (accountInfo && accountInfo.error) {
+          setConnectionStatus('error');
+          setMessage(`❌ ${accountInfo.error}`);
+          return;
+        }
+        
+        // Success - show balance
+        if (accountInfo && accountInfo.balance !== undefined) {
+          setConnectionStatus('connected');
+          setMessage(`✅ MT5 Connected! Balance: $${accountInfo.balance.toFixed(2)} | Equity: $${accountInfo.equity?.toFixed(2) || '0.00'}`);
+        } else {
+          setConnectionStatus('error');
+          setMessage('❌ Failed to connect to MT5. Check your credentials and ensure MT5 is running.');
+        }
+      } catch (error) {
+        console.error('[SETTINGS] Test connection error:', error);
+        setConnectionStatus('error');
+        setMessage(`❌ Connection test failed: ${error.message || 'Unknown error'}. Ensure MT5 is installed and running.`);
+      }
       
     } catch (error) {
       setConnectionStatus('error');

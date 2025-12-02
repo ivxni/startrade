@@ -2,9 +2,33 @@
 
 import os
 import sys
+import site
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 block_cipher = None
+
+# Find MetaTrader5 package path
+venv_site = os.path.join(os.getcwd(), 'venv', 'Lib', 'site-packages')
+mt5_path = os.path.join(venv_site, 'MetaTrader5')
+
+# Manually collect MetaTrader5 files
+mt5_binaries = []
+mt5_datas = []
+
+if os.path.exists(mt5_path):
+    for f in os.listdir(mt5_path):
+        src = os.path.join(mt5_path, f)
+        if f.endswith('.pyd'):
+            mt5_binaries.append((src, 'MetaTrader5'))
+        elif f.endswith('.py') and f != '__init__.py':
+            pass  # Skip other py files
+    # Add __init__.py
+    init_file = os.path.join(mt5_path, '__init__.py')
+    if os.path.exists(init_file):
+        mt5_datas.append((init_file, 'MetaTrader5'))
+
+print(f"MT5 Binaries: {mt5_binaries}")
+print(f"MT5 Datas: {mt5_datas}")
 
 # Collect all model files
 model_path = os.path.join(os.getcwd(), 'models', 'production')
@@ -26,7 +50,8 @@ local_modules = [
     'news_filter.py',
     'performance_tracker.py',
     'pandas_ta_compat.py',
-    'trading_bot.py'
+    'trading_bot.py',
+    'test_mt5.py'  # MT5 connection test script
 ]
 
 for module in local_modules:
@@ -57,8 +82,8 @@ hidden_imports = [
 a = Analysis(
     ['bot_main.py'],
     pathex=[],
-    binaries=[],
-    datas=model_files,
+    binaries=mt5_binaries,
+    datas=model_files + mt5_datas,
     hiddenimports=hidden_imports,
     hookspath=[],
     hooksconfig={},

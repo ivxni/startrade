@@ -1,11 +1,48 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
-const isDev = require('electron-is-dev');
+const url = require('url');
 const { spawn } = require('child_process');
+
+// Manually check if in dev mode (electron-is-dev sometimes fails in packaged apps)
+const isDev = !app.isPackaged;
+const fs = require('fs');
 
 let mainWindow;
 let botProcess = null;
 let botLogs = [];
+
+/**
+ * Get the path to bot executables
+ * In dev: python-bot/venv/Scripts/python.exe + script
+ * In prod: bot/StarTradeBot.exe or bot/MT5Helper.exe (next to resources folder)
+ */
+function getBotPath(exeName) {
+  if (isDev) {
+    return null; // Dev mode uses Python scripts
+  }
+  
+  // Production: extraFiles copies to app root (same level as resources)
+  const appRoot = path.dirname(process.resourcesPath);
+  
+  let exePath;
+  if (exeName === 'MT5Helper.exe') {
+    // MT5Helper is in a subfolder (folder build for DLL compatibility)
+    exePath = path.join(appRoot, 'bot', 'MT5Helper', 'MT5Helper.exe');
+  } else {
+    // StarTradeBot is a single exe
+    exePath = path.join(appRoot, 'bot', exeName);
+  }
+  
+  console.log(`[PATH] Looking for ${exeName} at: ${exePath}`);
+  
+  if (fs.existsSync(exePath)) {
+    console.log(`[PATH] ✅ Found: ${exePath}`);
+    return exePath;
+  }
+  
+  console.log(`[PATH] ❌ Not found: ${exePath}`);
+  return null;
+}
 
 function createWindow() {
   // Determine icon path based on platform
@@ -27,6 +64,7 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
+      webSecurity: false, // Disable for easier debugging
     },
     frame: false, // Remove default frame (header with File, Edit, etc.)
     backgroundColor: '#000000',
@@ -35,16 +73,54 @@ function createWindow() {
     transparent: false,
   });
 
-  mainWindow.loadURL(
-    isDev
-      ? 'http://localhost:3000'
-      : `file://${path.join(__dirname, '../build/index.html')}`
-  );
-
-  // Open DevTools in development
+  let startUrl;
+  const buildPath = path.join(__dirname, '../build/index.html');
+  
   if (isDev) {
-    // mainWindow.webContents.openDevTools(); // Disabled for clean UI
+    startUrl = 'http://localhost:3000';
+  } else {
+    // In production without ASAR, build is in resources/app/build/
+    startUrl = url.format({
+      pathname: buildPath,
+      protocol: 'file:',
+      slashes: true
+    });
   }
+  
+  console.log('[ELECTRON] isDev:', isDev);
+  console.log('[ELECTRON] __dirname:', __dirname);
+  console.log('[ELECTRON] Loading URL:', startUrl);
+  
+  if (!isDev) {
+    const fs = require('fs');
+    console.log('[ELECTRON] Build path:', buildPath);
+    console.log('[ELECTRON] File exists?', fs.existsSync(buildPath));
+  }
+  
+  mainWindow.loadURL(startUrl);
+
+  // Open DevTools only in development
+  if (isDev) {
+    mainWindow.webContents.openDevTools();
+  }
+  
+  // Log if file doesn't load
+  mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+    console.error('[ELECTRON] ❌ Failed to load:', errorCode, errorDescription);
+    console.error('[ELECTRON] Attempted URL:', startUrl);
+    console.error('[ELECTRON] __dirname:', __dirname);
+    console.error('[ELECTRON] Build path:', path.join(__dirname, '../build/index.html'));
+  });
+  
+  // Log successful load
+  mainWindow.webContents.on('did-finish-load', () => {
+    console.log('[ELECTRON] ✅ Page loaded successfully!');
+  });
+  
+  // Log all console messages from renderer
+  mainWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
+    console.log('[RENDERER]', message);
+  });
   
   // Remove menu bar completely
   mainWindow.setMenuBarVisibility(false);
@@ -124,24 +200,22 @@ ipcMain.handle('bot-start', async (event, config) => {
     botLogs = [];
     
     // Determine bot executable path
-    const fs = require('fs');
-    let botExecutable, args, pythonBotPath;
+    let botExecutable, args, cwd;
     
     if (isDev) {
       // DEVELOPMENT MODE: Use Python interpreter
-      pythonBotPath = path.join(__dirname, '../python-bot');
+      const pythonBotPath = path.join(__dirname, '../python-bot');
       const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
       const botScript = path.join(pythonBotPath, 'bot_main.py');
       
       console.log('[ELECTRON] DEV MODE - Python path:', pythonPath);
-      console.log('[ELECTRON] DEV MODE - Bot script:', botScript);
       
-      // Check if Python venv exists
       if (!fs.existsSync(pythonPath)) {
         throw new Error('Python virtual environment not found! Run setup first.');
       }
       
       botExecutable = pythonPath;
+      cwd = pythonBotPath;
       args = [
         botScript,
         '--symbols', config.symbols.join(','),
@@ -154,18 +228,14 @@ ipcMain.handle('bot-start', async (event, config) => {
         '--min-confidence', config.minConfidence?.toString() || '55.0'
       ];
     } else {
-      // PRODUCTION MODE: Use compiled .exe (no Python needed!)
-      pythonBotPath = path.join(process.resourcesPath, 'python-bot');
-      botExecutable = path.join(pythonBotPath, 'dist', 'StarTradeBot.exe');
+      // PRODUCTION MODE: Use compiled .exe
+      botExecutable = getBotPath('StarTradeBot.exe');
       
-      console.log('[ELECTRON] PRODUCTION MODE - Bot executable:', botExecutable);
-      
-      // Check if bot executable exists
-      if (!fs.existsSync(botExecutable)) {
-        throw new Error('StarTradeBot.exe not found! Please rebuild the app.');
+      if (!botExecutable) {
+        throw new Error('StarTradeBot.exe not found! Please reinstall the app.');
       }
       
-      // Arguments for standalone .exe
+      cwd = path.dirname(botExecutable);
       args = [
         '--symbols', config.symbols.join(','),
         '--account', config.mt5Account,
@@ -179,10 +249,12 @@ ipcMain.handle('bot-start', async (event, config) => {
     }
     
     console.log('[ELECTRON] Starting bot process...');
+    console.log('[ELECTRON] Executable:', botExecutable);
+    console.log('[ELECTRON] Working dir:', cwd);
     
     // Spawn bot process
     botProcess = spawn(botExecutable, args, {
-      cwd: pythonBotPath,
+      cwd: cwd,
       env: { ...process.env }
     });
     
@@ -369,49 +441,89 @@ ipcMain.handle('bot-logs', async (event, limit = 1000) => {
  */
 ipcMain.handle('mt5-get-account-info', async (event, credentials) => {
   try {
-    const pythonBotPath = isDev
-      ? path.join(__dirname, '../python-bot')
-      : path.join(process.resourcesPath, 'python-bot');
+    const { execFile } = require('child_process');
     
-    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
-    const fetchScript = path.join(pythonBotPath, 'fetch_account_info.py');
+    let executable, args, cwd;
     
-    // Check if Python venv exists
-    const fs = require('fs');
-    if (!fs.existsSync(pythonPath)) {
-      throw new Error('Python virtual environment not found! Run setup first.');
+    if (isDev) {
+      // DEV MODE: Use Python venv
+      const pythonBotPath = path.join(__dirname, '../python-bot');
+      const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+      const helperScript = path.join(pythonBotPath, 'mt5_helper.py');
+      
+      if (!fs.existsSync(pythonPath)) {
+        return { success: false, error: 'Python virtual environment not found! Run setup first.' };
+      }
+      
+      executable = pythonPath;
+      args = [helperScript, 'account', '--login', credentials.account, '--password', credentials.password, '--server', credentials.server];
+      cwd = pythonBotPath;
+    } else {
+      // PRODUCTION MODE: Use compiled MT5Helper.exe
+      executable = getBotPath('MT5Helper.exe');
+      
+      if (!executable) {
+        return { success: false, error: 'MT5Helper.exe not found. Please reinstall the app.' };
+      }
+      
+      args = ['account', '--login', credentials.account, '--password', credentials.password, '--server', credentials.server];
+      cwd = path.dirname(executable);
     }
     
-    // Run Python script to fetch account info
-    const args = [
-      fetchScript,
-      '--account', credentials.account,
-      '--password', credentials.password,
-      '--server', credentials.server
-    ];
+    console.log('[MT5] Running:', executable);
+    console.log('[MT5] Args:', args.map((a, i) => i === 5 ? '***' : a)); // Hide password
     
-    return new Promise((resolve, reject) => {
-      const { execFile } = require('child_process');
-      execFile(pythonPath, args, { cwd: pythonBotPath }, (error, stdout, stderr) => {
+    return new Promise((resolve) => {
+      execFile(executable, args, { cwd, timeout: 30000, shell: false }, (error, stdout, stderr) => {
+        // Always log output for debugging
+        if (stdout) console.log('[MT5] stdout:', stdout);
+        if (stderr) console.log('[MT5] stderr:', stderr);
+        
         if (error) {
-          console.error('[MT5 DATA] Error:', stderr);
-          reject(new Error(`Failed to fetch account info: ${stderr || error.message}`));
+          console.error('[MT5] Error:', error.message);
+          console.error('[MT5] Exit code:', error.code);
+          // Use stderr if available, otherwise try to parse stdout for error
+          const errorMsg = stderr || stdout || error.message;
+          resolve({ success: false, error: `MT5 connection failed: ${errorMsg}` });
           return;
         }
         
         try {
           const data = JSON.parse(stdout);
-          resolve(data);
+          console.log('[MT5] Account info received:', data);
+          
+          // Check if MT5 helper returned an error
+          if (data.error) {
+            resolve({ success: false, error: data.error });
+            return;
+          }
+          
+          // Return normalized data with success flag
+          resolve({
+            success: true,
+            account_number: data.login,
+            balance: data.balance,
+            equity: data.equity,
+            profit: data.profit,
+            margin: data.margin,
+            free_margin: data.margin_free,
+            margin_level: data.margin_level,
+            leverage: data.leverage,
+            currency: data.currency,
+            server: data.server,
+            name: data.name,
+            company: data.server
+          });
         } catch (parseError) {
-          console.error('[MT5 DATA] Parse error:', stdout);
-          reject(new Error('Failed to parse account info'));
+          console.error('[MT5] Parse error. Stdout:', stdout);
+          resolve({ success: false, error: 'Failed to parse MT5 response' });
         }
       });
     });
     
   } catch (error) {
-    console.error('[ELECTRON] Error fetching MT5 account info:', error);
-    throw error;
+    console.error('[ELECTRON] MT5 account info error:', error);
+    return { success: false, error: error.message };
   }
 });
 
@@ -420,50 +532,122 @@ ipcMain.handle('mt5-get-account-info', async (event, credentials) => {
  */
 ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
   try {
-    const pythonBotPath = isDev
-      ? path.join(__dirname, '../python-bot')
-      : path.join(process.resourcesPath, 'python-bot');
+    const { execFile } = require('child_process');
     
-    const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
-    const fetchScript = path.join(pythonBotPath, 'fetch_trades.py');
+    let executable, args, cwd;
     
-    // Check if Python venv exists
-    const fs = require('fs');
-    if (!fs.existsSync(pythonPath)) {
-      throw new Error('Python virtual environment not found! Run setup first.');
+    if (isDev) {
+      // DEV MODE: Use Python venv
+      const pythonBotPath = path.join(__dirname, '../python-bot');
+      const pythonPath = path.join(pythonBotPath, 'venv', 'Scripts', 'python.exe');
+      const helperScript = path.join(pythonBotPath, 'mt5_helper.py');
+      
+      if (!fs.existsSync(pythonPath)) {
+        return { success: false, trades: [], open_positions: [], error: 'Python venv not found' };
+      }
+      
+      executable = pythonPath;
+      args = [helperScript, 'trades', '--login', credentials.account, '--password', credentials.password, '--server', credentials.server, '--days', days.toString()];
+      cwd = pythonBotPath;
+    } else {
+      // PRODUCTION MODE: Use compiled MT5Helper.exe
+      executable = getBotPath('MT5Helper.exe');
+      
+      if (!executable) {
+        return { success: false, trades: [], open_positions: [], error: 'MT5Helper.exe not found' };
+      }
+      
+      args = ['trades', '--login', credentials.account, '--password', credentials.password, '--server', credentials.server, '--days', days.toString()];
+      cwd = path.dirname(executable);
     }
     
-    // Run Python script to fetch trades
-    const args = [
-      fetchScript,
-      '--account', credentials.account,
-      '--password', credentials.password,
-      '--server', credentials.server,
-      '--days', days.toString()
-    ];
+    console.log('[MT5] Fetching trades...');
+    console.log('[MT5] Args:', args.map((a, i) => i === 5 ? '***' : a)); // Hide password
     
-    return new Promise((resolve, reject) => {
-      const { execFile } = require('child_process');
-      execFile(pythonPath, args, { cwd: pythonBotPath }, (error, stdout, stderr) => {
+    return new Promise((resolve) => {
+      execFile(executable, args, { cwd, timeout: 30000, shell: false }, (error, stdout, stderr) => {
+        // Always log output for debugging
+        if (stdout) console.log('[MT5] stdout:', stdout);
+        if (stderr) console.log('[MT5] stderr:', stderr);
+        
         if (error) {
-          console.error('[MT5 DATA] Error:', stderr);
-          reject(new Error(`Failed to fetch trades: ${stderr || error.message}`));
+          console.error('[MT5] Trades error:', error.message);
+          console.error('[MT5] Exit code:', error.code);
+          const errorMsg = stderr || stdout || error.message;
+          resolve({ success: false, trades: [], open_positions: [], error: errorMsg });
           return;
         }
         
         try {
           const data = JSON.parse(stdout);
-          resolve(data);
+          console.log('[MT5] Got', data.total_trades, 'trades');
+          
+          // Check if MT5 helper returned an error
+          if (data.error) {
+            resolve({ success: false, trades: [], open_positions: [], error: data.error });
+            return;
+          }
+          
+          // Transform trades to match expected format
+          const trades = (data.trades || []).map(trade => ({
+            ticket: trade.ticket,
+            symbol: trade.symbol,
+            type: trade.type,
+            volume: trade.volume,
+            price: trade.price,
+            profit: trade.profit,
+            commission: trade.commission,
+            swap: trade.swap,
+            time: trade.time,
+            comment: trade.comment,
+            entry: trade.profit !== 0 ? 'OUT' : 'IN'  // Determine entry/exit
+          }));
+          
+          // Calculate performance per symbol
+          const performance = {};
+          const symbolStats = {};
+          
+          for (const trade of trades) {
+            if (!trade.symbol) continue;
+            
+            if (!symbolStats[trade.symbol]) {
+              symbolStats[trade.symbol] = { wins: 0, losses: 0, total: 0, profit: 0 };
+            }
+            
+            if (trade.entry === 'OUT' && trade.profit !== undefined) {
+              symbolStats[trade.symbol].total++;
+              symbolStats[trade.symbol].profit += trade.profit;
+              if (trade.profit > 0) symbolStats[trade.symbol].wins++;
+              else if (trade.profit < 0) symbolStats[trade.symbol].losses++;
+            }
+          }
+          
+          for (const [symbol, stats] of Object.entries(symbolStats)) {
+            performance[symbol] = {
+              total_trades: stats.total,
+              winning_trades: stats.wins,
+              win_rate: stats.total > 0 ? (stats.wins / stats.total) * 100 : 0,
+              profit_factor: stats.losses > 0 ? stats.wins / stats.losses : stats.wins
+            };
+          }
+          
+          resolve({
+            success: true,
+            trades: trades,
+            open_positions: data.open_positions || [],
+            total_trades: data.total_trades || trades.length,
+            performance: performance
+          });
         } catch (parseError) {
-          console.error('[MT5 DATA] Parse error:', stdout);
-          reject(new Error('Failed to parse trades'));
+          console.error('[MT5] Parse error:', stdout);
+          resolve({ success: false, trades: [], open_positions: [], error: 'Parse error' });
         }
       });
     });
     
   } catch (error) {
-    console.error('[ELECTRON] Error fetching MT5 trades:', error);
-    throw error;
+    console.error('[ELECTRON] MT5 trades error:', error);
+    return { success: false, trades: [], open_positions: [], error: error.message };
   }
 });
 
