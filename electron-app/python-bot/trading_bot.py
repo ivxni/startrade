@@ -85,7 +85,7 @@ class TradingBot:
         
         # Trade cooldown tracker (prevent overtrading same symbol)
         self.last_trade_time = {}  # {symbol: datetime}
-        self.cooldown_minutes = 5  # Wait 5 minutes between trades of same symbol
+        self.cooldown_minutes = 30  # Wait 30 minutes between trades of same symbol
         
         # Load models and initialize advanced bot if available
         self.models = {}

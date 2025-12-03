@@ -87,6 +87,10 @@
       {
         "from": "python-bot/dist/MT5Helper",
         "to": "bot/MT5Helper"
+      },
+      {
+        "from": "python-bot/models/production",
+        "to": "models/production"
       }
     ],
     "directories": {

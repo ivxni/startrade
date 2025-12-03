@@ -43,6 +43,89 @@ class NewsFilter:
         print("[NEWS FILTER] Initialized")
         print(f"   Monitoring {len(self.high_impact_keywords)} high-impact event types")
     
+    def can_trade(self, symbol: str, minutes_before: int = 30, minutes_after: int = 30) -> Tuple[bool, Optional[str]]:
+        """
+        Synchronous wrapper for is_safe_to_trade
+        Check if it's safe to trade this symbol based on upcoming news
+        
+        Args:
+            symbol: Trading symbol (e.g., 'EURUSD')
+            minutes_before: Don't trade X minutes before news
+            minutes_after: Don't trade X minutes after news
+            
+        Returns:
+            (can_trade, reason) - True if safe to trade, reason if not
+        """
+        try:
+            # Get relevant currencies for this symbol
+            currencies = self.symbol_currencies.get(symbol, [])
+            if not currencies:
+                return True, None  # Unknown symbol, allow trading
+            
+            # For simplicity, check cached events synchronously
+            today_key = datetime.utcnow().strftime('%Y-%m-%d')
+            
+            if today_key not in self.news_cache:
+                # No cached events, allow trading
+                return True, None
+            
+            events = self.news_cache[today_key]
+            now = datetime.utcnow()
+            
+            for event in events:
+                # Check if event affects any of our currencies
+                if event['currency'] not in currencies:
+                    continue
+                    
+                event_time = event['time']
+                time_until_event = (event_time - now).total_seconds() / 60  # Minutes
+                
+                # Check if we're too close to the event
+                if -minutes_after <= time_until_event <= minutes_before:
+                    reason = f"{event['currency']} {event['title']} in {int(time_until_event)} min"
+                    return False, reason
+            
+            return True, None
+            
+        except Exception as e:
+            print(f"[NEWS FILTER] can_trade error: {e}")
+            # On error, allow trading (fail-safe)
+            return True, None
+    
+    def get_upcoming_events(self, hours: int = 2, currencies: List[str] = None) -> List[Dict]:
+        """
+        Synchronous method to get upcoming events
+        
+        Args:
+            hours: How many hours ahead to look
+            currencies: List of currency codes (optional)
+            
+        Returns:
+            List of cached events (empty if none cached)
+        """
+        try:
+            today_key = datetime.utcnow().strftime('%Y-%m-%d')
+            
+            if today_key not in self.news_cache:
+                return []
+            
+            events = self.news_cache[today_key]
+            now = datetime.utcnow()
+            cutoff_time = now + timedelta(hours=hours)
+            
+            relevant_events = []
+            for event in events:
+                event_time = event['time']
+                if now <= event_time <= cutoff_time:
+                    if currencies is None or event['currency'] in currencies:
+                        relevant_events.append(event)
+            
+            return relevant_events
+            
+        except Exception as e:
+            print(f"[NEWS FILTER] get_upcoming_events error: {e}")
+            return []
+    
     def print_json_log(self, level: str, message: str, data: dict = None):
         """Print JSON-formatted log"""
         log_entry = {

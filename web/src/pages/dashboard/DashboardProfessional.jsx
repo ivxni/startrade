@@ -13,8 +13,11 @@ import {
   faGem,
   faLock,
   faRocket,
-  faCog
+  faCog,
+  faSpinner,
+  faCheckCircle
 } from "@fortawesome/free-solid-svg-icons";
+import { faWindows } from "@fortawesome/free-brands-svg-icons";
 import styles from "./DashboardProfessional.module.scss";
 import DashboardSidebar from "../../components/DashboardSidebar/DashboardSidebar";
 import CleanBackground from "../../components/CleanBackground/CleanBackground";
@@ -26,6 +29,14 @@ const DashboardProfessional = () => {
   const [user, setUser] = useState(null);
   const [licenseStatus, setLicenseStatus] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // Download state with spam protection
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadCooldown, setDownloadCooldown] = useState(0);
+  const [downloadSuccess, setDownloadSuccess] = useState(false);
+  
+  // Download URL - adjust as needed
+  const DOWNLOAD_URL = 'https://startrade.app/downloads/StarTrade-Setup.zip';
 
   useEffect(() => {
     const token = localStorage.getItem('auth_token');
@@ -45,6 +56,53 @@ const DashboardProfessional = () => {
 
     fetchDashboardData(token);
   }, [navigate]);
+
+  // Download cooldown timer
+  useEffect(() => {
+    let timer;
+    if (downloadCooldown > 0) {
+      timer = setInterval(() => {
+        setDownloadCooldown(prev => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [downloadCooldown]);
+
+  // Load cooldown from localStorage on mount
+  useEffect(() => {
+    const lastDownload = localStorage.getItem('lastDownloadTime');
+    if (lastDownload) {
+      const timeSince = (Date.now() - parseInt(lastDownload)) / 1000;
+      if (timeSince < 60) {
+        setDownloadCooldown(Math.ceil(60 - timeSince));
+      }
+    }
+  }, []);
+
+  // Handle download with spam protection
+  const handleDownload = () => {
+    if (!licenseStatus?.license_active || downloadCooldown > 0 || isDownloading) return;
+    
+    setIsDownloading(true);
+    
+    // Save download time for spam protection
+    localStorage.setItem('lastDownloadTime', Date.now().toString());
+    setDownloadCooldown(60); // 60 second cooldown
+    
+    // Simulate brief loading then trigger download
+    setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = DOWNLOAD_URL;
+      link.download = 'StarTrade-Setup.zip';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      setIsDownloading(false);
+      setDownloadSuccess(true);
+      setTimeout(() => setDownloadSuccess(false), 3000);
+    }, 1000);
+  };
 
   const fetchDashboardData = async (token) => {
     try {
@@ -350,7 +408,7 @@ const DashboardProfessional = () => {
 
             {/* Right Column - Stacked Cards */}
             <div className={styles.rightColumn}>
-              {/* Download Card */}
+              {/* Download Card - Enhanced */}
               <motion.div 
                 className={`${styles.card} ${styles.downloadCard}`}
                 initial={{ opacity: 0, y: 20 }}
@@ -363,17 +421,61 @@ const DashboardProfessional = () => {
                     Download Bot
                   </h2>
                 </div>
+                
+                {/* Platform Badge */}
+                <div className={styles.platformBadge}>
+                  <FontAwesomeIcon icon={faWindows} className={styles.windowsIcon} />
+                  <div className={styles.platformInfo}>
+                    <span className={styles.platformName}>Windows</span>
+                    <span className={styles.platformVersion}>10 / 11</span>
+                  </div>
+                </div>
+                
                 <p className={styles.downloadDesc}>
-                  Get the latest version of StarTrade AI
+                  StarTrade AI Bot v1.0.0 • ~180 MB
                 </p>
+                
                 <button 
-                  className={styles.downloadBtn}
-                  disabled={!isActive}
-                  onClick={() => !isActive ? null : window.open('#', '_blank')}
+                  className={`${styles.downloadBtn} ${downloadSuccess ? styles.success : ''} ${downloadCooldown > 0 ? styles.cooldown : ''}`}
+                  disabled={!isActive || isDownloading || downloadCooldown > 0}
+                  onClick={handleDownload}
                 >
-                  <FontAwesomeIcon icon={faDownload} />
-                  {isActive ? 'Download Now' : '🔒 License Required'}
+                  {isDownloading ? (
+                    <>
+                      <FontAwesomeIcon icon={faSpinner} spin />
+                      Preparing...
+                    </>
+                  ) : downloadSuccess ? (
+                    <>
+                      <FontAwesomeIcon icon={faCheckCircle} />
+                      Download Started!
+                    </>
+                  ) : downloadCooldown > 0 ? (
+                    <>
+                      <FontAwesomeIcon icon={faDownload} />
+                      Wait {downloadCooldown}s
+                    </>
+                  ) : !isActive ? (
+                    <>
+                      <FontAwesomeIcon icon={faLock} />
+                      License Required
+                    </>
+                  ) : (
+                    <>
+                      <FontAwesomeIcon icon={faDownload} />
+                      Download for Windows
+                    </>
+                  )}
                 </button>
+                
+                {/* Security badges */}
+                {isActive && (
+                  <div className={styles.securityBadges}>
+                    <span><FontAwesomeIcon icon={faShieldAlt} /> Secure</span>
+                    <span><FontAwesomeIcon icon={faCheckCircle} /> Virus-free</span>
+                  </div>
+                )}
+                
                 {!isActive && (
                   <p className={styles.lockMessage}>Unlock with an active license</p>
                 )}

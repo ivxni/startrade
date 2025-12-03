@@ -39,6 +39,7 @@ const Settings = () => {
   const [connectionStatus, setConnectionStatus] = useState('disconnected'); // disconnected, connected, error
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [saveSuccess, setSaveSuccess] = useState(false);
   
   const canEditRisk = canCustomizeRiskSettings();
   const riskRestrictionMsg = getRiskRestrictionMessage();
@@ -207,6 +208,10 @@ const Settings = () => {
 
       setMessage('✅ Settings saved locally (encrypted)!');
       setConnectionStatus('connected');
+      
+      // Trigger success animation
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2000);
     } catch (error) {
       console.error('Failed to save settings:', error);
       const errorMsg = error?.message || String(error) || 'Unknown error';
@@ -499,11 +504,11 @@ const Settings = () => {
       {/* Actions */}
       <div className={styles.actionButtons}>
         <button 
-          className={`${styles.btn} ${styles.btnPrimary}`}
+          className={`${styles.btn} ${styles.btnPrimary} ${saveSuccess ? styles.btnSuccess : ''}`}
           onClick={handleSave}
-          disabled={loading}
+          disabled={loading || saveSuccess}
         >
-          {loading ? "Saving..." : "Save Settings"}
+          {loading ? "Saving..." : saveSuccess ? "✓ Saved!" : "Save Settings"}
         </button>
         <button 
           className={`${styles.btn} ${styles.btnSecondary}`} 
