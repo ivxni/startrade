@@ -42,24 +42,24 @@ SYMBOL_SESSIONS = {
     'USDCAD': ['US', 'EUROPE_US'],              # Canadian news in US session
     'USDCHF': ['EUROPEAN', 'US', 'EUROPE_US'],
     
-    # JPY pairs - Best in Asian session
-    'USDJPY': ['ASIAN', 'ASIA_EUROPE'],         # Japanese news in Asian session
-    'EURJPY': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN'],
-    'GBPJPY': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN'],
-    'AUDJPY': ['ASIAN'],
-    'NZDJPY': ['ASIAN'],
-    'CADJPY': ['ASIAN', 'US'],
+    # JPY pairs - Extended sessions for more trading opportunities
+    'USDJPY': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN', 'US', 'EUROPE_US'],  # Trade in ALL major sessions
+    'EURJPY': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN', 'EUROPE_US'],
+    'GBPJPY': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN', 'EUROPE_US'],
+    'AUDJPY': ['ASIAN', 'EUROPEAN'],
+    'NZDJPY': ['ASIAN', 'EUROPEAN'],
+    'CADJPY': ['ASIAN', 'US', 'EUROPE_US'],
     'CHFJPY': ['ASIAN', 'EUROPEAN'],
     
-    # AUD pairs - Best in Asian session
-    'AUDUSD': ['ASIAN', 'ASIA_EUROPE'],         # Australian news in Asian session
-    'AUDNZD': ['ASIAN'],
-    'AUDCAD': ['ASIAN', 'US'],
+    # AUD pairs - Extended sessions for more trading opportunities
+    'AUDUSD': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN', 'EUROPE_US'],  # Also good in EU overlap
+    'AUDNZD': ['ASIAN', 'EUROPEAN'],
+    'AUDCAD': ['ASIAN', 'US', 'EUROPE_US'],
     'AUDCHF': ['ASIAN', 'EUROPEAN'],
     
-    # NZD pairs - Best in Asian session
-    'NZDUSD': ['ASIAN', 'ASIA_EUROPE'],         # New Zealand news in Asian session
-    'NZDCAD': ['ASIAN', 'US'],
+    # NZD pairs - Extended sessions for more trading opportunities
+    'NZDUSD': ['ASIAN', 'ASIA_EUROPE', 'EUROPEAN', 'EUROPE_US'],  # Also good in EU overlap
+    'NZDCAD': ['ASIAN', 'US', 'EUROPE_US'],
     'NZDCHF': ['ASIAN', 'EUROPEAN'],
     
     # CAD pairs - Best in US session

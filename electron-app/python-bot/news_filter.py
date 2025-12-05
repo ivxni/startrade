@@ -156,7 +156,7 @@ class NewsFilter:
                 return True, None  # Unknown symbol, allow trading
             
             # Get upcoming news events
-            events = await self.get_upcoming_events(currencies)
+            events = await self.get_upcoming_events_async(currencies)
             
             if not events:
                 return True, None  # No high-impact events, safe to trade
@@ -179,9 +179,9 @@ class NewsFilter:
             # On error, allow trading (fail-safe)
             return True, None
     
-    async def get_upcoming_events(self, currencies: List[str], hours_ahead: int = 2) -> List[Dict]:
+    async def get_upcoming_events_async(self, currencies: List[str], hours_ahead: int = 2) -> List[Dict]:
         """
-        Get upcoming high-impact news events for specific currencies
+        ASYNC version - Get upcoming high-impact news events for specific currencies
         
         Args:
             currencies: List of currency codes (e.g., ['EUR', 'USD'])
@@ -326,7 +326,7 @@ class NewsFilter:
         try:
             # Get all major currencies
             all_currencies = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'NZD', 'CHF']
-            events = await self.get_upcoming_events(all_currencies, hours_ahead=24)
+            events = await self.get_upcoming_events_async(all_currencies, hours_ahead=24)
             
             if not events:
                 return "No high-impact news in next 24 hours"

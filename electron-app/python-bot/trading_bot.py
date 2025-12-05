@@ -77,7 +77,9 @@ class TradingBot:
         self.max_risk_per_trade = risk_settings.get('max_risk_per_trade', 0.75)
         self.max_daily_loss = risk_settings.get('max_daily_loss', 8.0)
         self.max_positions = risk_settings.get('max_positions', 5)
-        self.min_confidence = risk_settings.get('min_confidence', 40.0)
+        # IMPORTANT: min_confidence 35% allows more trades while still filtering weak signals
+        # Model accuracy is ~60%, so 35% threshold catches the stronger predictions
+        self.min_confidence = risk_settings.get('min_confidence', 35.0)
         
         # Trading symbols (from frontend or default all)
         self.symbols = symbols if symbols else ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
@@ -85,7 +87,7 @@ class TradingBot:
         
         # Trade cooldown tracker (prevent overtrading same symbol)
         self.last_trade_time = {}  # {symbol: datetime}
-        self.cooldown_minutes = 30  # Wait 30 minutes between trades of same symbol
+        self.cooldown_minutes = 15  # Wait 15 minutes between trades of same symbol (was 30 - too restrictive)
         
         # Load models and initialize advanced bot if available
         self.models = {}
@@ -463,6 +465,12 @@ class TradingBot:
         """
         signals = []
         
+        print(f"\n{'='*60}")
+        print(f"[SCAN] Production Models - Scanning {len(self.symbols)} symbols")
+        print(f"   Min Confidence: {self.min_confidence}%")
+        print(f"   Cooldown: {self.cooldown_minutes} min")
+        print(f"{'='*60}\n")
+        
         for symbol in self.symbols:
             try:
                 # Get current market data
@@ -491,8 +499,20 @@ class TradingBot:
                     
                     # Log what ML found
                     if action == 'HOLD':
-                        print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
-                        continue
+                        # IMPROVEMENT: If confidence is high enough, check technical indicators for direction
+                        if confidence >= 0.55:
+                            # Strong HOLD signal - try to determine direction from technicals
+                            tech_direction = self._get_technical_direction(df)
+                            if tech_direction:
+                                print(f"[HOLD->TECH] {symbol}: ML HOLD but technicals suggest {tech_direction}")
+                                action = tech_direction
+                                confidence = confidence * 0.85  # Reduce confidence slightly
+                            else:
+                                print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
+                                continue
+                        else:
+                            print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
+                            continue
                     
                     # Check confidence threshold for BUY/SELL
                     if confidence < (self.min_confidence / 100.0):
@@ -508,8 +528,12 @@ class TradingBot:
                             print(f"[NEWS BLOCK] {symbol}: {reason}")
                             continue
                         else:
-                            news_events = self.news_filter.get_upcoming_events(hours=2)
-                            print(f"[NEWS] Loaded {len(news_events)} high-impact news events")
+                            # get_upcoming_events is synchronous now
+                            try:
+                                news_events = self.news_filter.get_upcoming_events(2)  # hours parameter
+                                print(f"[NEWS] Loaded {len(news_events)} high-impact news events")
+                            except:
+                                pass  # Continue if news check fails
                     
                     current_price = df['close'].iloc[-1]
                     
@@ -1194,6 +1218,66 @@ class TradingBot:
         except Exception as e:
             print(f"[ERROR] ML prediction error for {symbol}: {e}")
             return 0, 0.0
+    
+    def _get_technical_direction(self, df: pd.DataFrame) -> Optional[str]:
+        """
+        Get simple technical direction when ML is uncertain (HOLD)
+        Uses basic trend indicators to suggest a direction
+        Returns 'BUY', 'SELL', or None
+        """
+        try:
+            # Calculate basic indicators
+            close = df['close'].iloc[-1]
+            sma_20 = df['close'].rolling(20).mean().iloc[-1]
+            sma_50 = df['close'].rolling(50).mean().iloc[-1]
+            
+            # RSI
+            delta = df['close'].diff()
+            gain = delta.where(delta > 0, 0).rolling(14).mean()
+            loss = (-delta.where(delta < 0, 0)).rolling(14).mean()
+            rs = gain / loss
+            rsi = (100 - (100 / (1 + rs))).iloc[-1]
+            
+            # Count bullish/bearish signals
+            bullish = 0
+            bearish = 0
+            
+            # Trend: Price above/below SMAs
+            if close > sma_20:
+                bullish += 1
+            else:
+                bearish += 1
+                
+            if close > sma_50:
+                bullish += 1
+            else:
+                bearish += 1
+            
+            # SMA crossover
+            if sma_20 > sma_50:
+                bullish += 1
+            else:
+                bearish += 1
+            
+            # RSI direction
+            if 40 < rsi < 60:
+                # Neutral RSI - no signal
+                pass
+            elif rsi < 40:
+                bullish += 1  # Oversold = potential buy
+            elif rsi > 60:
+                bearish += 1  # Overbought = potential sell
+            
+            # Need clear majority (at least 3 of 4 signals)
+            if bullish >= 3 and bearish <= 1:
+                return 'BUY'
+            elif bearish >= 3 and bullish <= 1:
+                return 'SELL'
+            
+            return None  # No clear direction
+            
+        except Exception as e:
+            return None
     
     def _get_technical_signal(self, df: pd.DataFrame) -> tuple:
         """Fallback: Get signal from technical analysis"""
