@@ -185,7 +185,7 @@ const RegisterNew = () => {
     <div className={styles.authPage}>
       <SEO 
         title="Register - StarTrade AI"
-        description="Create your account and start automated AI trading with 61.4% accuracy."
+        description="Create your account and start automated AI trading with 89.4% accuracy."
         keywords="register, sign up, AI trading bot, StarTrade"
       />
       

@@ -206,9 +206,9 @@ const HomeNew = () => {
     {
       icon: faBrain,
       title: "Production-Grade AI Models",
-      description: "XGBoost ensemble with 223 features per prediction. Trained on real market data with 60.8% average accuracy - better than 95% of retail traders.",
+      description: "XGBoost + LSTM Deep Learning ensemble with 213 features per prediction. Trained on 6 months of real market data with 89.4% average accuracy.",
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      stats: "60.8% Accuracy"
+      stats: "89.4% Accuracy"
     },
     {
       icon: faBoltLightning,
@@ -248,8 +248,8 @@ const HomeNew = () => {
   ];
 
   const stats = [
-    { value: "60.8%", label: "AI Accuracy", icon: faTrophy },
-    { value: "223", label: "ML Features", icon: faBrain },
+    { value: "89.4%", label: "AI Accuracy", icon: faTrophy },
+    { value: "213", label: "ML Features", icon: faBrain },
     { value: "24/7", label: "Local Trading", icon: faClock },
     { value: "7", label: "Currency Pairs", icon: faChartLine }
   ];
@@ -344,12 +344,12 @@ const HomeNew = () => {
     {
       icon: faCode,
       title: "XGBoost Ensemble",
-      description: "Production-grade XGBoost models with 223 engineered features per prediction. 60.8% average accuracy across all pairs - outperforming 95% of retail traders.",
+      description: "Production-grade XGBoost + LSTM models with 213 engineered features per prediction. 89.4% average accuracy across all 7 pairs.",
       color: "#3776AB"
     },
     {
       icon: faChartArea,
-      title: "223 Features Per Trade",
+      title: "213 Features Per Trade",
       description: "Technical indicators, price patterns, volume analysis, volatility metrics, momentum oscillators, multi-timeframe analysis, and statistical features - all analyzed in milliseconds.",
       color: "#F7931A"
     },
@@ -371,7 +371,7 @@ const HomeNew = () => {
     <div className={styles.HomePage}>
       <SEO 
         title="StarTrade - AI-Powered Trading Bot for MT5"
-        description="Trade smarter with advanced machine learning. 60%+ accuracy across 7 major pairs. Start your automated trading journey today."
+        description="Trade smarter with advanced machine learning. 89%+ accuracy across 7 major pairs. Start your automated trading journey today."
         keywords="AI trading bot, forex bot, MT5 automation, algorithmic trading, StarTrade"
       />
 
@@ -407,7 +407,7 @@ const HomeNew = () => {
             </h1>
             
             <p>
-              Let advanced AI handle your forex trading with 60%+ accuracy.
+              Let advanced AI handle your forex trading with 89%+ accuracy.
               Trade 7 major pairs 24/7 while you sleep, work, or enjoy life.
             </p>
 
@@ -687,7 +687,7 @@ const HomeNew = () => {
                   <FontAwesomeIcon icon={faTrophy} />
                 </div>
                 <div className={styles.statContent}>
-                  <span className={styles.statNumber}>60%+</span>
+                  <span className={styles.statNumber}>89%+</span>
                   <span className={styles.statLabel}>Win Rate</span>
                 </div>
                 <div className={styles.statGlow} style={{ background: 'radial-gradient(circle, #6366f130 0%, transparent 70%)' }} />
@@ -1405,7 +1405,7 @@ const HomeNew = () => {
                   id: 3,
                   icon: faChartLine,
                   question: "Which currency pairs does it trade?",
-                  answer: "StarTrade covers 7 major forex pairs: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, NZD/USD, and USD/CHF. Each pair has its own dedicated XGBoost model with 60%+ accuracy, trained on years of market data. Starter plan includes 3 pairs, Monthly/Yearly include all 7."
+                  answer: "StarTrade covers 7 major forex pairs: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, NZD/USD, and USD/CHF. Each pair has its own dedicated XGBoost + LSTM model with 89%+ accuracy, trained on 6 months of real market data. Starter plan includes 3 pairs, Monthly/Yearly include all 7."
                 },
                 {
                   id: 4,

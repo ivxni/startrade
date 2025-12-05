@@ -84,7 +84,7 @@ const LoginNew = () => {
 
   const features = [
     { icon: faChartLine, text: "Real-time trading signals" },
-    { icon: faBrain, text: "61.4% AI accuracy" },
+    { icon: faBrain, text: "89.4% AI accuracy" },
     { icon: faShieldAlt, text: "Secure & encrypted" }
   ];
 

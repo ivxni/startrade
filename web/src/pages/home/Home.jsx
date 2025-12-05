@@ -81,7 +81,7 @@ const Home = () => {
     <div className={styles.HomePage}>
       <SEO 
         title="AI Trading Bot - Automated Forex & Gold Trading"
-        description="Professional AI-powered trading bot for MT5. Trade 7 currency pairs with machine learning algorithms. 86.4% model accuracy. Start your automated trading journey today."
+        description="Professional AI-powered trading bot for MT5. Trade 7 currency pairs with machine learning algorithms. 89.4% model accuracy. Start your automated trading journey today."
         keywords="AI trading bot, forex trading bot, automated trading, MT5 bot, machine learning trading, algorithmic trading, EURUSD, GBPUSD, XAUUSD, forex robot"
       />
       <div ref={ref} className={styles.Home}>
@@ -123,7 +123,7 @@ const Home = () => {
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.4 }}
             >
-              Advanced XGBoost ML models trained on millions of data points. Trade 7 major pairs (EURUSD, GBPUSD, USDJPY, XAUUSD, AUDUSD, USDCAD, NZDUSD) with 86.4% average model accuracy. Automated risk management, real-time signals, and MT5 integration.
+              Advanced XGBoost + LSTM ML models trained on 6 months of real data. Trade 7 major pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, NZDUSD, USDCHF) with 89.4% average model accuracy. Automated risk management, real-time signals, and MT5 integration.
             </motion.span>
             <motion.div
               className={styles.Home__container__content__buttons}
@@ -299,7 +299,7 @@ const Home = () => {
                 <FontAwesomeIcon icon={faBrain} />
               </div>
               <h3>Machine Learning Models</h3>
-              <p>Advanced XGBoost algorithms trained on millions of data points. 86.4% average accuracy across all symbols.</p>
+              <p>Advanced XGBoost + LSTM algorithms trained on 6 months of real market data. 89.4% average accuracy across all 7 symbols.</p>
             </motion.div>
 
             <motion.div

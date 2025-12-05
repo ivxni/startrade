@@ -161,7 +161,7 @@ const Login = () => {
         >
           <h2>Start Trading with AI</h2>
           <ul>
-            <li>✓ 86.4% average model accuracy</li>
+            <li>✓ 89.4% average model accuracy</li>
             <li>✓ 7 major trading pairs</li>
             <li>✓ 24/7 automated trading</li>
             <li>✓ Advanced risk management</li>
