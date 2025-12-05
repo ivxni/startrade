@@ -1,0 +1,30 @@
+{
+  "EURUSD": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "GBPUSD": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "USDJPY": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "AUDUSD": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "USDCAD": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "NZDUSD": {
+    "status": "failed",
+    "error": "Insufficient data"
+  },
+  "USDCHF": {
+    "status": "failed",
+    "error": "Insufficient data"
+  }
+}

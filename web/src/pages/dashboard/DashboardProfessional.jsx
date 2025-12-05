@@ -36,7 +36,7 @@ const DashboardProfessional = () => {
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   
   // Download URL - adjust as needed
-  const DOWNLOAD_URL = 'https://startrade.app/downloads/StarTrade-Setup.zip';
+  const DOWNLOAD_URL = 'https://startrade.app/downloads/Startrade-AI-Trading-Bot.zip';
 
   useEffect(() => {
     const token = localStorage.getItem('auth_token');
@@ -93,7 +93,7 @@ const DashboardProfessional = () => {
     setTimeout(() => {
       const link = document.createElement('a');
       link.href = DOWNLOAD_URL;
-      link.download = 'StarTrade-Setup.zip';
+      link.download = 'Startrade-AI-Trading-Bot.zip';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -432,7 +432,7 @@ const DashboardProfessional = () => {
                 </div>
                 
                 <p className={styles.downloadDesc}>
-                  StarTrade AI Bot v1.0.0 • ~180 MB
+                  StarTrade AI Trading Bot v1.3.0
                 </p>
                 
                 <button 
@@ -472,7 +472,7 @@ const DashboardProfessional = () => {
                 {isActive && (
                   <div className={styles.securityBadges}>
                     <span><FontAwesomeIcon icon={faShieldAlt} /> Secure</span>
-                    <span><FontAwesomeIcon icon={faCheckCircle} /> Virus-free</span>
+                    <span><FontAwesomeIcon icon={faCheckCircle} /> Portable</span>
                   </div>
                 )}
                 

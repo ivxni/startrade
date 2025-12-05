@@ -117,7 +117,8 @@ class TACompat:
         """Commodity Channel Index"""
         tp = (high + low + close) / 3
         sma = tp.rolling(window=length).mean()
-        mad = tp.rolling(window=length).apply(lambda x: np.abs(x - x.mean()).mean())
+        # Fix: Use raw=True for numpy array compatibility
+        mad = tp.rolling(window=length).apply(lambda x: np.abs(x - np.mean(x)).mean(), raw=True)
         cci = (tp - sma) / (0.015 * mad)
         return cci
     

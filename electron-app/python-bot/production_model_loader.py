@@ -52,9 +52,9 @@ class ProductionModelLoader:
         best_model_type = results.get('best_model', 'xgboost')
         logger.info(f"Loading {symbol} - Best model: {best_model_type} ({results['accuracies'][best_model_type]*100:.2f}%)")
         
-        # Try to load the best model first, fallback to xgboost
+        # Try to load the best model first, fallback to other models
         model = None
-        model_types_to_try = [best_model_type, 'xgboost', 'random_forest', 'gradient_boosting']
+        model_types_to_try = [best_model_type, 'stacking_ensemble', 'xgboost', 'lightgbm', 'random_forest', 'gradient_boosting']
         
         for model_type in model_types_to_try:
             model_file = symbol_dir / f"{model_type}.pkl"
