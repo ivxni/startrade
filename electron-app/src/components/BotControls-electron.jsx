@@ -285,18 +285,18 @@ const BotControls = () => {
     return icons[symbol] || '💱';
   };
   
-  // Get model accuracy from production models
+  // Get model accuracy from V3 production models (trained Dec 2025)
   const getModelAccuracy = (symbol) => {
     const accuracies = {
-      'EURUSD': 60.4,
-      'GBPUSD': 60.8,
-      'USDJPY': 60.6,
-      'AUDUSD': 60.5,
-      'USDCAD': 61.6,
-      'NZDUSD': 58.1,
-      'USDCHF': 58.1
+      'EURUSD': 91.98,
+      'GBPUSD': 81.88,
+      'USDJPY': 73.50,
+      'AUDUSD': 94.70,
+      'USDCAD': 93.01,
+      'NZDUSD': 96.69,
+      'USDCHF': 94.18
     };
-    return accuracies[symbol] || 60.0;
+    return accuracies[symbol] || 89.4;
   };
 
   // Show warning if not in Electron

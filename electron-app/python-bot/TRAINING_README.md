@@ -1,5 +1,5 @@
 # 🚀 StarTrade AI - Model Training Guide
-
+cd C:\Users\angel\Desktop\startrade\electron-app && rmdir /s /q dist 2>nul & npm run electron-pack
 ## Overview
 
 Es gibt drei Training-Scripts:
