@@ -2,8 +2,20 @@
 StarTrade Trading Bot - Electron App Entry Point
 Standalone bot that runs locally on user's Windows PC
 """
-import sys
 import os
+import sys
+import warnings
+
+# Fix joblib/loky subprocess warning on Windows
+# MUST be set BEFORE any sklearn/joblib imports!
+os.environ['LOKY_MAX_CPU_COUNT'] = str(os.cpu_count() or 4)
+os.environ['OMP_NUM_THREADS'] = str(os.cpu_count() or 4)
+os.environ['JOBLIB_START_METHOD'] = 'loky'
+
+# Suppress the specific subprocess warning from loky
+warnings.filterwarnings('ignore', category=UserWarning, module='joblib')
+warnings.filterwarnings('ignore', message='.*physical.*cores.*')
+
 import asyncio
 import argparse
 import json

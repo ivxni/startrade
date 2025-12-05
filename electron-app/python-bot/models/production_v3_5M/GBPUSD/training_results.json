@@ -1,0 +1,51 @@
+{
+  "symbol": "GBPUSD",
+  "timestamp": "2025-12-05T06:45:02.151854",
+  "data": {
+    "total_samples": 50000,
+    "train_samples": 40000,
+    "test_samples": 10000,
+    "num_features": 213,
+    "label_distribution": {
+      "hold": 39570,
+      "buy": 5147,
+      "sell": 5283
+    }
+  },
+  "accuracies": {
+    "xgboost": 0.8376,
+    "lightgbm": 0.831,
+    "random_forest": 0.8031,
+    "gradient_boosting": 0.8332,
+    "lstm": 0.8188376753507014,
+    "stacking_ensemble": 0.8196
+  },
+  "f1_scores": {
+    "xgboost": 0.8012173213270627,
+    "lightgbm": 0.7865534825021908,
+    "random_forest": 0.7878931185549833,
+    "gradient_boosting": 0.795444504721187,
+    "lstm": 0.8188376753507014,
+    "stacking_ensemble": 0.7396935191191036
+  },
+  "xgboost_params": {
+    "max_depth": 4,
+    "learning_rate": 0.028603719172258048,
+    "n_estimators": 439,
+    "min_child_weight": 2,
+    "subsample": 0.9099477959181738,
+    "colsample_bytree": 0.8881318681367422,
+    "gamma": 0.5740366203680781,
+    "reg_alpha": 1.243302244942715,
+    "reg_lambda": 1.748743181135893,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "use_label_encoder": false,
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "best_model": "lstm",
+  "best_f1": 0.8188376753507014,
+  "best_accuracy": 0.8188376753507014
+}

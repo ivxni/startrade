@@ -1,0 +1,51 @@
+{
+  "symbol": "USDCAD",
+  "timestamp": "2025-12-05T09:20:26.549104",
+  "data": {
+    "total_samples": 26000,
+    "train_samples": 20800,
+    "test_samples": 5200,
+    "num_features": 208,
+    "label_distribution": {
+      "hold": 17901,
+      "buy": 4198,
+      "sell": 3901
+    }
+  },
+  "accuracies": {
+    "xgboost": 0.6990384615384615,
+    "lightgbm": 0.696923076923077,
+    "random_forest": 0.6951923076923077,
+    "gradient_boosting": 0.7063461538461538,
+    "lstm": 0.7096525096525097,
+    "stacking_ensemble": 0.7082692307692308
+  },
+  "f1_scores": {
+    "xgboost": 0.6383704088907332,
+    "lightgbm": 0.6306360840941462,
+    "random_forest": 0.6147176470332611,
+    "gradient_boosting": 0.6271342686927924,
+    "lstm": 0.7096525096525097,
+    "stacking_ensemble": 0.5883418264357559
+  },
+  "xgboost_params": {
+    "max_depth": 6,
+    "learning_rate": 0.24845066998207016,
+    "n_estimators": 494,
+    "min_child_weight": 10,
+    "subsample": 0.8378801590982877,
+    "colsample_bytree": 0.6069950018787448,
+    "gamma": 0.9512249934195433,
+    "reg_alpha": 1.8815947379801234,
+    "reg_lambda": 1.874882489041068,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "use_label_encoder": false,
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "best_model": "lstm",
+  "best_f1": 0.7096525096525097,
+  "best_accuracy": 0.7096525096525097
+}

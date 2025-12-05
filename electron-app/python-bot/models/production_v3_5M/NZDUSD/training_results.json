@@ -1,0 +1,51 @@
+{
+  "symbol": "NZDUSD",
+  "timestamp": "2025-12-05T08:05:10.359861",
+  "data": {
+    "total_samples": 50000,
+    "train_samples": 40000,
+    "test_samples": 10000,
+    "num_features": 213,
+    "label_distribution": {
+      "hold": 46243,
+      "buy": 1729,
+      "sell": 2028
+    }
+  },
+  "accuracies": {
+    "xgboost": 0.9661,
+    "lightgbm": 0.9664,
+    "random_forest": 0.9658,
+    "gradient_boosting": 0.9655,
+    "lstm": 0.966933867735471,
+    "stacking_ensemble": 0.9664
+  },
+  "f1_scores": {
+    "xgboost": 0.9501242810673642,
+    "lightgbm": 0.9508494210663186,
+    "random_forest": 0.9509936840569182,
+    "gradient_boosting": 0.9501932993191906,
+    "lstm": 0.966933867735471,
+    "stacking_ensemble": 0.949887062652563
+  },
+  "xgboost_params": {
+    "max_depth": 11,
+    "learning_rate": 0.21253085484333917,
+    "n_estimators": 128,
+    "min_child_weight": 8,
+    "subsample": 0.9873580030190693,
+    "colsample_bytree": 0.8159615515227681,
+    "gamma": 0.6109629510620483,
+    "reg_alpha": 0.496946103987042,
+    "reg_lambda": 0.4328880023631846,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "use_label_encoder": false,
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "best_model": "lstm",
+  "best_f1": 0.966933867735471,
+  "best_accuracy": 0.966933867735471
+}

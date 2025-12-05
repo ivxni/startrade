@@ -3,6 +3,7 @@ Email Service
 Send emails via SMTP (Ionos)
 """
 
+import asyncio
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -20,9 +21,46 @@ class EmailService:
         return ''.join(random.choices(string.digits, k=length))
     
     @staticmethod
+    def _send_email_sync(to_email: str, subject: str, html_body: str, text_body: str = None):
+        """
+        Synchronous email sending (runs in thread pool to avoid blocking event loop)
+        
+        Args:
+            to_email: Recipient email address
+            subject: Email subject
+            html_body: HTML email body
+            text_body: Plain text fallback (optional)
+        """
+        # Create message
+        msg = MIMEMultipart('alternative')
+        msg['From'] = f"{settings.smtp_from_name} <{settings.smtp_from_email}>"
+        msg['To'] = to_email
+        msg['Subject'] = subject
+        
+        # Add plain text part (fallback)
+        if text_body:
+            part1 = MIMEText(text_body, 'plain')
+            msg.attach(part1)
+        
+        # Add HTML part
+        part2 = MIMEText(html_body, 'html')
+        msg.attach(part2)
+        
+        # Connect to SMTP server (blocking I/O)
+        with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
+            server.starttls()  # Enable TLS
+            server.login(settings.smtp_user, settings.smtp_password)
+            server.send_message(msg)
+        
+        return True
+    
+    @staticmethod
     async def send_email(to_email: str, subject: str, html_body: str, text_body: str = None):
         """
-        Send an email via SMTP
+        Send an email via SMTP (non-blocking)
+        
+        Uses asyncio.to_thread() to run blocking SMTP operations in a thread pool,
+        preventing the async event loop from being blocked.
         
         Args:
             to_email: Recipient email address
@@ -31,26 +69,11 @@ class EmailService:
             text_body: Plain text fallback (optional)
         """
         try:
-            # Create message
-            msg = MIMEMultipart('alternative')
-            msg['From'] = f"{settings.smtp_from_name} <{settings.smtp_from_email}>"
-            msg['To'] = to_email
-            msg['Subject'] = subject
-            
-            # Add plain text part (fallback)
-            if text_body:
-                part1 = MIMEText(text_body, 'plain')
-                msg.attach(part1)
-            
-            # Add HTML part
-            part2 = MIMEText(html_body, 'html')
-            msg.attach(part2)
-            
-            # Connect to SMTP server
-            with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
-                server.starttls()  # Enable TLS
-                server.login(settings.smtp_user, settings.smtp_password)
-                server.send_message(msg)
+            # Run blocking SMTP in thread pool to avoid blocking event loop
+            await asyncio.to_thread(
+                EmailService._send_email_sync,
+                to_email, subject, html_body, text_body
+            )
             
             print(f"✅ Email sent successfully to {to_email}")
             return True

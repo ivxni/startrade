@@ -3,14 +3,19 @@ Trading Bot Core Logic
 Uses the advanced Hybrid Scalping Strategy from src/
 NOTE: This bot is designed to run on Windows (with MT5) in the Electron app, not on the server!
 """
+import os
+import sys
+
+# Fix joblib/loky subprocess warning on Windows
+# Must be set BEFORE importing joblib or sklearn
+os.environ['LOKY_MAX_CPU_COUNT'] = str(os.cpu_count() or 4)
+
 import asyncio
 import pandas as pd
 import numpy as np
 from datetime import datetime
 from typing import Dict, List, Optional
 import pickle
-import os
-import sys
 from trading_sessions import is_optimal_time_for_symbol, get_symbol_priority, get_active_symbols
 
 # MT5 is optional (only works on Windows)

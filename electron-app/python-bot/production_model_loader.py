@@ -5,6 +5,14 @@ Loads trained production models for live trading
 """
 
 import os
+import sys
+import warnings
+
+# Fix joblib/loky subprocess warning on Windows
+os.environ.setdefault('LOKY_MAX_CPU_COUNT', str(os.cpu_count() or 4))
+warnings.filterwarnings('ignore', category=UserWarning, module='joblib')
+warnings.filterwarnings('ignore', message='.*CreateProcess.*')
+
 import pickle
 import json
 import logging

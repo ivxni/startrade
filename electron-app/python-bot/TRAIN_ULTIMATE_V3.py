@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import RobustScaler
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, confusion_matrix
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, StackingClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier, StackingClassifier
 from sklearn.linear_model import LogisticRegression
 import joblib
 
@@ -840,13 +840,12 @@ class UltimateTrainerV3:
                 best_score = f1
                 best_model_name = 'random_forest'
             
-            # D) Gradient Boosting
-            logger.info("\n   [D] Gradient Boosting...")
-            gb_model = GradientBoostingClassifier(
-                n_estimators=200,
+            # D) Histogram Gradient Boosting (FAST version!)
+            logger.info("\n   [D] Histogram Gradient Boosting...")
+            gb_model = HistGradientBoostingClassifier(
+                max_iter=200,
                 max_depth=8,
                 learning_rate=0.1,
-                subsample=0.8,
                 random_state=42
             )
             gb_model.fit(X_train_scaled, y_train)
@@ -859,7 +858,7 @@ class UltimateTrainerV3:
             results['accuracies']['gradient_boosting'] = float(acc)
             results['f1_scores']['gradient_boosting'] = float(f1)
             
-            logger.info(f"   Gradient Boosting: Acc={acc*100:.2f}%, F1={f1:.4f}")
+            logger.info(f"   Hist Gradient Boosting: Acc={acc*100:.2f}%, F1={f1:.4f}")
             
             if f1 > best_score:
                 best_score = f1

@@ -1,20 +1,51 @@
 {
   "symbol": "USDJPY",
-  "status": "success",
-  "timestamp": "2025-11-10T06:17:07.160842",
-  "duration_seconds": 1461.339025,
+  "timestamp": "2025-12-05T07:04:07.050895",
   "data": {
-    "train_samples": 14852,
-    "test_samples": 3713,
-    "num_features": 223
+    "total_samples": 50000,
+    "train_samples": 40000,
+    "test_samples": 10000,
+    "num_features": 213,
+    "label_distribution": {
+      "hold": 35166,
+      "buy": 7271,
+      "sell": 7563
+    }
   },
   "accuracies": {
-    "xgboost": 0.6059789927282521,
-    "random_forest": 0.5564233773229195,
-    "gradient_boosting": 0.5976299488284406,
-    "deep_learning": null,
-    "ensemble": 0.6030164287638029
+    "xgboost": 0.7618,
+    "lightgbm": 0.7051,
+    "random_forest": 0.7074,
+    "gradient_boosting": 0.7122,
+    "lstm": 0.7349699398797596,
+    "stacking_ensemble": 0.754
   },
-  "best_model": "xgboost",
-  "model_dir": "models/production/USDJPY"
+  "f1_scores": {
+    "xgboost": 0.7083076144227256,
+    "lightgbm": 0.6655212821150474,
+    "random_forest": 0.6814757154267135,
+    "gradient_boosting": 0.673873787489907,
+    "lstm": 0.7349699398797596,
+    "stacking_ensemble": 0.6834185435456426
+  },
+  "xgboost_params": {
+    "max_depth": 4,
+    "learning_rate": 0.02203985173033564,
+    "n_estimators": 314,
+    "min_child_weight": 2,
+    "subsample": 0.9557681231128987,
+    "colsample_bytree": 0.90812503497218,
+    "gamma": 0.014580196660373643,
+    "reg_alpha": 0.9413347138153316,
+    "reg_lambda": 0.3018315501655721,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "use_label_encoder": false,
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "best_model": "lstm",
+  "best_f1": 0.7349699398797596,
+  "best_accuracy": 0.7349699398797596
 }

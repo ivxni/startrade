@@ -1,0 +1,51 @@
+{
+  "symbol": "EURUSD",
+  "timestamp": "2025-12-05T06:33:04.658875",
+  "data": {
+    "total_samples": 50000,
+    "train_samples": 40000,
+    "test_samples": 10000,
+    "num_features": 213,
+    "label_distribution": {
+      "hold": 41631,
+      "buy": 4198,
+      "sell": 4171
+    }
+  },
+  "accuracies": {
+    "xgboost": 0.9218,
+    "lightgbm": 0.9196,
+    "random_forest": 0.9159,
+    "gradient_boosting": 0.9201,
+    "lstm": 0.9198396793587175,
+    "stacking_ensemble": 0.9177
+  },
+  "f1_scores": {
+    "xgboost": 0.8900755029845333,
+    "lightgbm": 0.8819531829889824,
+    "random_forest": 0.894955028535415,
+    "gradient_boosting": 0.8837250097556573,
+    "lstm": 0.9198396793587175,
+    "stacking_ensemble": 0.8878877526912416
+  },
+  "xgboost_params": {
+    "max_depth": 4,
+    "learning_rate": 0.023526664155406902,
+    "n_estimators": 314,
+    "min_child_weight": 9,
+    "subsample": 0.7730685647687572,
+    "colsample_bytree": 0.9997045411029664,
+    "gamma": 0.8938932863103866,
+    "reg_alpha": 0.6901194707710497,
+    "reg_lambda": 1.200427656300732,
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "use_label_encoder": false,
+    "random_state": 42,
+    "n_jobs": -1,
+    "tree_method": "hist"
+  },
+  "best_model": "lstm",
+  "best_f1": 0.9198396793587175,
+  "best_accuracy": 0.9198396793587175
+}

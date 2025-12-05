@@ -1,0 +1,373 @@
+{
+  "EURUSD": {
+    "symbol": "EURUSD",
+    "timestamp": "2025-12-05T08:39:51.694778",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 18201,
+        "buy": 3927,
+        "sell": 3872
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.6675,
+      "lightgbm": 0.6692307692307692,
+      "random_forest": 0.6626923076923077,
+      "gradient_boosting": 0.6657692307692308,
+      "lstm": 0.6749034749034749,
+      "stacking_ensemble": 0.675
+    },
+    "f1_scores": {
+      "xgboost": 0.5677556626857354,
+      "lightgbm": 0.5653210035958431,
+      "random_forest": 0.5576555692494345,
+      "gradient_boosting": 0.5733370703455593,
+      "lstm": 0.6749034749034749,
+      "stacking_ensemble": 0.5440298507462686
+    },
+    "xgboost_params": {
+      "max_depth": 6,
+      "learning_rate": 0.243855072744723,
+      "n_estimators": 101,
+      "min_child_weight": 7,
+      "subsample": 0.9992062574123819,
+      "colsample_bytree": 0.6122192983137666,
+      "gamma": 0.3001763074957019,
+      "reg_alpha": 0.4594914731499503,
+      "reg_lambda": 0.9312546954396392,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.6749034749034749,
+    "best_accuracy": 0.6749034749034749,
+    "duration_seconds": 575.3872921466827,
+    "status": "success"
+  },
+  "GBPUSD": {
+    "symbol": "GBPUSD",
+    "timestamp": "2025-12-05T08:49:24.996323",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 17632,
+        "buy": 4171,
+        "sell": 4197
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.6451923076923077,
+      "lightgbm": 0.6463461538461538,
+      "random_forest": 0.6415384615384615,
+      "gradient_boosting": 0.6240384615384615,
+      "lstm": 0.6646718146718147,
+      "stacking_ensemble": 0.665
+    },
+    "f1_scores": {
+      "xgboost": 0.5731100974816891,
+      "lightgbm": 0.5768526063498179,
+      "random_forest": 0.580046685920934,
+      "gradient_boosting": 0.5758121744390414,
+      "lstm": 0.6646718146718147,
+      "stacking_ensemble": 0.5312012012012012
+    },
+    "xgboost_params": {
+      "max_depth": 10,
+      "learning_rate": 0.28991125938497825,
+      "n_estimators": 258,
+      "min_child_weight": 8,
+      "subsample": 0.8253439201152304,
+      "colsample_bytree": 0.9333991181727583,
+      "gamma": 0.9960201942060436,
+      "reg_alpha": 0.3150171448553716,
+      "reg_lambda": 2.07133344911317,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.6646718146718147,
+    "best_accuracy": 0.6646718146718147,
+    "duration_seconds": 639.5770592689514,
+    "status": "success"
+  },
+  "USDJPY": {
+    "symbol": "USDJPY",
+    "timestamp": "2025-12-05T09:00:01.579825",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 17692,
+        "buy": 4063,
+        "sell": 4245
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.6615384615384615,
+      "lightgbm": 0.6725,
+      "random_forest": 0.6261538461538462,
+      "gradient_boosting": 0.6701923076923076,
+      "lstm": 0.677027027027027,
+      "stacking_ensemble": 0.6773076923076923
+    },
+    "f1_scores": {
+      "xgboost": 0.5747896898563133,
+      "lightgbm": 0.5649983325341814,
+      "random_forest": 0.5869782109170557,
+      "gradient_boosting": 0.5675141765717066,
+      "lstm": 0.677027027027027,
+      "stacking_ensemble": 0.5470024518018097
+    },
+    "xgboost_params": {
+      "max_depth": 6,
+      "learning_rate": 0.197417931916908,
+      "n_estimators": 254,
+      "min_child_weight": 8,
+      "subsample": 0.7412595841821518,
+      "colsample_bytree": 0.775297486187744,
+      "gamma": 0.4054010733184423,
+      "reg_alpha": 0.761992505950247,
+      "reg_lambda": 1.2383581258897969,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.677027027027027,
+    "best_accuracy": 0.677027027027027,
+    "duration_seconds": 571.8994524478912,
+    "status": "success"
+  },
+  "AUDUSD": {
+    "symbol": "AUDUSD",
+    "timestamp": "2025-12-05T09:09:33.375193",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 18054,
+        "buy": 3812,
+        "sell": 4134
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.7230769230769231,
+      "lightgbm": 0.7117307692307693,
+      "random_forest": 0.7226923076923077,
+      "gradient_boosting": 0.7053846153846154,
+      "lstm": 0.7345559845559846,
+      "stacking_ensemble": 0.7342307692307692
+    },
+    "f1_scores": {
+      "xgboost": 0.6396647919886149,
+      "lightgbm": 0.6404445176332589,
+      "random_forest": 0.6442295717493689,
+      "gradient_boosting": 0.6518749691189499,
+      "lstm": 0.7345559845559846,
+      "stacking_ensemble": 0.6218734326219356
+    },
+    "xgboost_params": {
+      "max_depth": 11,
+      "learning_rate": 0.16024616104538422,
+      "n_estimators": 203,
+      "min_child_weight": 2,
+      "subsample": 0.8971590678182058,
+      "colsample_bytree": 0.6979925195353103,
+      "gamma": 0.8316605649067651,
+      "reg_alpha": 1.2323184976451809,
+      "reg_lambda": 1.4768716577806187,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.7345559845559846,
+    "best_accuracy": 0.7345559845559846,
+    "duration_seconds": 651.180971622467,
+    "status": "success"
+  },
+  "USDCAD": {
+    "symbol": "USDCAD",
+    "timestamp": "2025-12-05T09:20:26.549104",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 17901,
+        "buy": 4198,
+        "sell": 3901
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.6990384615384615,
+      "lightgbm": 0.696923076923077,
+      "random_forest": 0.6951923076923077,
+      "gradient_boosting": 0.7063461538461538,
+      "lstm": 0.7096525096525097,
+      "stacking_ensemble": 0.7082692307692308
+    },
+    "f1_scores": {
+      "xgboost": 0.6383704088907332,
+      "lightgbm": 0.6306360840941462,
+      "random_forest": 0.6147176470332611,
+      "gradient_boosting": 0.6271342686927924,
+      "lstm": 0.7096525096525097,
+      "stacking_ensemble": 0.5883418264357559
+    },
+    "xgboost_params": {
+      "max_depth": 6,
+      "learning_rate": 0.24845066998207016,
+      "n_estimators": 494,
+      "min_child_weight": 10,
+      "subsample": 0.8378801590982877,
+      "colsample_bytree": 0.6069950018787448,
+      "gamma": 0.9512249934195433,
+      "reg_alpha": 1.8815947379801234,
+      "reg_lambda": 1.874882489041068,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.7096525096525097,
+    "best_accuracy": 0.7096525096525097,
+    "duration_seconds": 3371.346661090851,
+    "status": "success"
+  },
+  "NZDUSD": {
+    "symbol": "NZDUSD",
+    "timestamp": "2025-12-05T10:16:39.096371",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 18223,
+        "buy": 3740,
+        "sell": 4037
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.7321153846153846,
+      "lightgbm": 0.724423076923077,
+      "random_forest": 0.7355769230769231,
+      "gradient_boosting": 0.7201923076923077,
+      "lstm": 0.7422779922779923,
+      "stacking_ensemble": 0.7421153846153846
+    },
+    "f1_scores": {
+      "xgboost": 0.6495980610461514,
+      "lightgbm": 0.655435301064444,
+      "random_forest": 0.652573216364999,
+      "gradient_boosting": 0.6540820048666345,
+      "lstm": 0.7422779922779923,
+      "stacking_ensemble": 0.6322603530700451
+    },
+    "xgboost_params": {
+      "max_depth": 8,
+      "learning_rate": 0.13835969690318614,
+      "n_estimators": 297,
+      "min_child_weight": 5,
+      "subsample": 0.913135651604382,
+      "colsample_bytree": 0.6278524520734152,
+      "gamma": 0.007423481706985924,
+      "reg_alpha": 0.23822921419176546,
+      "reg_lambda": 1.8309337363321974,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.7422779922779923,
+    "best_accuracy": 0.7422779922779923,
+    "duration_seconds": 687.2485175132751,
+    "status": "success"
+  },
+  "USDCHF": {
+    "symbol": "USDCHF",
+    "timestamp": "2025-12-05T10:28:06.384129",
+    "data": {
+      "total_samples": 26000,
+      "train_samples": 20800,
+      "test_samples": 5200,
+      "num_features": 208,
+      "label_distribution": {
+        "hold": 18399,
+        "buy": 3520,
+        "sell": 4081
+      }
+    },
+    "accuracies": {
+      "xgboost": 0.6932692307692307,
+      "lightgbm": 0.6726923076923077,
+      "random_forest": 0.6842307692307692,
+      "gradient_boosting": 0.6857692307692308,
+      "lstm": 0.711003861003861,
+      "stacking_ensemble": 0.7109615384615384
+    },
+    "f1_scores": {
+      "xgboost": 0.6189095792379854,
+      "lightgbm": 0.6117365741805599,
+      "random_forest": 0.6114048341456569,
+      "gradient_boosting": 0.6181317026653591,
+      "lstm": 0.711003861003861,
+      "stacking_ensemble": 0.5908564252427352
+    },
+    "xgboost_params": {
+      "max_depth": 12,
+      "learning_rate": 0.22511374203548287,
+      "n_estimators": 410,
+      "min_child_weight": 7,
+      "subsample": 0.8843265271742738,
+      "colsample_bytree": 0.9048981650284547,
+      "gamma": 0.7213436426976129,
+      "reg_alpha": 1.6527487944976011,
+      "reg_lambda": 0.7695907979723999,
+      "objective": "multi:softprob",
+      "num_class": 3,
+      "use_label_encoder": false,
+      "random_state": 42,
+      "n_jobs": -1,
+      "tree_method": "hist"
+    },
+    "best_model": "lstm",
+    "best_f1": 0.711003861003861,
+    "best_accuracy": 0.711003861003861,
+    "duration_seconds": 701.5590660572052,
+    "status": "success"
+  }
+}
