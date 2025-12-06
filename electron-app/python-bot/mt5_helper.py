@@ -88,16 +88,24 @@ def get_trades(login, password, server, days=30):
         from_date = datetime.now() - timedelta(days=days)
         to_date = datetime.now()
         
+        debug(f"Fetching deals from {from_date} to {to_date}")
         deals = mt5.history_deals_get(from_date, to_date)
+        debug(f"Raw deals count: {len(deals) if deals else 0}")
         
         trades = []
         if deals:
             for deal in deals:
+                # Type 0 = BUY, Type 1 = SELL (skip balance operations, etc.)
                 if deal.type in [0, 1]:
+                    # Entry: 0=IN (open), 1=OUT (close), 2=INOUT (reverse), 3=OUT_BY
+                    entry_map = {0: 'IN', 1: 'OUT', 2: 'INOUT', 3: 'OUT_BY'}
+                    entry = entry_map.get(deal.entry, 'OUT')
+                    
                     trades.append({
                         "ticket": deal.ticket,
                         "symbol": deal.symbol,
                         "type": "BUY" if deal.type == 0 else "SELL",
+                        "entry": entry,
                         "volume": deal.volume,
                         "price": deal.price,
                         "profit": deal.profit,
@@ -106,6 +114,10 @@ def get_trades(login, password, server, days=30):
                         "time": datetime.fromtimestamp(deal.time).isoformat(),
                         "comment": deal.comment
                     })
+        
+        # Sort by time descending (newest first)
+        trades.sort(key=lambda x: x['time'], reverse=True)
+        debug(f"Filtered trades count: {len(trades)}")
         
         positions = mt5.positions_get()
         open_positions = []
@@ -127,11 +139,30 @@ def get_trades(login, password, server, days=30):
         mt5.shutdown()
         debug(f"Success! Found {len(trades)} trades, {len(open_positions)} open positions")
         
+        # Calculate performance per symbol (only for closed trades = entry OUT)
+        performance = {}
+        symbols = set(t['symbol'] for t in trades if t.get('symbol'))
+        for symbol in symbols:
+            symbol_trades = [t for t in trades if t['symbol'] == symbol and t.get('entry') == 'OUT']
+            if symbol_trades:
+                wins = [t for t in symbol_trades if t['profit'] > 0]
+                losses = [t for t in symbol_trades if t['profit'] < 0]
+                total_profit = sum(t['profit'] for t in wins)
+                total_loss = abs(sum(t['profit'] for t in losses))
+                
+                performance[symbol] = {
+                    'total_trades': len(symbol_trades),
+                    'winning_trades': len(wins),
+                    'win_rate': (len(wins) / len(symbol_trades) * 100) if symbol_trades else 0,
+                    'profit_factor': (total_profit / total_loss) if total_loss > 0 else (999 if total_profit > 0 else 0)
+                }
+        
         return {
             "trades": trades,
             "open_positions": open_positions,
             "total_trades": len(trades),
-            "total_open": len(open_positions)
+            "total_open": len(open_positions),
+            "performance": performance
         }
         
     except ImportError as e:

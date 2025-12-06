@@ -599,7 +599,7 @@ ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
             return;
           }
           
-          // Transform trades to match expected format
+          // Transform trades - use real entry field from MT5, fallback to profit-based detection
           const trades = (data.trades || []).map(trade => ({
             ticket: trade.ticket,
             symbol: trade.symbol,
@@ -611,36 +611,42 @@ ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
             swap: trade.swap,
             time: trade.time,
             comment: trade.comment,
-            entry: trade.profit !== 0 ? 'OUT' : 'IN'  // Determine entry/exit
+            entry: trade.entry || (trade.profit !== 0 ? 'OUT' : 'IN')  // Use real entry if available
           }));
           
-          // Calculate performance per symbol
-          const performance = {};
-          const symbolStats = {};
+          // Use performance from Python if available, otherwise calculate it
+          let performance = data.performance || {};
           
-          for (const trade of trades) {
-            if (!trade.symbol) continue;
+          // If no performance from Python, calculate it ourselves
+          if (Object.keys(performance).length === 0) {
+            const symbolStats = {};
             
-            if (!symbolStats[trade.symbol]) {
-              symbolStats[trade.symbol] = { wins: 0, losses: 0, total: 0, profit: 0 };
+            for (const trade of trades) {
+              if (!trade.symbol) continue;
+              
+              if (!symbolStats[trade.symbol]) {
+                symbolStats[trade.symbol] = { wins: 0, losses: 0, total: 0, profit: 0 };
+              }
+              
+              if (trade.entry === 'OUT' && trade.profit !== undefined) {
+                symbolStats[trade.symbol].total++;
+                symbolStats[trade.symbol].profit += trade.profit;
+                if (trade.profit > 0) symbolStats[trade.symbol].wins++;
+                else if (trade.profit < 0) symbolStats[trade.symbol].losses++;
+              }
             }
             
-            if (trade.entry === 'OUT' && trade.profit !== undefined) {
-              symbolStats[trade.symbol].total++;
-              symbolStats[trade.symbol].profit += trade.profit;
-              if (trade.profit > 0) symbolStats[trade.symbol].wins++;
-              else if (trade.profit < 0) symbolStats[trade.symbol].losses++;
+            for (const [symbol, stats] of Object.entries(symbolStats)) {
+              performance[symbol] = {
+                total_trades: stats.total,
+                winning_trades: stats.wins,
+                win_rate: stats.total > 0 ? (stats.wins / stats.total) * 100 : 0,
+                profit_factor: stats.losses > 0 ? stats.wins / stats.losses : stats.wins
+              };
             }
           }
           
-          for (const [symbol, stats] of Object.entries(symbolStats)) {
-            performance[symbol] = {
-              total_trades: stats.total,
-              winning_trades: stats.wins,
-              win_rate: stats.total > 0 ? (stats.wins / stats.total) * 100 : 0,
-              profit_factor: stats.losses > 0 ? stats.wins / stats.losses : stats.wins
-            };
-          }
+          console.log(`[MT5] Processed ${trades.length} trades, performance for ${Object.keys(performance).length} symbols`);
           
           resolve({
             success: true,

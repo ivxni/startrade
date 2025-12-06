@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useData } from '../context/DataContext';
 import { useLicense } from '../hooks/useLicense';
 import BalanceChart from './BalanceChart';
@@ -16,65 +16,21 @@ const DashboardNew = () => {
   const { accountInfo: realAccountInfo, mt5Trades: realTrades, performance: realPerformance, initialLoading } = useData();
   const { getTierName } = useLicense();
   
+  // Filter state for showing entries (default: false = only exits)
+  const [showEntries, setShowEntries] = useState(false);
+  
   // Use mockup data or real data based on config
+  // Note: MT5 API already returns only last 30 days of trades
   const accountInfo = USE_MOCKUP ? MOCK_ACCOUNT_INFO : realAccountInfo;
-  const allTrades = USE_MOCKUP ? MOCK_TRADES : realTrades;
-  const rawPerformance = USE_MOCKUP ? MOCK_PERFORMANCE : realPerformance;
+  const allTrades = USE_MOCKUP ? MOCK_TRADES : (realTrades || []);
+  const performance = USE_MOCKUP ? MOCK_PERFORMANCE : (realPerformance || {});
+  
+  // Filter trades: only exits count as trades, entries are optional
+  const exitTrades = allTrades.filter(t => t.entry !== 'IN');
+  const displayTrades = showEntries ? allTrades : exitTrades;
   
   // All 7 trained models
   const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];
-  
-  // Filter trades to last 30 days
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-  
-  const mt5Trades = (allTrades || []).filter(trade => {
-    if (!trade.time) return false;
-    
-    // Handle different date formats (Date object, timestamp, or string)
-    let tradeDate;
-    if (trade.time instanceof Date) {
-      tradeDate = trade.time;
-    } else if (typeof trade.time === 'number') {
-      // Unix timestamp (seconds or milliseconds)
-      tradeDate = new Date(trade.time < 10000000000 ? trade.time * 1000 : trade.time);
-    } else {
-      tradeDate = new Date(trade.time);
-    }
-    
-    // Check if valid date and within last 30 days
-    return tradeDate && !isNaN(tradeDate.getTime()) && tradeDate >= thirtyDaysAgo;
-  });
-  
-  // Debug: Log trade counts
-  console.log(`📊 Total trades: ${allTrades?.length || 0}, After 30-day filter: ${mt5Trades.length}`);
-  
-  // Calculate performance from filtered trades (last 30 days)
-  // For real MT5 trades: count all trades with profit != 0 (closed trades)
-  // For mockup trades: only count entry='OUT' trades
-  const performance = {};
-  TRADING_SYMBOLS.forEach(symbol => {
-    const symbolTrades = mt5Trades.filter(t => {
-      if (t.symbol !== symbol) return false;
-      // For mockup data, check entry field; for real MT5 data, include all trades with non-zero profit
-      if (USE_MOCKUP) {
-        return t.entry === 'OUT';
-      }
-      // Real MT5 deals - all are individual transactions, count those with profit/loss
-      return true;
-    });
-    const wins = symbolTrades.filter(t => t.profit > 0);
-    const losses = symbolTrades.filter(t => t.profit < 0);
-    const totalProfit = wins.reduce((sum, t) => sum + t.profit, 0);
-    const totalLoss = Math.abs(losses.reduce((sum, t) => sum + t.profit, 0));
-    
-    performance[symbol] = {
-      total_trades: symbolTrades.length,
-      winning_trades: wins.length,
-      win_rate: symbolTrades.length > 0 ? (wins.length / symbolTrades.length) * 100 : 0,
-      profit_factor: totalLoss > 0 ? totalProfit / totalLoss : totalProfit > 0 ? 999 : 0
-    };
-  });
   
   if (initialLoading) {
     return (
@@ -190,11 +146,11 @@ const DashboardNew = () => {
       <div className={styles.chartSection}>
         <div className={styles.sectionHeader}>
           <h2>Balance History</h2>
-          <span className={styles.tradeCount}>Last 30 Days • {mt5Trades.length} trades</span>
+          <span className={styles.tradeCount}>Last 30 Days • {exitTrades.length} trades</span>
         </div>
         <div className={styles.chartCard}>
           <BalanceChart 
-            trades={mt5Trades} 
+            trades={exitTrades} 
             currentBalance={accountInfo?.balance || 0} 
           />
         </div>
@@ -272,15 +228,23 @@ const DashboardNew = () => {
       <div className={styles.tradesSection}>
         <div className={styles.sectionHeader}>
           <h2>Recent Trades</h2>
-          <span className={styles.periodBadge}>Last 30 Days</span>
+          <div className={styles.tradesControls}>
+            <span className={styles.periodBadge}>Last 30 Days • {exitTrades.length} trades</span>
+            <button 
+              className={`${styles.filterToggle} ${showEntries ? styles.active : ''}`}
+              onClick={() => setShowEntries(!showEntries)}
+            >
+              {showEntries ? 'Hide Entries' : 'Show Entries'}
+            </button>
+          </div>
         </div>
-        {mt5Trades.length === 0 ? (
+        {displayTrades.length === 0 ? (
           <div className={styles.emptyState}>
             <p>No trades recorded yet</p>
             <span>Start the bot to see your trading history</span>
           </div>
         ) : (
-          <div className={styles.tradesTable}>
+          <div className={styles.tradesTableScroll}>
             <table>
               <thead>
                 <tr>
@@ -294,17 +258,9 @@ const DashboardNew = () => {
                 </tr>
               </thead>
               <tbody>
-                {mt5Trades.slice(0, 10).map((trade, index) => {
-                  // Parse date safely - handle Date objects, timestamps, and ISO strings
-                  let tradeDate;
-                  if (trade.time instanceof Date) {
-                    tradeDate = trade.time;
-                  } else if (typeof trade.time === 'number') {
-                    tradeDate = new Date(trade.time < 10000000000 ? trade.time * 1000 : trade.time);
-                  } else {
-                    tradeDate = new Date(trade.time);
-                  }
-                  
+                {displayTrades.map((trade, index) => {
+                  // Parse date safely
+                  const tradeDate = trade.time ? new Date(trade.time) : null;
                   const dateStr = tradeDate && !isNaN(tradeDate.getTime()) 
                     ? tradeDate.toLocaleString('en-US', { 
                         month: 'short', 
@@ -314,16 +270,15 @@ const DashboardNew = () => {
                       })
                     : 'Unknown';
                   
-                  // Handle entry field - real MT5 trades don't have it
-                  const hasEntry = trade.entry !== undefined;
-                  const entryText = hasEntry 
-                    ? (trade.entry === 'IN' ? 'ENTRY' : 'EXIT')
-                    : 'TRADE';
-                  const entryClass = hasEntry 
-                    ? (trade.entry === 'IN' ? styles.entry : styles.exit)
-                    : styles.exit; // Default to exit style for real trades
-                  
+                  // Entry type (IN/OUT for mockup, TRADE for real MT5)
+                  const entryText = trade.entry === 'IN' ? 'ENTRY' : (trade.entry === 'OUT' ? 'EXIT' : 'TRADE');
+                  const entryClass = trade.entry === 'IN' ? styles.entry : styles.exit;
                   const typeText = trade.type === 'BUY' ? 'BUY' : (trade.type === 'SELL' ? 'SELL' : '-');
+                  
+                  // Format P&L with + or - sign
+                  const pnlSign = trade.profit >= 0 ? '+' : '-';
+                  const pnlValue = Math.abs(trade.profit);
+                  const pnlText = `${pnlSign}${currencySymbol}${formatCurrency(pnlValue)}`;
                   
                   return (
                     <tr key={trade.ticket || index}>
@@ -342,9 +297,7 @@ const DashboardNew = () => {
                       <td>{formatCurrency(trade.volume, 2)}</td>
                       <td>{formatCurrency(trade.price, 5)}</td>
                       <td className={trade.profit >= 0 ? styles.profit : styles.loss}>
-                        {(hasEntry && trade.entry === 'IN') ? '—' : 
-                          `${trade.profit >= 0 ? '+' : ''}${currencySymbol}${formatCurrency(Math.abs(trade.profit))}`
-                        }
+                        {trade.entry === 'IN' ? '—' : pnlText}
                       </td>
                     </tr>
                   );
