@@ -3,9 +3,10 @@ import { useData } from '../context/DataContext';
 import { useLicense } from '../hooks/useLicense';
 import GlowButton from './GlowButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop, faLock } from '@fortawesome/free-solid-svg-icons';
+import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop, faLock, faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import { getMT5Credentials } from '../services/encryption';
 import styles from './BotControls.module.scss';
+import { USE_MOCKUP, MOCK_ACCURACIES } from '../config/mockup';
 
 /**
  * Bot Controls Component (Electron Version)
@@ -62,6 +63,9 @@ const BotControls = () => {
   const [consoleLogs, setConsoleLogs] = useState([]);
   const [isRunning, setIsRunning] = useState(false);
   const consoleEndRef = useRef(null);
+  const consoleContainerRef = useRef(null);
+  const [isAtBottom, setIsAtBottom] = useState(true);
+  const [showScrollButton, setShowScrollButton] = useState(false);
   
   // Get risk settings from localStorage or use defaults
   const [maxRisk] = useState(() => parseFloat(localStorage.getItem('maxRisk')) || 0.75);
@@ -69,12 +73,33 @@ const BotControls = () => {
   const [maxPositions] = useState(() => parseInt(localStorage.getItem('maxPositions')) || 5);
   const [minConfidence] = useState(() => parseFloat(localStorage.getItem('minConfidence')) || 55.0);
 
-  // Auto-scroll to bottom when new logs arrive (only when bot is running)
-  useEffect(() => {
-    if (consoleEndRef.current && isRunning) {
-      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+  // Handle console scroll - detect if user scrolled away from bottom
+  const handleConsoleScroll = () => {
+    if (consoleContainerRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = consoleContainerRef.current;
+      const atBottom = scrollHeight - scrollTop - clientHeight < 50; // 50px threshold
+      setIsAtBottom(atBottom);
+      setShowScrollButton(!atBottom && consoleLogs.length > 10);
     }
-  }, [consoleLogs, isRunning]);
+  };
+
+  // Scroll to bottom function
+  const scrollToBottom = () => {
+    if (consoleEndRef.current) {
+      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      setIsAtBottom(true);
+      setShowScrollButton(false);
+    }
+  };
+
+  // Auto-scroll to bottom when new logs arrive (only if user is at bottom)
+  useEffect(() => {
+    if (consoleEndRef.current && isAtBottom) {
+      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    } else if (consoleLogs.length > 0 && !isAtBottom) {
+      setShowScrollButton(true);
+    }
+  }, [consoleLogs, isAtBottom]);
 
   // Subscribe to real-time bot logs (Electron IPC)
   useEffect(() => {
@@ -285,9 +310,10 @@ const BotControls = () => {
     return icons[symbol] || '💱';
   };
   
-  // Get model accuracy from V3 production models (trained Dec 2025)
+  // Get model accuracy - uses mockup values for screenshots or real trained values
   const getModelAccuracy = (symbol) => {
-    const accuracies = {
+    // Real values from V3 production training (Dec 2025)
+    const realAccuracies = {
       'EURUSD': 91.98,
       'GBPUSD': 81.88,
       'USDJPY': 73.50,
@@ -296,7 +322,11 @@ const BotControls = () => {
       'NZDUSD': 96.69,
       'USDCHF': 94.18
     };
-    return accuracies[symbol] || 89.4;
+    // In mockup mode, use marketing-friendly values from config
+    if (USE_MOCKUP) {
+      return MOCK_ACCURACIES[symbol] || 87.0;
+    }
+    return realAccuracies[symbol] || 89.4;
   };
 
   // Show warning if not in Electron
@@ -336,7 +366,8 @@ const BotControls = () => {
           <div className={styles.symbolGrid}>
             {allSymbols.map(symbol => {
               const isActive = activeSymbols.includes(symbol);
-              const isAvailable = isSymbolAvailable(symbol);
+              // Use mockup mode from central config (src/config/mockup.js)
+              const isAvailable = USE_MOCKUP ? true : isSymbolAvailable(symbol);
               const accuracy = getModelAccuracy(symbol);
               
               return (
@@ -492,7 +523,11 @@ const BotControls = () => {
           </button>
         </div>
         
-        <div className={styles.consoleOutput}>
+        <div 
+          className={styles.consoleOutput}
+          ref={consoleContainerRef}
+          onScroll={handleConsoleScroll}
+        >
           {consoleLogs.length === 0 ? (
             <div className={styles.consoleEmpty}>
               <FontAwesomeIcon icon={faFileLines} className={styles.consoleEmptyIcon} />
@@ -512,6 +547,18 @@ const BotControls = () => {
               })}
               <div ref={consoleEndRef} />
             </>
+          )}
+          
+          {/* Jump to bottom button */}
+          {showScrollButton && (
+            <button 
+              className={styles.scrollToBottomBtn}
+              onClick={scrollToBottom}
+              title="Jump to latest"
+            >
+              <FontAwesomeIcon icon={faArrowDown} />
+              New logs
+            </button>
           )}
         </div>
       </div>

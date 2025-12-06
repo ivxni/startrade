@@ -672,7 +672,7 @@
     background: rgba(10, 10, 10, 0.95);
     border: 1px solid $primary;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 0 rgba(102, 126, 234, 0.15);
+      inset 0 1px 0 0 rgba(126, 126, 126, 0.15);
   }
 
   &:disabled {
@@ -840,12 +840,67 @@
   &.warning {
     color: #ffd700;
   }
+
+  &.signal {
+    color: #10b981;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #10b981;
+    margin: 4px 0;
+  }
+
+  &.trade {
+    color: #3b82f6;
+    font-weight: 500;
+    background: rgba(59, 130, 246, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #3b82f6;
+    margin: 4px 0;
+  }
 }
 
 .consoleTimestamp {
   color: $text-muted;
   flex-shrink: 0;
   font-size: 12px;
+}
+
+.scrollToBottomBtn {
+  position: sticky;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transition: all 0.2s ease;
+  z-index: 10;
+  
+  &:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  }
+  
+  svg {
+    animation: bounce 1s infinite;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
 }
 
 .consoleMessage {
@@ -1311,7 +1366,7 @@
   }
   
   &.active {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(102, 126, 234, 0.05) 100%);
+    background: linear-gradient(135deg, rgba(126, 126, 126, 0.2) 0%, rgba(126, 126, 126, 0.05) 100%);
     border-color: $primary;
     box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
   }

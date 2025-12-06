@@ -29,13 +29,13 @@ sys.path.append('src')
 import pandas as pd
 import numpy as np
 
-# Try to import pandas_ta, fallback to compatibility layer
+# Try to import pandas_ta, fallback to compatibility layer (silent)
 try:
     import pandas_ta as ta
-    print("[INFO] pandas_ta verfugbar")
+    PANDAS_TA_AVAILABLE = True
 except ImportError:
     from pandas_ta_compat import ta_compat as ta
-    print("[INFO] pandas_ta nicht verfugbar, verwende Kompatibilitatsschicht")
+    PANDAS_TA_AVAILABLE = False
 
 from typing import Dict, List, Optional
 import logging

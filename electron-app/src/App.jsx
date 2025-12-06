@@ -11,6 +11,7 @@ import CleanBackground from './components/CleanBackground';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChartLine, faRobot, faGear, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 import logoText from './assets/img/logotext.png';
+import { USE_MOCKUP } from './config/mockup';
 import './styles/main.scss';
 
 function AppContent() {
@@ -92,7 +93,7 @@ function AppContent() {
 
           <div className="sidebar-footer">
             <div className="user-info">
-              <span className="username">{user?.username}</span>
+              <span className="username">{USE_MOCKUP ? 'Max' : user?.username}</span>
             </div>
             <button className="logout-btn" onClick={logout} title="Sign Out">
               <FontAwesomeIcon icon={faSignOutAlt} />

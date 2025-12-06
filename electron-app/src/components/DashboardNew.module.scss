@@ -189,6 +189,16 @@
   font-weight: 500;
 }
 
+.periodBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: $primary;
+  padding: 4px 12px;
+  background: rgba($primary, 0.1);
+  border: 1px solid rgba($primary, 0.2);
+  border-radius: 20px;
+}
+
 .chartCard {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -199,10 +209,26 @@
 
 // Overview Section
 .overviewSection {
+  margin-bottom: 32px;
+}
+
+.overviewHeader {
+  margin-bottom: 16px;
+}
+
+.periodLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overviewCards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
-  margin-bottom: 32px;
 }
 
 .overviewCard {
@@ -237,11 +263,8 @@
 .performanceSection {
   margin-bottom: 32px;
 
-  h2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 16px 0;
+  .sectionHeader {
+    margin-bottom: 16px;
   }
 }
 
@@ -339,11 +362,8 @@
 .tradesSection {
   margin-bottom: 40px;
 
-  h2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 16px 0;
+  .sectionHeader {
+    margin-bottom: 16px;
   }
 }
 

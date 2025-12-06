@@ -666,8 +666,12 @@ class TradingBot:
                     
                     if signal:
                         signals.append(signal)
-                        print(f"   [OK] SIGNAL GENERATED: {signal_data['action']} @ {current_price:.5f}")
-                        print(f"      SL: {signal['stop_loss']:.5f} | TP: {signal['take_profit']:.5f} | Lot: {signal['lot_size']:.2f}")
+                        # Enhanced signal output for console
+                        print(f"\n[SIGNAL] ✅ {symbol} {signal_data['action']} SIGNAL @ {current_price:.5f}")
+                        print(f"[SIGNAL] 📍 Entry: {signal['entry_price']:.5f}")
+                        print(f"[SIGNAL] 🛑 Stop Loss: {signal['stop_loss']:.5f} ({abs(signal['entry_price'] - signal['stop_loss']) * 10000:.1f} pips)")
+                        print(f"[SIGNAL] 🎯 Take Profit: {signal['take_profit']:.5f} ({abs(signal['take_profit'] - signal['entry_price']) * 10000:.1f} pips)")
+                        print(f"[SIGNAL] 📊 Lot Size: {signal['lot_size']:.2f} | Confidence: {confidence*100:.1f}%\n")
                     else:
                         print(f"   [WARNING]  Signal rejected by risk management")
                 else:

@@ -98,11 +98,6 @@ function createWindow() {
   }
   
   mainWindow.loadURL(startUrl);
-
-  // Open DevTools only in development
-  if (isDev) {
-    mainWindow.webContents.openDevTools();
-  }
   
   // Log if file doesn't load
   mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
@@ -281,11 +276,27 @@ ipcMain.handle('bot-start', async (event, config) => {
               mainWindow.webContents.send('bot-log', logEntry);
             }
           } catch (parseError) {
-            // Not JSON, treat as plain text
+            // Not JSON, treat as plain text with smart level detection
+            const message = line.trim();
+            let level = 'info';
+            
+            // Smart level detection from message content
+            if (message.includes('[SIGNAL]') || message.includes('✅')) {
+              level = 'signal';
+            } else if (message.includes('[TRADE]') || message.includes('Trade placed')) {
+              level = 'trade';
+            } else if (message.includes('[OK]') || message.includes('[SUCCESS]') || message.includes('successfully')) {
+              level = 'success';
+            } else if (message.includes('[ERROR]') || message.includes('Error') || message.includes('failed')) {
+              level = 'error';
+            } else if (message.includes('[WARNING]') || message.includes('Warning')) {
+              level = 'warning';
+            }
+            
             const plainLog = {
               timestamp: new Date().toISOString(),
-              level: 'info',
-              message: line.trim()
+              level: level,
+              message: message
             };
             botLogs.push(plainLog);
             if (mainWindow) {
