@@ -1,0 +1,148 @@
+2025-12-06 21:36:49,689 - INFO - ================================================================================
+2025-12-06 21:36:49,691 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2025-12-06 21:36:49,692 - INFO - Target: 300+ features
+2025-12-06 21:36:49,693 - INFO - ================================================================================
+2025-12-06 21:38:29,702 - INFO - ================================================================================
+2025-12-06 21:38:29,702 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2025-12-06 21:38:29,702 - INFO - Target: 300+ features
+2025-12-06 21:38:29,704 - INFO - ================================================================================
+2025-12-06 21:38:29,724 - INFO - [OK] MT5 Connected: MetaTrader 5
+2025-12-06 21:38:29,725 - INFO - [START] Starting training for EURUSD...
+2025-12-06 21:39:04,096 - INFO - ================================================================================
+2025-12-06 21:39:04,096 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2025-12-06 21:39:04,097 - INFO - Target: 300+ features
+2025-12-06 21:39:04,097 - INFO - ================================================================================
+2025-12-06 21:39:04,116 - INFO - [OK] MT5 Connected: MetaTrader 5
+2025-12-06 21:39:04,117 - INFO - [START] Starting training for EURUSD...
+2025-12-06 21:45:32,731 - INFO - [OK] EURUSD: 198 features created
+2025-12-06 21:45:33,149 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 21:45:34,805 - INFO - [OK] Selected 80 Top Features
+2025-12-06 21:45:34,821 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 21:45:38,464 - INFO - [RESULT] EURUSD Results:
+2025-12-06 21:45:38,464 - INFO - Accuracy: 88.00%
+2025-12-06 21:45:38,475 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.89      0.99      0.93      6472
+         BUY       0.76      0.21      0.33       498
+        SELL       0.69      0.19      0.30       530
+
+    accuracy                           0.88      7500
+   macro avg       0.78      0.46      0.52      7500
+weighted avg       0.86      0.88      0.85      7500
+
+2025-12-06 21:45:38,510 - INFO - [SAVED] Model saved for EURUSD
+2025-12-06 21:45:38,535 - INFO - [START] Starting training for GBPUSD...
+2025-12-06 21:53:07,212 - INFO - [OK] GBPUSD: 198 features created
+2025-12-06 21:53:07,707 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 21:53:09,228 - INFO - [OK] Selected 80 Top Features
+2025-12-06 21:53:09,245 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 21:53:11,712 - INFO - [RESULT] GBPUSD Results:
+2025-12-06 21:53:11,712 - INFO - Accuracy: 78.96%
+2025-12-06 21:53:11,722 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.80      0.96      0.87      5568
+         BUY       0.71      0.29      0.41       973
+        SELL       0.70      0.28      0.40       959
+
+    accuracy                           0.79      7500
+   macro avg       0.74      0.51      0.56      7500
+weighted avg       0.77      0.79      0.75      7500
+
+2025-12-06 21:53:11,743 - INFO - [SAVED] Model saved for GBPUSD
+2025-12-06 21:53:11,768 - INFO - [START] Starting training for USDJPY...
+2025-12-06 22:00:35,152 - INFO - [OK] USDJPY: 198 features created
+2025-12-06 22:00:35,652 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 22:00:37,218 - INFO - [OK] Selected 80 Top Features
+2025-12-06 22:00:37,233 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 22:00:39,651 - INFO - [RESULT] USDJPY Results:
+2025-12-06 22:00:39,651 - INFO - Accuracy: 71.00%
+2025-12-06 22:00:39,660 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.71      0.97      0.82      4879
+         BUY       0.79      0.19      0.31      1351
+        SELL       0.70      0.28      0.40      1270
+
+    accuracy                           0.71      7500
+   macro avg       0.73      0.48      0.51      7500
+weighted avg       0.72      0.71      0.65      7500
+
+2025-12-06 22:00:39,678 - INFO - [SAVED] Model saved for USDJPY
+2025-12-06 22:00:39,702 - INFO - [START] Starting training for AUDUSD...
+2025-12-06 22:07:58,361 - INFO - [OK] AUDUSD: 198 features created
+2025-12-06 22:07:58,760 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 22:08:00,301 - INFO - [OK] Selected 80 Top Features
+2025-12-06 22:08:00,318 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 22:08:04,044 - INFO - [RESULT] AUDUSD Results:
+2025-12-06 22:08:04,045 - INFO - Accuracy: 92.03%
+2025-12-06 22:08:04,055 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.94      0.97      0.96      6783
+         BUY       0.64      0.43      0.52       364
+        SELL       0.58      0.45      0.51       353
+
+    accuracy                           0.92      7500
+   macro avg       0.72      0.62      0.66      7500
+weighted avg       0.91      0.92      0.91      7500
+
+2025-12-06 22:08:04,081 - INFO - [SAVED] Model saved for AUDUSD
+2025-12-06 22:08:04,104 - INFO - [START] Starting training for USDCAD...
+2025-12-06 22:15:09,344 - INFO - [OK] USDCAD: 198 features created
+2025-12-06 22:15:09,772 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 22:15:11,326 - INFO - [OK] Selected 80 Top Features
+2025-12-06 22:15:11,341 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 22:15:13,890 - INFO - [RESULT] USDCAD Results:
+2025-12-06 22:15:13,891 - INFO - Accuracy: 88.29%
+2025-12-06 22:15:13,899 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.88      1.00      0.94      6543
+         BUY       0.89      0.07      0.13       454
+        SELL       0.79      0.13      0.22       503
+
+    accuracy                           0.88      7500
+   macro avg       0.85      0.40      0.43      7500
+weighted avg       0.88      0.88      0.84      7500
+
+2025-12-06 22:15:13,919 - INFO - [SAVED] Model saved for USDCAD
+2025-12-06 22:15:13,945 - INFO - [START] Starting training for NZDUSD...
+2025-12-06 22:22:34,653 - INFO - [OK] NZDUSD: 198 features created
+2025-12-06 22:22:35,070 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 22:22:36,667 - INFO - [OK] Selected 80 Top Features
+2025-12-06 22:22:36,683 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 22:22:42,104 - INFO - [RESULT] NZDUSD Results:
+2025-12-06 22:22:42,104 - INFO - Accuracy: 91.63%
+2025-12-06 22:22:42,117 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.93      0.98      0.96      6927
+         BUY       0.44      0.16      0.24       302
+        SELL       0.19      0.05      0.08       271
+
+    accuracy                           0.92      7500
+   macro avg       0.52      0.40      0.42      7500
+weighted avg       0.88      0.92      0.90      7500
+
+2025-12-06 22:22:42,152 - INFO - [SAVED] Model saved for NZDUSD
+2025-12-06 22:22:42,179 - INFO - [START] Starting training for USDCHF...
+2025-12-06 22:30:11,197 - INFO - [OK] USDCHF: 198 features created
+2025-12-06 22:30:11,618 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 22:30:13,092 - INFO - [OK] Selected 80 Top Features
+2025-12-06 22:30:13,108 - INFO - [TRAIN] Training XGBoost Model...
+2025-12-06 22:30:18,285 - INFO - [RESULT] USDCHF Results:
+2025-12-06 22:30:18,286 - INFO - Accuracy: 92.00%
+2025-12-06 22:30:18,294 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.93      0.98      0.96      6700
+         BUY       0.73      0.36      0.48       399
+        SELL       0.69      0.48      0.57       401
+
+    accuracy                           0.92      7500
+   macro avg       0.79      0.61      0.67      7500
+weighted avg       0.91      0.92      0.91      7500
+
+2025-12-06 22:30:18,327 - INFO - [SAVED] Model saved for USDCHF

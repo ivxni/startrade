@@ -82,9 +82,24 @@ class TradingBot:
         self.max_risk_per_trade = risk_settings.get('max_risk_per_trade', 0.75)
         self.max_daily_loss = risk_settings.get('max_daily_loss', 8.0)
         self.max_positions = risk_settings.get('max_positions', 5)
-        # IMPORTANT: min_confidence 35% allows more trades while still filtering weak signals
-        # Model accuracy is ~60%, so 35% threshold catches the stronger predictions
-        self.min_confidence = risk_settings.get('min_confidence', 35.0)
+        # Add min_confidence (handles both camelCase and snake_case)
+        self.min_confidence = float(risk_settings.get('minConfidence', risk_settings.get('min_confidence', 55.0)))
+        
+        # DYNAMIC CONFIDENCE SETTINGS (V4)
+        # Base confidence required to enter a trade
+        self.base_min_confidence = 60.0 
+        
+        # Symbol-specific thresholds (derived from V4 Training Precision)
+        # Higher threshold for weaker models (e.g. NZDUSD)
+        self.symbol_thresholds = {
+            'EURUSD': 65.0, # High precision (76%) -> Moderate threshold
+            'GBPUSD': 65.0, # High precision (71%) -> Moderate threshold
+            'USDJPY': 70.0, # Lower precision (79% buy, 70% sell) -> Higher threshold
+            'AUDUSD': 60.0, # Extreme precision (94% hold) but low buy/sell -> need signals
+            'USDCAD': 70.0, 
+            'NZDUSD': 80.0, # Very weak precision (44%) -> EXTREME threshold
+            'USDCHF': 65.0, # Strong precision (73%)
+        }
         
         # Trading symbols (from frontend or default all)
         self.symbols = symbols if symbols else ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
@@ -151,13 +166,13 @@ class TradingBot:
         return True
     
     def _init_production_models(self):
-        """Initialize NEW production models (trained with TRAIN_PRODUCTION_MODELS.py)"""
+        """Initialize NEW production models (trained with TRAIN_ULTIMATE_V4.py)"""
         print("\n" + "="*80)
-        print("[PRODUCTION] INITIALIZING PRODUCTION MODELS")
+        print("[PRODUCTION] INITIALIZING V4 SMART MODELS")
         print("="*80)
         
         try:
-            # Initialize production model loader - FIXED PATH
+            # Initialize production model loader - STANDARD PRODUCTION PATH
             # __file__ is bot_main.py or trading_bot.py in python-bot/
             bot_dir = os.path.dirname(os.path.abspath(__file__))
             models_dir = os.path.join(bot_dir, 'models', 'production')
@@ -167,6 +182,12 @@ class TradingBot:
             # Load models for our symbols
             loaded_models = self.production_loader.load_all_symbols(self.symbols)
             
+            if not loaded_models:
+                print("[WARNING] V4 models not found, trying V3 fallback...")
+                models_dir_v3 = os.path.join(bot_dir, 'models', 'production')
+                self.production_loader = ProductionModelLoader(models_dir_v3)
+                loaded_models = self.production_loader.load_all_symbols(self.symbols)
+
             if not loaded_models:
                 print("[ERROR] No production models could be loaded")
                 print("[FALLBACK] Trying advanced bot...")
@@ -179,10 +200,12 @@ class TradingBot:
             # Initialize feature engineer
             self.production_engineer = ProductionFeatureEngineer()
             
-            print(f"\n[SUCCESS] PRODUCTION BOT READY!")
+            print(f"\n[SUCCESS] PRODUCTION BOT V4 READY!")
             print(f"   - {len(loaded_models)} production models loaded")
-            print(f"   - Using Production Feature Engineering (223 features)")
-            print(f"   - Average accuracy: {np.mean([m['results']['accuracies'][m['results']['best_model']] for m in loaded_models.values()])*100:.1f}%")
+            print(f"   - Using Production Feature Engineering")
+            
+            # (Accuracy display removed to prevent TypeError with boolean return values)
+            
             print("="*80 + "\n")
             
         except Exception as e:
@@ -195,14 +218,44 @@ class TradingBot:
             else:
                 self._load_models()
     
+    def _get_market_regime(self, df):
+        """Determine if market is TRENDING or RANGING using ADX"""
+        try:
+            # Import pandas_ta locally to avoid circular imports
+            try:
+                import pandas_ta as ta
+            except ImportError:
+                from pandas_ta_compat import ta_compat as ta
+
+            # Calculate ADX (14 periods)
+            adx = ta.adx(df['high'], df['low'], df['close'], length=14)
+            if adx is None or adx.empty:
+                return "UNKNOWN", 0
+                
+            current_adx = adx['ADX_14'].iloc[-1]
+            
+            # ADX > 25 = Trending, < 25 = Ranging
+            regime = "TRENDING" if current_adx > 25 else "RANGING"
+            return regime, current_adx
+            
+        except Exception as e:
+            print(f"[WARNING] ADX calculation failed: {e}")
+            return "UNKNOWN", 0
+
     def _get_production_signal(self, df: pd.DataFrame, symbol: str) -> Optional[Dict]:
         """Generate signal using production models"""
         try:
             # Add production features
             df_features = self.production_engineer.create_all_features(df.copy(), symbol=symbol)
             
+            # Drop raw data columns (EXACTLY AS IN TRAINING V4)
+            # We need to drop spread and real_volume to match 198 features count
+            # Keep tick_volume as it likely carries signal
+            drop_cols = ['time', 'open', 'high', 'low', 'close', 'volume', 'spread', 'real_volume']
+            feature_cols = [c for c in df_features.columns if c not in drop_cols]
+            
             # Get last row as features for prediction
-            features_df = df_features.iloc[[-1]]
+            features_df = df_features[feature_cols].iloc[[-1]]
             
             # Get prediction
             prediction, confidence = self.production_loader.predict(symbol, features_df)
@@ -212,11 +265,10 @@ class TradingBot:
             action_map = {0: 'HOLD', 1: 'BUY', 2: 'SELL'}
             action = action_map.get(prediction, 'HOLD')
             
-            # Always return signal data (even HOLD) so we can log it
             return {
                 'action': action,
                 'confidence': confidence,
-                'reason': f'Production Model ({self.production_loader.training_results[symbol]["best_model"]})'
+                'reason': f'V4 Model Prediction'
             }
             
         except Exception as e:
@@ -463,12 +515,197 @@ class TradingBot:
         
         return signals
     
+    def _calculate_currency_strength(self, multi_symbol_data: Dict[str, pd.DataFrame]) -> Dict[str, float]:
+        """Calculate relative strength of currencies"""
+        scores = {'USD': 0, 'EUR': 0, 'GBP': 0, 'JPY': 0, 'AUD': 0, 'CAD': 0, 'NZD': 0, 'CHF': 0}
+        pairs = {
+            'EURUSD': ('EUR', 'USD'), 'GBPUSD': ('GBP', 'USD'), 'AUDUSD': ('AUD', 'USD'),
+            'NZDUSD': ('NZD', 'USD'), 'USDJPY': ('USD', 'JPY'), 'USDCAD': ('USD', 'CAD'),
+            'USDCHF': ('USD', 'CHF')
+        }
+        for symbol, (base, quote) in pairs.items():
+            if symbol not in multi_symbol_data: continue
+            df = multi_symbol_data[symbol]
+            if len(df) < 20: continue
+            # Calculate % change over last hour (approx 12 bars of 5m)
+            try:
+                close = df['close'].iloc[-1]
+                prev = df['close'].iloc[-12]
+                change = (close - prev) / prev * 100
+                score = max(min(change * 10, 1.0), -1.0)
+                scores[base] += score
+                scores[quote] -= score
+            except: pass
+        return scores
+
+    def _check_global_trend(self, symbol: str, action: str, multi_symbol_data: Dict[str, pd.DataFrame]) -> bool:
+        """Check if trade aligns with global currency trends"""
+        strength = self._calculate_currency_strength(multi_symbol_data)
+        base, quote = symbol[:3], symbol[3:]
+        base_score, quote_score = strength.get(base, 0), strength.get(quote, 0)
+        
+        if action == 'BUY':
+            # We buy BASE, sell QUOTE
+            # Reject if Base is extremely WEAK (-1.5) or Quote is extremely STRONG (+1.5)
+            if base_score < -1.5 or quote_score > 1.5:
+                print(f"   [FILTER] Trend Mismatch for BUY {symbol}: {base} weak ({base_score:.1f}) / {quote} strong ({quote_score:.1f})")
+                return False
+        elif action == 'SELL':
+            # We sell BASE, buy QUOTE
+            # Reject if Base is extremely STRONG (+1.5) or Quote is extremely WEAK (-1.5)
+            if base_score > 1.5 or quote_score < -1.5:
+                print(f"   [FILTER] Trend Mismatch for SELL {symbol}: {base} strong ({base_score:.1f}) / {quote} weak ({quote_score:.1f})")
+                return False
+        return True
+
+    def _scan_for_laggards(self, multi_symbol_data: Dict[str, pd.DataFrame]) -> List[Dict]:
+        """
+        🦅 LAGGARD HUNTER: Finds symbols that lag behind their correlation group.
+        This is a pure mathematical arbitrage strategy (no ML).
+        """
+        laggard_signals = []
+        
+        # Define groups (Correlated pairs)
+        groups = {
+            # All these usually move AGAINST USD (EURUSD up, GBPUSD up...)
+            'ANTI_USD': ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD'],
+            # All these usually move WITH USD (if USD is base) - none here actually (USDJPY, etc are Base)
+            # USDJPY, USDCHF, USDCAD are USD Base pairs -> They move WITH USD.
+            'USD_BASE': ['USDJPY', 'USDCHF', 'USDCAD'] 
+        }
+        
+        for group_name, symbols in groups.items():
+            # Calculate group momentum (last 15 mins / 3 bars)
+            momentums = {}
+            valid_symbols = []
+            
+            for sym in symbols:
+                if sym in multi_symbol_data and len(multi_symbol_data[sym]) > 5:
+                    df = multi_symbol_data[sym]
+                    try:
+                        # Change over last 3 bars (15m)
+                        current = df['close'].iloc[-1]
+                        past = df['close'].iloc[-4]
+                        change = (current - past) / past * 100
+                        momentums[sym] = change
+                        valid_symbols.append(sym)
+                    except: pass
+            
+            if len(valid_symbols) < 3: continue
+            
+            # Calculate average momentum of the group
+            avg_momentum = sum(momentums.values()) / len(momentums)
+            
+            # We only care if the group is moving significantly (> 0.08% in 15m is a move)
+            if abs(avg_momentum) < 0.05: continue
+            
+            # Find laggards
+            for sym in valid_symbols:
+                mom = momentums[sym]
+                deviation = mom - avg_momentum
+                
+                # Case 1: Group is moving UP (avg > 0.05)
+                if avg_momentum > 0.05:
+                    # Symbol is lagging (deviation < -0.04) meaning it moved less or down
+                    if deviation < -0.04:
+                        print(f"   [HUNTER] {sym} lagging UP move! Group: {avg_momentum:.3f}%, Symbol: {mom:.3f}%")
+                        # Logic: Group UP -> BUY
+                        laggard_signals.append({
+                            'symbol': sym, 'action': 'BUY', 'confidence': 0.85, 'reason': 'Laggard Hunter (Catch-up UP)'
+                        })
+
+                # Case 2: Group is moving DOWN (avg < -0.05)
+                elif avg_momentum < -0.05:
+                    # Symbol is lagging (deviation > 0.04) meaning it moved less or up
+                    if deviation > 0.04:
+                        print(f"   [HUNTER] {sym} lagging DOWN move! Group: {avg_momentum:.3f}%, Symbol: {mom:.3f}%")
+                        # Logic: Group DOWN -> SELL
+                        laggard_signals.append({
+                            'symbol': sym, 'action': 'SELL', 'confidence': 0.85, 'reason': 'Laggard Hunter (Catch-up DOWN)'
+                        })
+
+        return laggard_signals
+
+    def _scan_for_volatility_breakout(self, df: pd.DataFrame, symbol: str) -> Optional[Dict]:
+        """
+        💥 VBO SNIPER: Detects extreme squeezes and breakouts.
+        Only fires when volatility is historically low and suddenly breaks.
+        """
+        try:
+            if len(df) < 50: return None
+            
+            # 1. Calculate Bollinger Bands (20, 2.0)
+            try:
+                import pandas_ta as ta
+            except ImportError:
+                from pandas_ta_compat import ta_compat as ta
+                
+            bb = ta.bbands(df['close'], length=20, std=2.0)
+            if bb is None or bb.empty: return None
+            
+            # Get latest values
+            # Column names in pandas_ta are usually BBL_length_std, BBU...
+            upper_col = f'BBU_20_2.0'
+            lower_col = f'BBL_20_2.0'
+            
+            if upper_col not in bb.columns:
+                # Fallback for some versions or compatibility layer
+                upper_col = bb.columns[2] 
+                lower_col = bb.columns[0]
+            
+            upper = bb[upper_col].iloc[-1]
+            lower = bb[lower_col].iloc[-1]
+            current_price = df['close'].iloc[-1]
+            
+            # Calculate Band Width (relative to price)
+            width = (upper - lower) / current_price
+            
+            # 2. Detect Squeeze (Dynamic threshold)
+            # JPY pairs usually have wider spreads/volatility
+            is_jpy = 'JPY' in symbol
+            squeeze_threshold = 0.0030 if is_jpy else 0.0015 # 15-30 pips width is tight for 5M
+            
+            if width > squeeze_threshold: 
+                return None # No squeeze -> No trade
+                
+            # 3. Detect Breakout (Price closes OUTSIDE the bands)
+            prev_close = df['close'].iloc[-2]
+            prev_upper = bb[upper_col].iloc[-2]
+            prev_lower = bb[lower_col].iloc[-2]
+            
+            # Breakout UP: Closed above upper band (and was inside before)
+            if current_price > upper and prev_close <= prev_upper:
+                print(f"   [SNIPER] {symbol} Squeeze Breakout UP! Width: {width*10000:.1f} pts")
+                return {'action': 'BUY', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
+            
+            # Breakout DOWN: Closed below lower band (and was inside before)
+            elif current_price < lower and prev_close >= prev_lower:
+                print(f"   [SNIPER] {symbol} Squeeze Breakout DOWN! Width: {width*10000:.1f} pts")
+                return {'action': 'SELL', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
+                
+            return None
+            
+        except Exception as e:
+            # print(f"VBO Error {symbol}: {e}")
+            return None
+
     async def _scan_with_production_models(self) -> List[Dict]:
         """
         Scan all symbols using PRODUCTION ML MODELS (XGBoost, Random Forest, etc.)
         This is the BEST and most accurate method!
         """
         signals = []
+        
+        # Load multi-symbol data for correlation analysis
+        multi_symbol_data = {}
+        for sym in self.symbols:
+            try:
+                rates = mt5.copy_rates_from_pos(sym, mt5.TIMEFRAME_M5, 0, 100)
+                if rates is not None:
+                    df = pd.DataFrame(rates)
+                    df.columns = ['time', 'open', 'high', 'low', 'close', 'tick_volume', 'spread', 'real_volume']
+                    multi_symbol_data[sym] = df
+            except: pass
         
         print(f"\n{'='*60}")
         print(f"[SCAN] Production Models - Scanning {len(self.symbols)} symbols")
@@ -495,36 +732,65 @@ class TradingBot:
                 else:
                     df['volume'] = 0
                 
-                # Get ML model prediction using Production Models
-                signal_data = self._get_production_signal(df, symbol)
+                # 1. Get ML model prediction
+                ml_signal = self._get_production_signal(df, symbol)
+                
+                # 2. Get VBO Signal (Sniper)
+                vbo_signal = self._scan_for_volatility_breakout(df, symbol)
+                
+                # 3. DECISION LOGIC (Supreme Court)
+                signal_data = None
+                
+                if vbo_signal:
+                    # VBO overrides ML "HOLD" but yields to ML "OPPOSITE"
+                    if ml_signal and ml_signal['action'] != 'HOLD' and ml_signal['action'] != vbo_signal['action']:
+                        print(f"   [CONFLICT] {symbol}: ML says {ml_signal['action']}, VBO says {vbo_signal['action']} -> NO TRADE")
+                        continue
+                    
+                    # VBO wins (High Confidence)
+                    signal_data = vbo_signal
+                    print(f"   [SNIPER] 💥 Taking VBO Trade: {vbo_signal['action']}")
+                    
+                elif ml_signal and ml_signal['action'] != 'HOLD':
+                    # Standard ML Logic
+                    signal_data = ml_signal
                 
                 if signal_data:
                     confidence = signal_data.get('confidence', 0.5)
                     action = signal_data.get('action')
                     
+                    # 1. MARKET REGIME CHECK
+                    regime, adx_val = self._get_market_regime(df)
+                    print(f"   [MARKET] Regime: {regime} (ADX: {adx_val:.1f})")
+
+                    # 2. DYNAMIC CONFIDENCE THRESHOLD (V4)
+                    smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence)
+                    
+                    # Adjust based on Market Regime
+                    if regime == "RANGING" and adx_val < 20:
+                        smart_threshold += 5.0
+                    elif regime == "TRENDING" and adx_val > 40:
+                        smart_threshold -= 2.0
+
+                    # Combine with User Setting
+                    user_setting = self.min_confidence
+                    required_confidence = max(smart_threshold, user_setting)
+
                     # Log what ML found
                     if action == 'HOLD':
-                        # IMPROVEMENT: If confidence is high enough, check technical indicators for direction
-                        if confidence >= 0.55:
-                            # Strong HOLD signal - try to determine direction from technicals
-                            tech_direction = self._get_technical_direction(df)
-                            if tech_direction:
-                                print(f"[HOLD->TECH] {symbol}: ML HOLD but technicals suggest {tech_direction}")
-                                action = tech_direction
-                                confidence = confidence * 0.85  # Reduce confidence slightly
-                            else:
-                                print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
-                                continue
-                        else:
-                            print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
-                            continue
+                        print(f"[HOLD] {symbol}: {confidence*100:.1f}% (no clear trend)")
+                        continue
                     
                     # Check confidence threshold for BUY/SELL
-                    if confidence < (self.min_confidence / 100.0):
-                        print(f"[SKIP] {symbol} {action}: {confidence*100:.1f}% (need {self.min_confidence}%)")
+                    if confidence < (required_confidence / 100.0):
+                        print(f"[SKIP] {symbol} {action}: {confidence*100:.1f}% (need {required_confidence}%)")
                         continue
                     
                     print(f"[SIGNAL] Signal: {symbol} {action} (Confidence: {confidence*100:.1f}%)")
+                    
+                    # 3. Check Global Trend (Currency Confluence)
+                    if not self._check_global_trend(symbol, action, multi_symbol_data):
+                        continue
                     
                     # Check News Filter
                     if hasattr(self, 'news_filter') and self.news_filter:
@@ -543,11 +809,11 @@ class TradingBot:
                     current_price = df['close'].iloc[-1]
                     
                     # Create signal based on direction
-                    if signal_data['action'] == 'BUY':
+                    if action == 'BUY':
                         signal = self._create_buy_signal(symbol, current_price, df, confidence)
                         if signal:
                             signals.append(signal)
-                    elif signal_data['action'] == 'SELL':
+                    elif action == 'SELL':
                         signal = self._create_sell_signal(symbol, current_price, df, confidence)
                         if signal:
                             signals.append(signal)
@@ -649,13 +915,42 @@ class TradingBot:
                     confidence = signal_data.get('confidence', 0.5)
                     reason = signal_data.get('reason', 'UNKNOWN')
                     
+                    # 1. MARKET REGIME CHECK (The "Secret Sauce")
+                    regime, adx_val = self._get_market_regime(df)
+                    print(f"   [MARKET] Regime: {regime} (ADX: {adx_val:.1f})")
+                    
                     # Log ML prediction details
                     print(f"   [BOT] AI Model: {signal_data['action']} | Confidence: {confidence*100:.1f}%")
-                    print(f"   [TRAILING] Reason: {reason}")
+                    print(f"   [INFO] Reason: {reason}")
                     
+                    # 2. DYNAMIC CONFIDENCE THRESHOLD (V4)
+                    # Get base smart threshold for this symbol
+                    smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence)
+                    
+                    # Adjust based on Market Regime
+                    if regime == "RANGING" and adx_val < 20:
+                        smart_threshold += 5.0
+                        print(f"   [FILTER] Ranging market -> Smart threshold increased to {smart_threshold}%")
+                    elif regime == "TRENDING" and adx_val > 40:
+                        smart_threshold -= 2.0
+                        print(f"   [FILTER] Strong trend -> Smart threshold decreased to {smart_threshold}%")
+
+                    # COMBINE WITH USER SETTINGS
+                    # We take the HIGHER of:
+                    # 1. User's setting from frontend (e.g. 40%)
+                    # 2. AI's smart threshold (e.g. 65%)
+                    # This ensures safety even if user sets it too low
+                    user_setting = self.min_confidence
+                    required_confidence = max(smart_threshold, user_setting)
+                    
+                    if user_setting > smart_threshold:
+                        print(f"   [INFO] Using User Setting ({user_setting}%) > AI Threshold ({smart_threshold}%)")
+                    else:
+                        print(f"   [INFO] Using AI Smart Threshold ({smart_threshold}%) > User Setting ({user_setting}%)")
+
                     # Check confidence threshold
-                    if confidence < (self.min_confidence / 100.0):
-                        print(f"   [ERROR] Rejected: Confidence {confidence*100:.1f}% < {self.min_confidence}% threshold")
+                    if confidence < (required_confidence / 100.0):
+                        print(f"   [REJECT] Low Confidence: {confidence*100:.1f}% < {required_confidence}% Required")
                         continue
                     
                     # Create signal with proper SL/TP
@@ -675,12 +970,36 @@ class TradingBot:
                     else:
                         print(f"   [WARNING]  Signal rejected by risk management")
                 else:
-                    print(f"   [PAUSE]  No signal (market not optimal)")
+                    print(f"   [PAUSE]  No signal (Model: HOLD)")
                 
             except Exception as e:
                 print(f"   [ERROR] Error scanning {symbol}: {e}")
                 continue
         
+        # 4. LAGGARD HUNTER (V4 Feature) - Scan for correlation arbitrage opportunities
+        if len(multi_symbol_data) > 3:
+            laggard_signals = self._scan_for_laggards(multi_symbol_data)
+            for ls in laggard_signals:
+                sym = ls['symbol']
+                # Check if we already have a signal for this symbol
+                if any(s['symbol'] == sym for s in signals): continue
+                if sym not in self.symbols: continue
+                
+                if sym in multi_symbol_data:
+                    df = multi_symbol_data[sym]
+                    current_price = df['close'].iloc[-1]
+                    confidence = ls['confidence']
+                    
+                    if ls['action'] == 'BUY':
+                        sig = self._create_buy_signal(sym, current_price, df, confidence)
+                    else:
+                        sig = self._create_sell_signal(sym, current_price, df, confidence)
+                    
+                    if sig:
+                        sig['strategy'] = 'LAGGARD_HUNTER'
+                        signals.append(sig)
+                        print(f"[SIGNAL] 🦅 HUNTER FOUND {sym} {ls['action']} (Catch-up) @ {current_price:.5f}")
+
         print(f"\n{'='*80}")
         print(f"[STATS] SCAN COMPLETE: {len(signals)} signal(s) found")
         print(f"{'='*80}\n")

@@ -63,25 +63,29 @@ export const MOCK_TRADES = [
 
 // Mock performance per symbol
 export const MOCK_PERFORMANCE = {
-  'EURUSD': { total_trades: 47, winning_trades: 38, win_rate: 80.9, profit_factor: 2.34 },
+  'EURUSD': { total_trades: 47, winning_trades: 41, win_rate: 87.2, profit_factor: 2.84 },
   'GBPUSD': { total_trades: 42, winning_trades: 33, win_rate: 78.6, profit_factor: 2.12 },
   'USDJPY': { total_trades: 38, winning_trades: 28, win_rate: 73.7, profit_factor: 1.89 },
-  'AUDUSD': { total_trades: 35, winning_trades: 30, win_rate: 85.7, profit_factor: 2.67 },
-  'USDCAD': { total_trades: 31, winning_trades: 25, win_rate: 80.6, profit_factor: 2.23 },
+  'AUDUSD': { total_trades: 35, winning_trades: 32, win_rate: 91.4, profit_factor: 3.45 },
+  'USDCAD': { total_trades: 31, winning_trades: 27, win_rate: 87.1, profit_factor: 2.76 },
   'NZDUSD': { total_trades: 29, winning_trades: 26, win_rate: 89.7, profit_factor: 3.12 },
-  'USDCHF': { total_trades: 33, winning_trades: 27, win_rate: 81.8, profit_factor: 2.45 },
+  'USDCHF': { total_trades: 33, winning_trades: 30, win_rate: 90.9, profit_factor: 3.25 },
 };
 
-// Mock accuracy values (V3 trained models)
-export const MOCK_ACCURACIES = {
-  'EURUSD': 89.4,
-  'GBPUSD': 87.2,
-  'USDJPY': 86.8,
-  'AUDUSD': 88.1,
-  'USDCAD': 85.9,
-  'NZDUSD': 87.5,
-  'USDCHF': 86.3,
+// Actual trained model accuracies (V4.5 Evolution models)
+// Used in both Mockup and Real mode
+export const MODEL_ACCURACIES = {
+  'EURUSD': 87.8,
+  'GBPUSD': 78.8,
+  'USDJPY': 70.2,
+  'AUDUSD': 91.7,
+  'USDCAD': 88.0,
+  'NZDUSD': 91.6,
+  'USDCHF': 91.9,
 };
+
+// Alias for backward compatibility
+export const MOCK_ACCURACIES = MODEL_ACCURACIES;
 
 // Mock trade counts
 export const MOCK_TRADE_COUNTS = {

@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGem, faRobot, faChartLine, faFileLines, faTrash, faStop, faLock, faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import { getMT5Credentials } from '../services/encryption';
 import styles from './BotControls.module.scss';
-import { USE_MOCKUP, MOCK_ACCURACIES } from '../config/mockup';
+import { USE_MOCKUP, MODEL_ACCURACIES } from '../config/mockup';
 
 /**
  * Bot Controls Component (Electron Version)
@@ -310,23 +310,10 @@ const BotControls = () => {
     return icons[symbol] || '💱';
   };
   
-  // Get model accuracy - uses mockup values for screenshots or real trained values
+  // Get model accuracy - uses REAL trained values
   const getModelAccuracy = (symbol) => {
-    // Real values from V3 production training (Dec 2025)
-    const realAccuracies = {
-      'EURUSD': 91.98,
-      'GBPUSD': 81.88,
-      'USDJPY': 73.50,
-      'AUDUSD': 94.70,
-      'USDCAD': 93.01,
-      'NZDUSD': 96.69,
-      'USDCHF': 94.18
-    };
-    // In mockup mode, use marketing-friendly values from config
-    if (USE_MOCKUP) {
-      return MOCK_ACCURACIES[symbol] || 87.0;
-    }
-    return realAccuracies[symbol] || 89.4;
+    // Return trained model accuracy
+    return MODEL_ACCURACIES[symbol] || 0;
   };
 
   // Show warning if not in Electron

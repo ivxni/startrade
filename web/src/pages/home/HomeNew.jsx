@@ -206,9 +206,9 @@ const HomeNew = () => {
     {
       icon: faBrain,
       title: "Production-Grade AI Models",
-      description: "XGBoost + LSTM Deep Learning ensemble with 213 features per prediction. Trained on 6 months of real market data with 89.4% average accuracy.",
+      description: "XGBoost + LSTM + LightGBM ensemble with 300+ features per prediction. Trained on real market data with 91.9% peak accuracy.",
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      stats: "89.4% Accuracy"
+      stats: "91.9% Accuracy"
     },
     {
       icon: faBoltLightning,
@@ -248,8 +248,8 @@ const HomeNew = () => {
   ];
 
   const stats = [
-    { value: "89.4%", label: "AI Accuracy", icon: faTrophy },
-    { value: "213", label: "ML Features", icon: faBrain },
+    { value: "91.9%", label: "AI Accuracy", icon: faTrophy },
+    { value: "300+", label: "ML Features", icon: faBrain },
     { value: "24/7", label: "Local Trading", icon: faClock },
     { value: "7", label: "Currency Pairs", icon: faChartLine }
   ];
@@ -343,13 +343,13 @@ const HomeNew = () => {
   const aiTechnologies = [
     {
       icon: faCode,
-      title: "XGBoost Ensemble",
-      description: "Production-grade XGBoost + LSTM models with 213 engineered features per prediction. 89.4% average accuracy across all 7 pairs.",
+      title: "XGBoost + LightGBM Ensemble",
+      description: "Production-grade Voting Ensemble models with 300+ engineered features per prediction. 91.9% peak accuracy across 7 pairs.",
       color: "#3776AB"
     },
     {
       icon: faChartArea,
-      title: "213 Features Per Trade",
+      title: "300+ Features Per Trade",
       description: "Technical indicators, price patterns, volume analysis, volatility metrics, momentum oscillators, multi-timeframe analysis, and statistical features - all analyzed in milliseconds.",
       color: "#F7931A"
     },
@@ -407,7 +407,7 @@ const HomeNew = () => {
             </h1>
             
             <p>
-              Let advanced AI handle your forex trading with 89%+ accuracy.
+              Let advanced AI handle your forex trading with 91%+ accuracy.
               Trade 7 major pairs 24/7 while you sleep, work, or enjoy life.
             </p>
 

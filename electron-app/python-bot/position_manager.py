@@ -30,13 +30,19 @@ class PositionManager:
         self.is_running = False
         
         # Trade Management Settings (User-configurable)
-        self.breakeven_trigger_pips = 20  # Move SL to BE at +20 pips
-        self.trailing_trigger_pips = 40   # Start trailing at +40 pips
-        self.trailing_distance_pips = 20  # Trail 20 pips behind
+        # OPTIMIZED FOR V4.5 SCALPING (Tighter stops, faster BE)
+        self.breakeven_trigger_pips = 8.0   # Move SL to BE at +8 pips (was 20)
+        self.trailing_trigger_pips = 12.0   # Start trailing at +12 pips (was 40)
+        self.trailing_distance_pips = 5.0   # Trail 5 pips behind (tight!)
+        
         self.partial_close_enabled = True
-        self.partial_close_pips = 30      # Close 50% at +30 pips
-        self.partial_close_percent = 0.5  # Close 50%
+        self.partial_close_pips = 15.0      # Close 50% at +15 pips (was 30)
+        self.partial_close_percent = 0.5    # Close 50%
+        
         self.reversal_exit_enabled = True
+        self.time_exit_enabled = True       # NEW: Close if stagnant
+        self.max_hold_time_minutes = 60     # Close after 60 mins if weak profit
+
         
         print("[POSITION MANAGER] Initialized")
         print(f"   Breakeven: +{self.breakeven_trigger_pips} pips")
@@ -95,6 +101,10 @@ class PositionManager:
         ticket = position.ticket
         symbol = position.symbol
         position_type = "BUY" if position.type == mt5.ORDER_TYPE_BUY else "SELL"
+        
+        # Calculate duration
+        open_time = datetime.fromtimestamp(position.time)
+        duration_minutes = (datetime.now() - open_time).total_seconds() / 60
         
         # Get current price
         tick = mt5.symbol_info_tick(symbol)
@@ -255,6 +265,20 @@ class PositionManager:
                                     return  # Exit early, position closed
             except Exception as e:
                 pass  # Silently fail reversal check, not critical
+
+        # === 5. TIME-BASED EXIT (Stagnation Killer) ===
+        if self.time_exit_enabled and duration_minutes > self.max_hold_time_minutes:
+            # If trade is slightly profitable but stuck for 1 hour -> CLOSE IT
+            if profit_pips > 2.0:
+                 if self._close_position(ticket, symbol, position_type):
+                    self.print_json_log("success", f"[TIME EXIT] Closing stagnant trade: {symbol}", {
+                        "ticket": ticket,
+                        "duration": round(duration_minutes, 0),
+                        "profit_pips": round(profit_pips, 1)
+                    })
+                    if ticket in self.managed_positions:
+                        del self.managed_positions[ticket]
+                    return
     
     def _modify_position(self, ticket: int, new_sl: float, new_tp: float) -> bool:
         """Modify position SL/TP"""

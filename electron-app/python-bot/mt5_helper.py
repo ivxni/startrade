@@ -86,7 +86,7 @@ def get_trades(login, password, server, days=30):
             return {"error": f"Login failed: {error[1] if error else 'Unknown error'}"}
         
         from_date = datetime.now() - timedelta(days=days)
-        to_date = datetime.now()
+        to_date = datetime.now() + timedelta(days=1) # FIX: Add 1 day to cover server timezone diff
         
         debug(f"Fetching deals from {from_date} to {to_date}")
         deals = mt5.history_deals_get(from_date, to_date)

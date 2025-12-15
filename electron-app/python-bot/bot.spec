@@ -126,6 +126,8 @@ hidden_imports = [
     'scipy.signal',
     'scipy.ndimage',
     'xgboost',
+    'lightgbm',
+    'sklearn.ensemble._hist_gradient_boosting',
     'trading_sessions',
 ]
 

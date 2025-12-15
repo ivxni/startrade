@@ -275,7 +275,7 @@ async def create_checkout_session(
             
             # Build session config based on plan type
             session_config = {
-                'payment_method_types': ['card'],
+                'payment_method_types': ['card, paypal, klarna'],
                 'line_items': [{
                     'price': plan_info["price_id"],
                     'quantity': 1,

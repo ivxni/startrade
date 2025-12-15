@@ -1,0 +1,213 @@
+2025-12-06 23:11:09,698 - INFO - ================================================================================
+2025-12-06 23:11:09,699 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2025-12-06 23:11:09,699 - INFO - Target: 300+ features
+2025-12-06 23:11:09,700 - INFO - ================================================================================
+2025-12-06 23:11:09,733 - INFO - [OK] MT5 Connected: MetaTrader 5
+2025-12-06 23:11:09,734 - INFO - [START] Starting Evolution Training for EURUSD...
+2025-12-06 23:20:09,857 - INFO - [OK] EURUSD: 198 features created
+2025-12-06 23:20:10,123 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:20:11,464 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:20:11,479 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:21:01,649 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 416, 'learning_rate': 0.04760784056082538, 'max_depth': 9, 'subsample': 0.8082466499567038, 'colsample_bytree': 0.7619276940004759, 'gamma': 2.715963383062361}
+2025-12-06 23:21:01,649 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:21:24,574 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 718, 'learning_rate': 0.09841213084767536, 'num_leaves': 93, 'max_depth': 12, 'subsample': 0.9264018477183185, 'colsample_bytree': 0.6117543961802717}
+2025-12-06 23:21:24,574 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:21:49,913 - INFO - [RESULT] EURUSD Ensemble Results:
+2025-12-06 23:21:49,914 - INFO - Accuracy: 87.82%
+2025-12-06 23:21:49,920 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.88      0.99      0.93      7705
+         BUY       0.77      0.23      0.36       629
+        SELL       0.81      0.18      0.30       666
+
+    accuracy                           0.88      9000
+   macro avg       0.82      0.47      0.53      9000
+weighted avg       0.87      0.88      0.85      9000
+
+2025-12-06 23:21:50,124 - INFO - [SAVED] Ensemble saved for EURUSD
+2025-12-06 23:21:50,145 - INFO - [START] Starting Evolution Training for GBPUSD...
+2025-12-06 23:21:50,145 - ERROR - No data for GBPUSD
+2025-12-06 23:21:50,146 - INFO - [START] Starting Evolution Training for USDJPY...
+2025-12-06 23:21:50,146 - ERROR - No data for USDJPY
+2025-12-06 23:21:50,146 - INFO - [START] Starting Evolution Training for AUDUSD...
+2025-12-06 23:21:50,146 - ERROR - No data for AUDUSD
+2025-12-06 23:21:50,147 - INFO - [START] Starting Evolution Training for USDCAD...
+2025-12-06 23:21:50,148 - ERROR - No data for USDCAD
+2025-12-06 23:21:50,148 - INFO - [START] Starting Evolution Training for NZDUSD...
+2025-12-06 23:21:50,148 - ERROR - No data for NZDUSD
+2025-12-06 23:21:50,149 - INFO - [START] Starting Evolution Training for USDCHF...
+2025-12-06 23:21:50,149 - ERROR - No data for USDCHF
+2025-12-06 23:29:41,265 - INFO - ================================================================================
+2025-12-06 23:29:41,265 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2025-12-06 23:29:41,265 - INFO - Target: 300+ features
+2025-12-06 23:29:41,265 - INFO - ================================================================================
+2025-12-06 23:29:41,279 - INFO - [OK] MT5 Connected: MetaTrader 5
+2025-12-06 23:29:41,279 - INFO - [START] Starting Evolution Training for EURUSD...
+2025-12-06 23:29:41,293 - INFO -    [MT5] Loaded 60000 bars for EURUSD
+2025-12-06 23:32:21,515 - INFO - [OK] EURUSD: 198 features created
+2025-12-06 23:32:21,747 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:32:22,852 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:32:22,862 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:33:37,535 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 224, 'learning_rate': 0.02537742934542947, 'max_depth': 10, 'subsample': 0.6510695071129494, 'colsample_bytree': 0.6329314240064412, 'gamma': 3.544179740303552}
+2025-12-06 23:33:37,536 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:33:57,577 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 747, 'learning_rate': 0.055241824023017555, 'num_leaves': 87, 'max_depth': 15, 'subsample': 0.7015136311137228, 'colsample_bytree': 0.6132045440700828}
+2025-12-06 23:33:57,577 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:34:19,221 - INFO - [RESULT] EURUSD Ensemble Results:
+2025-12-06 23:34:19,221 - INFO - Accuracy: 87.78%
+2025-12-06 23:34:19,227 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.88      0.99      0.93      7705
+         BUY       0.77      0.23      0.35       629
+        SELL       0.78      0.19      0.30       666
+
+    accuracy                           0.88      9000
+   macro avg       0.81      0.47      0.53      9000
+weighted avg       0.87      0.88      0.85      9000
+
+2025-12-06 23:34:19,414 - INFO - [SAVED] Ensemble saved for EURUSD
+2025-12-06 23:34:19,434 - INFO - [START] Starting Evolution Training for GBPUSD...
+2025-12-06 23:34:19,510 - INFO -    [MT5] Loaded 60000 bars for GBPUSD
+2025-12-06 23:37:16,294 - INFO - [OK] GBPUSD: 198 features created
+2025-12-06 23:37:16,546 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:37:17,625 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:37:17,635 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:38:20,601 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 211, 'learning_rate': 0.08071885334422085, 'max_depth': 8, 'subsample': 0.8491819297359205, 'colsample_bytree': 0.8115707109523685, 'gamma': 0.08596134113361431}
+2025-12-06 23:38:20,601 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:38:38,838 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 559, 'learning_rate': 0.08842202712183564, 'num_leaves': 69, 'max_depth': 0, 'subsample': 0.6013262309692736, 'colsample_bytree': 0.7143423791904785}
+2025-12-06 23:38:38,838 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:39:06,708 - INFO - [RESULT] GBPUSD Ensemble Results:
+2025-12-06 23:39:06,709 - INFO - Accuracy: 78.77%
+2025-12-06 23:39:06,714 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.80      0.96      0.87      6639
+         BUY       0.70      0.27      0.39      1159
+        SELL       0.71      0.31      0.43      1202
+
+    accuracy                           0.79      9000
+   macro avg       0.74      0.51      0.56      9000
+weighted avg       0.77      0.79      0.75      9000
+
+2025-12-06 23:39:06,859 - INFO - [SAVED] Ensemble saved for GBPUSD
+2025-12-06 23:39:06,878 - INFO - [START] Starting Evolution Training for USDJPY...
+2025-12-06 23:39:06,966 - INFO -    [MT5] Loaded 60000 bars for USDJPY
+2025-12-06 23:41:48,744 - INFO - [OK] USDJPY: 198 features created
+2025-12-06 23:41:48,963 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:41:49,922 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:41:49,935 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:42:39,325 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 736, 'learning_rate': 0.09359903049636446, 'max_depth': 8, 'subsample': 0.6069140660841061, 'colsample_bytree': 0.9710652631864067, 'gamma': 4.989365761484814}
+2025-12-06 23:42:39,326 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:42:54,678 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 479, 'learning_rate': 0.05776866531674895, 'num_leaves': 68, 'max_depth': 15, 'subsample': 0.7212526887304469, 'colsample_bytree': 0.8001864607283771}
+2025-12-06 23:42:54,678 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:43:10,216 - INFO - [RESULT] USDJPY Ensemble Results:
+2025-12-06 23:43:10,216 - INFO - Accuracy: 70.20%
+2025-12-06 23:43:10,221 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.71      0.94      0.81      5762
+         BUY       0.70      0.25      0.36      1656
+        SELL       0.65      0.31      0.42      1582
+
+    accuracy                           0.70      9000
+   macro avg       0.69      0.50      0.53      9000
+weighted avg       0.70      0.70      0.66      9000
+
+2025-12-06 23:43:10,328 - INFO - [SAVED] Ensemble saved for USDJPY
+2025-12-06 23:43:10,346 - INFO - [START] Starting Evolution Training for AUDUSD...
+2025-12-06 23:43:10,432 - INFO -    [MT5] Loaded 60000 bars for AUDUSD
+2025-12-06 23:45:37,808 - INFO - [OK] AUDUSD: 198 features created
+2025-12-06 23:45:38,025 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:45:38,918 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:45:38,927 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:46:25,222 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 616, 'learning_rate': 0.0281948064403888, 'max_depth': 7, 'subsample': 0.8774224326904514, 'colsample_bytree': 0.890457739692381, 'gamma': 3.8487807541575134}
+2025-12-06 23:46:25,223 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:46:49,729 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 542, 'learning_rate': 0.015767152330259607, 'num_leaves': 34, 'max_depth': 14, 'subsample': 0.7090276330960178, 'colsample_bytree': 0.815427456354517}
+2025-12-06 23:46:49,730 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:47:07,454 - INFO - [RESULT] AUDUSD Ensemble Results:
+2025-12-06 23:47:07,454 - INFO - Accuracy: 91.68%
+2025-12-06 23:47:07,459 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.94      0.97      0.96      8120
+         BUY       0.63      0.41      0.50       450
+        SELL       0.57      0.45      0.50       430
+
+    accuracy                           0.92      9000
+   macro avg       0.71      0.61      0.65      9000
+weighted avg       0.91      0.92      0.91      9000
+
+2025-12-06 23:47:07,566 - INFO - [SAVED] Ensemble saved for AUDUSD
+2025-12-06 23:47:07,582 - INFO - [START] Starting Evolution Training for USDCAD...
+2025-12-06 23:47:07,670 - INFO -    [MT5] Loaded 60000 bars for USDCAD
+2025-12-06 23:49:37,089 - INFO - [OK] USDCAD: 198 features created
+2025-12-06 23:49:37,317 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:49:38,226 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:49:38,235 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:50:03,819 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 448, 'learning_rate': 0.09725980311047101, 'max_depth': 5, 'subsample': 0.8216561546416834, 'colsample_bytree': 0.9166336158747382, 'gamma': 2.1366167552706044}
+2025-12-06 23:50:03,819 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:50:17,917 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 354, 'learning_rate': 0.07301318762386028, 'num_leaves': 50, 'max_depth': 0, 'subsample': 0.6898694516086034, 'colsample_bytree': 0.601229777281867}
+2025-12-06 23:50:17,918 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:50:29,940 - INFO - [RESULT] USDCAD Ensemble Results:
+2025-12-06 23:50:29,941 - INFO - Accuracy: 88.00%
+2025-12-06 23:50:29,946 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.88      1.00      0.94      7827
+         BUY       0.77      0.08      0.14       556
+        SELL       0.76      0.13      0.22       617
+
+    accuracy                           0.88      9000
+   macro avg       0.80      0.40      0.43      9000
+weighted avg       0.87      0.88      0.84      9000
+
+2025-12-06 23:50:30,015 - INFO - [SAVED] Ensemble saved for USDCAD
+2025-12-06 23:50:30,033 - INFO - [START] Starting Evolution Training for NZDUSD...
+2025-12-06 23:50:30,098 - INFO -    [MT5] Loaded 60000 bars for NZDUSD
+2025-12-06 23:52:56,779 - INFO - [OK] NZDUSD: 198 features created
+2025-12-06 23:52:56,998 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:52:57,926 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:52:57,935 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:53:46,732 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 368, 'learning_rate': 0.06972263060436601, 'max_depth': 4, 'subsample': 0.992516890628695, 'colsample_bytree': 0.9665518613061719, 'gamma': 3.021670609714794}
+2025-12-06 23:53:46,732 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:54:13,331 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 414, 'learning_rate': 0.028178281339747174, 'num_leaves': 33, 'max_depth': 15, 'subsample': 0.647617072353443, 'colsample_bytree': 0.9438189275039519}
+2025-12-06 23:54:13,331 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:54:22,942 - INFO - [RESULT] NZDUSD Ensemble Results:
+2025-12-06 23:54:22,943 - INFO - Accuracy: 91.63%
+2025-12-06 23:54:22,947 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.94      0.97      0.96      8299
+         BUY       0.46      0.30      0.37       368
+        SELL       0.34      0.13      0.19       333
+
+    accuracy                           0.92      9000
+   macro avg       0.58      0.47      0.50      9000
+weighted avg       0.90      0.92      0.90      9000
+
+2025-12-06 23:54:23,019 - INFO - [SAVED] Ensemble saved for NZDUSD
+2025-12-06 23:54:23,034 - INFO - [START] Starting Evolution Training for USDCHF...
+2025-12-06 23:54:23,116 - INFO -    [MT5] Loaded 60000 bars for USDCHF
+2025-12-06 23:56:52,186 - INFO - [OK] USDCHF: 198 features created
+2025-12-06 23:56:52,401 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2025-12-06 23:56:53,331 - INFO - [OK] Selected 80 Top Features
+2025-12-06 23:56:53,345 - INFO -    [OPTUNA] Optimizing XGBoost...
+2025-12-06 23:57:49,312 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 457, 'learning_rate': 0.021481943692310303, 'max_depth': 8, 'subsample': 0.9303812558633784, 'colsample_bytree': 0.8128370327990473, 'gamma': 3.0427828734061735}
+2025-12-06 23:57:49,312 - INFO -    [OPTUNA] Optimizing LightGBM...
+2025-12-06 23:58:19,631 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 412, 'learning_rate': 0.04463050133516351, 'num_leaves': 37, 'max_depth': -1, 'subsample': 0.7023882608520421, 'colsample_bytree': 0.6730791606701026}
+2025-12-06 23:58:19,632 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2025-12-06 23:58:41,987 - INFO - [RESULT] USDCHF Ensemble Results:
+2025-12-06 23:58:41,987 - INFO - Accuracy: 91.93%
+2025-12-06 23:58:41,992 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.93      0.98      0.96      8025
+         BUY       0.70      0.38      0.50       484
+        SELL       0.71      0.46      0.56       491
+
+    accuracy                           0.92      9000
+   macro avg       0.78      0.61      0.67      9000
+weighted avg       0.91      0.92      0.91      9000
+
+2025-12-06 23:58:42,087 - INFO - [SAVED] Ensemble saved for USDCHF
