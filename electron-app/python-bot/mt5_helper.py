@@ -7,7 +7,7 @@ Used by Electron app dashboard when Python is not available
 import sys
 import json
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 def debug(msg):
     """Print debug message to stderr"""
@@ -85,11 +85,22 @@ def get_trades(login, password, server, days=30):
             mt5.shutdown()
             return {"error": f"Login failed: {error[1] if error else 'Unknown error'}"}
         
+        # Use local "now" for selection window, but store timestamps as UTC/ms for frontend stability
         from_date = datetime.now() - timedelta(days=days)
-        to_date = datetime.now() + timedelta(days=1) # FIX: Add 1 day to cover server timezone diff
-        
+        # FIX: Add 2 days to cover ALL server timezone differences (some servers are +12h)
+        to_date = datetime.now() + timedelta(days=2)
+
+        # IMPORTANT: Force MT5 terminal to (re)load history for the requested period.
+        # Without this, MT5 can return partial history (visible as "gaps" in our dashboard).
+        try:
+            selected = mt5.history_select(from_date, to_date)
+            debug(f"history_select({from_date} -> {to_date}) = {selected}, last_error={mt5.last_error()}")
+        except Exception as e:
+            debug(f"history_select failed: {e}")
+
         debug(f"Fetching deals from {from_date} to {to_date}")
-        deals = mt5.history_deals_get(from_date, to_date)
+        # group="*" makes sure we don't accidentally filter symbols
+        deals = mt5.history_deals_get(from_date, to_date, group="*")
         debug(f"Raw deals count: {len(deals) if deals else 0}")
         
         trades = []
@@ -100,9 +111,18 @@ def get_trades(login, password, server, days=30):
                     # Entry: 0=IN (open), 1=OUT (close), 2=INOUT (reverse), 3=OUT_BY
                     entry_map = {0: 'IN', 1: 'OUT', 2: 'INOUT', 3: 'OUT_BY'}
                     entry = entry_map.get(deal.entry, 'OUT')
+
+                    # Robust Exit-Detection:
+                    # Some brokers/accounts mark exits weirdly (especially netting / partial closes).
+                    # If there is ANY cashflow (profit/commission/swap), treat it as an exit.
+                    has_cashflow = (deal.profit != 0) or (deal.commission != 0) or (deal.swap != 0)
+                    if entry == 'IN' and has_cashflow:
+                        entry = 'OUT'
                     
                     trades.append({
                         "ticket": deal.ticket,
+                        "order": getattr(deal, "order", None),
+                        "position_id": getattr(deal, "position_id", None),
                         "symbol": deal.symbol,
                         "type": "BUY" if deal.type == 0 else "SELL",
                         "entry": entry,
@@ -111,12 +131,15 @@ def get_trades(login, password, server, days=30):
                         "profit": deal.profit,
                         "commission": deal.commission,
                         "swap": deal.swap,
-                        "time": datetime.fromtimestamp(deal.time).isoformat(),
+                        # Frontend-friendly timestamp: milliseconds since epoch (UTC)
+                        "time": int(getattr(deal, "time_msc", deal.time * 1000)),
+                        # Debug-only (useful when comparing with MT5 terminal time)
+                        "time_iso_utc": datetime.fromtimestamp(deal.time, tz=timezone.utc).isoformat(),
                         "comment": deal.comment
                     })
         
         # Sort by time descending (newest first)
-        trades.sort(key=lambda x: x['time'], reverse=True)
+        trades.sort(key=lambda x: x.get('time', 0), reverse=True)
         debug(f"Filtered trades count: {len(trades)}")
         
         positions = mt5.positions_get()
@@ -133,7 +156,8 @@ def get_trades(login, password, server, days=30):
                     "profit": pos.profit,
                     "sl": pos.sl,
                     "tp": pos.tp,
-                    "time": datetime.fromtimestamp(pos.time).isoformat()
+                    "time": int(pos.time * 1000),
+                    "time_iso_utc": datetime.fromtimestamp(pos.time, tz=timezone.utc).isoformat()
                 })
         
         mt5.shutdown()

@@ -13,7 +13,7 @@ import { USE_MOCKUP, MOCK_ACCOUNT_INFO, MOCK_TRADES, MOCK_PERFORMANCE } from '..
  * Toggle mockup mode in: src/config/mockup.js
  */
 const DashboardNew = () => {
-  const { accountInfo: realAccountInfo, mt5Trades: realTrades, performance: realPerformance, initialLoading } = useData();
+  const { accountInfo: realAccountInfo, mt5Trades: realTrades, mt5Deals: realDeals, performance: realPerformance, initialLoading } = useData();
   const { getTierName } = useLicense();
   
   // Filter state for showing entries (default: false = only exits)
@@ -22,12 +22,16 @@ const DashboardNew = () => {
   // Use mockup data or real data based on config
   // Note: MT5 API already returns only last 30 days of trades
   const accountInfo = USE_MOCKUP ? MOCK_ACCOUNT_INFO : realAccountInfo;
+  // Real data:
+  // - realTrades = aggregated trades (1 row per closed position)
+  // - realDeals  = raw MT5 deals (can include partial closes / multiple rows per position)
+  const allDeals = USE_MOCKUP ? MOCK_TRADES : (realDeals || []);
   const allTrades = USE_MOCKUP ? MOCK_TRADES : (realTrades || []);
   const performance = USE_MOCKUP ? MOCK_PERFORMANCE : (realPerformance || {});
   
-  // Filter trades: only exits count as trades, entries are optional
+  // Filter trades: default view = aggregated exits; "Show Entries" shows raw deals
   const exitTrades = allTrades.filter(t => t.entry !== 'IN');
-  const displayTrades = showEntries ? allTrades : exitTrades;
+  const displayTrades = showEntries ? allDeals : exitTrades;
   
   // All 7 trained models
   const TRADING_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'NZDUSD', 'USDCHF'];

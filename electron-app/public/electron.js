@@ -599,9 +599,16 @@ ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
             return;
           }
           
-          // Transform trades - use real entry field from MT5, fallback to profit-based detection
-          const trades = (data.trades || []).map(trade => ({
+          /**
+           * NOTE (IMPORTANT):
+           * MT5 returns "deals" which can be multiple rows per position (partial closes, netting, etc.).
+           * The MT5 terminal often displays a single aggregated row per closed position.
+           * To avoid "missing trades" / "gaps" in the dashboard, we aggregate deals by position_id/order.
+           */
+          const deals = (data.trades || []).map(trade => ({
             ticket: trade.ticket,
+            order: trade.order ?? null,
+            position_id: trade.position_id ?? null,
             symbol: trade.symbol,
             type: trade.type,
             volume: trade.volume,
@@ -610,9 +617,104 @@ ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
             commission: trade.commission,
             swap: trade.swap,
             time: trade.time,
+            time_iso_utc: trade.time_iso_utc,
             comment: trade.comment,
             entry: trade.entry || (trade.profit !== 0 ? 'OUT' : 'IN')  // Use real entry if available
           }));
+
+          // Aggregate deals into 1 trade per position (MT5-like rows)
+          const aggregateDealsToTrades = (rows) => {
+            const byKey = new Map();
+
+            for (const d of rows) {
+              const key = d.position_id ?? d.order ?? d.ticket;
+              if (key === null || key === undefined) continue;
+
+              if (!byKey.has(key)) {
+                byKey.set(key, {
+                  ticket: d.ticket,
+                  order: d.order,
+                  position_id: d.position_id,
+                  symbol: d.symbol,
+                  // Prefer IN deal type as "position direction" (BUY/SELL)
+                  _positionType: d.entry === 'IN' ? d.type : null,
+                  type: d.type,
+                  entry: 'OUT',
+                  volume: 0,
+                  price: d.price,
+                  profit: 0,
+                  commission: 0,
+                  swap: 0,
+                  time: d.time,
+                  time_iso_utc: d.time_iso_utc,
+                  comment: d.comment || '',
+                  _exitVolPx: 0,        // for weighted avg exit price
+                  _exitVolSum: 0,
+                  _hasExit: d.entry !== 'IN',
+                });
+              }
+
+              const agg = byKey.get(key);
+              agg.symbol = agg.symbol || d.symbol;
+              agg.ticket = agg.ticket || d.ticket;
+              agg.order = agg.order || d.order;
+              agg.position_id = agg.position_id || d.position_id;
+
+              if (d.entry === 'IN' && !agg._positionType) agg._positionType = d.type;
+              if (d.entry !== 'IN') agg._hasExit = true;
+
+              // Sum money values (net P&L will include commission + swap)
+              agg.profit += (d.profit || 0);
+              agg.commission += (d.commission || 0);
+              agg.swap += (d.swap || 0);
+
+              // Track "close time" as max time
+              if ((d.time || 0) > (agg.time || 0)) {
+                agg.time = d.time;
+                agg.time_iso_utc = d.time_iso_utc;
+                agg.comment = d.comment || agg.comment;
+              }
+
+              // Use exit volume for position volume (matches MT5 closed position size)
+              if (d.entry !== 'IN') {
+                agg.volume += (d.volume || 0);
+                agg._exitVolPx += (d.price || 0) * (d.volume || 0);
+                agg._exitVolSum += (d.volume || 0);
+              }
+            }
+
+            const trades = [];
+            for (const agg of byKey.values()) {
+              // If we somehow got only IN deals, mark as IN so "Show Entries" can still show them
+              agg.entry = agg._hasExit ? 'OUT' : 'IN';
+
+              // Direction: prefer the position direction from entry deal
+              agg.type = agg._positionType || agg.type;
+
+              // Weighted avg exit price if available
+              if (agg._exitVolSum > 0) {
+                agg.price = agg._exitVolPx / agg._exitVolSum;
+              }
+
+              // Net profit like MT5 "Profit" column (profit + commission + swap)
+              const netProfit = (agg.profit || 0) + (agg.commission || 0) + (agg.swap || 0);
+              agg.profit = netProfit;
+
+              // Cleanup internal fields
+              delete agg._positionType;
+              delete agg._exitVolPx;
+              delete agg._exitVolSum;
+              delete agg._hasExit;
+
+              trades.push(agg);
+            }
+
+            // Sort newest first
+            trades.sort((a, b) => (b.time || 0) - (a.time || 0));
+            return trades;
+          };
+
+          const trades = aggregateDealsToTrades(deals);
           
           // Use performance from Python if available, otherwise calculate it
           let performance = data.performance || {};
@@ -650,7 +752,10 @@ ipcMain.handle('mt5-get-trades', async (event, credentials, days = 30) => {
           
           resolve({
             success: true,
+            // Aggregated trades (1 row per closed position) - what dashboard should display
             trades: trades,
+            // Raw MT5 deals (can contain partial closes and multiple rows per position)
+            deals: deals,
             open_positions: data.open_positions || [],
             total_trades: data.total_trades || trades.length,
             performance: performance

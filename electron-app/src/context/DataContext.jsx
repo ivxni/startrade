@@ -14,6 +14,7 @@ export const useData = () => {
 export const DataProvider = ({ children }) => {
   const [accountInfo, setAccountInfo] = useState(null);
   const [mt5Trades, setMt5Trades] = useState([]);
+  const [mt5Deals, setMt5Deals] = useState([]);
   const [performance, setPerformance] = useState({});
   const [botStatus, setBotStatus] = useState({ running: false, symbols: [], message: '' });
   const [initialLoading, setInitialLoading] = useState(true);
@@ -120,15 +121,18 @@ export const DataProvider = ({ children }) => {
           console.log('✅ Trades received:', tradesData.total_trades, 'trades');
           console.log('📊 First trade sample:', tradesData.trades[0]);
           setMt5Trades(tradesData.trades || []);
+          setMt5Deals(tradesData.deals || []);
           setPerformance(tradesData.performance || {});
         } else {
           console.error('❌ Failed to fetch trades:', tradesData.error);
           setMt5Trades([]);
+          setMt5Deals([]);
           setPerformance({});
         }
       } catch (err) {
         console.error('❌ Error fetching trades:', err);
         setMt5Trades([]);
+        setMt5Deals([]);
         setPerformance({});
       }
 
@@ -146,6 +150,7 @@ export const DataProvider = ({ children }) => {
   const value = {
     accountInfo,
     mt5Trades,
+    mt5Deals,
     performance,
     botStatus,
     initialLoading,
