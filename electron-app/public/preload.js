@@ -30,6 +30,9 @@ contextBridge.exposeInMainWorld('electron', {
   // Get bot logs
   botLogs: (limit) => ipcRenderer.invoke('bot-logs', limit),
   
+  // Clear bot logs
+  botLogsClear: () => ipcRenderer.invoke('bot-logs-clear'),
+  
   // Listen for bot logs (real-time)
   onBotLog: (callback) => {
     const subscription = (event, log) => callback(log);

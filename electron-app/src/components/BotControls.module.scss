@@ -81,8 +81,6 @@
   align-items: center;
 }
 
-// Removed duplicate - using .statusBadge below
-
 // Control Card
 .controlCard {
   backdrop-filter: blur(2px);
@@ -151,8 +149,7 @@
     // Clean dark background, no heavy glow
     background: rgba(10, 10, 10, 0.95);
     border: 1px solid $success;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 0 rgba(102, 126, 234, 0.15);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.5);
     
     .symbolName {
       color: $primary;
@@ -669,10 +666,9 @@
   }
 
   &.active {
-    background: rgba(10, 10, 10, 0.95);
-    border: 1px solid $primary;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
-      inset 0 1px 0 0 rgba(126, 126, 126, 0.15);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.02) 100%);
+    border: 1px solid #10b981;
+    box-shadow: none;
   }
 
   &:disabled {
@@ -773,6 +769,7 @@
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 13px;
   scroll-behavior: smooth;
+  position: relative; // Needed for absolute positioning of the button
 
   &::-webkit-scrollbar {
     width: 10px;
@@ -868,41 +865,6 @@
   font-size: 12px;
 }
 
-.scrollToBottomBtn {
-  position: sticky;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  transition: all 0.2s ease;
-  z-index: 10;
-  
-  &:hover {
-    transform: translateX(-50%) translateY(-2px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-  }
-  
-  svg {
-    animation: bounce 1s infinite;
-  }
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
-}
-
 .consoleMessage {
   flex: 1;
   line-height: 1.5;
@@ -977,15 +939,6 @@
     &.stopped {
       background: #ef4444;
     }
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
   }
 }
 
@@ -1101,412 +1054,87 @@
   }
 }
 
-.consoleHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  
-  h3 {
-    margin: 0;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  
-  .clearButton {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
-    padding: 8px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    transition: all 0.2s ease;
-    
-    &:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-    
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-}
-
-.console {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 16px;
-  max-height: 400px;
-  overflow-y: auto;
-  font-family: 'Courier New', monospace;
+.scrollToBottomBtn {
+  position: absolute; // Relative to consoleOutput container
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $primary;
+  color: #000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
   font-size: 13px;
-  
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    
-    &:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-  }
-}
-
-.emptyConsole {
-  text-align: center;
-  padding: 40px 20px;
-  color: rgba(255, 255, 255, 0.5);
-  font-family: $font-family-base;
-  font-size: 14px;
-}
-
-.logLine {
-  display: flex;
-  gap: 12px;
-  padding: 4px 0;
-  line-height: 1.6;
-  
-  &.loginfo {
-    color: rgba(255, 255, 255, 0.9);
-  }
-  
-  &.logsuccess {
-    color: #10b981;
-  }
-  
-  &.logerror {
-    color: #ef4444;
-  }
-  
-  &.logwarning {
-    color: #fbbf24;
-  }
-}
-
-.timestamp {
-  color: rgba(255, 255, 255, 0.5);
-  flex-shrink: 0;
-  min-width: 80px;
-}
-
-.message {
-  flex: 1;
-}
-
-.errorPanel {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 12px;
-  padding: 40px;
-  text-align: center;
-  margin: 40px auto;
-  max-width: 600px;
-  
-  h3 {
-    color: #ef4444;
-    margin-bottom: 16px;
-    font-size: 24px;
-  }
-  
-  p {
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.6;
-    margin-bottom: 12px;
-  }
-}
-
-// Main Control Container
-.mainControl {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-// Symbol Chips - Subtle styling
-.symbolChip {
-  position: relative;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 16px;
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-  text-align: left;
-  color: white;
-  
-  &:hover:not(.disabled):not(.active) {
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(0, 0, 0, 0.4);
-  }
-  
-  &.active {
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.4);
-    
-    &:hover {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-  }
-  
-  &.disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  
-  .symbolName {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    
-    .symbolIcon {
-      font-size: 18px;
-    }
-  }
-  
-  .symbolStats {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.7);
-    
-    .accuracyContainer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      
-      .accuracyLabel {
-        color: rgba(255, 255, 255, 0.6);
-      }
-      
-      .accuracyStat {
-        font-weight: 600;
-      }
-    }
-    
-    .lockedText {
-      color: #ef4444;
-      font-weight: 500;
-    }
-  }
-}
-
-// Risk Grid
-.riskGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-  
-  .riskItem {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    
-    .riskLabel {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.6);
-    }
-    
-    .riskValue {
-      font-size: 20px;
-      font-weight: 600;
-      color: $primary;
-    }
-  }
-}
-
-// Mode Toggle
-.modeToggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.modeButton {
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 20px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: white;
-  
-  &:hover:not(:disabled):not(.active) {
-    border-color: rgba(255, 255, 255, 0.3);
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
-  }
-  
-  &.active {
-    background: linear-gradient(135deg, rgba(126, 126, 126, 0.2) 0%, rgba(126, 126, 126, 0.05) 100%);
-    border-color: $primary;
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  
-  .modeIcon {
-    font-size: 28px;
-    color: $primary;
-    
-    .active & {
-      color: $primary;
-    }
-  }
-  
-  .modeContent {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    text-align: left;
-    
-    .modeTitle {
-      font-size: 16px;
-      font-weight: 600;
-    }
-    
-    .modeDesc {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.6);
-    }
-  }
-}
-
-// Upgrade Notice
-.upgradeNotice {
-  margin-top: 16px;
-  padding: 16px;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #a78bfa;
-  font-size: 14px;
-  
-  svg {
-    font-size: 18px;
-  }
-}
-
-// Status Badge (for header)
-.statusBadge {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  letter-spacing: 0.02em;
   
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+  &:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    background: lighten($primary, 5%);
   }
   
-  &.running {
-    background: rgba(16, 185, 129, 0.2);
-    border-color: $success;
-    color: $success;
-    
-    .dot {
-      background: $success;
-      animation: pulse 2s infinite;
-    }
+  &:active {
+    transform: translateX(-50%) translateY(0);
   }
   
-  &.stopped {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    color: #ef4444;
-    
-    .dot {
-      background: #ef4444;
-    }
+  svg {
+    animation: bounce 1s infinite;
   }
 }
 
-// Control Row
-.controlRow {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 16px;
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
 }
 
-.actionSection {
-  width: 100%;
-  max-width: 300px;
+// Styles for Risk Settings (Restored and Improved)
+.riskGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
 }
 
-// Buttons
-.btn {
-  padding: 14px 28px;
+.riskItem {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
   border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 16px 20px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
   transition: all 0.3s ease;
-  border: none;
-  width: 100%;
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
 
-.btnDanger {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  color: white;
-  
-  &:hover:not(:disabled) {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(255, 255, 255, 0.05) 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
   }
 }
 
-.btnIcon {
-  font-size: 18px;
+.riskLabel {
+  font-size: 13px;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
 }
 
+.riskValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  font-family: 'Consolas', 'Monaco', monospace; // Tech look for numbers
+}

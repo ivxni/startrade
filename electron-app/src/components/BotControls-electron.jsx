@@ -64,8 +64,10 @@ const BotControls = () => {
   const [isRunning, setIsRunning] = useState(false);
   const consoleEndRef = useRef(null);
   const consoleContainerRef = useRef(null);
-  const [isAtBottom, setIsAtBottom] = useState(true);
-  const [showScrollButton, setShowScrollButton] = useState(false);
+  
+  // Scroll state
+  const [isAutoScrollEnabled, setIsAutoScrollEnabled] = useState(true);
+  const [hasNewLogs, setHasNewLogs] = useState(false);
   
   // Get risk settings from localStorage or use defaults
   const [maxRisk] = useState(() => parseFloat(localStorage.getItem('maxRisk')) || 0.75);
@@ -73,33 +75,65 @@ const BotControls = () => {
   const [maxPositions] = useState(() => parseInt(localStorage.getItem('maxPositions')) || 5);
   const [minConfidence] = useState(() => parseFloat(localStorage.getItem('minConfidence')) || 55.0);
 
+  // Bot mode selection (AI bot vs XAU rapid scalper)
+  // Force AI mode effectively by initializing to 'ai' and ignoring localStorage for now if it was xau
+  const [botMode, setBotMode] = useState(() => {
+    const saved = localStorage.getItem('botMode');
+    // Force AI mode if saved was xau_rapid, as it is temporarily locked
+    return (saved === 'xau_rapid') ? 'ai' : (saved || 'ai');
+  });
+
+  // XAU rapid scalper settings (stored locally)
+  const [xauLot] = useState(() => parseFloat(localStorage.getItem('xauLot')) || 0.02);
+  const [xauBurst] = useState(() => parseInt(localStorage.getItem('xauBurst')) || 5);
+  const [xauTargetUsd] = useState(() => parseFloat(localStorage.getItem('xauTargetUsd')) || 5.0);
+  const [xauMaxSpreadPips] = useState(() => parseFloat(localStorage.getItem('xauMaxSpreadPips')) || 3.5);
+  const [xauMaxHoldMs] = useState(() => parseInt(localStorage.getItem('xauMaxHoldMs')) || 30000);
+  const [xauPollMs] = useState(() => parseInt(localStorage.getItem('xauPollMs')) || 150);
+  const [xauCooldownMs] = useState(() => parseInt(localStorage.getItem('xauCooldownMs')) || 400);
+
   // Handle console scroll - detect if user scrolled away from bottom
   const handleConsoleScroll = () => {
     if (consoleContainerRef.current) {
       const { scrollTop, scrollHeight, clientHeight } = consoleContainerRef.current;
-      const atBottom = scrollHeight - scrollTop - clientHeight < 50; // 50px threshold
-      setIsAtBottom(atBottom);
-      setShowScrollButton(!atBottom && consoleLogs.length > 10);
+      // Use a small threshold (20px) to determine if we are at the bottom
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 20;
+      
+      if (isAtBottom) {
+        // User is at the bottom -> Enable auto-scroll, hide new logs badge
+        setIsAutoScrollEnabled(true);
+        setHasNewLogs(false);
+      } else {
+        // User scrolled up -> Disable auto-scroll
+        setIsAutoScrollEnabled(false);
+      }
     }
   };
 
-  // Scroll to bottom function
+  // Scroll to bottom function (manual trigger)
   const scrollToBottom = () => {
     if (consoleEndRef.current) {
       consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
-      setIsAtBottom(true);
-      setShowScrollButton(false);
+      // Re-enable auto-scroll immediately
+      setIsAutoScrollEnabled(true);
+      setHasNewLogs(false);
     }
   };
 
-  // Auto-scroll to bottom when new logs arrive (only if user is at bottom)
+  // Effect: Auto-scroll when logs change
   useEffect(() => {
-    if (consoleEndRef.current && isAtBottom) {
-      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    } else if (consoleLogs.length > 0 && !isAtBottom) {
-      setShowScrollButton(true);
+    if (consoleLogs.length === 0) return;
+
+    if (isAutoScrollEnabled) {
+      // Auto-scroll is active -> Scroll to bottom
+      if (consoleEndRef.current) {
+        consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Auto-scroll is inactive (user scrolled up) -> Just notify
+      setHasNewLogs(true);
     }
-  }, [consoleLogs, isAtBottom]);
+  }, [consoleLogs, isAutoScrollEnabled]);
 
   // Subscribe to real-time bot logs (Electron IPC)
   useEffect(() => {
@@ -185,7 +219,10 @@ const BotControls = () => {
    * Start the trading bot (Electron IPC)
    */
   const startBot = async () => {
-    if (activeSymbols.length === 0) {
+    // For XAU mode, symbol selection is forced
+    const symbolsToTrade = botMode === 'xau_rapid' ? ['XAUUSD'] : activeSymbols;
+
+    if (symbolsToTrade.length === 0) {
       addLog('Please select at least one symbol to trade', 'error');
       return;
     }
@@ -199,18 +236,35 @@ const BotControls = () => {
 
     setLoading(true);
     addLog(`Starting bot in ${autoTrade ? 'AUTO-TRADE' : 'SIGNALS ONLY'} mode...`, 'info');
-    addLog(`Trading symbols: ${activeSymbols.join(', ')}`, 'info');
+    addLog(`Bot Mode: ${botMode === 'xau_rapid' ? 'XAU Rapid Scalper' : 'V4.5 AI Bot'}`, 'info');
+    addLog(`Trading symbols: ${symbolsToTrade.join(', ')}`, 'info');
     
     try {
+      // Enforce requested micro-lot for XAU rapid scalper (avoid stale localStorage values)
+      const effectiveXauLot = botMode === 'xau_rapid' ? 0.02 : xauLot;
+      if (botMode === 'xau_rapid') {
+        localStorage.setItem('xauLot', String(effectiveXauLot));
+      }
+
       const config = {
-        symbols: activeSymbols,
+        botMode,
+        symbols: symbolsToTrade,
         mt5Account: mt5Creds.account,
         mt5Password: mt5Creds.password,
         mt5Server: mt5Creds.server,
         maxRisk,
         maxDailyLoss,
         maxPositions,
-        minConfidence
+        minConfidence,
+
+        // XAU Rapid Scalper params (only used in xau_rapid mode)
+        xauLot: effectiveXauLot,
+        xauBurst,
+        xauTargetUsd,
+        xauMaxSpreadPips,
+        xauMaxHoldMs,
+        xauPollMs,
+        xauCooldownMs,
       };
 
       // Call Electron API to start bot
@@ -282,9 +336,14 @@ const BotControls = () => {
   /**
    * Clear console logs
    */
-  const clearLogs = () => {
-    setConsoleLogs([]);
-    addLog('Console cleared', 'info');
+  const clearLogs = async () => {
+    try {
+      setConsoleLogs([]);
+      await window.electron.botLogsClear();
+      addLog('Console cleared', 'info');
+    } catch (error) {
+      console.error('Failed to clear logs:', error);
+    }
   };
 
   // Helper function for accuracy color
@@ -343,12 +402,68 @@ const BotControls = () => {
       {/* Main Control Container */}
       <div className={styles.mainControl}>
 
+        {/* Bot Mode */}
+        <div className={styles.section}>
+          <h2>Bot Mode</h2>
+          <p className={styles.sectionDescription}>
+            Choose which bot to run (AI multi-pair or XAU rapid scalper)
+          </p>
+
+          <div className={styles.modeToggle}>
+            <button
+              className={`${styles.modeButton} ${botMode === 'ai' ? styles.active : ''}`}
+              onClick={() => {
+                if (isRunning) return;
+                setBotMode('ai');
+                localStorage.setItem('botMode', 'ai');
+              }}
+              disabled={isRunning}
+              style={{ borderColor: botMode === 'ai' ? '#10b981' : undefined }}
+            >
+              <span className={styles.modeIcon} style={{ color: botMode === 'ai' ? '#10b981' : undefined }}>
+                <FontAwesomeIcon icon={faRobot} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>V4.5 AI Bot</span>
+                <span className={styles.modeDesc}>Multi-pair Neural Network Trading</span>
+              </div>
+              {botMode === 'ai' && (
+                <div style={{ marginLeft: 'auto', color: '#10b981', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }}></span>
+                  ACTIVE
+                </div>
+              )}
+            </button>
+
+            <button
+              className={`${styles.modeButton}`}
+              disabled={true}
+              style={{ opacity: 0.5, cursor: 'not-allowed', borderStyle: 'dashed' }}
+            >
+              <span className={styles.modeIcon}>
+                <FontAwesomeIcon icon={faLock} />
+              </span>
+              <div className={styles.modeContent}>
+                <span className={styles.modeTitle}>XAU Rapid Scalper</span>
+                <span className={styles.modeDesc}>Temporarily Locked (Maintenance)</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
         {/* Active Symbols */}
         <div className={styles.section}>
           <h2>Active Symbols</h2>
           <p className={styles.sectionDescription}>
             Select which symbols to trade • {getTierName()}
           </p>
+
+          {botMode === 'xau_rapid' && (
+            <div className={styles.upgradeNotice}>
+              <FontAwesomeIcon icon={faRobot} />
+              <span>XAU Rapid Scalper trades ONLY: <strong>XAUUSD</strong> (symbol selection disabled)</span>
+            </div>
+          )}
           
           <div className={styles.symbolGrid}>
             {allSymbols.map(symbol => {
@@ -361,8 +476,8 @@ const BotControls = () => {
                 <button
                   key={symbol}
                   className={`${styles.symbolChip} ${isActive ? styles.active : ''} ${!isAvailable ? styles.disabled : ''}`}
-                  onClick={() => isAvailable && toggleSymbol(symbol)}
-                  disabled={!isAvailable}
+                  onClick={() => botMode !== 'xau_rapid' && isAvailable && toggleSymbol(symbol)}
+                  disabled={!isAvailable || botMode === 'xau_rapid'}
                   title={!isAvailable ? `Upgrade to Monthly/Yearly to unlock ${symbol}` : ''}
                 >
                   <div className={styles.symbolName}>
@@ -537,7 +652,7 @@ const BotControls = () => {
           )}
           
           {/* Jump to bottom button */}
-          {showScrollButton && (
+          {!isAutoScrollEnabled && hasNewLogs && (
             <button 
               className={styles.scrollToBottomBtn}
               onClick={scrollToBottom}

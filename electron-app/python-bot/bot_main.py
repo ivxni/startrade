@@ -31,6 +31,12 @@ except ImportError as e:
     print(f"[BOT] ERROR Failed to import trading bot: {e}")
     sys.exit(1)
 
+try:
+    from xau_rapid_scalper import XauRapidScalper, XauRapidConfig
+except Exception:
+    XauRapidScalper = None
+    XauRapidConfig = None
+
 
 def print_json_log(level: str, message: str, data: dict = None):
     """Print JSON-formatted log for Electron to parse"""
@@ -49,6 +55,7 @@ def print_json_log(level: str, message: str, data: dict = None):
 async def main():
     """Main entry point for the trading bot"""
     parser = argparse.ArgumentParser(description='StarTrade AI Trading Bot')
+    parser.add_argument('--mode', default='ai', choices=['ai', 'xau_rapid'], help='Bot mode: ai (default) or xau_rapid')
     parser.add_argument('--symbols', required=True, help='Comma-separated symbols to trade')
     parser.add_argument('--account', required=True, help='MT5 Account number')
     parser.add_argument('--password', required=True, help='MT5 Password')
@@ -57,6 +64,17 @@ async def main():
     parser.add_argument('--max-daily-loss', type=float, default=8.0, help='Max daily loss (%)')
     parser.add_argument('--max-positions', type=int, default=5, help='Max open positions')
     parser.add_argument('--min-confidence', type=float, default=55.0, help='Min confidence threshold (%)')
+
+    # XAU Rapid Scalper params (only used in --mode xau_rapid)
+    parser.add_argument('--xau-lot', type=float, default=0.02, help='XAU lot size per entry')
+    parser.add_argument('--xau-burst', type=int, default=5, help='How many scale-in entries per cycle')
+    parser.add_argument('--xau-target-usd', type=float, default=5.0, help='Close when floating profit >= target (USD)')
+    parser.add_argument('--xau-max-spread-pips', type=float, default=3.5, help='Max spread in XAU pips (pip_size=0.1)')
+    parser.add_argument('--xau-max-hold-ms', type=int, default=30000, help='Force close after this time (ms)')
+    parser.add_argument('--xau-grace-hold-ms', type=int, default=15000, help='Extra time to recover if slightly negative (ms)')
+    parser.add_argument('--xau-max-loss-usd', type=float, default=30.0, help='Hard stop-loss per cycle (USD)')
+    parser.add_argument('--xau-poll-ms', type=int, default=150, help='Polling interval (ms)')
+    parser.add_argument('--xau-cooldown-ms', type=int, default=400, help='Cooldown between cycles (ms)')
     
     args = parser.parse_args()
     
@@ -64,6 +82,7 @@ async def main():
     symbols = [s.strip().upper() for s in args.symbols.split(',')]
     
     print_json_log("info", "StarTrade Bot Starting...", {
+        "mode": args.mode,
         "symbols": symbols,
         "account": args.account,
         "server": args.server
@@ -79,6 +98,82 @@ async def main():
     
     print_json_log("info", "Risk Settings Applied", risk_settings)
     
+    # Initialize MT5 early (shared for both modes)
+    try:
+        import MetaTrader5 as mt5
+        mt5.shutdown()
+        if not mt5.initialize():
+            print_json_log("error", "Failed to initialize MT5 terminal")
+            sys.exit(1)
+        if not mt5.login(int(args.account), password=args.password, server=args.server):
+            err = mt5.last_error()
+            print_json_log("error", f"MT5 login failed: {err}")
+            sys.exit(1)
+    except Exception as e:
+        print_json_log("error", f"Failed to initialize MT5: {str(e)}")
+        sys.exit(1)
+
+    # MODE: XAU Rapid Scalper (experimental ultra-fast scalper)
+    if args.mode == 'xau_rapid':
+        if XauRapidScalper is None:
+            print_json_log("error", "XAU Rapid Scalper module not available")
+            sys.exit(1)
+
+        # Resolve broker-specific symbol name for XAU (e.g., XAUUSDm, XAUUSD.r)
+        xau_symbol = "XAUUSD"
+        try:
+            if mt5.symbol_info(xau_symbol) is None:
+                syms = mt5.symbols_get()
+                found = None
+                if syms:
+                    for s in syms:
+                        name = getattr(s, "name", "") or ""
+                        upper = name.upper()
+                        if upper.startswith("XAUUSD") or ("XAU" in upper and "USD" in upper) or upper.startswith("GOLD"):
+                            found = name
+                            break
+                if found:
+                    xau_symbol = found
+        except Exception:
+            pass
+
+        cfg = XauRapidConfig(
+            symbol=xau_symbol,
+            # Use momentum-based direction by default (reduces random entries)
+            direction="MOMENTUM",
+            lot=float(args.xau_lot),
+            burst_count=int(args.xau_burst),
+            target_profit_usd=float(args.xau_target_usd),
+            max_spread_pips=float(args.xau_max_spread_pips),
+            max_hold_ms=int(args.xau_max_hold_ms),
+            grace_hold_ms=int(args.xau_grace_hold_ms),
+            max_loss_usd=float(args.xau_max_loss_usd),
+            poll_ms=int(args.xau_poll_ms),
+            cooldown_ms=int(args.xau_cooldown_ms),
+        )
+
+        scalper = XauRapidScalper(mt5=mt5, logger=print_json_log, config=cfg)
+        print_json_log("success", "XAU Rapid Scalper initialized", {
+            "symbol": cfg.symbol,
+            "lot": cfg.lot,
+            "burst": cfg.burst_count,
+            "target_usd": cfg.target_profit_usd
+        })
+
+        try:
+            await scalper.run()
+        except KeyboardInterrupt:
+            print_json_log("info", "XAU Rapid Scalper stopped by user")
+        except Exception as e:
+            print_json_log("error", f"XAU Rapid Scalper error: {str(e)}")
+        finally:
+            try:
+                mt5.shutdown()
+            except Exception:
+                pass
+        return
+
+    # MODE: Standard AI trading bot
     # Initialize bot
     try:
         bot = TradingBot(
@@ -89,9 +184,9 @@ async def main():
             risk_settings=risk_settings,
             symbols=symbols
         )
-        
+
         print_json_log("success", "Bot initialized successfully")
-        
+
     except Exception as e:
         print_json_log("error", f"Failed to initialize bot: {str(e)}")
         sys.exit(1)

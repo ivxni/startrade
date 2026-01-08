@@ -10,7 +10,10 @@ from typing import Dict, List, Tuple
 SESSIONS = {
     'ASIAN': {'start': time(0, 0), 'end': time(9, 0)},    # 00:00-09:00 GMT
     'EUROPEAN': {'start': time(8, 0), 'end': time(17, 0)},  # 08:00-17:00 GMT
-    'US': {'start': time(13, 0), 'end': time(22, 0)},      # 13:00-22:00 GMT
+    # NOTE: Forex markets remain open and tradable well past 22:00 UTC.
+    # We extend to 23:59 UTC to avoid a false "NO_ACTIVE_SESSION" gap (22:00-00:00 UTC),
+    # which was blocking all trades for users trading late evening local time.
+    'US': {'start': time(13, 0), 'end': time(23, 59)},      # 13:00-23:59 GMT
 }
 
 # Overlap sessions (highest volatility)
@@ -114,7 +117,15 @@ def is_optimal_time_for_symbol(symbol: str) -> Tuple[bool, str]:
         (is_optimal, reason)
     """
     # Normalize symbol (remove any suffixes)
-    symbol_clean = symbol.upper().replace('.', '').replace('-', '')
+    # This handles EURUSDp, EURUSD.r, EURUSDm, etc.
+    symbol_clean = symbol.upper()
+    for suffix in ['P', '.R', 'M', '.PRO', '.ECN', '.RAW']:
+        if symbol_clean.endswith(suffix):
+            symbol_clean = symbol_clean[:-len(suffix)]
+            break
+    
+    # Also strip generic dots or dashes if still present
+    symbol_clean = symbol_clean.replace('.', '').replace('-', '')
     
     # Get symbol's optimal sessions
     optimal_sessions = SYMBOL_SESSIONS.get(symbol_clean, None)
@@ -152,7 +163,8 @@ def get_symbol_priority(symbol: str) -> int:
         return 0  # Don't trade
     
     # Overlap sessions get highest priority (most volatile)
-    if 'OVERLAP' in reason or '_' in reason:
+    # (Do NOT use '_' in reason; all reasons contain underscores)
+    if reason.startswith('ASIA_EUROPE_SESSION') or reason.startswith('EUROPE_US_SESSION'):
         return 10
     
     # Regular sessions

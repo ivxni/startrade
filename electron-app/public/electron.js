@@ -213,6 +213,7 @@ ipcMain.handle('bot-start', async (event, config) => {
       cwd = pythonBotPath;
       args = [
         botScript,
+        '--mode', config.botMode || 'ai',
         '--symbols', config.symbols.join(','),
         '--account', config.mt5Account,
         '--password', config.mt5Password,
@@ -220,7 +221,18 @@ ipcMain.handle('bot-start', async (event, config) => {
         '--max-risk', config.maxRisk?.toString() || '0.75',
         '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
         '--max-positions', config.maxPositions?.toString() || '5',
-        '--min-confidence', config.minConfidence?.toString() || '55.0'
+        '--min-confidence', config.minConfidence?.toString() || '55.0',
+
+        // XAU Rapid Scalper params (only used when botMode === 'xau_rapid')
+        '--xau-lot', (config.xauLot?.toString() || '0.02'),
+        '--xau-burst', (config.xauBurst?.toString() || '5'),
+        '--xau-target-usd', (config.xauTargetUsd?.toString() || '5.0'),
+        '--xau-max-spread-pips', (config.xauMaxSpreadPips?.toString() || '3.5'),
+        '--xau-max-hold-ms', (config.xauMaxHoldMs?.toString() || '30000'),
+        '--xau-grace-hold-ms', (config.xauGraceHoldMs?.toString() || '15000'),
+        '--xau-max-loss-usd', (config.xauMaxLossUsd?.toString() || '30.0'),
+        '--xau-poll-ms', (config.xauPollMs?.toString() || '150'),
+        '--xau-cooldown-ms', (config.xauCooldownMs?.toString() || '400')
       ];
     } else {
       // PRODUCTION MODE: Use compiled .exe
@@ -232,6 +244,7 @@ ipcMain.handle('bot-start', async (event, config) => {
       
       cwd = path.dirname(botExecutable);
       args = [
+        '--mode', config.botMode || 'ai',
         '--symbols', config.symbols.join(','),
         '--account', config.mt5Account,
         '--password', config.mt5Password,
@@ -239,7 +252,18 @@ ipcMain.handle('bot-start', async (event, config) => {
         '--max-risk', config.maxRisk?.toString() || '0.75',
         '--max-daily-loss', config.maxDailyLoss?.toString() || '8.0',
         '--max-positions', config.maxPositions?.toString() || '5',
-        '--min-confidence', config.minConfidence?.toString() || '55.0'
+        '--min-confidence', config.minConfidence?.toString() || '55.0',
+
+        // XAU Rapid Scalper params (only used when botMode === 'xau_rapid')
+        '--xau-lot', (config.xauLot?.toString() || '0.02'),
+        '--xau-burst', (config.xauBurst?.toString() || '5'),
+        '--xau-target-usd', (config.xauTargetUsd?.toString() || '5.0'),
+        '--xau-max-spread-pips', (config.xauMaxSpreadPips?.toString() || '3.5'),
+        '--xau-max-hold-ms', (config.xauMaxHoldMs?.toString() || '30000'),
+        '--xau-grace-hold-ms', (config.xauGraceHoldMs?.toString() || '15000'),
+        '--xau-max-loss-usd', (config.xauMaxLossUsd?.toString() || '30.0'),
+        '--xau-poll-ms', (config.xauPollMs?.toString() || '150'),
+        '--xau-cooldown-ms', (config.xauCooldownMs?.toString() || '400')
       ];
     }
     
@@ -441,6 +465,14 @@ ipcMain.handle('bot-status', async () => {
 ipcMain.handle('bot-logs', async (event, limit = 1000) => {
   const logs = botLogs.slice(-limit);
   return logs;
+});
+
+/**
+ * Clear bot logs
+ */
+ipcMain.handle('bot-logs-clear', async () => {
+  botLogs = [];
+  return { success: true };
 });
 
 // ====================================================================

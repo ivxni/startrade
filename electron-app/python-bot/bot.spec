@@ -90,6 +90,7 @@ local_modules = [
     'performance_tracker.py',
     'pandas_ta_compat.py',
     'trading_bot.py',
+    'xau_rapid_scalper.py',
     'trading_sessions.py',  # Trading sessions module
     'test_mt5.py'  # MT5 connection test script
 ]

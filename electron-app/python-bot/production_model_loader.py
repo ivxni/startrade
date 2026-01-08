@@ -113,42 +113,40 @@ class ProductionModelLoader:
         
         try:
             # Filter only numeric features (remove timestamps/strings)
-            # This prevents "float() argument must be... Timestamp" error
             numeric_features = features.select_dtypes(include=[np.number])
             
-            # 1. Scaling (MUST BE FIRST because Scaler was fitted on ALL features)
+            # CRITICAL FIX FOR V4/V5 COMPATIBILITY
+            # We must select the correct features BEFORE scaling, 
+            # otherwise Scaler crashes (mismatch 300 vs 223 features)
+            
+            X_input = numeric_features
+            
+            if required_features:
+                # 1. Create missing columns with 0
+                missing = set(required_features) - set(X_input.columns)
+                for col in missing:
+                    X_input[col] = 0
+                
+                # 2. Select ONLY the required features in CORRECT order
+                X_input = X_input[required_features]
+            
+            # 3. Scaling (Now safe because columns match training exactly)
             if scaler:
                 try:
-                    # We assume 'numeric_features' has the correct columns in correct order 
-                    # (guaranteed by deterministic ProductionFeatureEngineer)
-                    X_scaled_array = scaler.transform(numeric_features.values)
-                    
-                    # Wrap back into DataFrame to allow selection by name
-                    features_scaled = pd.DataFrame(X_scaled_array, columns=numeric_features.columns, index=numeric_features.index)
+                    X_scaled_array = scaler.transform(X_input.values)
+                    # Use scaled values
+                    X = X_scaled_array
                 except ValueError as ve:
-                    # Fallback: If column count mismatch, try to select features first (legacy mode)
-                    # This handles cases where scaler was fitted on selected features (not V4 standard but possible)
-                    logger.warning(f"Scaling failed (mismatch), trying selection first: {ve}")
-                    features_scaled = numeric_features
+                    # If scaler fails even after alignment (rare), fallback to raw
+                    logger.warning(f"Scaling failed: {ve}")
+                    X = X_input.values
             else:
-                features_scaled = numeric_features
-
-            # 2. Feature Selection (V4 Magic)
-            if required_features:
-                # Create missing columns with 0
-                missing = set(required_features) - set(features_scaled.columns)
-                for col in missing:
-                    features_scaled[col] = 0
+                X = X_input.values
                 
-                # Select ONLY the required features in CORRECT order
-                X = features_scaled[required_features].values
-            else:
-                X = features_scaled.values
-                
-            # 3. Predict
+            # 4. Predict
             prediction = model.predict(X)[0]
             
-            # 4. Confidence
+            # 5. Confidence
             if hasattr(model, 'predict_proba'):
                 proba = model.predict_proba(X)[0]
                 confidence = proba.max()

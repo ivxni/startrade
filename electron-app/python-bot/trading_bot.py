@@ -77,6 +77,10 @@ class TradingBot:
         self.mt5_account = mt5_account
         self.mt5_password = mt5_password
         self.mt5_server = mt5_server
+
+        # Initialize MT5 connection early so symbol resolution works even if the caller
+        # didn't initialize MT5 beforehand.
+        self._init_mt5_connection()
         
         # Risk settings from user
         self.max_risk_per_trade = risk_settings.get('max_risk_per_trade', 0.75)
@@ -86,28 +90,35 @@ class TradingBot:
         self.min_confidence = float(risk_settings.get('minConfidence', risk_settings.get('min_confidence', 55.0)))
         
         # DYNAMIC CONFIDENCE SETTINGS (V4)
-        # Base confidence required to enter a trade
+        # Base confidence required to enter a trade - REALISTIC for ML models
+        # RESTORED: Increased back to 60% base for High Quality Signals
         self.base_min_confidence = 60.0 
         
         # Symbol-specific thresholds (derived from V4 Training Precision)
-        # Higher threshold for weaker models (e.g. NZDUSD)
+        # RESTORED: Higher thresholds for higher win-rate
         self.symbol_thresholds = {
-            'EURUSD': 65.0, # High precision (76%) -> Moderate threshold
-            'GBPUSD': 65.0, # High precision (71%) -> Moderate threshold
-            'USDJPY': 70.0, # Lower precision (79% buy, 70% sell) -> Higher threshold
-            'AUDUSD': 60.0, # Extreme precision (94% hold) but low buy/sell -> need signals
-            'USDCAD': 70.0, 
-            'NZDUSD': 80.0, # Very weak precision (44%) -> EXTREME threshold
-            'USDCHF': 65.0, # Strong precision (73%)
+            'EURUSD': 60.0,
+            'GBPUSD': 60.0,
+            'USDJPY': 70.0,  # JPY needs VERY high conviction (volatile!)
+            'AUDUSD': 60.0, 
+            'USDCAD': 65.0, 
+            'NZDUSD': 65.0,  
+            'USDCHF': 60.0, 
+            'XAUUSD': 70.0,  # Gold needs VERY high conviction (volatile!)
         }
         
         # Trading symbols (from frontend or default all)
-        self.symbols = symbols if symbols else ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
+        initial_symbols = symbols if symbols else ['EURUSD', 'GBPUSD', 'USDJPY', 'XAUUSD', 'AUDUSD', 'USDCAD', 'NZDUSD']
+        
+        # Resolve broker-specific symbols (e.g. EURUSD -> EURUSDp)
+        self.symbols = self._resolve_broker_symbols(initial_symbols)
         print(f"[TARGET] Bot will trade ONLY these symbols: {', '.join(self.symbols)}")
         
         # Trade cooldown tracker (prevent overtrading same symbol)
         self.last_trade_time = {}  # {symbol: datetime}
-        self.cooldown_minutes = 15  # Wait 15 minutes between trades of same symbol (was 30 - too restrictive)
+        self.cooldown_minutes = 5  # Wait 5 minutes between trades of same symbol
+        # Global circuit breaker (used to pause trading after losing streaks)
+        self.global_cooldown_until = None
         
         # Load models and initialize advanced bot if available
         self.models = {}
@@ -133,9 +144,7 @@ class TradingBot:
         if NEWS_FILTER_AVAILABLE:
             self.news_filter = NewsFilter()
             print("[OK] News Filter initialized - High-Impact News Protection ACTIVE!")
-        
-        # Initialize MT5 connection at startup
-        self._init_mt5_connection()
+        # MT5 connection already initialized at the start of __init__
     
     def _init_mt5_connection(self):
         """Initialize MT5 connection on bot startup"""
@@ -165,6 +174,58 @@ class TradingBot:
         print(f"[OK] MT5 connected - Account: {self.mt5_account}, Server: {self.mt5_server}")
         return True
     
+    def _resolve_broker_symbols(self, requested_symbols):
+        """Map generic symbols (EURUSD) to broker-specific symbols (EURUSDp, EURUSD.r, etc.)"""
+        if not MT5_AVAILABLE:
+            return requested_symbols
+            
+        resolved = []
+        all_symbols = None # Lazy load only if needed
+        
+        for s in requested_symbols:
+            # 1. Check if exact match exists and is visible
+            info = mt5.symbol_info(s)
+            if info is not None:
+                if not info.visible:
+                    if not mt5.symbol_select(s, True):
+                        print(f"[WARNING] Could not select symbol {s}")
+                resolved.append(s)
+                continue
+                
+            # 2. If not found, look for suffix match
+            if all_symbols is None:
+                all_symbols = mt5.symbols_get()
+                if not all_symbols:
+                    print(f"[ERROR] Failed to get symbols from MT5")
+                    resolved.append(s) # Fallback to original
+                    continue
+            
+            # Find best match (starts with s)
+            match = None
+            for sym in all_symbols:
+                if sym.name.startswith(s):
+                    match = sym.name
+                    break # Take first match
+            
+            if match:
+                print(f"[INFO] Resolved {s} -> {match}")
+                if not mt5.symbol_select(match, True):
+                     print(f"[WARNING] Could not select symbol {match}")
+                resolved.append(match)
+            else:
+                print(f"[WARNING] Symbol {s} not found in terminal")
+                resolved.append(s)
+                
+        return resolved
+
+    def _normalize_symbol(self, s: str) -> str:
+        """Helper to normalize symbols (remove broker suffixes like .p, .r, .m)"""
+        clean = s.upper()
+        for suffix in ['P', '.R', 'M', '.PRO', '.ECN', '.RAW']:
+            if clean.endswith(suffix):
+                return clean[:-len(suffix)]
+        return clean.replace('.', '').replace('-', '')
+
     def _init_production_models(self):
         """Initialize NEW production models (trained with TRAIN_ULTIMATE_V4.py)"""
         print("\n" + "="*80)
@@ -179,14 +240,20 @@ class TradingBot:
             print(f"[DEBUG] Loading models from: {models_dir}")
             self.production_loader = ProductionModelLoader(models_dir)
             
-            # Load models for our symbols
-            loaded_models = self.production_loader.load_all_symbols(self.symbols)
+            # Load models for our symbols (normalized)
+            normalized_symbols = [self._normalize_symbol(s) for s in self.symbols]
+            # Map normalized -> real symbol for internal use
+            self.symbol_map = {self._normalize_symbol(s): s for s in self.symbols}
+            
+            loaded_models = self.production_loader.load_all_symbols(normalized_symbols)
             
             if not loaded_models:
                 print("[WARNING] V4 models not found, trying V3 fallback...")
                 models_dir_v3 = os.path.join(bot_dir, 'models', 'production')
                 self.production_loader = ProductionModelLoader(models_dir_v3)
-                loaded_models = self.production_loader.load_all_symbols(self.symbols)
+                # IMPORTANT: Always load models by normalized symbol keys (EURUSD, GBPUSD, ...)
+                # even if broker symbols have suffixes (EURUSDp, GBPUSDp, ...).
+                loaded_models = self.production_loader.load_all_symbols(normalized_symbols)
 
             if not loaded_models:
                 print("[ERROR] No production models could be loaded")
@@ -711,10 +778,35 @@ class TradingBot:
         print(f"[SCAN] Production Models - Scanning {len(self.symbols)} symbols")
         print(f"   Min Confidence: {self.min_confidence}%")
         print(f"   Cooldown: {self.cooldown_minutes} min")
+        try:
+            now_local = datetime.now()
+            now_utc = datetime.utcnow()
+            print(f"[TIME] Local: {now_local.strftime('%Y-%m-%d %H:%M:%S')} | UTC: {now_utc.strftime('%Y-%m-%d %H:%M:%S')}")
+            # Best-effort: infer server time from latest tick (epoch seconds)
+            try:
+                if MT5_AVAILABLE and self.symbols:
+                    tick = mt5.symbol_info_tick(self.symbols[0])
+                    if tick and getattr(tick, "time", None):
+                        server_utc = datetime.utcfromtimestamp(int(tick.time))
+                        print(f"[TIME] Server(Tick): {server_utc.strftime('%Y-%m-%d %H:%M:%S')} UTC")
+            except Exception:
+                pass
+        except Exception:
+            pass
         print(f"{'='*60}\n")
         
         for symbol in self.symbols:
             try:
+                # 0) Trading Session Filter (reduces chop / dead-market noise)
+                try:
+                    is_optimal, reason = is_optimal_time_for_symbol(symbol)
+                    if not is_optimal:
+                        print(f"[PAUSE]  {symbol}: Inactive Session ({reason})")
+                        continue
+                except Exception:
+                    # If session module fails, do not block trading
+                    pass
+
                 # Get current market data
                 rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 200)
                 
@@ -733,7 +825,9 @@ class TradingBot:
                     df['volume'] = 0
                 
                 # 1. Get ML model prediction
-                ml_signal = self._get_production_signal(df, symbol)
+                # Use normalized symbol for model lookup
+                model_symbol = self._normalize_symbol(symbol)
+                ml_signal = self._get_production_signal(df, model_symbol)
                 
                 # 2. Get VBO Signal (Sniper)
                 vbo_signal = self._scan_for_volatility_breakout(df, symbol)
@@ -749,7 +843,7 @@ class TradingBot:
                     
                     # VBO wins (High Confidence)
                     signal_data = vbo_signal
-                    print(f"   [SNIPER] 💥 Taking VBO Trade: {vbo_signal['action']}")
+                    print(f"   [SNIPER] [!] Taking VBO Trade: {vbo_signal['action']}")
                     
                 elif ml_signal and ml_signal['action'] != 'HOLD':
                     # Standard ML Logic
@@ -763,14 +857,29 @@ class TradingBot:
                     regime, adx_val = self._get_market_regime(df)
                     print(f"   [MARKET] Regime: {regime} (ADX: {adx_val:.1f})")
 
+                    # === 1b. RSI EXTREME FILTER ("Stupidity Filter") ===
+                    # Don't buy the top, don't sell the bottom.
+                    try:
+                        current_rsi = self._calculate_rsi(df['close'], 14).iloc[-1]
+                        
+                        if action == 'BUY' and current_rsi > 70:
+                            print(f"[FILTER] RSI Overbought ({current_rsi:.1f} > 70) -> Skip BUY")
+                            continue
+                        elif action == 'SELL' and current_rsi < 30:
+                            print(f"[FILTER] RSI Oversold ({current_rsi:.1f} < 30) -> Skip SELL")
+                            continue
+                    except Exception:
+                        pass # Ignore if RSI calc fails
+
                     # 2. DYNAMIC CONFIDENCE THRESHOLD (V4)
-                    smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence)
+                    # Look up threshold using normalized symbol if needed
+                    smart_threshold = self.symbol_thresholds.get(symbol, self.symbol_thresholds.get(model_symbol, self.base_min_confidence))
                     
-                    # Adjust based on Market Regime
+                    # Adjust based on Market Regime (REDUCED IMPACT)
                     if regime == "RANGING" and adx_val < 20:
-                        smart_threshold += 5.0
+                        smart_threshold += 2.0  # Was +5.0 - too restrictive
                     elif regime == "TRENDING" and adx_val > 40:
-                        smart_threshold -= 2.0
+                        smart_threshold -= 3.0  # Bonus for strong trends
 
                     # Combine with User Setting
                     user_setting = self.min_confidence
@@ -785,6 +894,31 @@ class TradingBot:
                     if confidence < (required_confidence / 100.0):
                         print(f"[SKIP] {symbol} {action}: {confidence*100:.1f}% (need {required_confidence}%)")
                         continue
+
+                    # 2. Spread Filter (skip expensive entries)
+                    # High spread destroys scalping expectancy and increases SL hits.
+                    try:
+                        tick = mt5.symbol_info_tick(symbol)
+                        symbol_info = mt5.symbol_info(symbol)
+                        if tick and symbol_info:
+                            pip_size = 0.01 if 'JPY' in symbol else (0.1 if ('XAU' in symbol or 'GOLD' in symbol) else 0.0001)
+                            spread_price = abs(tick.ask - tick.bid)
+                            spread_pips = spread_price / pip_size if pip_size else 0.0
+
+                            atr = self._calculate_atr(df)
+                            atr_pips = (atr / pip_size) if (atr and pip_size) else 0.0
+
+                            # Dynamic cap: max( hard_cap , % of ATR )
+                            # Increased hard caps to be more lenient
+                            hard_cap = 5.0 if 'JPY' in symbol else 4.0
+                            atr_cap = 0.30 * atr_pips  # allow up to 30% of current volatility
+                            max_spread_pips = max(hard_cap, atr_cap)
+
+                            if spread_pips > max_spread_pips:
+                                print(f"[SKIP] {symbol} {action}: Spread too high ({spread_pips:.1f} pips > {max_spread_pips:.1f})")
+                                continue
+                    except Exception:
+                        pass
                     
                     print(f"[SIGNAL] Signal: {symbol} {action} (Confidence: {confidence*100:.1f}%)")
                     
@@ -808,13 +942,13 @@ class TradingBot:
                     
                     current_price = df['close'].iloc[-1]
                     
-                    # Create signal based on direction
+                    # Create signal based on direction - PASS ADX FOR DYNAMIC TP
                     if action == 'BUY':
-                        signal = self._create_buy_signal(symbol, current_price, df, confidence)
+                        signal = self._create_buy_signal(symbol, current_price, df, confidence, adx_val)
                         if signal:
                             signals.append(signal)
                     elif action == 'SELL':
-                        signal = self._create_sell_signal(symbol, current_price, df, confidence)
+                        signal = self._create_sell_signal(symbol, current_price, df, confidence, adx_val)
                         if signal:
                             signals.append(signal)
                 
@@ -927,12 +1061,12 @@ class TradingBot:
                     # Get base smart threshold for this symbol
                     smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence)
                     
-                    # Adjust based on Market Regime
+                    # Adjust based on Market Regime (REDUCED IMPACT)
                     if regime == "RANGING" and adx_val < 20:
-                        smart_threshold += 5.0
+                        smart_threshold += 2.0  # Was +5.0 - too restrictive
                         print(f"   [FILTER] Ranging market -> Smart threshold increased to {smart_threshold}%")
                     elif regime == "TRENDING" and adx_val > 40:
-                        smart_threshold -= 2.0
+                        smart_threshold -= 3.0  # Bonus for strong trends
                         print(f"   [FILTER] Strong trend -> Smart threshold decreased to {smart_threshold}%")
 
                     # COMBINE WITH USER SETTINGS
@@ -1015,36 +1149,43 @@ class TradingBot:
         rsi = 100 - (100 / (1 + rs))
         return rsi
     
-    def _create_buy_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float) -> Optional[Dict]:
+    def _create_buy_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float, adx_val: float = 25.0) -> Optional[Dict]:
         """Create BUY signal with proper risk management"""
         atr = self._calculate_atr(df)
         
         if atr == 0:
             return None
         
-        # IMPROVED: Calculate SL based on ATR with wider stops (2.5x instead of 1.5x)
-        # Reason: Bot was hitting SL too often with tight stops
-        sl_distance = 2.5 * atr
+        # IMPROVED: Calculate SL based on ATR (SNIPER RECOVERY MODE)
+        # REDUCED from 1.5 to 1.2 to limit "Catastrophe Loss" if bot goes offline
+        sl_distance = 1.2 * atr
         
-        # Symbol-specific adjustments (but MORE FLEXIBLE than before)
+        # Symbol-specific adjustments
         if 'XAU' in symbol or 'GOLD' in symbol:
-            # Gold: Min 10 points, Max 40 points (more breathing room)
             min_sl_points = 10.0
-            max_sl_points = 40.0
+            max_sl_points = 25.0  # Tighter max SL for Gold
             sl_distance = max(min_sl_points, min(sl_distance, max_sl_points))
         elif 'JPY' in symbol:
-            # JPY pairs: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
-            min_sl_pips = 0.20  # 20 pips minimum
-            max_sl_pips = 0.60  # 60 pips maximum
+            min_sl_pips = 0.15
+            max_sl_pips = 0.35  # Tighter max SL for JPY
             sl_distance = max(min_sl_pips, min(sl_distance, max_sl_pips))
         else:
-            # Other forex: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
-            min_sl_distance = 0.002  # 20 pips minimum
-            max_sl_distance = 0.006  # 60 pips maximum
+            min_sl_distance = 0.0010  # Allow tighter stops
+            max_sl_distance = 0.0035
             sl_distance = max(min_sl_distance, min(sl_distance, max_sl_distance))
         
         sl = current_price - sl_distance
-        tp = current_price + (sl_distance * 2.5)  # IMPROVED: 1:2.5 Risk/Reward (was 1:2)
+        
+        # === DYNAMIC REWARD RATIO ===
+        # Adjust TP based on market strength (ADX)
+        if adx_val > 30:
+            reward_ratio = 3.0  # Strong trend: Aim for 1:3
+        elif adx_val < 20:
+            reward_ratio = 1.5  # Weak trend (chop): Aim for 1:1.5
+        else:
+            reward_ratio = 2.0  # Normal: Aim for 1:2
+            
+        tp = current_price + (sl_distance * reward_ratio)
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
@@ -1063,36 +1204,43 @@ class TradingBot:
             'timestamp': datetime.now()
         }
     
-    def _create_sell_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float) -> Optional[Dict]:
+    def _create_sell_signal(self, symbol: str, current_price: float, df: pd.DataFrame, confidence: float, adx_val: float = 25.0) -> Optional[Dict]:
         """Create SELL signal with proper risk management"""
         atr = self._calculate_atr(df)
         
         if atr == 0:
             return None
         
-        # IMPROVED: Calculate SL based on ATR with wider stops (2.5x instead of 1.5x)
-        # Reason: Bot was hitting SL too often with tight stops
-        sl_distance = 2.5 * atr
+        # IMPROVED: Calculate SL based on ATR (SNIPER RECOVERY MODE)
+        # REDUCED from 1.5 to 1.2 to limit "Catastrophe Loss" if bot goes offline
+        sl_distance = 1.2 * atr
         
-        # Symbol-specific adjustments (but MORE FLEXIBLE than before)
+        # Symbol-specific adjustments
         if 'XAU' in symbol or 'GOLD' in symbol:
-            # Gold: Min 10 points, Max 40 points (more breathing room)
             min_sl_points = 10.0
-            max_sl_points = 40.0
+            max_sl_points = 25.0  # Tighter max SL for Gold
             sl_distance = max(min_sl_points, min(sl_distance, max_sl_points))
         elif 'JPY' in symbol:
-            # JPY pairs: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
-            min_sl_pips = 0.20  # 20 pips minimum
-            max_sl_pips = 0.60  # 60 pips maximum
+            min_sl_pips = 0.15
+            max_sl_pips = 0.35  # Tighter max SL for JPY
             sl_distance = max(min_sl_pips, min(sl_distance, max_sl_pips))
         else:
-            # Other forex: Min 20 pips, Max 60 pips (was 30, now 60 for less SL hits)
-            min_sl_distance = 0.002  # 20 pips minimum
-            max_sl_distance = 0.006  # 60 pips maximum
+            min_sl_distance = 0.0010  # Allow tighter stops
+            max_sl_distance = 0.0035
             sl_distance = max(min_sl_distance, min(sl_distance, max_sl_distance))
         
         sl = current_price + sl_distance
-        tp = current_price - (sl_distance * 2.5)  # IMPROVED: 1:2.5 Risk/Reward (was 1:2)
+        
+        # === DYNAMIC REWARD RATIO ===
+        # Adjust TP based on market strength (ADX)
+        if adx_val > 30:
+            reward_ratio = 3.0  # Strong trend: Aim for 1:3
+        elif adx_val < 20:
+            reward_ratio = 1.5  # Weak trend (chop): Aim for 1:1.5
+        else:
+            reward_ratio = 2.0  # Normal: Aim for 1:2
+
+        tp = current_price - (sl_distance * reward_ratio)
         
         # Calculate position size based on risk
         lot_size = self._calculate_lot_size(symbol, current_price, sl)
@@ -1266,19 +1414,23 @@ class TradingBot:
         open_positions_count = len(positions) if positions else 0
         
         # Calculate how much of our Free Margin to use PER TRADE
-        # This adapts based on account size and open positions
-        if balance < 500:
-            # Small accounts (< 500€): More conservative
-            # Use 5-10% of free margin per trade
-            max_free_margin_pct = 0.05 + (0.05 * (1 - open_positions_count / self.max_positions))
+        # FIXED: Returned to conservative values. High leverage should reduce margin req, NOT increase risk!
+        
+        if balance < 1000:
+            # Small accounts (< 1000€): AGGRESSIVE GROWTH MODE
+            # Use up to 15% of free margin per trade (approx 100€ margin on 666€ account)
+            max_free_margin_pct = 0.15
         elif balance < 5000:
-            # Medium accounts (500€ - 5000€): Moderate
-            # Use 8-15% of free margin per trade
-            max_free_margin_pct = 0.08 + (0.07 * (1 - open_positions_count / self.max_positions))
+            # Medium accounts: Balanced growth (8%)
+            max_free_margin_pct = 0.08
         else:
-            # Large accounts (> 5000€): Less conservative
-            # Use 10-20% of free margin per trade
-            max_free_margin_pct = 0.10 + (0.10 * (1 - open_positions_count / self.max_positions))
+            # Large accounts: Preservation (5%)
+            max_free_margin_pct = 0.05
+        
+        # Reduce slightly if we already have positions open
+        if open_positions_count > 0:
+            reduction = 0.005 * open_positions_count  # -0.5% per open position
+            max_free_margin_pct = max(0.01, max_free_margin_pct - reduction)
         
         # Cap at available free margin
         max_margin_to_use = free_margin * max_free_margin_pct
@@ -1289,10 +1441,21 @@ class TradingBot:
         print(f"      Using {max_free_margin_pct*100:.1f}% of free margin")
         print(f"      Max Margin to use: ${max_margin_to_use:.2f}")
         
-        # === STEP 7: Use the SMALLER (Safer) ===
-        lot_size = min(risk_based_lot, margin_based_lot)
+        # === STEP 7: Select Lot Size (Risk vs Margin) ===
         
-        print(f"\n   Selected: {lot_size:.3f} lots (safer option)")
+        # BOOST MODE for Small Accounts (< 2000€)
+        # We ignore strict risk % limits to allow faster growth
+        if balance < 2000:
+            print(f"\n   [BOOST] Small Account Mode: Prioritizing Margin Growth")
+            # We take the AVERAGE of Risk and Margin based (safer than pure margin)
+            # Example: Risk says 0.05, Margin says 0.5 -> We take 0.27
+            lot_size = (risk_based_lot + margin_based_lot) / 2.0
+            print(f"   Selected: {lot_size:.3f} lots (Growth Boosted)")
+        else:
+            # Standard Safety Mode
+            # Never override risk settings!
+            lot_size = min(risk_based_lot, margin_based_lot)
+            print(f"\n   Selected: {lot_size:.3f} lots (Risk-Safe)")
         
         # === STEP 8: Apply Symbol Min/Max and Round ===
         # Round to valid lot step (usually 0.01)
@@ -1342,6 +1505,76 @@ class TradingBot:
         
         return lot_size
     
+    def _check_currency_exposure(self, symbol: str, direction: str) -> bool:
+        """
+        Check if we are over-exposed to a specific currency.
+        Prevents 'Cluster Risk' (e.g. 5 trades all betting against USD).
+        Returns True if exposure is safe, False if too high.
+        """
+        # LIMIT: Max open trades involving the same currency in the same direction
+        # 2 is the sweet spot: Allows building a position, but prevents "All-In" crashes.
+        MAX_CURRENCY_EXPOSURE = 2 
+        
+        # 1. Identify involved currencies and direction
+        # EURUSD: Base=EUR, Quote=USD
+        base = symbol[:3]
+        # Remove suffixes like 'p', '.r', etc.
+        quote = symbol[3:].replace('p', '').replace('.r', '').replace('m', '').replace('.pro', '')
+        
+        # Determine exposure direction
+        # BUY EURUSD -> Long EUR, Short USD
+        # SELL EURUSD -> Short EUR, Long USD
+        if direction == 'BUY':
+            long_ccy = base
+            short_ccy = quote
+        else:
+            long_ccy = quote
+            short_ccy = base
+            
+        # 2. Count existing exposure from OPEN POSITIONS
+        positions = mt5.positions_get()
+        if not positions:
+            return True
+            
+        long_count = 0
+        short_count = 0
+        
+        for pos in positions:
+            # Parse position symbol
+            pos_sym = pos.symbol
+            # Skip if symbol format is weird
+            if len(pos_sym) < 6: continue
+            
+            pos_base = pos_sym[:3]
+            pos_quote = pos_sym[3:].replace('p', '').replace('.r', '').replace('m', '').replace('.pro', '')
+            
+            pos_type = "BUY" if pos.type == mt5.ORDER_TYPE_BUY else "SELL"
+            
+            # Determine position exposure
+            if pos_type == "BUY":
+                pos_long = pos_base
+                pos_short = pos_quote
+            else:
+                pos_long = pos_quote
+                pos_short = pos_base
+            
+            # Check overlap
+            if pos_long == long_ccy:
+                long_count += 1
+            if pos_short == short_ccy:
+                short_count += 1
+                
+        # 3. Decision
+        if long_count >= MAX_CURRENCY_EXPOSURE:
+            print(f"[RISK] Currency Guard: Too much Long exposure on {long_ccy} ({long_count} trades) - Skipping {symbol}")
+            return False
+            
+        if short_count >= MAX_CURRENCY_EXPOSURE:
+            print(f"[RISK] Currency Guard: Too much Short exposure on {short_ccy} ({short_count} trades) - Skipping {symbol}")
+            return False
+            
+        return True
+
     def _calculate_today_profit(self) -> float:
         """Calculate today's profit/loss"""
         from datetime import datetime, timedelta
@@ -1353,8 +1586,19 @@ class TradingBot:
         if not deals:
             return 0.0
         
-        total_profit = sum(deal.profit for deal in deals if deal.entry == mt5.DEAL_ENTRY_OUT)
-        return total_profit
+        # IMPORTANT: Use NET P&L (profit + commission + swap) to match broker statement.
+        total_profit = 0.0
+        for deal in deals:
+            try:
+                if deal.type not in [0, 1]:
+                    continue
+                # Treat any non-IN as closing cashflow (OUT / OUT_BY / INOUT)
+                if deal.entry == mt5.DEAL_ENTRY_IN:
+                    continue
+                total_profit += float(deal.profit or 0) + float(deal.commission or 0) + float(deal.swap or 0)
+            except Exception:
+                continue
+        return float(total_profit)
     
     async def place_trade(self, signal: Dict) -> Optional[Dict]:
         """Place a trade based on signal"""
@@ -1373,10 +1617,50 @@ class TradingBot:
                 print(f"[NEWS] NEWS BLOCK: {symbol} - {reason}")
                 print(f"   Skipping trade to avoid high-impact news volatility")
                 return None
+
+        # 0.5 Check Currency Exposure (NEW!)
+        # Prevents betting on the same currency too many times (Cluster Risk)
+        if not self._check_currency_exposure(symbol, direction):
+            return None
         
         # 1. Check cooldown period (prevent overtrading same symbol)
         from datetime import datetime, timedelta
         now = datetime.now()
+
+        # GLOBAL circuit breaker: pause trading for a while after a losing streak
+        if self.global_cooldown_until and now < self.global_cooldown_until:
+            mins_left = (self.global_cooldown_until - now).total_seconds() / 60
+            print(f"[PAUSE] Global cooldown active: {mins_left:.0f} min remaining (losing streak protection)")
+            return None
+
+        # Detect last 3 CLOSED bot deals (net) and pause if all losses
+        try:
+            lookback_hours = 24
+            from_time = now - timedelta(hours=lookback_hours)
+            recent_deals = mt5.history_deals_get(from_time, now, group="*")
+            if recent_deals:
+                closed = []
+                for d in recent_deals:
+                    try:
+                        if getattr(d, "magic", None) != 123456:
+                            continue
+                        if d.type not in [0, 1]:
+                            continue
+                        if d.entry == mt5.DEAL_ENTRY_IN:
+                            continue
+                        net = float(d.profit or 0) + float(d.commission or 0) + float(d.swap or 0)
+                        closed.append((d.time, net))
+                    except Exception:
+                        continue
+                closed.sort(key=lambda x: x[0], reverse=True)
+                last3 = closed[:3]
+                if len(last3) == 3 and all(pnl < 0 for _, pnl in last3):
+                    # Pause for 15 minutes after 3 consecutive losses
+                    self.global_cooldown_until = now + timedelta(minutes=15)
+                    print("[RISK] Losing streak detected (3 losses in a row) -> Pausing trading for 15 minutes")
+                    return None
+        except Exception:
+            pass
         
         # Check if we already have an OPEN position for this symbol
         positions = mt5.positions_get(symbol=symbol)

@@ -112,11 +112,14 @@ def get_trades(login, password, server, days=30):
                     entry_map = {0: 'IN', 1: 'OUT', 2: 'INOUT', 3: 'OUT_BY'}
                     entry = entry_map.get(deal.entry, 'OUT')
 
-                    # Robust Exit-Detection:
-                    # Some brokers/accounts mark exits weirdly (especially netting / partial closes).
-                    # If there is ANY cashflow (profit/commission/swap), treat it as an exit.
-                    has_cashflow = (deal.profit != 0) or (deal.commission != 0) or (deal.swap != 0)
-                    if entry == 'IN' and has_cashflow:
+                    # Robust Exit-Detection (SAFE):
+                    # Some brokers/accounts can mislabel exits, but we MUST NOT treat
+                    # commission-on-open as an exit. So we only override IN -> OUT if
+                    # there is clear exit-like cashflow (profit or swap).
+                    # (Commission can be charged on entry, which would otherwise mark
+                    # new positions as "closed losses" in the dashboard.)
+                    has_exit_like_cashflow = (deal.profit != 0) or (deal.swap != 0)
+                    if entry == 'IN' and has_exit_like_cashflow:
                         entry = 'OUT'
                     
                     trades.append({

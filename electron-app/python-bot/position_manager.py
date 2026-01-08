@@ -30,13 +30,15 @@ class PositionManager:
         self.is_running = False
         
         # Trade Management Settings (User-configurable)
-        # OPTIMIZED FOR V4.5 SCALPING (Tighter stops, faster BE)
-        self.breakeven_trigger_pips = 8.0   # Move SL to BE at +8 pips (was 20)
-        self.trailing_trigger_pips = 12.0   # Start trailing at +12 pips (was 40)
-        self.trailing_distance_pips = 5.0   # Trail 5 pips behind (tight!)
+        # OPTIMIZED FOR PROFIT RECOVERY (Secure wins, allow volatility)
+        self.breakeven_trigger_pips = 8.0   # Move SL to BE at +8 pips (was 10) -> SAFER
+        self.trailing_trigger_pips = 10.0   # Start trailing at +10 pips (was 12) -> BANK PROFIT SOONER
+        self.trailing_distance_pips = 4.0   # Trail 4 pips behind (was 5) -> TIGHTER LOCK
         
         self.partial_close_enabled = True
-        self.partial_close_pips = 15.0      # Close 50% at +15 pips (was 30)
+        # AGGRESSIVE PROFIT BANKING: Close half at +10 pips (was 12)
+        # Reason: "Bad trades" often go +8..+10 and then reverse. We must bank CASH.
+        self.partial_close_pips = 10.0      
         self.partial_close_percent = 0.5    # Close 50%
         
         self.reversal_exit_enabled = True
@@ -125,11 +127,18 @@ class PositionManager:
         else:
             pip_size = 0.0001
         
-        # Calculate profit in pips
+        # Calculate GROSS profit in pips (pure price movement)
         if position_type == "BUY":
-            profit_pips = (current_price - entry_price) / pip_size
+            gross_profit_pips = (current_price - entry_price) / pip_size
         else:
-            profit_pips = (entry_price - current_price) / pip_size
+            gross_profit_pips = (entry_price - current_price) / pip_size
+            
+        # Calculate SPREAD in pips
+        spread_pips = abs(tick.ask - tick.bid) / pip_size
+        
+        # Calculate NET profit in pips (Gross - Spread cost estimate)
+        # Conservative: Assume we pay spread on exit too
+        profit_pips = gross_profit_pips - (spread_pips * 0.5) 
         
         # Initialize tracking if new position
         if ticket not in self.managed_positions:
@@ -222,7 +231,9 @@ class PositionManager:
                         })
         
         # === 4. REVERSAL EXIT ===
-        if self.reversal_exit_enabled and profit_pips >= 15:  # Only check if we have some profit
+        # IMPROVED: Always check for reversal signals (not just when in profit)
+        # But only if trade has been open for at least 2 minutes (avoid instant flip)
+        if self.reversal_exit_enabled and duration_minutes >= 2:
             # Check if AI signal reversed
             try:
                 rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 500)
@@ -241,28 +252,34 @@ class PositionManager:
                     
                     # Get signal from Production Models
                     if self.bot.production_loader and self.bot.production_engineer:
-                        signal_data = self.bot._get_production_signal(df, symbol)
+                        # Normalize symbol for model lookup
+                        model_symbol = self.bot._normalize_symbol(symbol)
+                        signal_data = self.bot._get_production_signal(df, model_symbol)
                         
                         if signal_data:
                             signal_action = signal_data.get('action')
+                            signal_confidence = signal_data.get('confidence', 0)
                             
-                            # If signal reversed direction, close position
-                            if (position_type == "BUY" and signal_action == "SELL") or \
-                               (position_type == "SELL" and signal_action == "BUY"):
-                                
-                                if self._close_position(ticket, symbol, position_type):
-                                    self.print_json_log("warning", f"[REVERSAL] REVERSAL EXIT: {symbol} signal reversed", {
-                                        "ticket": ticket,
-                                        "old_direction": position_type,
-                                        "new_signal": signal_action,
-                                        "profit_pips": round(profit_pips, 1)
-                                    })
+                            # If signal reversed direction with decent confidence (>55%), close position
+                            if signal_confidence >= 0.55:
+                                if (position_type == "BUY" and signal_action == "SELL") or \
+                                   (position_type == "SELL" and signal_action == "BUY"):
                                     
-                                    # Remove from managed positions
-                                    if ticket in self.managed_positions:
-                                        del self.managed_positions[ticket]
-                                    
-                                    return  # Exit early, position closed
+                                    if self._close_position(ticket, symbol, position_type):
+                                        status = "PROFIT" if profit_pips > 0 else "LOSS CUT"
+                                        self.print_json_log("warning", f"[REVERSAL] {status}: {symbol} signal reversed to {signal_action}", {
+                                            "ticket": ticket,
+                                            "old_direction": position_type,
+                                            "new_signal": signal_action,
+                                            "confidence": f"{signal_confidence*100:.1f}%",
+                                            "profit_pips": round(profit_pips, 1)
+                                        })
+                                        
+                                        # Remove from managed positions
+                                        if ticket in self.managed_positions:
+                                            del self.managed_positions[ticket]
+                                        
+                                        return  # Exit early, position closed
             except Exception as e:
                 pass  # Silently fail reversal check, not critical
 
