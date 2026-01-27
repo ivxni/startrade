@@ -1,0 +1,159 @@
+2026-01-21 09:10:15,311 - INFO - ================================================================================
+2026-01-21 09:10:15,312 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-21 09:10:15,312 - INFO - Target: 300+ features
+2026-01-21 09:10:15,312 - INFO - ================================================================================
+2026-01-21 09:10:15,334 - INFO - Training EURUSD (Broker: EURUSDp)...
+2026-01-21 09:10:15,335 - ERROR - Failed to fetch data for EURUSDp
+2026-01-21 09:10:15,344 - INFO - Training GBPUSD (Broker: GBPUSDp)...
+2026-01-21 09:10:15,345 - ERROR - Failed to fetch data for GBPUSDp
+2026-01-21 09:10:15,355 - INFO - Training USDJPY (Broker: USDJPYp)...
+2026-01-21 09:10:15,356 - ERROR - Failed to fetch data for USDJPYp
+2026-01-21 09:10:15,365 - INFO - Training AUDUSD (Broker: AUDUSDp)...
+2026-01-21 09:10:15,366 - ERROR - Failed to fetch data for AUDUSDp
+2026-01-21 09:10:15,375 - INFO - Training USDCAD (Broker: USDCADp)...
+2026-01-21 09:10:15,376 - ERROR - Failed to fetch data for USDCADp
+2026-01-21 09:10:15,385 - INFO - Training NZDUSD (Broker: NZDUSDp)...
+2026-01-21 09:10:15,385 - ERROR - Failed to fetch data for NZDUSDp
+2026-01-21 09:10:15,394 - INFO - Training USDCHF (Broker: USDCHFp)...
+2026-01-21 09:10:15,394 - ERROR - Failed to fetch data for USDCHFp
+2026-01-22 08:27:14,098 - INFO - ================================================================================
+2026-01-22 08:27:14,098 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-22 08:27:14,099 - INFO - Target: 300+ features
+2026-01-22 08:27:14,099 - INFO - ================================================================================
+2026-01-22 08:27:14,131 - INFO - Training EURUSD (Broker: EURUSDp)...
+2026-01-22 08:27:14,168 - WARNING - Waiting for data for EURUSDp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:16,169 - WARNING - Waiting for data for EURUSDp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:18,169 - WARNING - Waiting for data for EURUSDp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:20,170 - WARNING - Waiting for data for EURUSDp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:22,171 - WARNING - Waiting for data for EURUSDp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:24,172 - WARNING - Waiting for data for EURUSDp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:26,173 - WARNING - Waiting for data for EURUSDp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:28,174 - WARNING - Waiting for data for EURUSDp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:30,175 - WARNING - Waiting for data for EURUSDp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:32,176 - WARNING - Waiting for data for EURUSDp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:34,177 - ERROR - Failed to fetch data for EURUSDp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:27:34,186 - INFO - Training GBPUSD (Broker: GBPUSDp)...
+2026-01-22 08:27:34,230 - WARNING - Waiting for data for GBPUSDp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:36,231 - WARNING - Waiting for data for GBPUSDp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:38,232 - WARNING - Waiting for data for GBPUSDp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:40,233 - WARNING - Waiting for data for GBPUSDp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:42,234 - WARNING - Waiting for data for GBPUSDp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:44,235 - WARNING - Waiting for data for GBPUSDp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:46,235 - WARNING - Waiting for data for GBPUSDp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:48,238 - WARNING - Waiting for data for GBPUSDp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:50,239 - WARNING - Waiting for data for GBPUSDp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:52,240 - WARNING - Waiting for data for GBPUSDp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:54,241 - ERROR - Failed to fetch data for GBPUSDp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:27:54,251 - INFO - Training USDJPY (Broker: USDJPYp)...
+2026-01-22 08:27:54,293 - WARNING - Waiting for data for USDJPYp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:56,295 - WARNING - Waiting for data for USDJPYp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:27:58,296 - WARNING - Waiting for data for USDJPYp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:00,296 - WARNING - Waiting for data for USDJPYp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:02,297 - WARNING - Waiting for data for USDJPYp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:04,298 - WARNING - Waiting for data for USDJPYp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:06,299 - WARNING - Waiting for data for USDJPYp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:08,300 - WARNING - Waiting for data for USDJPYp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:10,301 - WARNING - Waiting for data for USDJPYp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:12,302 - WARNING - Waiting for data for USDJPYp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:14,303 - ERROR - Failed to fetch data for USDJPYp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:28:14,312 - INFO - Training AUDUSD (Broker: AUDUSDp)...
+2026-01-22 08:28:14,345 - WARNING - Waiting for data for AUDUSDp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:16,346 - WARNING - Waiting for data for AUDUSDp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:18,347 - WARNING - Waiting for data for AUDUSDp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:20,348 - WARNING - Waiting for data for AUDUSDp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:22,349 - WARNING - Waiting for data for AUDUSDp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:24,349 - WARNING - Waiting for data for AUDUSDp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:26,350 - WARNING - Waiting for data for AUDUSDp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:28,351 - WARNING - Waiting for data for AUDUSDp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:30,352 - WARNING - Waiting for data for AUDUSDp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:32,352 - WARNING - Waiting for data for AUDUSDp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:34,353 - ERROR - Failed to fetch data for AUDUSDp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:28:34,362 - INFO - Training USDCAD (Broker: USDCADp)...
+2026-01-22 08:28:34,395 - WARNING - Waiting for data for USDCADp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:36,395 - WARNING - Waiting for data for USDCADp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:38,396 - WARNING - Waiting for data for USDCADp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:40,397 - WARNING - Waiting for data for USDCADp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:42,398 - WARNING - Waiting for data for USDCADp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:44,399 - WARNING - Waiting for data for USDCADp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:46,400 - WARNING - Waiting for data for USDCADp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:48,401 - WARNING - Waiting for data for USDCADp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:50,402 - WARNING - Waiting for data for USDCADp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:52,403 - WARNING - Waiting for data for USDCADp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:54,404 - ERROR - Failed to fetch data for USDCADp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:28:54,413 - INFO - Training NZDUSD (Broker: NZDUSDp)...
+2026-01-22 08:28:54,460 - WARNING - Waiting for data for NZDUSDp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:56,461 - WARNING - Waiting for data for NZDUSDp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:28:58,462 - WARNING - Waiting for data for NZDUSDp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:00,463 - WARNING - Waiting for data for NZDUSDp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:02,464 - WARNING - Waiting for data for NZDUSDp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:04,465 - WARNING - Waiting for data for NZDUSDp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:06,466 - WARNING - Waiting for data for NZDUSDp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:08,467 - WARNING - Waiting for data for NZDUSDp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:10,467 - WARNING - Waiting for data for NZDUSDp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:12,469 - WARNING - Waiting for data for NZDUSDp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:14,469 - ERROR - Failed to fetch data for NZDUSDp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 08:29:14,478 - INFO - Training USDCHF (Broker: USDCHFp)...
+2026-01-22 08:29:14,509 - WARNING - Waiting for data for USDCHFp... (Attempt 1/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:16,509 - WARNING - Waiting for data for USDCHFp... (Attempt 2/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:18,510 - WARNING - Waiting for data for USDCHFp... (Attempt 3/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:20,511 - WARNING - Waiting for data for USDCHFp... (Attempt 4/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:22,511 - WARNING - Waiting for data for USDCHFp... (Attempt 5/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:24,512 - WARNING - Waiting for data for USDCHFp... (Attempt 6/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:26,513 - WARNING - Waiting for data for USDCHFp... (Attempt 7/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:28,514 - WARNING - Waiting for data for USDCHFp... (Attempt 8/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:30,515 - WARNING - Waiting for data for USDCHFp... (Attempt 9/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:32,516 - WARNING - Waiting for data for USDCHFp... (Attempt 10/10) [Error: (-2, 'Terminal: Invalid params')]
+2026-01-22 08:29:34,517 - ERROR - Failed to fetch data for USDCHFp after 10 attempts. Last Error: (-2, 'Terminal: Invalid params')
+2026-01-22 19:06:14,952 - INFO - ================================================================================
+2026-01-22 19:06:14,952 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-22 19:06:14,953 - INFO - Target: 300+ features
+2026-01-22 19:06:14,953 - INFO - ================================================================================
+2026-01-22 19:06:14,989 - INFO - Training EURUSD (Broker: EURUSDp)...
+2026-01-22 19:06:14,990 - INFO -    Trying to fetch 100000 bars for EURUSDp...
+2026-01-22 19:06:14,990 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:06:14,990 - INFO -    Trying to fetch 50000 bars for EURUSDp...
+2026-01-22 19:06:15,138 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:08:18,290 - INFO - [OK] EURUSD: 198 features created
+2026-01-22 19:08:27,157 - INFO - EURUSD Accuracy: 87.70%
+2026-01-22 19:08:27,269 - INFO - Training GBPUSD (Broker: GBPUSDp)...
+2026-01-22 19:08:27,270 - INFO -    Trying to fetch 100000 bars for GBPUSDp...
+2026-01-22 19:08:27,270 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:08:27,270 - INFO -    Trying to fetch 50000 bars for GBPUSDp...
+2026-01-22 19:08:27,381 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:10:31,246 - INFO - [OK] GBPUSD: 198 features created
+2026-01-22 19:10:39,139 - INFO - GBPUSD Accuracy: 80.42%
+2026-01-22 19:10:39,253 - INFO - Training USDJPY (Broker: USDJPYp)...
+2026-01-22 19:10:39,254 - INFO -    Trying to fetch 100000 bars for USDJPYp...
+2026-01-22 19:10:39,254 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:10:39,254 - INFO -    Trying to fetch 50000 bars for USDJPYp...
+2026-01-22 19:10:39,371 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:12:44,328 - INFO - [OK] USDJPY: 198 features created
+2026-01-22 19:12:52,884 - INFO - USDJPY Accuracy: 87.30%
+2026-01-22 19:12:53,000 - INFO - Training AUDUSD (Broker: AUDUSDp)...
+2026-01-22 19:12:53,001 - INFO -    Trying to fetch 100000 bars for AUDUSDp...
+2026-01-22 19:12:53,001 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:12:53,001 - INFO -    Trying to fetch 50000 bars for AUDUSDp...
+2026-01-22 19:12:53,121 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:14:58,992 - INFO - [OK] AUDUSD: 198 features created
+2026-01-22 19:15:06,893 - INFO - AUDUSD Accuracy: 93.62%
+2026-01-22 19:15:06,999 - INFO - Training USDCAD (Broker: USDCADp)...
+2026-01-22 19:15:07,000 - INFO -    Trying to fetch 100000 bars for USDCADp...
+2026-01-22 19:15:07,000 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:15:07,001 - INFO -    Trying to fetch 50000 bars for USDCADp...
+2026-01-22 19:15:07,113 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:17:10,654 - INFO - [OK] USDCAD: 198 features created
+2026-01-22 19:17:17,475 - INFO - USDCAD Accuracy: 87.16%
+2026-01-22 19:17:17,590 - INFO - Training NZDUSD (Broker: NZDUSDp)...
+2026-01-22 19:17:17,590 - INFO -    Trying to fetch 100000 bars for NZDUSDp...
+2026-01-22 19:17:17,590 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:17:17,591 - INFO -    Trying to fetch 50000 bars for NZDUSDp...
+2026-01-22 19:17:17,713 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:19:22,708 - INFO - [OK] NZDUSD: 198 features created
+2026-01-22 19:19:31,613 - INFO - NZDUSD Accuracy: 93.30%
+2026-01-22 19:19:31,725 - INFO - Training USDCHF (Broker: USDCHFp)...
+2026-01-22 19:19:31,725 - INFO -    Trying to fetch 100000 bars for USDCHFp...
+2026-01-22 19:19:31,725 - WARNING -    Invalid params for 100000 bars (History not ready?)
+2026-01-22 19:19:31,725 - INFO -    Trying to fetch 50000 bars for USDCHFp...
+2026-01-22 19:19:31,849 - INFO -    [OK] Loaded 50000 bars
+2026-01-22 19:21:39,016 - INFO - [OK] USDCHF: 198 features created
+2026-01-22 19:21:46,950 - INFO - USDCHF Accuracy: 90.36%

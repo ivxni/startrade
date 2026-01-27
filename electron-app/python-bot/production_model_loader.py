@@ -115,33 +115,76 @@ class ProductionModelLoader:
             # Filter only numeric features (remove timestamps/strings)
             numeric_features = features.select_dtypes(include=[np.number])
             
-            # CRITICAL FIX FOR V4/V5 COMPATIBILITY
-            # We must select the correct features BEFORE scaling, 
-            # otherwise Scaler crashes (mismatch 300 vs 223 features)
+            # CRITICAL FIX FOR V4/V5 COMPATIBILITY (Resilient Loading)
+            # Scenario: Scaler was trained on ALL 198 features, but Model uses only selected 80.
+            # We must Scale FIRST (full set), THEN Filter (subset).
             
             X_input = numeric_features
             
-            if required_features:
-                # 1. Create missing columns with 0
-                missing = set(required_features) - set(X_input.columns)
-                for col in missing:
-                    X_input[col] = 0
-                
-                # 2. Select ONLY the required features in CORRECT order
-                X_input = X_input[required_features]
+            # Check dimensions
+            scaler_needs = 0
+            if scaler and hasattr(scaler, 'n_features_in_'):
+                scaler_needs = scaler.n_features_in_
             
-            # 3. Scaling (Now safe because columns match training exactly)
+            model_needs_subset = False
+            if required_features and scaler_needs > 0:
+                # RELAXED CONDITION: If input has ENOUGH features (>= scaler needs)
+                # This handles cases where Feature Engineer produces 200+ features, Scaler needs 198, and Model needs 80
+                if len(required_features) != scaler_needs and X_input.shape[1] >= scaler_needs:
+                    logger.info(f"🔄 Adaptation: Scaling full set ({scaler_needs}), then selecting subset ({len(required_features)})")
+                    model_needs_subset = True
+            
+            # 1. SCALING PHASE
             if scaler:
                 try:
-                    X_scaled_array = scaler.transform(X_input.values)
-                    # Use scaled values
-                    X = X_scaled_array
-                except ValueError as ve:
-                    # If scaler fails even after alignment (rare), fallback to raw
+                    # If we need to scale full set first
+                    if model_needs_subset:
+                        # Scale the FULL input (or the first N columns the scaler expects)
+                        # Use iloc to be safe if input has MORE features than scaler needs
+                        X_to_scale = X_input.iloc[:, :scaler_needs]
+                        X_scaled_array = scaler.transform(X_to_scale.values)
+                        
+                        # Convert back to DataFrame to allow column selection by name
+                        # We use the columns from X_to_scale to keep names aligned
+                        X_scaled_df = pd.DataFrame(X_scaled_array, columns=X_to_scale.columns, index=X_to_scale.index)
+                        
+                        # NOW select the subset for the model
+                        # Note: This assumes required_features are present in the first scaler_needs columns
+                        # If not, we might need to look at original X_input again, but scaled values are tricky then.
+                        # For now, we assume standard feature order preservation.
+                        available_features = [f for f in required_features if f in X_scaled_df.columns]
+                        if len(available_features) < len(required_features):
+                             logger.warning(f"⚠️ Missing features after scaling: {set(required_features) - set(available_features)}")
+                        
+                        X = X_scaled_df[available_features].values
+                    
+                    else:
+                        # Standard case: Filter first, then scale
+                        # Or if feature counts match perfectly
+                        if required_features:
+                            # Create missing cols if needed
+                            missing = set(required_features) - set(X_input.columns)
+                            for col in missing: X_input[col] = 0
+                            X_input = X_input[required_features]
+                            
+                        X_scaled_array = scaler.transform(X_input.values)
+                        X = X_scaled_array
+                        
+                except Exception as ve:
                     logger.warning(f"Scaling failed: {ve}")
-                    X = X_input.values
+                    # Fallback: Try to just use what we have
+                    if required_features:
+                         X = X_input[required_features].values
+                    else:
+                         X = X_input.values
             else:
-                X = X_input.values
+                # No scaler
+                if required_features:
+                    missing = set(required_features) - set(X_input.columns)
+                    for col in missing: X_input[col] = 0
+                    X = X_input[required_features].values
+                else:
+                    X = X_input.values
                 
             # 4. Predict
             prediction = model.predict(X)[0]

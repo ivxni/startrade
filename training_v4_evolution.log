@@ -1,0 +1,304 @@
+2026-01-15 04:54:46,653 - INFO - ================================================================================
+2026-01-15 04:54:46,653 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-15 04:54:46,653 - INFO - Target: 300+ features
+2026-01-15 04:54:46,653 - INFO - ================================================================================
+2026-01-15 04:54:46,664 - INFO - [OK] MT5 Connected: MetaTrader 5
+2026-01-15 04:54:46,664 - INFO -    [MT5] Searching for broker symbol for EURUSD...
+2026-01-15 04:54:46,678 - INFO - [START] Starting Evolution Training for EURUSD (Broker: EURUSDp)...
+2026-01-15 04:54:46,679 - WARNING -    [MT5] Waiting for data for EURUSDp... (Attempt 1/3)
+2026-01-15 04:54:49,679 - WARNING -    [MT5] Waiting for data for EURUSDp... (Attempt 2/3)
+2026-01-15 04:54:52,680 - WARNING -    [MT5] Waiting for data for EURUSDp... (Attempt 3/3)
+2026-01-15 04:54:55,680 - ERROR - No data for EURUSDp after 3 attempts
+2026-01-15 04:54:55,682 - INFO -    [MT5] Searching for broker symbol for GBPUSD...
+2026-01-15 04:54:55,690 - INFO - [START] Starting Evolution Training for GBPUSD (Broker: GBPUSDp)...
+2026-01-15 04:54:55,691 - WARNING -    [MT5] Waiting for data for GBPUSDp... (Attempt 1/3)
+2026-01-15 04:54:58,692 - WARNING -    [MT5] Waiting for data for GBPUSDp... (Attempt 2/3)
+2026-01-15 04:55:01,693 - WARNING -    [MT5] Waiting for data for GBPUSDp... (Attempt 3/3)
+2026-01-15 04:55:04,693 - ERROR - No data for GBPUSDp after 3 attempts
+2026-01-15 04:55:04,693 - INFO -    [MT5] Searching for broker symbol for USDJPY...
+2026-01-15 04:55:04,701 - INFO - [START] Starting Evolution Training for USDJPY (Broker: USDJPYp)...
+2026-01-15 04:55:04,701 - WARNING -    [MT5] Waiting for data for USDJPYp... (Attempt 1/3)
+2026-01-15 04:55:07,702 - WARNING -    [MT5] Waiting for data for USDJPYp... (Attempt 2/3)
+2026-01-15 04:55:10,703 - WARNING -    [MT5] Waiting for data for USDJPYp... (Attempt 3/3)
+2026-01-15 04:55:13,703 - ERROR - No data for USDJPYp after 3 attempts
+2026-01-15 04:55:13,703 - INFO -    [MT5] Searching for broker symbol for AUDUSD...
+2026-01-15 04:55:13,712 - INFO - [START] Starting Evolution Training for AUDUSD (Broker: AUDUSDp)...
+2026-01-15 04:55:13,712 - WARNING -    [MT5] Waiting for data for AUDUSDp... (Attempt 1/3)
+2026-01-15 04:55:16,713 - WARNING -    [MT5] Waiting for data for AUDUSDp... (Attempt 2/3)
+2026-01-15 04:55:19,714 - WARNING -    [MT5] Waiting for data for AUDUSDp... (Attempt 3/3)
+2026-01-15 04:55:22,714 - ERROR - No data for AUDUSDp after 3 attempts
+2026-01-15 04:55:22,714 - INFO -    [MT5] Searching for broker symbol for USDCAD...
+2026-01-15 04:55:22,722 - INFO - [START] Starting Evolution Training for USDCAD (Broker: USDCADp)...
+2026-01-15 04:55:22,723 - WARNING -    [MT5] Waiting for data for USDCADp... (Attempt 1/3)
+2026-01-15 04:55:25,724 - WARNING -    [MT5] Waiting for data for USDCADp... (Attempt 2/3)
+2026-01-15 04:55:28,724 - WARNING -    [MT5] Waiting for data for USDCADp... (Attempt 3/3)
+2026-01-15 04:55:31,725 - ERROR - No data for USDCADp after 3 attempts
+2026-01-15 04:55:31,726 - INFO -    [MT5] Searching for broker symbol for NZDUSD...
+2026-01-15 04:55:31,735 - INFO - [START] Starting Evolution Training for NZDUSD (Broker: NZDUSDp)...
+2026-01-15 04:55:31,735 - WARNING -    [MT5] Waiting for data for NZDUSDp... (Attempt 1/3)
+2026-01-15 04:55:34,735 - WARNING -    [MT5] Waiting for data for NZDUSDp... (Attempt 2/3)
+2026-01-15 04:55:37,736 - WARNING -    [MT5] Waiting for data for NZDUSDp... (Attempt 3/3)
+2026-01-15 04:55:40,737 - ERROR - No data for NZDUSDp after 3 attempts
+2026-01-15 04:55:40,737 - INFO -    [MT5] Searching for broker symbol for USDCHF...
+2026-01-15 04:55:40,798 - INFO - [START] Starting Evolution Training for USDCHF (Broker: USDCHFp)...
+2026-01-15 04:55:40,799 - WARNING -    [MT5] Waiting for data for USDCHFp... (Attempt 1/3)
+2026-01-15 04:55:43,799 - WARNING -    [MT5] Waiting for data for USDCHFp... (Attempt 2/3)
+2026-01-15 04:55:46,799 - WARNING -    [MT5] Waiting for data for USDCHFp... (Attempt 3/3)
+2026-01-15 04:55:49,800 - ERROR - No data for USDCHFp after 3 attempts
+2026-01-15 04:56:17,612 - INFO - ================================================================================
+2026-01-15 04:56:17,612 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-15 04:56:17,612 - INFO - Target: 300+ features
+2026-01-15 04:56:17,612 - INFO - ================================================================================
+2026-01-15 04:56:17,622 - INFO - [OK] MT5 Connected: MetaTrader 5
+2026-01-15 04:56:17,622 - INFO -    [MT5] Searching for broker symbol for EURUSD...
+2026-01-15 04:56:17,631 - INFO - [START] Starting Evolution Training for EURUSD (Broker: EURUSDp)...
+2026-01-15 04:56:17,673 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-15 04:56:19,674 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-15 04:56:21,674 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-15 04:56:23,674 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-15 04:56:25,675 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-15 04:56:27,675 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-15 04:56:29,676 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-15 04:56:31,676 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-15 04:56:33,677 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-15 04:56:35,678 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-15 04:56:37,690 - INFO -    [MT5] Success! Loaded 50000 bars for EURUSDp
+2026-01-15 04:56:37,699 - INFO -    [MT5] Loaded 50000 bars for EURUSDp
+2026-01-15 04:58:28,774 - INFO - [OK] EURUSD: 198 features created
+2026-01-15 04:58:28,953 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 04:58:29,777 - INFO - [OK] Selected 80 Top Features
+2026-01-15 04:58:29,786 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 04:59:09,299 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 249, 'learning_rate': 0.027653544300308766, 'max_depth': 6, 'subsample': 0.9232725926502231, 'colsample_bytree': 0.9677168233235903, 'gamma': 3.2723942806873008}
+2026-01-15 04:59:09,299 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 04:59:20,975 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 266, 'learning_rate': 0.0921059794123565, 'num_leaves': 22, 'max_depth': 15, 'subsample': 0.9894174749595585, 'colsample_bytree': 0.9329863336974142}
+2026-01-15 04:59:20,975 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 04:59:32,308 - INFO - [RESULT] EURUSD Ensemble Results:
+2026-01-15 04:59:32,309 - INFO - Accuracy: 88.49%
+2026-01-15 04:59:32,313 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.89      0.99      0.94      6506
+         BUY       0.75      0.18      0.29       492
+        SELL       0.73      0.20      0.31       502
+
+    accuracy                           0.88      7500
+   macro avg       0.79      0.46      0.51      7500
+weighted avg       0.87      0.88      0.85      7500
+
+2026-01-15 04:59:32,360 - INFO - [SAVED] Ensemble saved for EURUSD
+2026-01-15 04:59:32,372 - INFO -    [MT5] Searching for broker symbol for GBPUSD...
+2026-01-15 04:59:32,384 - INFO - [START] Starting Evolution Training for GBPUSD (Broker: GBPUSDp)...
+2026-01-15 04:59:32,424 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-15 04:59:34,425 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-15 04:59:36,425 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-15 04:59:38,426 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-15 04:59:40,427 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-15 04:59:42,428 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-15 04:59:44,428 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-15 04:59:46,429 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-15 04:59:48,429 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-15 04:59:50,430 - WARNING -    [MT5] Waiting for data for GBPUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-15 04:59:52,435 - INFO -    [MT5] Success! Loaded 50000 bars for GBPUSDp
+2026-01-15 04:59:52,440 - INFO -    [MT5] Loaded 50000 bars for GBPUSDp
+2026-01-15 05:01:41,773 - INFO - [OK] GBPUSD: 198 features created
+2026-01-15 05:01:41,951 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:01:42,734 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:01:42,741 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:02:18,972 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 409, 'learning_rate': 0.05922168450355125, 'max_depth': 9, 'subsample': 0.85165224948285, 'colsample_bytree': 0.9873689958720722, 'gamma': 4.854077882945221}
+2026-01-15 05:02:18,972 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:02:38,096 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 509, 'learning_rate': 0.034613855932859774, 'num_leaves': 44, 'max_depth': 6, 'subsample': 0.6969190453141639, 'colsample_bytree': 0.932637746288809}
+2026-01-15 05:02:38,096 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:02:49,320 - INFO - [RESULT] GBPUSD Ensemble Results:
+2026-01-15 05:02:49,320 - INFO - Accuracy: 81.05%
+2026-01-15 05:02:49,324 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.82      0.98      0.89      5839
+         BUY       0.69      0.23      0.34       827
+        SELL       0.75      0.19      0.30       834
+
+    accuracy                           0.81      7500
+   macro avg       0.75      0.47      0.51      7500
+weighted avg       0.80      0.81      0.77      7500
+
+2026-01-15 05:02:49,402 - INFO - [SAVED] Ensemble saved for GBPUSD
+2026-01-15 05:02:49,416 - INFO -    [MT5] Searching for broker symbol for USDJPY...
+2026-01-15 05:02:49,428 - INFO - [START] Starting Evolution Training for USDJPY (Broker: USDJPYp)...
+2026-01-15 05:02:49,477 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 150000)... (Attempt 1/5)
+2026-01-15 05:02:51,478 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 150000)... (Attempt 2/5)
+2026-01-15 05:02:53,479 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 150000)... (Attempt 3/5)
+2026-01-15 05:02:55,479 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 150000)... (Attempt 4/5)
+2026-01-15 05:02:57,480 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 150000)... (Attempt 5/5)
+2026-01-15 05:02:59,481 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 100000)... (Attempt 1/5)
+2026-01-15 05:03:01,481 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 100000)... (Attempt 2/5)
+2026-01-15 05:03:03,482 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 100000)... (Attempt 3/5)
+2026-01-15 05:03:05,482 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 100000)... (Attempt 4/5)
+2026-01-15 05:03:07,483 - WARNING -    [MT5] Waiting for data for USDJPYp (Target: 100000)... (Attempt 5/5)
+2026-01-15 05:03:09,489 - INFO -    [MT5] Success! Loaded 50000 bars for USDJPYp
+2026-01-15 05:03:09,493 - INFO -    [MT5] Loaded 50000 bars for USDJPYp
+2026-01-15 05:05:24,339 - INFO - [OK] USDJPY: 198 features created
+2026-01-15 05:05:24,534 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:05:25,350 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:05:25,358 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:05:54,361 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 311, 'learning_rate': 0.06915465422426471, 'max_depth': 8, 'subsample': 0.8019135536770288, 'colsample_bytree': 0.8239069369853115, 'gamma': 0.4717262615024692}
+2026-01-15 05:05:54,362 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:06:05,593 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 532, 'learning_rate': 0.061070479239916896, 'num_leaves': 54, 'max_depth': 3, 'subsample': 0.7013123799892261, 'colsample_bytree': 0.8179891339470144}
+2026-01-15 05:06:05,593 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:06:31,201 - INFO - [RESULT] USDJPY Ensemble Results:
+2026-01-15 05:06:31,202 - INFO - Accuracy: 53.53%
+2026-01-15 05:06:31,206 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.00      0.00      0.00        86
+         BUY       0.60      0.34      0.44      3846
+        SELL       0.51      0.76      0.61      3568
+
+    accuracy                           0.54      7500
+   macro avg       0.37      0.37      0.35      7500
+weighted avg       0.55      0.54      0.51      7500
+
+2026-01-15 05:06:31,299 - INFO - [SAVED] Ensemble saved for USDJPY
+2026-01-15 05:06:31,326 - INFO -    [MT5] Searching for broker symbol for AUDUSD...
+2026-01-15 05:06:31,337 - INFO - [START] Starting Evolution Training for AUDUSD (Broker: AUDUSDp)...
+2026-01-15 05:06:31,374 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-15 05:06:33,375 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-15 05:06:35,376 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-15 05:06:37,377 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-15 05:06:39,377 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-15 05:06:41,378 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-15 05:06:43,379 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-15 05:06:45,379 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-15 05:06:47,380 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-15 05:06:49,381 - WARNING -    [MT5] Waiting for data for AUDUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-15 05:06:51,395 - INFO -    [MT5] Success! Loaded 50000 bars for AUDUSDp
+2026-01-15 05:06:51,402 - INFO -    [MT5] Loaded 50000 bars for AUDUSDp
+2026-01-15 05:09:04,493 - INFO - [OK] AUDUSD: 198 features created
+2026-01-15 05:09:04,701 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:09:05,457 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:09:05,466 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:09:56,151 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 348, 'learning_rate': 0.02872408997573063, 'max_depth': 3, 'subsample': 0.6568252716663788, 'colsample_bytree': 0.9238326961342, 'gamma': 4.502004849372247}
+2026-01-15 05:09:56,152 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:10:16,561 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 433, 'learning_rate': 0.03515284121908188, 'num_leaves': 73, 'max_depth': 3, 'subsample': 0.6526394678720542, 'colsample_bytree': 0.7884127642025491}
+2026-01-15 05:10:16,561 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:10:25,040 - INFO - [RESULT] AUDUSD Ensemble Results:
+2026-01-15 05:10:25,040 - INFO - Accuracy: 93.31%
+2026-01-15 05:10:25,044 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.95      0.98      0.96      6918
+         BUY       0.64      0.26      0.37       266
+        SELL       0.60      0.39      0.47       316
+
+    accuracy                           0.93      7500
+   macro avg       0.73      0.54      0.60      7500
+weighted avg       0.92      0.93      0.92      7500
+
+2026-01-15 05:10:25,114 - INFO - [SAVED] Ensemble saved for AUDUSD
+2026-01-15 05:10:25,131 - INFO -    [MT5] Searching for broker symbol for USDCAD...
+2026-01-15 05:10:25,142 - INFO - [START] Starting Evolution Training for USDCAD (Broker: USDCADp)...
+2026-01-15 05:10:25,181 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 150000)... (Attempt 1/5)
+2026-01-15 05:10:27,182 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 150000)... (Attempt 2/5)
+2026-01-15 05:10:29,183 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 150000)... (Attempt 3/5)
+2026-01-15 05:10:31,183 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 150000)... (Attempt 4/5)
+2026-01-15 05:10:33,184 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 150000)... (Attempt 5/5)
+2026-01-15 05:10:35,185 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 100000)... (Attempt 1/5)
+2026-01-15 05:10:37,185 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 100000)... (Attempt 2/5)
+2026-01-15 05:10:39,186 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 100000)... (Attempt 3/5)
+2026-01-15 05:10:41,186 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 100000)... (Attempt 4/5)
+2026-01-15 05:10:43,187 - WARNING -    [MT5] Waiting for data for USDCADp (Target: 100000)... (Attempt 5/5)
+2026-01-15 05:10:45,204 - INFO -    [MT5] Success! Loaded 50000 bars for USDCADp
+2026-01-15 05:10:45,208 - INFO -    [MT5] Loaded 50000 bars for USDCADp
+2026-01-15 05:13:00,301 - INFO - [OK] USDCAD: 198 features created
+2026-01-15 05:13:00,493 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:13:01,304 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:13:01,313 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:13:44,263 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 563, 'learning_rate': 0.01300503236636719, 'max_depth': 4, 'subsample': 0.7659112139243318, 'colsample_bytree': 0.9254371141126374, 'gamma': 4.210019639871866}
+2026-01-15 05:13:44,263 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:13:57,952 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 379, 'learning_rate': 0.08022477443725513, 'num_leaves': 26, 'max_depth': 3, 'subsample': 0.8585589805389273, 'colsample_bytree': 0.9829973939672035}
+2026-01-15 05:13:57,952 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:14:11,393 - INFO - [RESULT] USDCAD Ensemble Results:
+2026-01-15 05:14:11,393 - INFO - Accuracy: 87.51%
+2026-01-15 05:14:11,399 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.88      0.99      0.93      6469
+         BUY       0.73      0.12      0.21       516
+        SELL       0.76      0.14      0.24       515
+
+    accuracy                           0.88      7500
+   macro avg       0.79      0.42      0.46      7500
+weighted avg       0.86      0.88      0.83      7500
+
+2026-01-15 05:14:11,472 - INFO - [SAVED] Ensemble saved for USDCAD
+2026-01-15 05:14:11,485 - INFO -    [MT5] Searching for broker symbol for NZDUSD...
+2026-01-15 05:14:11,496 - INFO - [START] Starting Evolution Training for NZDUSD (Broker: NZDUSDp)...
+2026-01-15 05:14:11,540 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-15 05:14:13,541 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-15 05:14:15,542 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-15 05:14:17,542 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-15 05:14:19,543 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-15 05:14:21,543 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-15 05:14:23,544 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-15 05:14:25,545 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-15 05:14:27,546 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-15 05:14:29,546 - WARNING -    [MT5] Waiting for data for NZDUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-15 05:14:31,561 - INFO -    [MT5] Success! Loaded 50000 bars for NZDUSDp
+2026-01-15 05:14:31,565 - INFO -    [MT5] Loaded 50000 bars for NZDUSDp
+2026-01-15 05:16:44,784 - INFO - [OK] NZDUSD: 198 features created
+2026-01-15 05:16:44,979 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:16:45,753 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:16:45,762 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:17:31,600 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 568, 'learning_rate': 0.07235187373422503, 'max_depth': 4, 'subsample': 0.6104262312713465, 'colsample_bytree': 0.6245949242652699, 'gamma': 1.7591445317975958}
+2026-01-15 05:17:31,600 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:17:49,943 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 449, 'learning_rate': 0.07019958378254011, 'num_leaves': 22, 'max_depth': 7, 'subsample': 0.9079678908994021, 'colsample_bytree': 0.6206287236509693}
+2026-01-15 05:17:49,943 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:18:03,605 - INFO - [RESULT] NZDUSD Ensemble Results:
+2026-01-15 05:18:03,605 - INFO - Accuracy: 92.89%
+2026-01-15 05:18:03,609 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.93      1.00      0.96      6971
+         BUY       1.00      0.00      0.01       261
+        SELL       0.27      0.01      0.02       268
+
+    accuracy                           0.93      7500
+   macro avg       0.73      0.34      0.33      7500
+weighted avg       0.91      0.93      0.90      7500
+
+2026-01-15 05:18:03,688 - INFO - [SAVED] Ensemble saved for NZDUSD
+2026-01-15 05:18:03,701 - INFO -    [MT5] Searching for broker symbol for USDCHF...
+2026-01-15 05:18:03,713 - INFO - [START] Starting Evolution Training for USDCHF (Broker: USDCHFp)...
+2026-01-15 05:18:03,747 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 150000)... (Attempt 1/5)
+2026-01-15 05:18:05,748 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 150000)... (Attempt 2/5)
+2026-01-15 05:18:07,749 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 150000)... (Attempt 3/5)
+2026-01-15 05:18:09,749 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 150000)... (Attempt 4/5)
+2026-01-15 05:18:11,749 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 150000)... (Attempt 5/5)
+2026-01-15 05:18:13,750 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 100000)... (Attempt 1/5)
+2026-01-15 05:18:15,750 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 100000)... (Attempt 2/5)
+2026-01-15 05:18:17,751 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 100000)... (Attempt 3/5)
+2026-01-15 05:18:19,752 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 100000)... (Attempt 4/5)
+2026-01-15 05:18:21,753 - WARNING -    [MT5] Waiting for data for USDCHFp (Target: 100000)... (Attempt 5/5)
+2026-01-15 05:18:23,769 - INFO -    [MT5] Success! Loaded 50000 bars for USDCHFp
+2026-01-15 05:18:23,773 - INFO -    [MT5] Loaded 50000 bars for USDCHFp
+2026-01-15 05:20:37,964 - INFO - [OK] USDCHF: 198 features created
+2026-01-15 05:20:38,167 - INFO - [INFO] Selecting best 80 features from 198 candidates...
+2026-01-15 05:20:38,942 - INFO - [OK] Selected 80 Top Features
+2026-01-15 05:20:38,951 - INFO -    [OPTUNA] Optimizing XGBoost...
+2026-01-15 05:21:27,047 - INFO -    [OPTUNA] XGBoost Best: {'n_estimators': 336, 'learning_rate': 0.06472367211183255, 'max_depth': 6, 'subsample': 0.7447602886631182, 'colsample_bytree': 0.6900728519006717, 'gamma': 2.74711814377}
+2026-01-15 05:21:27,047 - INFO -    [OPTUNA] Optimizing LightGBM...
+2026-01-15 05:21:41,683 - INFO -    [OPTUNA] LightGBM Best: {'n_estimators': 298, 'learning_rate': 0.0960448114944556, 'num_leaves': 82, 'max_depth': 5, 'subsample': 0.7773198919999348, 'colsample_bytree': 0.8465927370542458}
+2026-01-15 05:21:41,684 - INFO - [TRAIN] Training Voting Ensemble with 2 models...
+2026-01-15 05:21:50,617 - INFO - [RESULT] USDCHF Ensemble Results:
+2026-01-15 05:21:50,617 - INFO - Accuracy: 92.23%
+2026-01-15 05:21:50,621 - INFO - 
+              precision    recall  f1-score   support
+
+        HOLD       0.94      0.98      0.96      6747
+         BUY       0.66      0.45      0.54       374
+        SELL       0.71      0.37      0.48       379
+
+    accuracy                           0.92      7500
+   macro avg       0.77      0.60      0.66      7500
+weighted avg       0.91      0.92      0.91      7500
+
+2026-01-15 05:21:50,675 - INFO - [SAVED] Ensemble saved for USDCHF

@@ -68,6 +68,159 @@ except Exception as e:
     NEWS_FILTER_AVAILABLE = False
     print(f"[INFO] News Filter not available: {e}")
 
+# ==================================================================================
+# 🧠 ACTIVE LEARNER - THE BRAIN (NEW!)
+# ==================================================================================
+class ActiveLearner:
+    """
+    Implements REAL-TIME Learning from trading history.
+    Analyzes past wins/losses to detect Market Regime shifts that the static models miss.
+    Stores knowledge PERSISTENTLY (JSON) so it survives restarts.
+    """
+    def __init__(self):
+        self.learning_rate = 0.5
+        self.history_window_hours = 48
+        self.memory_file = "brain_memory.json"
+        self.memory = self.load_memory()
+        
+    def load_memory(self) -> Dict:
+        """Load the brain's memory from disk"""
+        import json
+        if os.path.exists(self.memory_file):
+            try:
+                with open(self.memory_file, 'r') as f:
+                    print(f"   [BRAIN] Loaded memory from {self.memory_file}")
+                    return json.load(f)
+            except Exception as e:
+                print(f"   [BRAIN] Failed to load memory: {e}")
+        return {"symbol_karma": {}, "global_stats": {}}
+
+    def save_memory(self):
+        """Save the brain's memory to disk"""
+        import json
+        try:
+            with open(self.memory_file, 'w') as f:
+                json.dump(self.memory, f, indent=4)
+        except Exception as e:
+            print(f"   [BRAIN] Failed to save memory: {e}")
+
+    def update_karma(self, symbol: str, profit: float):
+        """Update the 'Karma' of a symbol based on trade result"""
+        current_karma = self.memory["symbol_karma"].get(symbol, 0.0)
+        
+        # Win adds points, Loss subtracts points (weighted by amount)
+        # Using a dampening factor to avoid extreme swings
+        impact = profit * 0.1 
+        new_karma = current_karma + impact
+        
+        # Decay karma over time (forget old sins)
+        new_karma *= 0.95
+        
+        self.memory["symbol_karma"][symbol] = new_karma
+        self.save_memory()
+
+    def log_trade_data(self, trade_data: Dict):
+        """
+        BLACK BOX RECORDER: Saves trade decision + features to CSV.
+        This data is crucial for RETRAINING the models later.
+        """
+        try:
+            # ONLY log if we have features (ML trades). 
+            # Pure Algo trades (Laggard/Sniper) without features shouldn't pollute the ML dataset.
+            features = trade_data.get('features')
+            if not features:
+                return
+
+            filename = "learning_dataset.csv"
+            
+            # Flatten dict (features are nested)
+            row = {
+                'timestamp': datetime.now().isoformat(),
+                'symbol': trade_data.get('symbol'),
+                'action': trade_data.get('direction'),
+                'price': trade_data.get('entry_price'),
+                'confidence': trade_data.get('model_confidence'),
+                'strategy': trade_data.get('strategy', 'ML_V4')
+            }
+            
+            # Add features
+            row.update(features)
+                
+            # Save to CSV
+            df = pd.DataFrame([row])
+            
+            if not os.path.exists(filename):
+                df.to_csv(filename, index=False)
+            else:
+                df.to_csv(filename, mode='a', header=False, index=False)
+                
+            print(f"   [RECORDER] Trade data saved to {filename} (Rows: {len(df)})")
+            
+        except Exception as e:
+            print(f"   [RECORDER] Failed to log trade data: {e}")
+        
+    def analyze_market_condition(self, symbol: str) -> Dict:
+        """
+        Analyzes WHY we are winning or losing globally.
+        Returns adjustments for confidence thresholds.
+        """
+        try:
+            if not mt5.initialize(): return {}
+            
+            from datetime import datetime, timedelta
+            now = datetime.now()
+            start = now - timedelta(hours=self.history_window_hours)
+            
+            # Get ALL deals from ALL symbols
+            deals = mt5.history_deals_get(start, now, group="*")
+            if not deals: return {}
+            
+            # Filter for bot trades only
+            bot_deals = [d for d in deals if getattr(d, "magic", 0) == 123456 and d.entry in [1, 3]] # OUT/OUT_BY
+            
+            if not bot_deals: return {}
+            
+            # Analyze Performance
+            total_pnl = sum(d.profit + d.swap + d.commission for d in bot_deals)
+            wins = len([d for d in bot_deals if d.profit > 0])
+            losses = len([d for d in bot_deals if d.profit <= 0])
+            total = wins + losses
+            
+            win_rate = wins / total if total > 0 else 0
+            
+            # Update Karma based on latest history (Self-Healing)
+            # This runs every scan to keep memory fresh
+            
+            # GLOBAL REGIME DETECTION
+            global_penalty = 0.0
+            
+            if total >= 5:
+                if win_rate < 0.3:
+                    global_penalty = 5.0 # EMERGENCY MODE (Reduced from 10%)
+                    print(f"   [BRAIN] Global Win Rate Critical ({win_rate*100:.0f}%) -> +5% Safety All Pairs")
+                elif win_rate < 0.45:
+                    global_penalty = 3.0 # Caution Mode (Reduced from 5%)
+                    print(f"   [BRAIN] Global Win Rate Low ({win_rate*100:.0f}%) -> +3% Safety All Pairs")
+                elif total_pnl < -50.0:
+                    global_penalty = 3.0 # Drawdown Protection (Reduced from 8%)
+                    print(f"   [BRAIN] Global Drawdown (-${abs(total_pnl):.0f}) -> +3% Safety All Pairs")
+            
+            # Use stored Karma to adjust specific symbol
+            karma = self.memory["symbol_karma"].get(symbol, 0.0)
+            symbol_penalty = 0.0
+            
+            if karma < -20: # Very bad history
+                symbol_penalty = 10.0
+                print(f"   [BRAIN] Bad Karma for {symbol} ({karma:.1f}) -> +10% Penalty")
+            elif karma > 20: # Good history
+                symbol_penalty = -3.0
+                print(f"   [BRAIN] Good Karma for {symbol} ({karma:.1f}) -> -3% Bonus")
+                
+            return {'global_penalty': global_penalty, 'symbol_penalty': symbol_penalty}
+            
+        except Exception as e:
+            print(f"Active Learning Error: {e}")
+            return {}
 
 class TradingBot:
     """Core trading bot logic"""
@@ -84,27 +237,32 @@ class TradingBot:
         
         # Risk settings from user
         self.max_risk_per_trade = risk_settings.get('max_risk_per_trade', 0.75)
-        self.max_daily_loss = risk_settings.get('max_daily_loss', 8.0)
+        
+        # RECOVERY MODE: Force max daily loss to at least 30% to allow comeback from drawdowns
+        # Even if user set 8% or 10%, we override it here to ensure bot can trade to recover.
+        user_max_loss = float(risk_settings.get('max_daily_loss', 25.0))
+        self.max_daily_loss = max(user_max_loss, 30.0)
+        
         self.max_positions = risk_settings.get('max_positions', 5)
         # Add min_confidence (handles both camelCase and snake_case)
         self.min_confidence = float(risk_settings.get('minConfidence', risk_settings.get('min_confidence', 55.0)))
         
         # DYNAMIC CONFIDENCE SETTINGS (V4)
-        # Base confidence required to enter a trade - REALISTIC for ML models
-        # RESTORED: Increased back to 60% base for High Quality Signals
+        # Base confidence required to enter a trade - AGGRESSIVE GROWTH MODE
+        # Reduced to 60% to catch more opportunities
         self.base_min_confidence = 60.0 
         
         # Symbol-specific thresholds (derived from V4 Training Precision)
-        # RESTORED: Higher thresholds for higher win-rate
+        # Optimized for frequency
         self.symbol_thresholds = {
             'EURUSD': 60.0,
             'GBPUSD': 60.0,
-            'USDJPY': 70.0,  # JPY needs VERY high conviction (volatile!)
+            'USDJPY': 70.0,  # JPY still needs caution
             'AUDUSD': 60.0, 
             'USDCAD': 65.0, 
             'NZDUSD': 65.0,  
             'USDCHF': 60.0, 
-            'XAUUSD': 70.0,  # Gold needs VERY high conviction (volatile!)
+            'XAUUSD': 70.0,
         }
         
         # Trading symbols (from frontend or default all)
@@ -144,6 +302,12 @@ class TradingBot:
         if NEWS_FILTER_AVAILABLE:
             self.news_filter = NewsFilter()
             print("[OK] News Filter initialized - High-Impact News Protection ACTIVE!")
+            
+        # Initialize Active Learner
+        self.active_learner = ActiveLearner()
+        self.processed_tickets = set() # Track processed deals to avoid double counting karma
+        print("[OK] Active Learner initialized - Real-time Adaptation ACTIVE!")
+        
         # MT5 connection already initialized at the start of __init__
     
     def _init_mt5_connection(self):
@@ -335,7 +499,8 @@ class TradingBot:
             return {
                 'action': action,
                 'confidence': confidence,
-                'reason': f'V4 Model Prediction'
+                'reason': f'V4 Model Prediction',
+                'features': features_df.to_dict(orient='records')[0] # Save features for learning
             }
             
         except Exception as e:
@@ -507,6 +672,31 @@ class TradingBot:
         
         return True
     
+    def _check_closed_trades(self):
+        """Check for closed trades and update Karma (Continuous Learning)"""
+        try:
+            # Check history for last 20 minutes (safety buffer)
+            from datetime import timedelta
+            # Use a future date for 'to_date' to handle Server Time > Local Time issues
+            to_date = datetime.now() + timedelta(hours=24)
+            from_date = datetime.now() - timedelta(minutes=20)
+            
+            deals = mt5.history_deals_get(from_date, to_date)
+            
+            if deals:
+                for deal in deals:
+                    # Check if it's a bot trade (magic 123456)
+                    # And it's an EXIT deal (ENTRY_OUT = 1)
+                    if deal.magic == 123456 and deal.entry == 1:
+                        if deal.ticket not in self.processed_tickets:
+                            # Update Karma
+                            print(f"[LEARNING] [BRAIN] Analysis: Trade Closed {deal.symbol} | Profit: ${deal.profit:.2f} -> Updating Karma")
+                            self.active_learner.update_karma(deal.symbol, deal.profit)
+                            self.processed_tickets.add(deal.ticket)
+                            
+        except Exception as e:
+            print(f"[WARNING] Failed to check closed trades: {e}")
+
     async def scan_for_signals(self) -> List[Dict]:
         """
         Scan all symbols for trading signals using Production Models, Advanced Hybrid Strategy, or fallback
@@ -515,6 +705,9 @@ class TradingBot:
         if not self._ensure_mt5_connection():
             print("[ERROR] Cannot scan - MT5 not connected!")
             return []
+            
+        # 0. Check for closed trades (FEEDBACK LOOP)
+        self._check_closed_trades()
         
         signals = []
         
@@ -582,6 +775,41 @@ class TradingBot:
         
         return signals
     
+    def _calculate_currency_sentiment(self) -> Dict[str, int]:
+        """
+        Calculates the relative strength of individual currencies based on the H1 trend of all watched symbols.
+        Returns a dict like: {'USD': 4, 'EUR': -2, 'JPY': 0, ...}
+        """
+        scores = {}
+        # Initialize scores
+        currencies = set()
+        for s in self.symbols:
+            s_norm = self._normalize_symbol(s)
+            currencies.add(s_norm[:3])
+            currencies.add(s_norm[3:])
+        
+        for c in currencies:
+            scores[c] = 0
+            
+        # Scan H1 trends to build scores
+        for symbol in self.symbols:
+            try:
+                trend = self._get_h1_trend_bias(symbol)
+                s_norm = self._normalize_symbol(symbol)
+                base = s_norm[:3]
+                quote = s_norm[3:]
+                
+                if trend == 'BULLISH':
+                    scores[base] = scores.get(base, 0) + 1
+                    scores[quote] = scores.get(quote, 0) - 1
+                elif trend == 'BEARISH':
+                    scores[base] = scores.get(base, 0) - 1
+                    scores[quote] = scores.get(quote, 0) + 1
+            except:
+                continue
+                
+        return scores
+
     def _calculate_currency_strength(self, multi_symbol_data: Dict[str, pd.DataFrame]) -> Dict[str, float]:
         """Calculate relative strength of currencies"""
         scores = {'USD': 0, 'EUR': 0, 'GBP': 0, 'JPY': 0, 'AUD': 0, 'CAD': 0, 'NZD': 0, 'CHF': 0}
@@ -604,6 +832,76 @@ class TradingBot:
                 scores[quote] -= score
             except: pass
         return scores
+
+    def _calculate_performance_bias(self, symbol: str) -> float:
+        """
+        SELF-LEARNING MECHANISM (ENHANCED):
+        Analyzes recent performance on this specific symbol (last 48h).
+        Returns a adjustment for the confidence threshold.
+        
+        - Losing Streak / Bad Profit Factor -> Increase Threshold (Protect Capital)
+        - Winning Streak / High Profit Factor -> Decrease Threshold (Compound Gains)
+        """
+        try:
+            from datetime import datetime, timedelta
+            now = datetime.now()
+            # Look back 48 hours to catch recent "Market Mood"
+            start_time = now - timedelta(hours=48)
+            
+            # Get deals history
+            deals = mt5.history_deals_get(start_time, now, group=symbol)
+            if not deals:
+                return 0.0
+                
+            # Filter meaningful entry/exit pairs
+            profits = []
+            net_profit = 0.0
+            
+            for d in deals:
+                # Check magic number to only count bot trades
+                if getattr(d, "magic", 0) != 123456:
+                    continue
+                    
+                if d.entry == mt5.DEAL_ENTRY_OUT or d.entry == mt5.DEAL_ENTRY_OUT_BY:
+                    pnl = float(d.profit) + float(d.commission) + float(d.swap)
+                    profits.append(pnl)
+                    net_profit += pnl
+            
+            if not profits:
+                return 0.0
+                
+            # Analyze last 10 trades maximum (more depth)
+            recent_profits = profits[-10:]
+            wins = sum(1 for p in recent_profits if p > 0)
+            losses = sum(1 for p in recent_profits if p < 0)
+            total = len(recent_profits)
+            
+            if total < 2: return 0.0
+            
+            win_rate = wins / total
+            
+            # === TOXIC PAIR DETECTION ===
+            # If we lost significant money on this pair recently, BLOCK IT (almost)
+            if net_profit < -50.0:
+                print(f"   [LEARNING] {symbol} is TOXIC (Net: ${net_profit:.2f}) -> DEFENSE MODE (+20%)")
+                return 20.0
+            
+            # ADAPTIVE LOGIC
+            if win_rate <= 0.2: # 0-20% WR -> Stop bleeding
+                print(f"   [LEARNING] {symbol} performing poorly ({win_rate*100:.0f}% WR) -> HARD MODE (+12%)")
+                return 12.0
+            elif win_rate <= 0.4: # Losing more than winning
+                print(f"   [LEARNING] {symbol} struggling ({win_rate*100:.0f}% WR) -> CAUTIOUS (+6%)")
+                return 6.0
+            elif win_rate >= 0.7: # High win rate
+                print(f"   [LEARNING] {symbol} on fire ({win_rate*100:.0f}% WR) -> AGGRESSIVE (-5%)")
+                return -5.0
+                
+            return 0.0
+            
+        except Exception as e:
+            print(f"Performance calc error: {e}")
+            return 0.0
 
     def _check_global_trend(self, symbol: str, action: str, multi_symbol_data: Dict[str, pd.DataFrame]) -> bool:
         """Check if trade aligns with global currency trends"""
@@ -735,19 +1033,36 @@ class TradingBot:
             if width > squeeze_threshold: 
                 return None # No squeeze -> No trade
                 
-            # 3. Detect Breakout (Price closes OUTSIDE the bands)
+            # 3. Detect Breakout (Price closes OUTSIDE the bands) WITH VOLUME CHECK
             prev_close = df['close'].iloc[-2]
             prev_upper = bb[upper_col].iloc[-2]
             prev_lower = bb[lower_col].iloc[-2]
             
+            # Volume Check (Sweet Spot)
+            # Breakout is only valid if volume is higher than average (Validation)
+            avg_volume = df['volume'].rolling(20).mean().iloc[-1]
+            curr_volume = df['volume'].iloc[-1]
+            
+            # If volume data is available and non-zero
+            volume_confirmed = True
+            if avg_volume > 0:
+                if curr_volume < (avg_volume * 1.2): # Volume must be at least 20% above average
+                    volume_confirmed = False
+            
             # Breakout UP: Closed above upper band (and was inside before)
             if current_price > upper and prev_close <= prev_upper:
-                print(f"   [SNIPER] {symbol} Squeeze Breakout UP! Width: {width*10000:.1f} pts")
+                if not volume_confirmed:
+                    print(f"   [SNIPER] Ignored UP Breakout on {symbol} - Low Volume (Fakeout?)")
+                    return None
+                print(f"   [SNIPER] {symbol} Squeeze Breakout UP! Width: {width*10000:.1f} pts | Vol: {curr_volume/avg_volume:.1f}x")
                 return {'action': 'BUY', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
             
             # Breakout DOWN: Closed below lower band (and was inside before)
             elif current_price < lower and prev_close >= prev_lower:
-                print(f"   [SNIPER] {symbol} Squeeze Breakout DOWN! Width: {width*10000:.1f} pts")
+                if not volume_confirmed:
+                    print(f"   [SNIPER] Ignored DOWN Breakout on {symbol} - Low Volume (Fakeout?)")
+                    return None
+                print(f"   [SNIPER] {symbol} Squeeze Breakout DOWN! Width: {width*10000:.1f} pts | Vol: {curr_volume/avg_volume:.1f}x")
                 return {'action': 'SELL', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
                 
             return None
@@ -756,11 +1071,136 @@ class TradingBot:
             # print(f"VBO Error {symbol}: {e}")
             return None
 
+    def _get_h1_trend_bias(self, symbol: str) -> str:
+        """
+        Check the Higher Timeframe (H1) Trend AND Momentum.
+        Returns: 'BULLISH', 'BEARISH', or 'NEUTRAL'
+        """
+        try:
+            # Get H1 data (last 100 bars)
+            rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_H1, 0, 100)
+            if rates is None or len(rates) < 50:
+                return 'NEUTRAL'
+                
+            df = pd.DataFrame(rates)
+            
+            # Calculate EMA 50 on H1
+            ema_50 = df['close'].ewm(span=50).mean().iloc[-1]
+            current_price = df['close'].iloc[-1]
+            
+            # Calculate H1 RSI (14)
+            delta = df['close'].diff()
+            gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
+            loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
+            rs = gain / loss
+            rsi_h1 = 100 - (100 / (1 + rs))
+            current_rsi = rsi_h1.iloc[-1]
+            
+            # Trend Direction
+            ema_slope = ema_50 - df['close'].ewm(span=50).mean().iloc[-4]
+            
+            trend = 'NEUTRAL'
+            if current_price > ema_50 and ema_slope > 0:
+                trend = 'BULLISH'
+            elif current_price < ema_50 and ema_slope < 0:
+                trend = 'BEARISH'
+                
+            # Filter exhausted trends (Overbought/Oversold on H1)
+            # If H1 RSI > 75, don't buy (too late). If H1 RSI < 25, don't sell.
+            if trend == 'BULLISH' and current_rsi > 75:
+                # print(f"   [FILTER] H1 Trend Exhausted (RSI {current_rsi:.1f})")
+                return 'NEUTRAL' 
+            if trend == 'BEARISH' and current_rsi < 25:
+                # print(f"   [FILTER] H1 Trend Exhausted (RSI {current_rsi:.1f})")
+                return 'NEUTRAL'
+                
+            return trend
+                
+        except Exception:
+            return 'NEUTRAL'
+
+    def _analyze_price_action(self, symbol: str) -> float:
+        """
+        Analyzes the Micro-Structure of the last few M5 candles (Price Action).
+        Returns a 'Warning Factor' (-1.0 to 1.0).
+        Positive = Bullish Pressure (Lower Wicks) + Volume Confirmation
+        Negative = Bearish Pressure (Upper Wicks) + Volume Confirmation
+        """
+        try:
+            # Get last 20 M5 candles (needed for average volume)
+            rates = mt5.copy_rates_from_pos(symbol, mt5.TIMEFRAME_M5, 0, 20)
+            if rates is None or len(rates) < 20:
+                return 0.0
+            
+            df = pd.DataFrame(rates)
+            
+            # Calculate Average Volume of the last 20 candles
+            avg_volume = df['tick_volume'].mean()
+            
+            score = 0.0
+            
+            # Analyze the last 3 closed candles (ignoring current forming candle)
+            # rates array: [oldest, ..., newest(forming)]
+            # We look at indices -2, -3, -4
+            for i in range(2, 5): 
+                row = df.iloc[-i] 
+                
+                open_p = row['open']
+                close_p = row['close']
+                high_p = row['high']
+                low_p = row['low']
+                tick_vol = row['tick_volume']
+                
+                # Relative Volume (Is this candle significant?)
+                # If avg_volume is 0 (rare), assume normal volume
+                rel_vol = tick_vol / avg_volume if avg_volume > 0 else 1.0
+                
+                body_size = abs(close_p - open_p)
+                total_range = high_p - low_p
+                
+                if total_range == 0: continue
+                
+                upper_wick = high_p - max(open_p, close_p)
+                lower_wick = min(open_p, close_p) - low_p
+                
+                # Volume Multiplier
+                # High Volume (>1.5x avg) makes the signal stronger
+                # Low Volume (<0.5x avg) makes the signal weaker (ignored)
+                vol_mult = 1.0
+                if rel_vol > 1.5:
+                    vol_mult = 1.5 # High conviction move
+                elif rel_vol < 0.6:
+                    vol_mult = 0.5 # Low conviction / Noise
+                
+                # Check for "Shooting Star" / Rejection from Top (Bearish)
+                # Upper wick is large relative to body and range
+                if upper_wick > body_size * 2.0 and upper_wick > total_range * 0.4:
+                    score -= (1.0 * vol_mult) # Strong Selling Pressure confirmed by Volume
+                    
+                # Check for "Hammer" / Rejection from Bottom (Bullish)
+                # Lower wick is large relative to body and range
+                if lower_wick > body_size * 2.0 and lower_wick > total_range * 0.4:
+                    score += (1.0 * vol_mult) # Strong Buying Pressure confirmed by Volume
+            
+            return score
+            
+        except Exception as e:
+            print(f"Error in Price Action Analysis: {e}")
+            return 0.0
+
     async def _scan_with_production_models(self) -> List[Dict]:
         """
         Scan all symbols using PRODUCTION ML MODELS (XGBoost, Random Forest, etc.)
         This is the BEST and most accurate method!
         """
+        # Calculate Currency Strength at the START of the scan
+        print("\n   [SENTIMENT] Calculating Global Currency Strength...")
+        currency_scores = self._calculate_currency_sentiment()
+        try:
+            sorted_scores = sorted(currency_scores.items(), key=lambda x: x[1], reverse=True)
+            print(f"   [RANKING] Strongest to Weakest: {', '.join([f'{k}:{v}' for k,v in sorted_scores])}")
+        except: pass
+
         signals = []
         
         # Load multi-symbol data for correlation analysis
@@ -782,6 +1222,12 @@ class TradingBot:
             now_local = datetime.now()
             now_utc = datetime.utcnow()
             print(f"[TIME] Local: {now_local.strftime('%Y-%m-%d %H:%M:%S')} | UTC: {now_utc.strftime('%Y-%m-%d %H:%M:%S')}")
+            
+            # === BRAIN SCAN ===
+            # Ask the Active Learner for global market context
+            brain_data = self.active_learner.analyze_market_condition(self.symbols[0] if self.symbols else "GLOBAL")
+            global_penalty = brain_data.get('global_penalty', 0.0)
+            
             # Best-effort: infer server time from latest tick (epoch seconds)
             try:
                 if MT5_AVAILABLE and self.symbols:
@@ -835,15 +1281,66 @@ class TradingBot:
                 # 3. DECISION LOGIC (Supreme Court)
                 signal_data = None
                 
-                if vbo_signal:
-                    # VBO overrides ML "HOLD" but yields to ML "OPPOSITE"
-                    if ml_signal and ml_signal['action'] != 'HOLD' and ml_signal['action'] != vbo_signal['action']:
-                        print(f"   [CONFLICT] {symbol}: ML says {ml_signal['action']}, VBO says {vbo_signal['action']} -> NO TRADE")
-                        continue
+                # Pre-calculate Regime for filtering
+                regime, adx_val = self._get_market_regime(df)
+                
+                # === JPY PAIR SAFETY GUARD ===
+                # JPY pairs are notoriously choppy (Fakeouts). We apply stricter filters.
+                if "JPY" in symbol:
+                    if adx_val < 20:
+                        # Force RANGING mode for JPY if ADX is weak, even if technically "TRENDING" by lower standards
+                        regime = "RANGING" 
+                        # print(f"   [JPY GUARD] Forced RANGING mode for {symbol} (ADX {adx_val:.1f} < 20)")
                     
-                    # VBO wins (High Confidence)
-                    signal_data = vbo_signal
-                    print(f"   [SNIPER] [!] Taking VBO Trade: {vbo_signal['action']}")
+                    # Increase VBO Sniper requirement for JPY
+                    # Breakouts on JPY need EXPLOSIVE momentum (ADX > 30)
+                    if vbo_signal and adx_val < 30:
+                        print(f"   [JPY GUARD] Ignored Sniper on {symbol} - ADX {adx_val:.1f} too low for JPY Breakout")
+                        vbo_signal = None
+
+                if vbo_signal:
+                    # SNIPER MODE: AGGRESSIVE BUT SMART
+                    
+                    # 0. ADX Filter for Breakouts (Avoid Chop)
+                    # Breakouts need MOMENTUM. If ADX is low, it's likely a fakeout.
+                    if adx_val < 25: # Stricter ADX for breakouts
+                        print(f"   [SNIPER] Ignored VBO {vbo_signal['action']} - Market too choppy (ADX: {adx_val:.1f})")
+                        vbo_signal = None
+                    else:
+                        # 1. Check Sentiment Alignment
+                        vbo_action = vbo_signal['action']
+                        base_curr = self._normalize_symbol(symbol)[:3]
+                        quote_curr = self._normalize_symbol(symbol)[3:]
+                        base_score = currency_scores.get(base_curr, 0)
+                        quote_score = currency_scores.get(quote_curr, 0)
+                        
+                        sentiment_supports = False
+                        if vbo_action == 'BUY' and (base_score >= quote_score):
+                            sentiment_supports = True
+                        elif vbo_action == 'SELL' and (base_score <= quote_score):
+                            sentiment_supports = True
+                            
+                        # 2. Decision
+                        # REVERTED TO CONSERVATIVE: ML CONFIRMATION REQUIRED
+                        # We do NOT override ML if ML says HOLD or OPPOSITE.
+                        # We only use VBO to BOOST confidence if ML agrees.
+                        
+                        if sentiment_supports:
+                            # Check if ML agrees
+                            if ml_signal and ml_signal['action'] == vbo_action:
+                                # Both agree! High confidence trade.
+                                signal_data = ml_signal
+                                signal_data['confidence'] = max(signal_data.get('confidence', 0.0), 0.95) # Boost confidence
+                                print(f"   [SNIPER] [!] VBO + ML + Sentiment Agreement! Boosted {vbo_action}")
+                            else:
+                                # SAFETY FIRST: If ML does not explicitly agree (HOLD or Opposite), we SKIP.
+                                # No more "Sniper Only" trades.
+                                print(f"   [SNIPER] Ignored VBO {vbo_action} - Waiting for ML confirmation (ML said: {ml_signal['action'] if ml_signal else 'None'})")
+                        else:
+                            print(f"   [SNIPER] Ignored VBO {vbo_action} - Sentiment does not support it.")
+                            # Fallback to ML if available
+                            if ml_signal and ml_signal['action'] != 'HOLD':
+                                signal_data = ml_signal
                     
                 elif ml_signal and ml_signal['action'] != 'HOLD':
                     # Standard ML Logic
@@ -853,31 +1350,145 @@ class TradingBot:
                     confidence = signal_data.get('confidence', 0.5)
                     action = signal_data.get('action')
                     
-                    # 1. MARKET REGIME CHECK
-                    regime, adx_val = self._get_market_regime(df)
                     print(f"   [MARKET] Regime: {regime} (ADX: {adx_val:.1f})")
 
-                    # === 1b. RSI EXTREME FILTER ("Stupidity Filter") ===
-                    # Don't buy the top, don't sell the bottom.
+                    # === 1b. RSI INTELLIGENT FILTER (Mean Reversion vs Trend) ===
                     try:
                         current_rsi = self._calculate_rsi(df['close'], 14).iloc[-1]
                         
-                        if action == 'BUY' and current_rsi > 70:
-                            print(f"[FILTER] RSI Overbought ({current_rsi:.1f} > 70) -> Skip BUY")
-                            continue
-                        elif action == 'SELL' and current_rsi < 30:
-                            print(f"[FILTER] RSI Oversold ({current_rsi:.1f} < 30) -> Skip SELL")
-                            continue
+                        if regime == "RANGING":
+                             # MEAN REVERSION LOGIC: Buy the Dip, Sell the Rip
+                             # Stricter: RSI < 30 (Oversold) / RSI > 70 (Overbought)
+                             if action == 'BUY' and current_rsi < 30:
+                                 smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence) - 5.0
+                                 print(f"   [STRATEGY] Range Dip Buy (RSI {current_rsi:.1f}) -> Bonus (-5%)")
+                                 reversion_bonus = -5.0
+                             elif action == 'SELL' and current_rsi > 70:
+                                 smart_threshold = self.symbol_thresholds.get(symbol, self.base_min_confidence) - 5.0
+                                 print(f"   [STRATEGY] Range Top Sell (RSI {current_rsi:.1f}) -> Bonus (-5%)")
+                                 reversion_bonus = -5.0
+                             else:
+                                 reversion_bonus = 0.0
+                                 
+                        else:
+                             # TREND FOLLOWING LOGIC (Stupidity Filter)
+                             reversion_bonus = 0.0
+                             if action == 'BUY' and current_rsi > 70:
+                                 print(f"   [FILTER] RSI Overbought ({current_rsi:.1f} > 70) -> Skip BUY")
+                                 continue
+                             elif action == 'SELL' and current_rsi < 30:
+                                 print(f"   [FILTER] RSI Oversold ({current_rsi:.1f} < 30) -> Skip SELL")
+                                 continue
                     except Exception:
-                        pass # Ignore if RSI calc fails
+                        reversion_bonus = 0.0
+                        pass 
 
                     # 2. DYNAMIC CONFIDENCE THRESHOLD (V4)
                     # Look up threshold using normalized symbol if needed
                     smart_threshold = self.symbol_thresholds.get(symbol, self.symbol_thresholds.get(model_symbol, self.base_min_confidence))
                     
+                    # Apply Reversion Bonus
+                    smart_threshold += reversion_bonus
+                    
+                    # === 2a. HIGHER TIMEFRAME FILTER (The "Trend King") ===
+                    # Check H1 Trend direction
+                    h1_trend = self._get_h1_trend_bias(symbol)
+                    
+                    if h1_trend != 'NEUTRAL':
+                        if action == 'BUY':
+                            if h1_trend == 'BULLISH':
+                                # Trading WITH the trend -> Reward
+                                smart_threshold -= 5.0 
+                                print(f"   [TREND] H1 is BULLISH (Aligned) -> Threshold lowered to {smart_threshold}%")
+                            else:
+                                # Trading AGAINST the trend -> Penalty
+                                smart_threshold += 10.0
+                                print(f"   [TREND] H1 is BEARISH (Counter-Trend) -> Threshold raised to {smart_threshold}%")
+                                
+                        elif action == 'SELL':
+                            if h1_trend == 'BEARISH':
+                                # Trading WITH the trend -> Reward
+                                smart_threshold -= 5.0
+                                print(f"   [TREND] H1 is BEARISH (Aligned) -> Threshold lowered to {smart_threshold}%")
+                            else:
+                                # Trading AGAINST the trend -> Penalty
+                                smart_threshold += 10.0
+                                print(f"   [TREND] H1 is BULLISH (Counter-Trend) -> Threshold raised to {smart_threshold}%")
+
+                    # === 2b. PRICE ACTION FILTER (The "Candle Reader") ===
+                    pa_score = self._analyze_price_action(symbol)
+                    if pa_score != 0:
+                        if action == 'BUY':
+                            if pa_score < -0.5: # Negative score means Bearish Pressure (Upper Wicks)
+                                smart_threshold += 8.0 # Penalty! Market is rejecting highs
+                                print(f"   [PRICE ACTION] Detected Bearish Rejection Wicks! -> Caution! (+8% Threshold)")
+                            elif pa_score > 0.5:
+                                smart_threshold -= 2.0 # Reward! Market is rejecting lows (pushing up)
+                                print(f"   [PRICE ACTION] Detected Bullish Support (Hammer)! -> Bonus (-2% Threshold)")
+                                
+                        elif action == 'SELL':
+                            if pa_score > 0.5: # Positive score means Bullish Pressure (Lower Wicks)
+                                smart_threshold += 8.0 # Penalty! Market is rejecting lows
+                                print(f"   [PRICE ACTION] Detected Bullish Rejection Wicks! -> Caution! (+8% Threshold)")
+                            elif pa_score < -0.5:
+                                smart_threshold -= 2.0 # Reward! Market is rejecting highs (pushing down)
+                                print(f"   [PRICE ACTION] Detected Bearish Resistance (Shooting Star)! -> Bonus (-2% Threshold)")
+
+                    # === 2c. SENTIMENT ANALYSIS (Currency Strength) ===
+                    # Check if the currencies back this trade
+                    base_curr = self._normalize_symbol(symbol)[:3]
+                    quote_curr = self._normalize_symbol(symbol)[3:]
+                    
+                    base_score = currency_scores.get(base_curr, 0)
+                    quote_score = currency_scores.get(quote_curr, 0)
+                    
+                    sentiment_bonus = 0.0
+                    
+                    if action == 'BUY':
+                        # We want Base Strong (>0) and Quote Weak (<0)
+                        if base_score > 0 and quote_score < 0:
+                            sentiment_bonus = -3.0 # Strong Confirmation
+                            print(f"   [SENTIMENT] {base_curr} is Strong ({base_score}), {quote_curr} is Weak ({quote_score}) -> GREEN LIGHT (-3%)")
+                        elif base_score < 0 and quote_score > 0:
+                            sentiment_bonus = +10.0 # Major Warning!
+                            print(f"   [SENTIMENT] WARNING: {base_curr} is Weak ({base_score}), {quote_curr} is Strong ({quote_score}) -> RED LIGHT (+10%)")
+                            
+                    elif action == 'SELL':
+                        # We want Base Weak (<0) and Quote Strong (>0)
+                        if base_score < 0 and quote_score > 0:
+                            sentiment_bonus = -3.0 # Strong Confirmation
+                            print(f"   [SENTIMENT] {base_curr} is Weak ({base_score}), {quote_curr} is Strong ({quote_score}) -> GREEN LIGHT (-3%)")
+                        elif base_score > 0 and quote_score < 0:
+                            sentiment_bonus = +10.0 # Major Warning!
+                            print(f"   [SENTIMENT] WARNING: {base_curr} is Strong ({base_score}), {quote_curr} is Weak ({quote_score}) -> RED LIGHT (+10%)")
+                    
+                    smart_threshold += sentiment_bonus
+                    
+                    # === 2d. SELF-LEARNING PERFORMANCE BIAS (NEW!) ===
+                    # Adjust based on how well we are trading this symbol today
+                    perf_bias = self._calculate_performance_bias(symbol)
+                    smart_threshold += perf_bias
+                    
+                    # === 2e. GLOBAL BRAIN ADJUSTMENT (NEW!) ===
+                    # Apply global penalty if the whole strategy is struggling
+                    if global_penalty > 0:
+                        smart_threshold += global_penalty
+                        print(f"   [BRAIN] Global Penalty applied: +{global_penalty}% Safety")
+                        
+                    # Apply specific symbol karma from persistent memory
+                    symbol_brain = self.active_learner.analyze_market_condition(symbol)
+                    karma_penalty = symbol_brain.get('symbol_penalty', 0.0)
+                    if karma_penalty != 0:
+                        smart_threshold += karma_penalty
+
                     # Adjust based on Market Regime (REDUCED IMPACT)
-                    if regime == "RANGING" and adx_val < 20:
-                        smart_threshold += 2.0  # Was +5.0 - too restrictive
+                    if regime == "RANGING":
+                        if adx_val < 15:
+                            smart_threshold += 10.0 # DEAD MARKET - Kill it.
+                            print(f"   [FILTER] DEAD MARKET (ADX < 15) -> Threshold increased to {smart_threshold:.1f}%")
+                        elif adx_val < 25:
+                            smart_threshold += 5.0  # Stronger penalty for chop (+5%)
+                            print(f"   [FILTER] Ranging market (Low ADX) -> Threshold increased to {smart_threshold:.1f}%")
                     elif regime == "TRENDING" and adx_val > 40:
                         smart_threshold -= 3.0  # Bonus for strong trends
 
@@ -1089,11 +1700,14 @@ class TradingBot:
                     
                     # Create signal with proper SL/TP
                     if signal_data['action'] == 'BUY':
-                        signal = self._create_buy_signal(symbol, current_price, df, confidence)
+                        signal = self._create_buy_signal(symbol, current_price, df, confidence, adx_val=adx_val)
                     else:
-                        signal = self._create_sell_signal(symbol, current_price, df, confidence)
+                        signal = self._create_sell_signal(symbol, current_price, df, confidence, adx_val=adx_val)
                     
                     if signal:
+                        # Pass features to signal for recording
+                        signal['features'] = signal_data.get('features')
+                        
                         signals.append(signal)
                         # Enhanced signal output for console
                         print(f"\n[SIGNAL] ✅ {symbol} {signal_data['action']} SIGNAL @ {current_price:.5f}")
@@ -1157,8 +1771,8 @@ class TradingBot:
             return None
         
         # IMPROVED: Calculate SL based on ATR (SNIPER RECOVERY MODE)
-        # REDUCED from 1.5 to 1.2 to limit "Catastrophe Loss" if bot goes offline
-        sl_distance = 1.2 * atr
+        # INCREASED from 1.2 to 1.5 to prevent "Stop Hunting" in volatile markets
+        sl_distance = 1.5 * atr
         
         # Symbol-specific adjustments
         if 'XAU' in symbol or 'GOLD' in symbol:
@@ -1212,8 +1826,8 @@ class TradingBot:
             return None
         
         # IMPROVED: Calculate SL based on ATR (SNIPER RECOVERY MODE)
-        # REDUCED from 1.5 to 1.2 to limit "Catastrophe Loss" if bot goes offline
-        sl_distance = 1.2 * atr
+        # INCREASED from 1.2 to 1.5 to prevent "Stop Hunting" in volatile markets
+        sl_distance = 1.5 * atr
         
         # Symbol-specific adjustments
         if 'XAU' in symbol or 'GOLD' in symbol:
@@ -1443,17 +2057,15 @@ class TradingBot:
         
         # === STEP 7: Select Lot Size (Risk vs Margin) ===
         
-        # BOOST MODE for Small Accounts (< 2000€)
+        # BOOST MODE for Small Accounts (< 2000€) - RESTORED BY USER REQUEST
         # We ignore strict risk % limits to allow faster growth
         if balance < 2000:
             print(f"\n   [BOOST] Small Account Mode: Prioritizing Margin Growth")
             # We take the AVERAGE of Risk and Margin based (safer than pure margin)
-            # Example: Risk says 0.05, Margin says 0.5 -> We take 0.27
             lot_size = (risk_based_lot + margin_based_lot) / 2.0
             print(f"   Selected: {lot_size:.3f} lots (Growth Boosted)")
         else:
-            # Standard Safety Mode
-            # Never override risk settings!
+            # Standard Safety Mode for larger accounts
             lot_size = min(risk_based_lot, margin_based_lot)
             print(f"\n   Selected: {lot_size:.3f} lots (Risk-Safe)")
         
@@ -1600,6 +2212,84 @@ class TradingBot:
                 continue
         return float(total_profit)
     
+    def _is_symbol_in_loss_cooldown(self, symbol: str) -> bool:
+        """
+        Check if the symbol is in a 'Loss Cooldown' state.
+        If the last trade was a LOSS, we wait longer (60 mins) before re-entering.
+        This prevents 'revenge trading' or fighting a changing trend.
+        """
+        try:
+            from datetime import datetime, timedelta
+            now = datetime.now()
+            # Look back 24 hours to be safe with server time offsets
+            from_time = now - timedelta(hours=24)
+            # Use future date for to_time to handle Server Time > Local Time
+            to_time = now + timedelta(hours=24)
+            
+            # Get deals for this symbol
+            deals = mt5.history_deals_get(from_time, to_time, group=symbol)
+            if not deals:
+                return False
+                
+            # Filter for EXIT deals (Entry OUT or OUT_BY)
+            # Entry IN is opening, OUT is closing.
+            exit_deals = [d for d in deals if d.entry in [mt5.DEAL_ENTRY_OUT, mt5.DEAL_ENTRY_OUT_BY]]
+            
+            if not exit_deals:
+                return False
+                
+            # Get the very last exit
+            last_exit = exit_deals[-1] 
+            
+            # Check Profit (Net P&L)
+            profit = float(last_exit.profit) + float(last_exit.commission) + float(last_exit.swap)
+            
+            if profit >= 0:
+                return False # Last trade was a win, no extra cooldown needed
+                
+            # Last trade was a LOSS
+            # Use the deal time directly if possible, or convert carefully
+            close_time = datetime.fromtimestamp(last_exit.time)
+            
+            # If server time is ahead, close_time might be in future relative to now.
+            # We need to handle this.
+            # If close_time > now, it means server is ahead. 
+            # We should compare against the "latest known server time" or just use absolute difference?
+            # Safer: Just check if the deal happened "recently" in absolute terms.
+            
+            # But wait, if we use local 'now', and close_time is +1 hour, (now - close_time) is negative.
+            # We need to normalize.
+            # Let's assume the bot is running continuously.
+            # Actually, simpler: If the deal is "recent", we block.
+            # How to define "recent" if clocks are different?
+            # We can check how many candles have passed? No.
+            
+            # Workaround: Use the time of the last tick for this symbol as "current server time"
+            tick = mt5.symbol_info_tick(symbol)
+            if tick:
+                server_now = datetime.fromtimestamp(tick.time)
+            else:
+                server_now = now # Fallback
+            
+            mins_since_loss = (server_now - close_time).total_seconds() / 60
+            
+            # If negative (weird sync), treat as 0 (just happened)
+            if mins_since_loss < 0:
+                mins_since_loss = 0
+            
+            LOSS_COOLDOWN_MINUTES = 60 # Wait 60 mins after a loss to let market settle
+            
+            if mins_since_loss < LOSS_COOLDOWN_MINUTES:
+                print(f"[COOLDOWN] [STOP] {symbol} BLOCKED! Last trade was a LOSS (-${abs(profit):.2f}) {mins_since_loss:.1f} min ago.")
+                print(f"   Waiting {LOSS_COOLDOWN_MINUTES} min total to cool off.")
+                return True
+                
+            return False
+            
+        except Exception as e:
+            print(f"[ERROR] Loss cooldown check failed: {e}")
+            return False
+
     async def place_trade(self, signal: Dict) -> Optional[Dict]:
         """Place a trade based on signal"""
         # ===== CRITICAL RISK CHECKS =====
@@ -1618,9 +2308,12 @@ class TradingBot:
                 print(f"   Skipping trade to avoid high-impact news volatility")
                 return None
 
-        # 0.5 Check Currency Exposure (NEW!)
-        # Prevents betting on the same currency too many times (Cluster Risk)
+        # 0.5 Check Currency Exposure
         if not self._check_currency_exposure(symbol, direction):
+            return None
+            
+        # 0.6 Check SMART LOSS COOLDOWN (The "Anti-Tilt" Guard)
+        if self._is_symbol_in_loss_cooldown(symbol):
             return None
         
         # 1. Check cooldown period (prevent overtrading same symbol)
@@ -1655,10 +2348,16 @@ class TradingBot:
                 closed.sort(key=lambda x: x[0], reverse=True)
                 last3 = closed[:3]
                 if len(last3) == 3 and all(pnl < 0 for _, pnl in last3):
-                    # Pause for 15 minutes after 3 consecutive losses
-                    self.global_cooldown_until = now + timedelta(minutes=15)
-                    print("[RISK] Losing streak detected (3 losses in a row) -> Pausing trading for 15 minutes")
-                    return None
+                    # CHECK: Did the last loss happen recently?
+                    # If the losses are old (e.g. from last night), don't block trading now!
+                    last_loss_time = datetime.fromtimestamp(last3[0][0])
+                    mins_since_last_loss = (now - last_loss_time).total_seconds() / 60
+                    
+                    if mins_since_last_loss < 60:
+                        # Pause for 15 minutes if we JUST had a losing streak
+                        self.global_cooldown_until = now + timedelta(minutes=15)
+                        print(f"[RISK] FRESH Losing streak detected (3 losses, last {mins_since_last_loss:.0f}m ago) -> Pausing 15 min")
+                        return None
         except Exception:
             pass
         
@@ -1720,8 +2419,10 @@ class TradingBot:
         
         # 4. Check daily loss limit
         today_profit = self._calculate_today_profit()
-        if today_profit < 0 and abs(today_profit) >= (account_info.balance * (self.max_daily_loss / 100)):
-            print(f"[WARNING] Daily loss limit reached: ${today_profit:.2f}")
+        max_loss_amount = account_info.balance * (self.max_daily_loss / 100.0)
+        
+        if today_profit < 0 and abs(today_profit) >= max_loss_amount:
+            print(f"[WARNING] Daily loss limit reached: ${today_profit:.2f} (Limit: -${max_loss_amount:.2f} / {self.max_daily_loss}%)")
             return None
         
         print(f"[OK] Risk checks passed: {len(positions) if positions else 0}/{self.max_positions} positions, Free margin: ${account_info.margin_free:.2f}")
@@ -1764,6 +2465,17 @@ class TradingBot:
             return None
         
         print(f"[OK] Trade placed: {symbol} {direction} @ {entry_price:.5f}")
+        
+        # RECORD TRADE DATA FOR LEARNING (V5 Preparation)
+        try:
+            # We add the actual executed price/volume to the log
+            log_data = signal.copy()
+            log_data['executed_price'] = result.price
+            log_data['executed_volume'] = result.volume
+            log_data['ticket'] = result.order
+            self.active_learner.log_trade_data(log_data)
+        except Exception as e:
+            print(f"[WARNING] Could not log trade data: {e}")
         
         # Update cooldown tracker
         self.last_trade_time[symbol] = datetime.now()

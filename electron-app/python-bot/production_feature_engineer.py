@@ -140,9 +140,18 @@ class ProductionFeatureEngineer:
         # 14. Time Features (15+)
         df = self._add_time_features(df)
         
-        # Final cleanup
+        # Final cleanup - IMPROVED
+        # Replace infinite values with NaN
         df = df.replace([np.inf, -np.inf], np.nan)
-        df = df.ffill().fillna(0)
+        
+        # Forward fill first (propagate last known good value)
+        df = df.ffill()
+        
+        # For remaining NaNs (at the start of data), use Backward fill
+        df = df.bfill()
+        
+        # Only if still NaN (very rare, empty columns), fill with 0
+        df = df.fillna(0)
         
         final_cols = len(df.columns)
         added_features = final_cols - initial_cols
@@ -440,7 +449,12 @@ class ProductionFeatureEngineer:
         
         # Volatility regime
         vol_20 = df['close'].pct_change().rolling(window=20).std()
-        df['vol_regime'] = pd.cut(vol_20, bins=3, labels=[0, 1, 2])
+        # Use qcut for equal distribution and convert to int immediately
+        try:
+            df['vol_regime'] = pd.qcut(vol_20, q=3, labels=[0, 1, 2]).astype(int)
+        except:
+            # Fallback if qcut fails (e.g. constant data)
+            df['vol_regime'] = 0
         
         # True Range
         df['true_range'] = ta.true_range(df['high'], df['low'], df['close'])

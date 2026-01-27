@@ -97,7 +97,7 @@ class EvolutionTrainer:
         # Configuration based on mode
         if mode == "SCALPING":
             self.timeframe = mt5.TIMEFRAME_M5
-            self.bars_count = 60000  # ~7 months
+            self.bars_count = 150000  # ~1.5 years (Better Generalization)
             self.prediction_horizon = 3  # 15 min
             self.min_pips_target = 5.0   # Min profit
         else: # SWING
@@ -117,23 +117,61 @@ class EvolutionTrainer:
         logger.info(f"[OK] MT5 Connected: {mt5.terminal_info().name}")
         return True
 
+    def resolve_symbol(self, requested_symbol: str) -> Optional[str]:
+        """Find the broker-specific symbol name (e.g. EURUSD -> EURUSDp)"""
+        # 1. Try exact match
+        info = mt5.symbol_info(requested_symbol)
+        if info is not None:
+            return requested_symbol
+            
+        # 2. Try searching
+        logger.info(f"   [MT5] Searching for broker symbol for {requested_symbol}...")
+        all_symbols = mt5.symbols_get()
+        if not all_symbols:
+            return None
+            
+        # Search for symbol starting with requested name (e.g. EURUSDp starts with EURUSD)
+        for s in all_symbols:
+            # Check prefix match
+            if s.name.startswith(requested_symbol):
+                # Ensure it's not a different pair (e.g. EURUSD vs EURUSDcheck)
+                # Usually suffixes are non-alpha or specific
+                return s.name
+        
+        return None
+
     def fetch_data(self, symbol: str) -> pd.DataFrame:
         """Fetch and prepare OHLCV data from MT5 with RETRY logic"""
+        # Ensure symbol is selected
+        if not mt5.symbol_select(symbol, True):
+            logger.error(f"   [MT5] Failed to select {symbol}")
+            return pd.DataFrame()
+
         # Retry loop (MT5 sometimes needs time to download history)
-        max_retries = 3
+        max_retries = 5
         rates = None
         
-        for attempt in range(max_retries):
-            rates = mt5.copy_rates_from_pos(symbol, self.timeframe, 0, self.bars_count)
+        # 1. Warm-up fetch (trigger download)
+        mt5.copy_rates_from_pos(symbol, self.timeframe, 0, 100)
+        
+        counts_to_try = [self.bars_count, 100000, 50000] # Fallback to shorter history if needed
+        
+        for count in counts_to_try:
+            for attempt in range(max_retries):
+                rates = mt5.copy_rates_from_pos(symbol, self.timeframe, 0, count)
+                
+                if rates is not None and len(rates) > 1000:
+                    logger.info(f"   [MT5] Success! Loaded {len(rates)} bars for {symbol}")
+                    break # Success
+                
+                logger.warning(f"   [MT5] Waiting for data for {symbol} (Target: {count})... (Attempt {attempt+1}/{max_retries})")
+                time.sleep(2) # Wait for MT5 to sync
             
             if rates is not None and len(rates) > 1000:
-                break # Success
-            
-            logger.warning(f"   [MT5] Waiting for data for {symbol}... (Attempt {attempt+1}/{max_retries})")
-            time.sleep(3) # Wait for MT5 to sync
-            
+                break
+                
         if rates is None or len(rates) == 0:
-            logger.error(f"No data for {symbol} after {max_retries} attempts")
+            logger.error(f"No data for {symbol} after all attempts")
             return pd.DataFrame()
             
         df = pd.DataFrame(rates)
@@ -261,10 +299,16 @@ class EvolutionTrainer:
         return lgb.LGBMClassifier(**best_params, n_jobs=-1, random_state=42, verbose=-1)
 
     def train_symbol(self, symbol: str):
-        logger.info(f"[START] Starting Evolution Training for {symbol}...")
+        # Resolve broker symbol
+        broker_symbol = self.resolve_symbol(symbol)
+        if not broker_symbol:
+            logger.error(f"[ERROR] Symbol {symbol} not found in terminal!")
+            return
+
+        logger.info(f"[START] Starting Evolution Training for {symbol} (Broker: {broker_symbol})...")
         
         # 1. Data Fetch
-        df = self.fetch_data(symbol)
+        df = self.fetch_data(broker_symbol)
         if df.empty: return
         
         # 2. Feature Engineering
