@@ -17,3 +17,6 @@
 2026-01-29 21:38:49,591 - INFO - [TRIGGER] Triggering Training: Models are too old (> 72h)
 2026-01-29 21:38:49,591 - INFO - [START] STARTING TRAINING SESSION...
 2026-01-29 21:38:49,598 - INFO - Training started (PID: 25512). This may take 1-2 hours.
+2026-01-29 22:06:16,481 - INFO - [SUCCESS] TRAINING COMPLETE! Duration: 27.4 minutes.
+2026-01-29 22:06:16,481 - INFO - New models should be in place. The trading bot will load them on next restart/scan.
+2026-01-29 22:06:16,482 - INFO - Sleeping for 12 hours before next check...
