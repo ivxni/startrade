@@ -30,8 +30,16 @@ class ProductionModelLoader:
     """Loads and manages production models for trading"""
     
     def __init__(self, models_dir: str = "models/production"):
-        # Default to standard production folder (where ACTIVATE script puts models)
-        self.models_dir = Path(models_dir)
+        # Handle PyInstaller frozen state
+        if getattr(sys, 'frozen', False):
+            # If frozen, look in the temp folder where PyInstaller unpacks files
+            base_path = sys._MEIPASS
+            self.models_dir = Path(base_path) / "models" / "production"
+            logger.info(f"Running in Frozen Mode. Models dir: {self.models_dir}")
+        else:
+            # Default to standard production folder (where ACTIVATE script puts models)
+            self.models_dir = Path(models_dir)
+
         if not self.models_dir.exists():
             logger.warning(f"Production models dir {self.models_dir} not found. Trying backup...")
             self.models_dir = Path("models/production_v4_SCALPING")
