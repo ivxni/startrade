@@ -60,10 +60,10 @@ async def main():
     parser.add_argument('--account', required=True, help='MT5 Account number')
     parser.add_argument('--password', required=True, help='MT5 Password')
     parser.add_argument('--server', required=True, help='MT5 Server')
-    parser.add_argument('--max-risk', type=float, default=0.75, help='Max risk per trade (%)')
-    parser.add_argument('--max-daily-loss', type=float, default=8.0, help='Max daily loss (%)')
+    parser.add_argument('--max-risk', type=float, default=0.75, help='Max risk per trade (percent)')
+    parser.add_argument('--max-daily-loss', type=float, default=8.0, help='Max daily loss (percent)')
     parser.add_argument('--max-positions', type=int, default=5, help='Max open positions')
-    parser.add_argument('--min-confidence', type=float, default=55.0, help='Min confidence threshold (%)')
+    parser.add_argument('--min-confidence', type=float, default=55.0, help='Min confidence threshold (percent)')
 
     # XAU Rapid Scalper params (only used in --mode xau_rapid)
     parser.add_argument('--xau-lot', type=float, default=0.02, help='XAU lot size per entry')
