@@ -261,4 +261,3 @@ if __name__ == '__main__':
     except Exception as e:
         print_json_log("error", f"Fatal error: {str(e)}")
         sys.exit(1)
-
