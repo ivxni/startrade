@@ -10,3 +10,10 @@
 2026-01-29 21:34:36,523 - INFO - [TRIGGER] Triggering Training: Models are too old (> 72h)
 2026-01-29 21:34:36,523 - INFO - [START] STARTING TRAINING SESSION...
 2026-01-29 21:34:36,529 - INFO - Training started (PID: 26896). This may take 1-2 hours.
+2026-01-29 21:38:49,587 - INFO - [BRAIN] STARTRADE CONTINUOUS LEARNER STARTED
+2026-01-29 21:38:49,588 - INFO - =========================================
+2026-01-29 21:38:49,588 - INFO - Monitoring models in: C:\Users\angel\Desktop\startrade\electron-app\python-bot\models\production
+2026-01-29 21:38:49,591 - INFO - Model Age: 170.3 hours
+2026-01-29 21:38:49,591 - INFO - [TRIGGER] Triggering Training: Models are too old (> 72h)
+2026-01-29 21:38:49,591 - INFO - [START] STARTING TRAINING SESSION...
+2026-01-29 21:38:49,598 - INFO - Training started (PID: 25512). This may take 1-2 hours.
