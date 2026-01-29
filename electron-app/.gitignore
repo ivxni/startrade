@@ -29,6 +29,7 @@ yarn-error.log*
 /dist
 
 # Python Bot
+/python-bot/brain_memory.json
 /python-bot/venv
 /python-bot/__pycache__
 /python-bot/**/__pycache__

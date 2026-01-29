@@ -1,0 +1,19 @@
+2026-01-29 21:34:37,642 - INFO - ================================================================================
+2026-01-29 21:34:37,642 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-29 21:34:37,642 - INFO - Target: 300+ features
+2026-01-29 21:34:37,642 - INFO - ================================================================================
+2026-01-29 21:34:37,653 - INFO - [OK] MT5 Connected: MetaTrader 5
+2026-01-29 21:34:37,654 - INFO -    [MT5] Searching for broker symbol for EURUSD...
+2026-01-29 21:34:37,663 - INFO - [START] Starting Evolution Training for EURUSD (Broker: EURUSDp)...
+2026-01-29 21:34:37,664 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-29 21:34:39,666 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-29 21:34:41,667 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-29 21:34:43,668 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-29 21:34:45,668 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-29 21:34:47,670 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-29 21:34:49,670 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-29 21:34:51,671 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-29 21:34:53,671 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-29 21:34:55,672 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-29 21:34:57,676 - INFO -    [MT5] Success! Loaded 50000 bars for EURUSDp
+2026-01-29 21:34:57,683 - INFO -    [MT5] Loaded 50000 bars for EURUSDp

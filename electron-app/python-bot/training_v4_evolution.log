@@ -431,3 +431,22 @@ weighted avg       0.91      0.93      0.91      9000
 weighted avg       0.91      0.92      0.91      9000
 
 2026-01-14 04:24:48,358 - INFO - [SAVED] Ensemble saved for USDCHF
+2026-01-29 21:33:29,169 - INFO - ================================================================================
+2026-01-29 21:33:29,169 - INFO - PRODUCTION FEATURE ENGINEER INITIALIZED
+2026-01-29 21:33:29,170 - INFO - Target: 300+ features
+2026-01-29 21:33:29,170 - INFO - ================================================================================
+2026-01-29 21:33:29,181 - INFO - [OK] MT5 Connected: MetaTrader 5
+2026-01-29 21:33:29,181 - INFO -    [MT5] Searching for broker symbol for EURUSD...
+2026-01-29 21:33:29,199 - INFO - [START] Starting Evolution Training for EURUSD (Broker: EURUSDp)...
+2026-01-29 21:33:29,244 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 1/5)
+2026-01-29 21:33:31,245 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 2/5)
+2026-01-29 21:33:33,245 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 3/5)
+2026-01-29 21:33:35,246 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 4/5)
+2026-01-29 21:33:37,247 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 150000)... (Attempt 5/5)
+2026-01-29 21:33:39,247 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 1/5)
+2026-01-29 21:33:41,248 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 2/5)
+2026-01-29 21:33:43,248 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 3/5)
+2026-01-29 21:33:45,250 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 4/5)
+2026-01-29 21:33:47,250 - WARNING -    [MT5] Waiting for data for EURUSDp (Target: 100000)... (Attempt 5/5)
+2026-01-29 21:33:49,337 - INFO -    [MT5] Success! Loaded 50000 bars for EURUSDp
+2026-01-29 21:33:49,346 - INFO -    [MT5] Loaded 50000 bars for EURUSDp

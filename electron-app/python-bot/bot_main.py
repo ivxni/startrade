@@ -81,6 +81,15 @@ async def main():
     # Parse symbols
     symbols = [s.strip().upper() for s in args.symbols.split(',')]
     
+    # SAFETY: Automatically remove known bad performers if present
+    # USDJPY has 54% accuracy -> Dangerous.
+    if 'USDJPY' in symbols:
+        print_json_log("warning", "Removing USDJPY from symbols (Safety Protocol: Low Accuracy)")
+        symbols.remove('USDJPY')
+    if 'USDJPYP' in symbols:
+        print_json_log("warning", "Removing USDJPYp from symbols (Safety Protocol: Low Accuracy)")
+        symbols.remove('USDJPYP')
+        
     print_json_log("info", "StarTrade Bot Starting...", {
         "mode": args.mode,
         "symbols": symbols,

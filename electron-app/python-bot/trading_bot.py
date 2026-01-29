@@ -2117,6 +2117,14 @@ class TradingBot:
         
         return lot_size
     
+    def _get_account_balance(self) -> float:
+        """Helper to safely get account balance"""
+        try:
+            info = mt5.account_info()
+            return info.balance if info else 0.0
+        except:
+            return 0.0
+
     def _check_currency_exposure(self, symbol: str, direction: str) -> bool:
         """
         Check if we are over-exposed to a specific currency.
@@ -2125,7 +2133,12 @@ class TradingBot:
         """
         # LIMIT: Max open trades involving the same currency in the same direction
         # 2 is the sweet spot: Allows building a position, but prevents "All-In" crashes.
-        MAX_CURRENCY_EXPOSURE = 2 
+        # Strict mode: If user has < 5000 balance, we limit to 1 correlated trade to stay safe.
+        balance = self._get_account_balance()
+        if balance < 5000:
+            MAX_CURRENCY_EXPOSURE = 1
+        else:
+            MAX_CURRENCY_EXPOSURE = 2
         
         # 1. Identify involved currencies and direction
         # EURUSD: Base=EUR, Quote=USD
@@ -2302,10 +2315,18 @@ class TradingBot:
         
         # 0. Check News/Event Filter (NEW!)
         if NEWS_FILTER_AVAILABLE and self.news_filter:
-            is_safe, reason = await self.news_filter.is_safe_to_trade(symbol, minutes_before=30, minutes_after=30)
+            # STRICT MODE: Check for USD news specifically if symbol involves USD
+            is_usd_pair = 'USD' in symbol
+            
+            # Increased buffer: 45 mins before/after for High Impact
+            # This protects against "pre-news volatility" and "post-news chaos"
+            buffer_mins = 45 if is_usd_pair else 30
+            
+            is_safe, reason = await self.news_filter.is_safe_to_trade(symbol, minutes_before=buffer_mins, minutes_after=buffer_mins)
+            
             if not is_safe:
                 print(f"[NEWS] NEWS BLOCK: {symbol} - {reason}")
-                print(f"   Skipping trade to avoid high-impact news volatility")
+                print(f"   Skipping trade to avoid high-impact news volatility (Buffer: {buffer_mins}m)")
                 return None
 
         # 0.5 Check Currency Exposure
