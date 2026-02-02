@@ -104,6 +104,38 @@ class ActiveLearner:
         except Exception as e:
             print(f"   [BRAIN] Failed to save memory: {e}")
 
+    def check_currency_cluster_risk(self) -> List[str]:
+        """
+        Detects if a specific CURRENCY (e.g. USD) is causing losses across multiple pairs.
+        Returns a list of 'Toxic Currencies' (e.g. ['USD', 'JPY']).
+        """
+        currency_karma = {}
+        
+        # Aggregate karma by currency
+        for symbol, karma in self.memory["symbol_karma"].items():
+            # Assuming symbol format like 'EURUSD', 'USDJPY' (6 chars)
+            # Remove suffixes first
+            clean_symbol = symbol.replace('p', '').replace('.r', '').replace('m', '')[:6]
+            if len(clean_symbol) != 6: continue
+                
+            base = clean_symbol[:3]
+            quote = clean_symbol[3:]
+            
+            # If a pair is losing (negative karma), both currencies are suspect
+            # But usually it's the common denominator.
+            if karma < 0:
+                currency_karma[base] = currency_karma.get(base, 0) + karma
+                currency_karma[quote] = currency_karma.get(quote, 0) + karma
+        
+        toxic_currencies = []
+        for currency, total_karma in currency_karma.items():
+            # Threshold: If a currency has accumulated significant negative karma
+            if total_karma < -15.0:
+                print(f"   [BRAIN] CURRENCY ALERT: {currency} is toxic (Karma: {total_karma:.1f})")
+                toxic_currencies.append(currency)
+                
+        return toxic_currencies
+
     def update_karma(self, symbol: str, profit: float):
         """Update the 'Karma' of a symbol based on trade result"""
         current_karma = self.memory["symbol_karma"].get(symbol, 0.0)
@@ -1201,6 +1233,11 @@ class TradingBot:
             print(f"   [RANKING] Strongest to Weakest: {', '.join([f'{k}:{v}' for k,v in sorted_scores])}")
         except: pass
 
+        # === NEW: CLUSTER RISK CHECK ===
+        toxic_currencies = self.active_learner.check_currency_cluster_risk()
+        if toxic_currencies:
+            print(f"   [RISK] ⚠️ CLUSTER RISK DETECTED: {', '.join(toxic_currencies)} are toxic today!")
+
         signals = []
         
         # Load multi-symbol data for correlation analysis
@@ -1243,6 +1280,15 @@ class TradingBot:
         
         for symbol in self.symbols:
             try:
+                # Check if symbol involves a toxic currency
+                sym_norm = self._normalize_symbol(symbol)
+                base = sym_norm[:3]
+                quote = sym_norm[3:]
+                
+                if base in toxic_currencies or quote in toxic_currencies:
+                    print(f"[PAUSE] {symbol}: Skipped due to Toxic Currency ({base if base in toxic_currencies else quote})")
+                    continue
+
                 # 0) Trading Session Filter (reduces chop / dead-market noise)
                 try:
                     is_optimal, reason = is_optimal_time_for_symbol(symbol)

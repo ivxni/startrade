@@ -595,10 +595,12 @@ class ProductionFeatureEngineer:
                 }).dropna()
                 
                 # Calculate indicators on higher timeframe
-                df_tf[f'sma_20_{tf_name}'] = ta.sma(df_tf['close'], length=20)
-                df_tf[f'ema_50_{tf_name}'] = ta.ema(df_tf['close'], length=50)
-                df_tf[f'rsi_14_{tf_name}'] = ta.rsi(df_tf['close'], length=14)
-                df_tf[f'atr_14_{tf_name}'] = ta.atr(df_tf['high'], df_tf['low'], df_tf['close'], length=14)
+                # IMPORTANT: Shift by 1 to avoid lookahead bias (Repainting)
+                # We must only use COMPLETED candles from higher timeframes
+                df_tf[f'sma_20_{tf_name}'] = ta.sma(df_tf['close'], length=20).shift(1)
+                df_tf[f'ema_50_{tf_name}'] = ta.ema(df_tf['close'], length=50).shift(1)
+                df_tf[f'rsi_14_{tf_name}'] = ta.rsi(df_tf['close'], length=14).shift(1)
+                df_tf[f'atr_14_{tf_name}'] = ta.atr(df_tf['high'], df_tf['low'], df_tf['close'], length=14).shift(1)
                 
                 # Merge back to original timeframe
                 for col in [f'sma_20_{tf_name}', f'ema_50_{tf_name}', f'rsi_14_{tf_name}', f'atr_14_{tf_name}']:
