@@ -90,7 +90,16 @@ class ActiveLearner:
             try:
                 with open(self.memory_file, 'r') as f:
                     print(f"   [BRAIN] Loaded memory from {self.memory_file}")
-                    return json.load(f)
+                    data = json.load(f)
+                    
+                    # PASSIVE DECAY ON STARTUP
+                    # Give the bot a 'fresh start' feeling by reducing old karma intensity
+                    # This prevents permanent lockouts if a currency was toxic yesterday.
+                    if "symbol_karma" in data:
+                        for sym in data["symbol_karma"]:
+                            data["symbol_karma"][sym] *= 0.75 # Decay by 25% on restart
+                            
+                    return data
             except Exception as e:
                 print(f"   [BRAIN] Failed to load memory: {e}")
         return {"symbol_karma": {}, "global_stats": {}}
@@ -131,7 +140,10 @@ class ActiveLearner:
         for currency, total_karma in currency_karma.items():
             # Threshold: If a currency has accumulated significant negative karma
             if total_karma < -15.0:
-                print(f"   [BRAIN] CURRENCY ALERT: {currency} is toxic (Karma: {total_karma:.1f})")
+                try:
+                    print(f"   [BRAIN] CURRENCY ALERT: {currency} is toxic (Karma: {total_karma:.1f})")
+                except UnicodeEncodeError:
+                    print(f"   [BRAIN] CURRENCY ALERT: {currency} is toxic (Karma: {total_karma:.1f})".encode('ascii', 'replace').decode('ascii'))
                 toxic_currencies.append(currency)
                 
         return toxic_currencies

@@ -24,6 +24,14 @@ from datetime import datetime
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(__file__))
 
+# FORCE UTF-8 ENCODING FOR STDOUT/STDERR (Windows Fix)
+if sys.platform == 'win32':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
 try:
     from trading_bot import TradingBot
     print("[BOT] OK Trading bot module imported successfully")

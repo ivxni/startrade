@@ -139,7 +139,7 @@ class ProductionModelLoader:
                 # RELAXED CONDITION: If input has ENOUGH features (>= scaler needs)
                 # This handles cases where Feature Engineer produces 200+ features, Scaler needs 198, and Model needs 80
                 if len(required_features) != scaler_needs and X_input.shape[1] >= scaler_needs:
-                    logger.info(f"🔄 Adaptation: Scaling full set ({scaler_needs}), then selecting subset ({len(required_features)})")
+                    logger.info(f"[ADAPT] Adaptation: Scaling full set ({scaler_needs}), then selecting subset ({len(required_features)})")
                     model_needs_subset = True
             
             # 1. SCALING PHASE
@@ -162,7 +162,7 @@ class ProductionModelLoader:
                         # For now, we assume standard feature order preservation.
                         available_features = [f for f in required_features if f in X_scaled_df.columns]
                         if len(available_features) < len(required_features):
-                             logger.warning(f"⚠️ Missing features after scaling: {set(required_features) - set(available_features)}")
+                             logger.warning(f"[WARN] Missing features after scaling: {set(required_features) - set(available_features)}")
                         
                         X = X_scaled_df[available_features].values
                     
