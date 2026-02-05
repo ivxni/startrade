@@ -1099,7 +1099,7 @@ class TradingBot:
                     print(f"   [SNIPER] Ignored UP Breakout on {symbol} - Low Volume (Fakeout?)")
                     return None
                 print(f"   [SNIPER] {symbol} Squeeze Breakout UP! Width: {width*10000:.1f} pts | Vol: {curr_volume/avg_volume:.1f}x")
-                return {'action': 'BUY', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
+                return {'action': 'BUY', 'confidence': 0.90, 'reason': f'VBO Sniper (Squeeze Breakout)'}
             
             # Breakout DOWN: Closed below lower band (and was inside before)
             elif current_price < lower and prev_close >= prev_lower:
@@ -1107,7 +1107,7 @@ class TradingBot:
                     print(f"   [SNIPER] Ignored DOWN Breakout on {symbol} - Low Volume (Fakeout?)")
                     return None
                 print(f"   [SNIPER] {symbol} Squeeze Breakout DOWN! Width: {width*10000:.1f} pts | Vol: {curr_volume/avg_volume:.1f}x")
-                return {'action': 'SELL', 'confidence': 0.90, 'reason': f'💥 VBO Sniper (Squeeze Breakout)'}
+                return {'action': 'SELL', 'confidence': 0.90, 'reason': f'VBO Sniper (Squeeze Breakout)'}
                 
             return None
             
@@ -1248,7 +1248,7 @@ class TradingBot:
         # === NEW: CLUSTER RISK CHECK ===
         toxic_currencies = self.active_learner.check_currency_cluster_risk()
         if toxic_currencies:
-            print(f"   [RISK] ⚠️ CLUSTER RISK DETECTED: {', '.join(toxic_currencies)} are toxic today!")
+            print(f"   [RISK] [WARN] CLUSTER RISK DETECTED: {', '.join(toxic_currencies)} are toxic today!")
 
         signals = []
         
@@ -1768,11 +1768,11 @@ class TradingBot:
                         
                         signals.append(signal)
                         # Enhanced signal output for console
-                        print(f"\n[SIGNAL] ✅ {symbol} {signal_data['action']} SIGNAL @ {current_price:.5f}")
-                        print(f"[SIGNAL] 📍 Entry: {signal['entry_price']:.5f}")
-                        print(f"[SIGNAL] 🛑 Stop Loss: {signal['stop_loss']:.5f} ({abs(signal['entry_price'] - signal['stop_loss']) * 10000:.1f} pips)")
-                        print(f"[SIGNAL] 🎯 Take Profit: {signal['take_profit']:.5f} ({abs(signal['take_profit'] - signal['entry_price']) * 10000:.1f} pips)")
-                        print(f"[SIGNAL] 📊 Lot Size: {signal['lot_size']:.2f} | Confidence: {confidence*100:.1f}%\n")
+                        print(f"\n[SIGNAL] [OK] {symbol} {signal_data['action']} SIGNAL @ {current_price:.5f}")
+                        print(f"[SIGNAL] [ENTRY] Entry: {signal['entry_price']:.5f}")
+                        print(f"[SIGNAL] [SL] Stop Loss: {signal['stop_loss']:.5f} ({abs(signal['entry_price'] - signal['stop_loss']) * 10000:.1f} pips)")
+                        print(f"[SIGNAL] [TP] Take Profit: {signal['take_profit']:.5f} ({abs(signal['take_profit'] - signal['entry_price']) * 10000:.1f} pips)")
+                        print(f"[SIGNAL] [SIZE] Lot Size: {signal['lot_size']:.2f} | Confidence: {confidence*100:.1f}%\n")
                     else:
                         print(f"   [WARNING]  Signal rejected by risk management")
                 else:
@@ -1804,7 +1804,7 @@ class TradingBot:
                     if sig:
                         sig['strategy'] = 'LAGGARD_HUNTER'
                         signals.append(sig)
-                        print(f"[SIGNAL] 🦅 HUNTER FOUND {sym} {ls['action']} (Catch-up) @ {current_price:.5f}")
+                        print(f"[SIGNAL] [HUNTER] HUNTER FOUND {sym} {ls['action']} (Catch-up) @ {current_price:.5f}")
 
         print(f"\n{'='*80}")
         print(f"[STATS] SCAN COMPLETE: {len(signals)} signal(s) found")
