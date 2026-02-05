@@ -31,18 +31,18 @@ class PositionManager:
         
         # Trade Management Settings (User-configurable)
         # OPTIMIZED FOR PROFIT RECOVERY (Secure wins, allow volatility)
-        self.breakeven_trigger_pips = 12.0   # Move SL to BE at +12 pips (was 5) -> Give it ROOM to breathe
-        self.trailing_trigger_pips = 15.0    # Start trailing at +15 pips (was 8) -> Let it RUN
-        self.trailing_distance_pips = 8.0    # Trail 8 pips behind (was 4) -> Avoid Whipsaws
+        self.breakeven_trigger_pips = 15.0   # Move SL to BE at +15 pips (was 12) -> Give it ROOM to breathe
+        self.trailing_trigger_pips = 20.0    # Start trailing at +20 pips (was 15) -> Let it RUN
+        self.trailing_distance_pips = 10.0    # Trail 10 pips behind (was 8) -> Avoid Whipsaws
         
         self.partial_close_enabled = True
-        # AGGRESSIVE PROFIT BANKING: Close half at +10 pips (was 7)
-        self.partial_close_pips = 10.0      
+        # AGGRESSIVE PROFIT BANKING: Close half at +15 pips (was 10)
+        self.partial_close_pips = 15.0      
         self.partial_close_percent = 0.5    # Close 50%
         
         self.reversal_exit_enabled = True
         self.time_exit_enabled = True       # NEW: Close if stagnant
-        self.max_hold_time_minutes = 90     # Close after 90 mins if weak profit (was 60)
+        self.max_hold_time_minutes = 120     # Close after 120 mins if weak profit (was 90)
 
         
         print("[POSITION MANAGER] Initialized")

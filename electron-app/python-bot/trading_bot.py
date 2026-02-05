@@ -1334,7 +1334,8 @@ class TradingBot:
                 ml_signal = self._get_production_signal(df, model_symbol)
                 
                 # 2. Get VBO Signal (Sniper)
-                vbo_signal = self._scan_for_volatility_breakout(df, symbol)
+                # Temporarily disabled for V5 Clean to focus on ML signals
+                vbo_signal = None # self._scan_for_volatility_breakout(df, symbol)
                 
                 # 3. DECISION LOGIC (Supreme Court)
                 signal_data = None
