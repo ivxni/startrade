@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     mongodb_db_name: str = "startrade"
     
     # JWT
-    jwt_secret_key: str = "your-super-secret-jwt-key-change-this-in-production"
+    jwt_secret_key: str = ""
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 43200  # 30 days
     

@@ -18,11 +18,11 @@ async def lifespan(app: FastAPI):
     Lifespan context manager for startup and shutdown events
     """
     # Startup
-    print("🚀 Starting StarTrade Backend API...")
+    print("Starting StarTrade Backend API...")
     await connect_to_mongo()
     yield
     # Shutdown
-    print("🛑 Shutting down...")
+    print("Shutting down...")
     await close_mongo_connection()
 
 

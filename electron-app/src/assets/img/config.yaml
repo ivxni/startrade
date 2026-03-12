@@ -1,53 +1,48 @@
-# AI Trading Bot Configuration
-# Copy this file to config.yaml and fill in your API keys
+# StarTrade AI Trading Bot Configuration
 
 # Trading Settings
 trading:
-  mode: demo  # demo or live (ALWAYS start with demo!)
+  mode: demo
   symbols:
-    # Major Forex Pairs (USDJPY DEAKTIVIERT - schlechte Performance!)
-    - EURUSD    # Euro / US Dollar
-    - GBPUSD    # British Pound / US Dollar
-    # - USDJPY    # US Dollar / Japanese Yen (DEAKTIVIERT)
-    - USDCHF    # US Dollar / Swiss Franc
-    - AUDUSD    # Australian Dollar / US Dollar
-    - USDCAD    # US Dollar / Canadian Dollar
-    - NZDUSD    # New Zealand Dollar / US Dollar
-    # Gold (Commodities) - DEAKTIVIERT bis besseres Risk Management
-    # - GC=F      # Gold Futures (Yahoo Finance Symbol)
-  timeframe: 15m  # 15m für Day Trading (vorher: 1h)
+    - EURUSD
+    - GBPUSD
+    # - USDJPY   # disabled
+    - USDCHF
+    - AUDUSD
+    - USDCAD
+    - NZDUSD
+  timeframe: 15m
   initial_capital: 10000.0
-  max_positions: 2  # Max 2 gleichzeitige Trades (reduziert Overtrading!)
+  max_positions: 2
 
-# Risk Management (SICHER FÜR LIVE TRADING!)
+# Risk Management
 risk:
-  max_risk_per_trade: 0.01  # 1% pro Trade (SICHER!)
-  position_size_multiplier: 1.0  # Normale Lot-Size (KEIN Multiplikator!)
-  stop_loss_pips: 20  # Standard Stop Loss
-  take_profit_pips: 40  # 2x Risk/Reward
-  risk_reward_ratio: 2.0  # 1:2 (konservativ)
-  use_dynamic_stops: true  # ATR-basierte Stops (anpasst sich an Volatilität)
-  trailing_stop_enabled: true  # Gewinne sichern!
-  trailing_stop_activation: 25  # Bei +25 Pips aktivieren
-  trailing_stop_distance: 12  # 12 Pips hinter Preis
-  max_daily_loss: 0.03  # 3% maximaler Tagesverlust (SICHER!)
-  max_drawdown: 0.10  # 10% maximum drawdown
+  max_risk_per_trade: 0.01       # 1% per trade
+  position_size_multiplier: 1.0
+  stop_loss_pips: 20
+  take_profit_pips: 40
+  risk_reward_ratio: 2.0
+  use_dynamic_stops: true        # ATR-based stops
+  trailing_stop_enabled: true
+  trailing_stop_activation: 25   # activate at +25 pips
+  trailing_stop_distance: 12
+  max_daily_loss: 0.03           # 3% max daily loss
+  max_drawdown: 0.10             # 10% max drawdown
 
-# Machine Learning (OPTIMIERT FÜR DAY TRADING!)
+# Machine Learning
 ml:
-  model_type: xgboost  # XGBoost ist unser bestes Modell!
-  lookback_period: 100  # bars to look back for features
-  prediction_threshold: 0.65  # HÖHER = nur beste Trades! (war 0.6)
-  min_confidence_for_trade: 0.45  # Reduziert von 0.70 (nicht zu restriktiv!)
-  retrain_frequency: weekly  # daily, weekly, monthly
-  train_test_split: 0.2  # 20% for testing, 80% for training
-  use_walk_forward: true  # SEHR WICHTIG gegen Overfitting!
-  
-  # Walk-Forward Optimization Settings
+  model_type: xgboost
+  lookback_period: 100
+  prediction_threshold: 0.65
+  min_confidence_for_trade: 0.45
+  retrain_frequency: weekly
+  train_test_split: 0.2
+  use_walk_forward: true
+
   walk_forward:
-    train_period_days: 30  # 30 Tage Training (1 Monat)
-    test_period_days: 7    # 7 Tage Testing (1 Woche)
-    retrain_days: 7        # Alle 7 Tage neu trainieren
+    train_period_days: 30
+    test_period_days: 7
+    retrain_days: 7
 
 # Technical Indicators
 indicators:
@@ -61,61 +56,60 @@ indicators:
   bollinger_period: 20
   bollinger_std: 2
   use_ema: true
-  ema_periods: [9, 21, 50]  # Removed 200 to avoid data loss
+  ema_periods: [9, 21, 50]
   use_stochastic: true
   use_atr: true
   atr_period: 14
-  use_adx: true  # Average Directional Index (Trend Strength)
+  use_adx: true
 
-# Advanced Features (Professional-Level)
+# Advanced Features
 features:
-  use_multi_asset: true  # Cross-pair correlations (SEHR WICHTIG!)
-  use_macro: true  # Macroeconomic indicators (requires FRED API key)
-  use_sentiment: false  # News sentiment analysis (DISABLED - NewsAPI requires paid plan)
-  use_time_features: true  # Trading sessions, day of week (automatically included)
-  use_patterns: true  # Candlestick patterns (automatically included)
-  use_regime_detection: true  # Market regime detection (automatically included)
-  use_sentiment_filter: false # Social Sentiment Filter (DEAKTIVIERT - blockiert zu viele Trades)
+  use_multi_asset: true
+  use_macro: true
+  use_sentiment: false
+  use_time_features: true
+  use_patterns: true
+  use_regime_detection: true
+  use_sentiment_filter: false
 
 # Data Configuration
 data:
-  data_dir: data  # Directory for storing market data
-  fred_api_key: 3f6f79f2788c8d1c39f91e8574cc6ac1  # FRED API for macro data
-  newsapi_key: e6498bc9d12948f49ef23747d684fe21  # NewsAPI for sentiment analysis
+  data_dir: data
+  fred_api_key: ${FRED_API_KEY}
+  newsapi_key: ${NEWSAPI_KEY}
 
 # Data Sources
 data_sources:
-  primary: yfinance  # yfinance, alpha_vantage, mt5, binance
+  primary: yfinance
   backup: alpha_vantage
-  
-# API Keys (KEEP SECURE!)
+
+# API Keys (set via environment variables)
 api_keys:
-  alpha_vantage: YOUR_API_KEY_HERE
-  mt5_login: YOUR_MT5_LOGIN
-  mt5_password: YOUR_MT5_PASSWORD
-  mt5_server: YOUR_MT5_SERVER
-  binance_api_key: YOUR_BINANCE_API_KEY
-  binance_secret: YOUR_BINANCE_SECRET
+  alpha_vantage: ${ALPHA_VANTAGE_KEY}
+  mt5_login: ${MT5_LOGIN}
+  mt5_password: ${MT5_PASSWORD}
+  mt5_server: ${MT5_SERVER}
+  binance_api_key: ${BINANCE_API_KEY}
+  binance_secret: ${BINANCE_SECRET}
 
 # Backtesting
 backtest:
   start_date: 2020-01-01
   end_date: 2024-12-31
-  commission: 0.0002  # 0.02% per trade
-  slippage: 0.0001  # 0.01% slippage
+  commission: 0.0002
+  slippage: 0.0001
 
 # Logging
 logging:
-  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  level: INFO
   log_to_file: true
   log_trades: true
   performance_tracking: true
 
-# Notifications (optional)
+# Notifications
 notifications:
   enabled: false
-  email: your_email@example.com
-  discord_webhook: YOUR_DISCORD_WEBHOOK
-  telegram_bot_token: YOUR_TELEGRAM_TOKEN
-  telegram_chat_id: YOUR_CHAT_ID
-
+  email: ${NOTIFICATION_EMAIL}
+  discord_webhook: ${DISCORD_WEBHOOK}
+  telegram_bot_token: ${TELEGRAM_TOKEN}
+  telegram_chat_id: ${TELEGRAM_CHAT_ID}

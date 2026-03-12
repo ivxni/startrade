@@ -66,13 +66,22 @@ models/**/*.pt
 logs/*.log
 logs/*.txt
 
-# Config (mit sensiblen Daten)
+# Config (sensitive)
 config/config.yaml
 config/api_keys.yaml
+
+# License keys
+license_keys_*.txt
+
+# Cursor / AI chat exports
+cursor_*.md
 
 # Trading Results
 results/
 backtest_results/
+
+# Logs (all)
+*.log
 
 # OS
 .DS_Store
