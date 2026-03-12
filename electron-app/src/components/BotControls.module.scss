@@ -1,0 +1,1140 @@
+/**
+ * Bot Controls Component Styles (CSS Module)
+ */
+
+@use "../styles/variables.scss" as *;
+@use "sass:color";
+
+.botControls {
+  padding: 40px 48px;
+  height: 100vh;
+  overflow-y: auto;
+  background: transparent;
+  color: $white;
+
+  @media (min-width: 1400px) {
+    padding: 48px 64px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: $font-weight-bold;
+    color: $white;
+    margin-bottom: 40px;
+    letter-spacing: -0.03em;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: $font-weight-semibold;
+    color: $white;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+// Status Card
+.statusCard {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+.statusHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// Control Card
+.controlCard {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  &.actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
+
+.cardDescription {
+  font-size: 14px;
+  color: $text-muted;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+// Symbol Grid
+.symbolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.symbolChip {
+  position: relative;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  will-change: border-color, box-shadow;
+
+  &:hover:not(.disabled):not(.active) {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  &.active {
+    // Clean dark background, no heavy glow
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid $success;
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.5);
+    
+    .symbolName {
+      color: $primary;
+    }
+    
+    .symbolStats {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.symbolName {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.symbolIcon {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.symbolStats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: $text-muted;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+
+  span {
+    display: block;
+  }
+}
+
+.accuracyContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accuracyLabel {
+  color: $text-muted;
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.accuracyStat {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+.symbolDisabledBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba($danger, 0.2);
+  color: $danger;
+  border: 1px solid rgba($danger, 0.4);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+// Duration Control
+.durationControl {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  input[type="range"] {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: $gray-800;
+    outline: none;
+    transition: background 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+
+    &:hover {
+      background: $gray-700;
+    }
+
+    // WebKit (Chrome, Safari)
+    &::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: $primary;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.3);
+      transition: all 0.2s ease;
+      margin-top: -7px; // (18px - 4px) / 2 = 7px to center
+
+      &:hover {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.15);
+      }
+    }
+
+    // Firefox
+    &::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: $primary;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    // Track
+    &::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: transparent; // Background is on input itself
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background: $gray-800;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &::-webkit-slider-thumb {
+        background: rgba($primary, 0.5);
+      }
+
+      &::-moz-range-thumb {
+        background: rgba($primary, 0.5);
+      }
+    }
+  }
+}
+
+.durationValue {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: $primary;
+  padding: 16px;
+}
+
+// Buttons (Homepage Style)
+.btn {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.65rem 2.5rem;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: 200ms ease-out;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btnPrimary {
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: black;
+
+  &:hover:not(:disabled) {
+    background-color: color.scale($primary, $lightness: -5%);
+    border-color: $primary;
+  }
+}
+
+.btnDanger {
+  background-color: $danger;
+  border: 1px solid $danger;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: color.scale($danger, $lightness: -5%);
+    border-color: $danger;
+  }
+}
+
+.btnIcon {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+}
+
+.btnSecondary {
+  background-color: rgba(10, 10, 10, 0.5);
+  border: 1px solid $gray-700;
+  color: $primary;
+  transition: 200ms ease-out;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+// Params Grid
+.paramsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.paramCard {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: border-color, box-shadow;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+  }
+}
+
+.paramItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paramItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.paramLabel {
+  font-size: 14px;
+  color: $text-muted;
+}
+
+.paramValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+
+  &.enabled {
+    color: $success;
+  }
+
+  &.disabled {
+    color: $danger;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .botControls {
+    padding: 16px;
+  }
+
+  .symbolGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paramsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .controlCard.actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    min-width: 100%;
+  }
+}
+
+// New Layout Styles
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 0;
+  border-bottom: none !important;
+
+  h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(2px);
+  border: 1px solid;
+  transition: all 0.3s ease;
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  &.running {
+    background: rgba(16, 185, 129, 0.1);
+    color: $success;
+    border-color: rgba(16, 185, 129, 0.3);
+
+    .dot {
+      background: $success;
+    }
+  }
+
+  &.stopped {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-muted;
+    border-color: $gray-800;
+
+    .dot {
+      background: $text-muted;
+      animation: none; // No pulse for stopped
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.mainControl {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+.section {
+  &:not(:last-child) {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid $gray-800;
+  }
+
+  h2 {
+    font-size: 20px !important;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.01em;
+  }
+}
+
+.sectionDescription {
+  color: $text-muted;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.actionButtons {
+  margin-top: 24px;
+}
+
+.controlRow {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.durationSection {
+  flex: 1;
+  
+  h2 {
+    font-size: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  
+  .durationControl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .durationValue {
+    // Simple text display, no background container
+    font-size: 18px !important;
+    font-weight: 700;
+    color: $primary;
+    letter-spacing: -0.02em;
+  }
+}
+
+.actionSection {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 60px;
+  
+  button {
+    width: 100%;
+  }
+}
+
+// Trading Mode Toggle
+.modeToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.modeButton {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled):not(.active) {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.02) 100%);
+    border: 1px solid #10b981;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.modeIcon {
+  font-size: 24px;
+  flex-shrink: 0;
+  color: $text-muted;
+  
+  .active & {
+    color: $primary;
+  }
+}
+
+.modeContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+
+.modeTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+.modeDesc {
+  font-size: 12px;
+  color: $text-muted;
+}
+
+// Trading Console
+.consoleSection {
+  margin-top: 32px;
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.consoleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h2 {
+    font-size: 20px !important;
+    font-weight: 700;
+    color: white;
+    margin: 0 !important;
+  }
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $gray-800;
+  border-radius: 8px;
+  color: $text-muted;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.consoleOutput {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid $gray-800;
+  border-radius: 12px;
+  padding: 16px;
+  height: 400px; // Fixed height like real console
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  scroll-behavior: smooth;
+  position: relative; // Needed for absolute positioning of the button
+
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    margin: 4px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+.consoleEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%; // Fill the fixed 400px height
+  color: $text-muted;
+  font-family: $font-family-base;
+}
+
+.consoleEmptyIcon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.consoleLog {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.info {
+    color: #8b9dc3; // Neutral blue-gray (not red!)
+  }
+
+  &.success {
+    color: $success;
+  }
+
+  &.error {
+    color: $danger;
+  }
+
+  &.warning {
+    color: #ffd700;
+  }
+
+  &.signal {
+    color: #10b981;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #10b981;
+    margin: 4px 0;
+  }
+
+  &.trade {
+    color: #3b82f6;
+    font-weight: 500;
+    background: rgba(59, 130, 246, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #3b82f6;
+    margin: 4px 0;
+  }
+}
+
+.consoleTimestamp {
+  color: $text-muted;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.consoleMessage {
+  flex: 1;
+  line-height: 1.5;
+}
+
+// Symbol Status Indicators (for Electron version)
+.symbolStatus {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  
+  .activeIndicator {
+    color: #10b981;
+    font-weight: 500;
+  }
+  
+  .availableIndicator {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .lockedIndicator {
+    color: #ef4444;
+  }
+}
+
+// Electron-specific styles
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+  
+  .icon {
+    font-size: 28px;
+    color: $primary;
+  }
+  
+  .badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  
+  .statusDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    
+    &.running {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+      animation: pulse 2s infinite;
+    }
+    
+    &.stopped {
+      background: #ef4444;
+    }
+  }
+}
+
+.symbolCard {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover:not(.locked) {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
+    transform: translateY(-2px);
+  }
+  
+  &.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  
+  &.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.lockOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 32px;
+  color: #ef4444;
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+.symbolHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.autoTradeToggle {
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+  }
+  
+  .help {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  
+  .startButton, .stopButton {
+    min-width: 200px;
+  }
+  
+  .stopButton {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.scrollToBottomBtn {
+  position: absolute; // Relative to consoleOutput container
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $primary;
+  color: #000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  letter-spacing: 0.02em;
+  
+  &:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    background: lighten($primary, 5%);
+  }
+  
+  &:active {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  svg {
+    animation: bounce 1s infinite;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+// Styles for Risk Settings (Restored and Improved)
+.riskGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.riskItem {
+  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid $gray-800;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(255, 255, 255, 0.05) 100%);
+    transform: translateY(-2px);
+  }
+}
+
+.riskLabel {
+  font-size: 13px;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.riskValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  font-family: 'Consolas', 'Monaco', monospace; // Tech look for numbers
+}

@@ -1,0 +1,347 @@
+@use "../../styles/variables" as *;
+@use "sass:color";
+
+.Header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    height: 4rem;
+    z-index: 9999;
+    padding: 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+
+    // Mobile layout
+    @media (max-width: 767px) {
+        justify-content: space-between;
+        padding: 0 1rem;
+    }
+
+    // Better performance on desktop
+    @media (min-width: 1024px) {
+        backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    @media (min-width: 768px) {
+        padding: 0 1rem;
+    }
+
+    @media (min-width: 1024px) {
+        padding: 0 1rem;
+    }
+
+    @media (min-width: 1280px) {
+        padding: 0 1rem;
+    }
+
+    @media (min-width: 1366px) {
+        padding: 0 4rem;
+    }
+
+    @media (min-width: 1536px) {
+        padding: 0 2rem;
+    }
+
+    @media (min-width: 1600px) {
+        padding: 0 6rem;
+    }
+
+    @media (min-width: 1920px) {
+        padding: 0 13rem;
+    }
+
+    &__Scroll {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: $primary;
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 99999;
+        transition: transform 0.05s linear;
+        will-change: transform;
+        @include mobile-render-fix;
+    }
+
+    &Right {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        a {
+            text-decoration: none;
+        }
+
+        .loginLink {
+            color: $primary;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                color: white;
+            }
+        }
+
+        @media (max-width: 767px) {
+            display: none;
+        }
+
+        button {
+            font-size: $font-size-sm;
+            padding: 0.5rem 0.75rem;
+
+            @media (max-width: 1023px) {
+                font-size: 13px;
+            }
+        }
+    }
+
+    // Burger Menu Button (Mobile only)
+    &Burger {
+        display: none;
+        background: none;
+        border: none;
+        color: $primary;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0.5rem;
+        grid-column: 3;
+        justify-self: end;
+        transition: color 0.3s ease;
+        z-index: 10000;
+
+        @media (max-width: 767px) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &:hover {
+            color: $gray-300;
+        }
+    }
+
+
+    // Mobile Menu Overlay
+    &MobileMenu {
+        flex-direction: column;
+        display: flex;
+        position: absolute;
+        top: 4rem;
+        left: 0;
+        width: 100%;
+        background-color: #0a0a0a;
+        z-index: 9998;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        @media (min-width: 768px) {
+            display: none;
+        }
+
+        &Open {
+            max-height: 100vh;
+        }
+    }
+
+    // Mobile Navigation
+    &MobileNav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: 100%;
+        opacity: 1;
+        transform: translateY(-20px);
+        transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+        padding: 1rem 0;
+
+        a {
+            text-decoration: none;
+            width: 100%;
+            color: $gray-300;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 1rem 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.1s;
+            text-align: left;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+
+            .liveIndicator {
+                width: 8px;
+                height: 8px;
+                background: #ef4444;
+                border-radius: 50%;
+                animation: pulse 2s infinite;
+            }
+
+            &:hover {
+                background-color: rgba(102, 126, 234, 0.1);
+                border-left-color: $primary;
+                color: white;
+            }
+
+            &:active {
+                background-color: rgba(102, 126, 234, 0.2);
+            }
+        }
+    }
+
+    // When menu is open, show navigation items
+    &MobileMenuOpen &MobileNav {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    &MobileMenuOpen &MobileNav a {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    // Mobile CTA Button
+    &MobileCTA {
+        width: 100%;
+        padding: 1.5rem 2rem;
+        opacity: 0;
+        transition: opacity 0.5s ease 0.2s;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 1rem;
+
+        a {
+            text-decoration: none;
+            width: 100%;
+
+            &:hover {
+                background-color: inherit;
+            }
+        }
+
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+    }
+
+    // When menu is open, show CTA button
+    &MobileMenuOpen &MobileCTA {
+        opacity: 1;
+
+    }
+
+    .HeaderNav {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        align-items: center;
+        grid-column: 2;
+        justify-self: center;
+        width: max-content;
+        
+        @media (max-width: 767px) {
+            display: none;
+        }
+        
+        a {
+            text-decoration: none;
+            color: $primary;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-normal;
+            position: relative;
+            display: inline-block;
+            transition: 250ms ease;
+            white-space: nowrap;
+            padding: 0.5rem 0;
+
+            @media (max-width: 1023px) {
+                font-size: 13px;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: white;
+                transition: 250ms ease;
+            }
+
+            &:hover {
+                transform: translateY(-1px);
+
+                &::after {
+                    width: 100%;
+                }
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+        }
+        
+        .liveDemoLink {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            
+            .liveIndicator {
+                width: 8px;
+                height: 8px;
+                background: #ef4444;
+                border-radius: 50%;
+                animation: pulse 2s infinite;
+            }
+        }
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        50% {
+            opacity: 0.8;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+        }
+    }
+    
+    .HeaderLeftLink {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        grid-column: 1;
+        justify-self: start;
+        transition: transform 250ms ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            height: 2.5rem;
+            width: auto;
+            filter: brightness(1.1) contrast(1.1);
+        }
+    }
+}

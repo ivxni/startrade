@@ -1,0 +1,9 @@
+PLACEHOLDER FOR logotext.png
+
+The user should place their actual logotext.png file in this directory.
+The logo is referenced in:
+- src/components/header/Header.jsx
+- src/pages/home/HomeNew.jsx
+
+Expected dimensions: approximately 150-200px width, auto height
+Format: PNG with transparent background

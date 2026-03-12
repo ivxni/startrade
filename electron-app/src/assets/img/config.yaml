@@ -1,0 +1,115 @@
+# StarTrade AI Trading Bot Configuration
+
+# Trading Settings
+trading:
+  mode: demo
+  symbols:
+    - EURUSD
+    - GBPUSD
+    # - USDJPY   # disabled
+    - USDCHF
+    - AUDUSD
+    - USDCAD
+    - NZDUSD
+  timeframe: 15m
+  initial_capital: 10000.0
+  max_positions: 2
+
+# Risk Management
+risk:
+  max_risk_per_trade: 0.01       # 1% per trade
+  position_size_multiplier: 1.0
+  stop_loss_pips: 20
+  take_profit_pips: 40
+  risk_reward_ratio: 2.0
+  use_dynamic_stops: true        # ATR-based stops
+  trailing_stop_enabled: true
+  trailing_stop_activation: 25   # activate at +25 pips
+  trailing_stop_distance: 12
+  max_daily_loss: 0.03           # 3% max daily loss
+  max_drawdown: 0.10             # 10% max drawdown
+
+# Machine Learning
+ml:
+  model_type: xgboost
+  lookback_period: 100
+  prediction_threshold: 0.65
+  min_confidence_for_trade: 0.45
+  retrain_frequency: weekly
+  train_test_split: 0.2
+  use_walk_forward: true
+
+  walk_forward:
+    train_period_days: 30
+    test_period_days: 7
+    retrain_days: 7
+
+# Technical Indicators
+indicators:
+  use_rsi: true
+  rsi_period: 14
+  use_macd: true
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  use_bollinger: true
+  bollinger_period: 20
+  bollinger_std: 2
+  use_ema: true
+  ema_periods: [9, 21, 50]
+  use_stochastic: true
+  use_atr: true
+  atr_period: 14
+  use_adx: true
+
+# Advanced Features
+features:
+  use_multi_asset: true
+  use_macro: true
+  use_sentiment: false
+  use_time_features: true
+  use_patterns: true
+  use_regime_detection: true
+  use_sentiment_filter: false
+
+# Data Configuration
+data:
+  data_dir: data
+  fred_api_key: ${FRED_API_KEY}
+  newsapi_key: ${NEWSAPI_KEY}
+
+# Data Sources
+data_sources:
+  primary: yfinance
+  backup: alpha_vantage
+
+# API Keys (set via environment variables)
+api_keys:
+  alpha_vantage: ${ALPHA_VANTAGE_KEY}
+  mt5_login: ${MT5_LOGIN}
+  mt5_password: ${MT5_PASSWORD}
+  mt5_server: ${MT5_SERVER}
+  binance_api_key: ${BINANCE_API_KEY}
+  binance_secret: ${BINANCE_SECRET}
+
+# Backtesting
+backtest:
+  start_date: 2020-01-01
+  end_date: 2024-12-31
+  commission: 0.0002
+  slippage: 0.0001
+
+# Logging
+logging:
+  level: INFO
+  log_to_file: true
+  log_trades: true
+  performance_tracking: true
+
+# Notifications
+notifications:
+  enabled: false
+  email: ${NOTIFICATION_EMAIL}
+  discord_webhook: ${DISCORD_WEBHOOK}
+  telegram_bot_token: ${TELEGRAM_TOKEN}
+  telegram_chat_id: ${TELEGRAM_CHAT_ID}

@@ -1,0 +1,10 @@
+{
+  "name": "startrade-functions",
+  "version": "1.0.0",
+  "description": "Netlify Functions for StarTrade contact and quote forms",
+  "main": "index.js",
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  }
+}
+

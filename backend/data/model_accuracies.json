@@ -1,0 +1,44 @@
+{
+  "EURUSD": {
+    "test_accuracy": 0,
+    "model_file": "EURUSD_ultimate_v3_20251030_231011.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.966078"
+  },
+  "GBPUSD": {
+    "test_accuracy": 0,
+    "model_file": "GBPUSD_ultimate_v3_20251030_231038.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.967035"
+  },
+  "USDJPY": {
+    "test_accuracy": 0,
+    "model_file": "USDJPY_ultimate_v3_20251030_231105.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.968467"
+  },
+  "XAUUSD": {
+    "test_accuracy": 0,
+    "model_file": "XAUUSD_ultimate_v3_20251030_232612.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.969778"
+  },
+  "AUDUSD": {
+    "test_accuracy": 0,
+    "model_file": "AUDUSD_ultimate_v3_20251030_232648.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.970793"
+  },
+  "USDCAD": {
+    "test_accuracy": 0,
+    "model_file": "USDCAD_ultimate_v3_20251101_044631.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.971789"
+  },
+  "NZDUSD": {
+    "test_accuracy": 0,
+    "model_file": "NZDUSD_ultimate_v3_20251101_044654.pkl",
+    "model_found": true,
+    "last_updated": "2025-11-01T04:50:47.973007"
+  }
+}

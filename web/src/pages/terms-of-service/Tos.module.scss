@@ -1,0 +1,213 @@
+@use "../../styles/variables" as *;
+
+.TosPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.Tos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  &__container {
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+    backdrop-filter: blur(10px);
+    border: 1px solid $gray-800;
+    border-radius: $radius-2xl;
+    padding: 3rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+
+    @media (max-width: 768px) {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  &__header {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid $gray-800;
+    padding-bottom: 2rem;
+
+    h1 {
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-extrabold;
+      color: $primary;
+      margin-bottom: 1rem;
+
+      @media (max-width: 768px) {
+        font-size: $font-size-3xl;
+      }
+    }
+  }
+
+  &__lastUpdated {
+    font-size: $font-size-sm;
+    color: $gray-400;
+    font-style: italic;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  &__section {
+    h2 {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $primary;
+      margin-bottom: 1rem;
+
+      @media (max-width: 768px) {
+        font-size: $font-size-lg;
+      }
+    }
+
+    p {
+      font-size: $font-size-base;
+      line-height: 1.8;
+      color: $gray-300;
+      margin-bottom: 1rem;
+
+      @media (max-width: 768px) {
+        font-size: $font-size-sm;
+      }
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 2rem;
+      margin-top: 1rem;
+
+      li {
+        font-size: $font-size-base;
+        line-height: 1.8;
+        color: $gray-300;
+        margin-bottom: 0.5rem;
+
+        @media (max-width: 768px) {
+          font-size: $font-size-sm;
+        }
+      }
+    }
+  }
+
+  &__contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid $gray-800;
+    border-radius: $radius-lg;
+
+    p {
+      margin-bottom: 0.75rem;
+      color: $gray-300;
+      font-size: $font-size-base;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        color: $primary;
+        font-weight: $font-weight-semibold;
+      }
+
+      @media (max-width: 768px) {
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  // Info Boxes
+  &__infoBox {
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    margin-top: 1rem;
+    background: rgba($gray-800, 0.5);
+    border: 1px solid $gray-700;
+
+    h3 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $gray-300;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    p, ul {
+      color: $gray-300;
+      font-size: $font-size-base;
+      line-height: 1.8;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 2rem;
+      margin-top: 0.5rem;
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+
+  &__warningBox {
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    margin-top: 1rem;
+    background: rgba($danger, 0.1);
+    border: 2px solid $danger;
+
+    h3 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $danger;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    p, ul {
+      color: $gray-300;
+      font-size: $font-size-base;
+      line-height: 1.8;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 2rem;
+      margin-top: 0.5rem;
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    strong {
+      color: $danger;
+      font-weight: $font-weight-bold;
+    }
+  }
+}

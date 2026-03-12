@@ -1,0 +1,70 @@
+/**
+ * Title Bar Component Styles (CSS Module)
+ */
+
+@use "../styles/variables.scss" as *;
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  background: $black;
+  border-bottom: 1px solid $gray-900;
+  user-select: none;
+  -webkit-app-region: drag;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.titleBarDrag {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+}
+
+.titleBarTitle {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.titleBarControls {
+  display: flex;
+  -webkit-app-region: no-drag;
+}
+
+.titleBarButton {
+  width: 46px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: $gray-500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $gray-900;
+    color: $white;
+  }
+
+  &.closeButton:hover {
+    background: $danger;
+    color: $white;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+

@@ -1,0 +1,37 @@
+# FastAPI Backend Requirements
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Database
+motor==3.3.2  # Async MongoDB driver
+pymongo==4.6.0
+beanie==1.23.6  # ODM for MongoDB with Pydantic
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dateutil==2.8.2
+bcrypt==4.1.1
+
+# Security
+pyjwt==2.8.0
+python-dotenv==1.0.0
+
+# CORS
+fastapi-cors==0.0.6
+
+# Payment Processing
+stripe==11.3.0
+
+# Pydantic & Validation
+pydantic==2.10.5
+pydantic-settings==2.7.1
+email-validator==2.2.0
+
+# Email Sending
+fastapi-mail==1.4.1
+
+# Note: MetaTrader5 is NOT installed here - it only runs on Windows (local Electron app)
+# MetaTrader5==5.0.5388  # Install only on Windows PC, not on Linux server
+

@@ -1,0 +1,149 @@
+@use "../styles/variables" as *;
+@use "sass:color";
+
+// Wrapper with gradient border
+.wrapper {
+    position: relative;
+    border-radius: $radius-lg;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px;
+    flex-direction: column;
+}
+
+// Gradient background (static)
+.gradient {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-lg;
+    z-index: 1;
+    will-change: opacity;
+    @include mobile-render-fix;
+}
+
+// Animated gradient blur
+.gradientBlur {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, #4d7fff, #ff47c7, #42ffdd, #ff47c7, #4d7fff);
+    background-size: 400% 400%;
+    filter: blur(10px);
+    opacity: 0.6;
+    border-radius: $radius-lg;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+    will-change: opacity;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    @include mobile-render-fix;
+    animation: gradientShift 5s ease-in-out infinite;
+
+    @media (max-width: 1023px) {
+        opacity: 0.8;
+    }
+}
+
+// Success variant - Green glow
+.gradientBlurSuccess {
+    background-image: linear-gradient(90deg, #10b981, #34d399, #6ee7b7, #34d399, #10b981);
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.wrapper:hover .gradientBlur {
+    opacity: 1;
+}
+
+// Disabled state - hide glow
+.wrapper:has(button:disabled) .gradientBlur {
+    opacity: 0;
+    animation: none;
+}
+
+.wrapper:has(button:disabled) .gradient {
+    opacity: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    border-radius: calc($radius-lg - 4px);
+    display: flex;
+    flex: 1;
+}
+
+// Glow Button itself
+.GlowButton {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border-radius: $radius-lg;
+    white-space: nowrap;
+    color: $primary;
+    background-color: rgba(10, 10, 10, 1);
+    border: 1px solid rgba(10, 10, 10, 1);
+    padding: 0.65rem 2.5rem;
+    gap: 0.5rem;
+    transition: background-color 0.200s ease-out;
+    @include mobile-render-fix;
+    width: 100%;
+
+    &__icon {
+        font-size: $font-size-xs;
+        color: $primary;
+        display: flex;
+        align-items: center;
+        animation: icon-motion 2.00s ease-out infinite;
+
+        @keyframes icon-motion {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(0.5rem);
+            }
+            100% {
+                transform: translateX(0rem);
+            }
+        }
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        
+        .GlowButton__icon {
+            animation: none;
+        }
+    }
+
+    &:hover:not(:disabled) {
+        background-color: rgba(10, 10, 10, 0.9);
+    }
+}
+
+// Success variant - Green glow but white text
+.GlowButtonSuccess {
+    color: white;
+    
+    .GlowButton__icon {
+        color: white;
+    }
+}
+
