@@ -140,18 +140,20 @@ class ProductionFeatureEngineer:
         # 14. Time Features (15+)
         df = self._add_time_features(df)
         
-        # Final cleanup - IMPROVED
-        # Replace infinite values with NaN
+        # Final cleanup — no data leakage
+        # CRITICAL: Removed bfill() which uses FUTURE values (lookahead bias!)
+        # 1. Replace inf with NaN
+        # 2. Interpolate short internal gaps (max 5 bars, forward-only)
+        # 3. Forward-fill remaining gaps (uses ONLY past values)
+        # 4. Drop rows that are still NaN (mostly warmup period at start)
         df = df.replace([np.inf, -np.inf], np.nan)
-        
-        # Forward fill first (propagate last known good value)
+        df = df.interpolate(method='linear', limit=5, limit_direction='forward')
         df = df.ffill()
-        
-        # For remaining NaNs (at the start of data), use Backward fill
-        df = df.bfill()
-        
-        # Only if still NaN (very rare, empty columns), fill with 0
-        df = df.fillna(0)
+        initial_rows = len(df)
+        df = df.dropna()
+        dropped = initial_rows - len(df)
+        if dropped > 0:
+            logger.info(f"[{symbol}] Dropped {dropped} warmup rows with NaN features")
         
         final_cols = len(df.columns)
         added_features = final_cols - initial_cols

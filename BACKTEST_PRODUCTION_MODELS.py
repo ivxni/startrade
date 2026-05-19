@@ -109,22 +109,28 @@ class ProductionBacktester:
         # Map predictions
         df_features['signal'] = df_features['prediction'].map({0: 'HOLD', 1: 'BUY', 2: 'SELL'})
         
-        # Calculate returns
+        # Calculate forward returns — NO LOOKAHEAD BIAS
+        # Signal generated on bar t → trade executed at open of t+1 → return realized over bar t+1
+        # shift(-1) makes returns[t] = return from t to t+1 (the bar AFTER the signal)
         logger.info("Calculating returns...")
         df_features['price'] = df['close']
-        df_features['returns'] = df_features['price'].pct_change()
-        
-        # Strategy returns (only trade when confidence > threshold)
-        min_confidence = 0.45
+        df_features['returns'] = df_features['price'].pct_change().shift(-1)
+
+        # Strategy returns (only trade when calibrated confidence > threshold)
+        # NOTE: 0.80 is the unified threshold per project plan (Phase 1.4)
+        min_confidence = float(os.environ.get('STARTRADE_MIN_CONFIDENCE', '0.80'))
         df_features['strategy_returns'] = 0.0
-        
-        # BUY signals
+
+        # BUY signals — return realized on next bar
         buy_mask = (df_features['prediction'] == 1) & (df_features['confidence'] >= min_confidence)
         df_features.loc[buy_mask, 'strategy_returns'] = df_features.loc[buy_mask, 'returns']
-        
+
         # SELL signals (inverse returns)
         sell_mask = (df_features['prediction'] == 2) & (df_features['confidence'] >= min_confidence)
         df_features.loc[sell_mask, 'strategy_returns'] = -df_features.loc[sell_mask, 'returns']
+
+        # Drop last row (no forward return available) to avoid NaN bias in metrics
+        df_features = df_features.iloc[:-1]
         
         # Calculate metrics
         total_trades = buy_mask.sum() + sell_mask.sum()

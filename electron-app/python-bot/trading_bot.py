@@ -282,31 +282,22 @@ class TradingBot:
         # Risk settings from user
         self.max_risk_per_trade = risk_settings.get('max_risk_per_trade', 0.75)
         
-        # RECOVERY MODE: Force max daily loss to at least 30% to allow comeback from drawdowns
-        # Even if user set 8% or 10%, we override it here to ensure bot can trade to recover.
-        user_max_loss = float(risk_settings.get('max_daily_loss', 25.0))
-        self.max_daily_loss = max(user_max_loss, 30.0)
+        self.max_daily_loss = float(risk_settings.get('max_daily_loss', 3.0))
         
         self.max_positions = risk_settings.get('max_positions', 5)
-        # Add min_confidence (handles both camelCase and snake_case)
-        self.min_confidence = float(risk_settings.get('minConfidence', risk_settings.get('min_confidence', 55.0)))
-        
-        # DYNAMIC CONFIDENCE SETTINGS (V4)
-        # Base confidence required to enter a trade - AGGRESSIVE GROWTH MODE
-        # Reduced to 60% to catch more opportunities
-        self.base_min_confidence = 60.0 
-        
-        # Symbol-specific thresholds (derived from V4 Training Precision)
-        # Optimized for frequency
+        # Confidence thresholds — ALL in percent scale (0-100)
+        # Unified at 80% per project plan: selective trading, few high-quality setups
+        self.min_confidence = float(risk_settings.get('minConfidence', risk_settings.get('min_confidence', 80.0)))
+        self.base_min_confidence = 80.0
         self.symbol_thresholds = {
-            'EURUSD': 60.0,
-            'GBPUSD': 60.0,
-            'USDJPY': 70.0,  # JPY still needs caution
-            'AUDUSD': 60.0, 
-            'USDCAD': 65.0, 
-            'NZDUSD': 65.0,  
-            'USDCHF': 60.0, 
-            'XAUUSD': 70.0,
+            'EURUSD': 80.0,
+            'GBPUSD': 80.0,
+            'USDJPY': 80.0,
+            'AUDUSD': 80.0,
+            'USDCAD': 80.0,
+            'NZDUSD': 80.0,
+            'USDCHF': 80.0,
+            'XAUUSD': 80.0,
         }
         
         # Trading symbols (from frontend or default all)

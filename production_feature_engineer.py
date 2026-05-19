@@ -157,9 +157,19 @@ class ProductionFeatureEngineer:
         logger.info("[14/14] Time Features...")
         df = self._add_time_features(df)
         
-        # Final cleanup
+        # Final cleanup — no data leakage
+        # 1. Replace inf with NaN
+        # 2. Interpolate short internal gaps (max 5 bars, forward-only)
+        # 3. Forward-fill remaining gaps (uses ONLY past values)
+        # 4. Drop rows that are still NaN (mostly warmup period at start)
         df = df.replace([np.inf, -np.inf], np.nan)
-        df = df.ffill().fillna(0)
+        df = df.interpolate(method='linear', limit=5, limit_direction='forward')
+        df = df.ffill()
+        initial_rows = len(df)
+        df = df.dropna()
+        dropped = initial_rows - len(df)
+        if dropped > 0:
+            logger.info(f"Dropped {dropped} warmup rows with NaN features")
         
         final_cols = len(df.columns)
         added_features = final_cols - initial_cols
