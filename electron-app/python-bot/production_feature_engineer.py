@@ -140,9 +140,7 @@ class ProductionFeatureEngineer:
         # 14. Time Features (15+)
         df = self._add_time_features(df)
         
-        # Final cleanup — no data leakage
-        # CRITICAL: Removed bfill() which uses FUTURE values (lookahead bias!)
-        # Interpolate only numeric columns (Categorical/object can't be interpolated).
+        # Final cleanup — no data leakage (no bfill, no future-fill)
         df = df.replace([np.inf, -np.inf], np.nan)
         numeric_cols = df.select_dtypes(include=[np.number]).columns
         if len(numeric_cols) > 0:
@@ -151,10 +149,19 @@ class ProductionFeatureEngineer:
             )
         df = df.ffill()
         initial_rows = len(df)
-        df = df.dropna()
-        dropped = initial_rows - len(df)
-        if dropped > 0:
-            logger.info(f"[{symbol}] Dropped {dropped} warmup rows with NaN features")
+        df_dropped = df.dropna()
+        if len(df_dropped) >= initial_rows * 0.5:
+            df = df_dropped
+            dropped = initial_rows - len(df)
+            if dropped > 0:
+                logger.info(f"[{symbol}] Dropped {dropped} warmup rows with NaN features")
+        else:
+            n_lost = initial_rows - len(df_dropped)
+            logger.warning(
+                f"[{symbol}] dropna() would remove {n_lost}/{initial_rows} rows "
+                f"({n_lost/initial_rows*100:.0f}%) — using fillna(0) fallback"
+            )
+            df = df.fillna(0)
         
         final_cols = len(df.columns)
         added_features = final_cols - initial_cols

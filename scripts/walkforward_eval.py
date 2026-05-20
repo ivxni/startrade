@@ -201,7 +201,13 @@ def walk_forward(
     if date_to:
         df = df[df.index <= date_to]
 
-    logger.info(f"Building features for {pair} on {len(df)} bars...")
+    if df.empty:
+        raise ValueError(f"No bars in date range [{date_from} .. {date_to}] for {pair}")
+    if not isinstance(df.index, pd.DatetimeIndex):
+        raise TypeError(f"Index for {pair} is {type(df.index).__name__}, expected DatetimeIndex")
+
+    logger.info(f"Building features for {pair} on {len(df)} bars "
+                f"({df.index.min().date()} → {df.index.max().date()})...")
     engineer = ProductionFeatureEngineer()
     df_features = engineer.create_all_features(df.copy(), symbol=pair)
 
@@ -209,14 +215,29 @@ def walk_forward(
     df_features = df_features.loc[target.dropna().index]
     target = target.loc[df_features.index]
 
+    if df_features.empty:
+        raise ValueError(
+            f"df_features is empty for {pair} after feature engineering + target alignment. "
+            f"Likely cause: too many warmup NaN rows. Try a longer date range."
+        )
+
     start = df_features.index.min()
     end = df_features.index.max()
-    logger.info(f"Walk-forward range: {start.date()} → {end.date()}")
+    span_days = (end - start).days
+    logger.info(f"Walk-forward range: {start.date()} → {end.date()} ({span_days} days, {len(df_features)} rows)")
+
+    if span_days < train_days + test_days:
+        raise ValueError(
+            f"Date span ({span_days} days) is shorter than train+test "
+            f"({train_days}+{test_days}={train_days+test_days} days). "
+            f"Either use a longer date range or smaller --train-days/--test-days."
+        )
 
     results: List[FoldResult] = []
     fold_idx = 0
     train_start = start
-    while True:
+    max_folds = 500  # hard cap to prevent runaway loops
+    while fold_idx < max_folds:
         train_end = train_start + pd.Timedelta(days=train_days)
         test_start = train_end
         test_end = test_start + pd.Timedelta(days=test_days)
@@ -234,6 +255,9 @@ def walk_forward(
                         f"DD={fold.max_drawdown:>6.2f}%")
         fold_idx += 1
         train_start = train_start + pd.Timedelta(days=step_days)
+
+    if fold_idx >= max_folds:
+        logger.warning(f"Hit max_folds cap ({max_folds}). Check --step-days vs date range.")
 
     return results
 

@@ -157,9 +157,7 @@ class ProductionFeatureEngineer:
         logger.info("[14/14] Time Features...")
         df = self._add_time_features(df)
         
-        # Final cleanup — no data leakage
-        # Interpolate only numeric columns (Categorical/object can't be interpolated).
-        # Forward-fill handles categorical/text gaps and remaining numeric gaps.
+        # Final cleanup — no data leakage (no bfill, no future-fill)
         df = df.replace([np.inf, -np.inf], np.nan)
         numeric_cols = df.select_dtypes(include=[np.number]).columns
         if len(numeric_cols) > 0:
@@ -167,11 +165,24 @@ class ProductionFeatureEngineer:
                 method='linear', limit=5, limit_direction='forward'
             )
         df = df.ffill()
+        # Drop rows that are STILL NaN after ffill — but only if it preserves
+        # at least 50% of data. Otherwise the feature set is too sparse and we
+        # fall back to fillna(0) (loses some signal but preserves data volume).
         initial_rows = len(df)
-        df = df.dropna()
-        dropped = initial_rows - len(df)
-        if dropped > 0:
-            logger.info(f"Dropped {dropped} warmup rows with NaN features")
+        df_dropped = df.dropna()
+        if len(df_dropped) >= initial_rows * 0.5:
+            df = df_dropped
+            dropped = initial_rows - len(df)
+            if dropped > 0:
+                logger.info(f"Dropped {dropped} warmup rows with NaN features")
+        else:
+            n_lost = initial_rows - len(df_dropped)
+            logger.warning(
+                f"dropna() would remove {n_lost}/{initial_rows} rows "
+                f"({n_lost/initial_rows*100:.0f}%) — using fillna(0) as fallback "
+                f"to preserve data. Many features have long warmup periods."
+            )
+            df = df.fillna(0)
         
         final_cols = len(df.columns)
         added_features = final_cols - initial_cols
