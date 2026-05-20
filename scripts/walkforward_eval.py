@@ -96,8 +96,10 @@ def load_ohlcv(pair: str, data_dir: Path) -> pd.DataFrame:
 def build_target(df: pd.DataFrame, horizon: int = 1, pip_threshold: float = 0.0) -> pd.Series:
     """
     3-class target: 0=HOLD, 1=BUY, 2=SELL.
-    Forward return on horizon bars. shift(-horizon) -> uses future, so the target
-    is only valid for rows where shift exists (last `horizon` rows are NaN and dropped).
+    Only label BUY/SELL when |move| > pip_threshold (as fraction of price).
+    For EUR/USD: 0.0010 = 10 pips. For BTC/USDT: 0.005 = 50 bps.
+    Setting pip_threshold > 0 fixes target class imbalance: tiny noise moves
+    get labeled HOLD instead of BUY/SELL, which dominates the target with noise.
     """
     forward_return = df['close'].shift(-horizon) / df['close'] - 1.0
     target = pd.Series(0, index=df.index, name='target')
@@ -154,6 +156,7 @@ def run_fold(
     min_confidence: float,
     fold_idx: int,
     transaction_cost: float = 0.0003,
+    event_mask: Optional[pd.Series] = None,
 ) -> Optional[FoldResult]:
     feature_cols = [c for c in df_features.columns
                     if c not in ('open', 'high', 'low', 'close', 'volume', 'target')]
@@ -192,6 +195,10 @@ def run_fold(
 
     strategy_returns = np.zeros(len(pred))
     take = confidence >= min_confidence
+    # Block trades during high-impact event windows (NFP/FOMC/CPI/ECB)
+    if event_mask is not None:
+        event_block = event_mask.reindex(close_test.index).fillna(False).values
+        take = take & ~event_block
     buy_mask = (pred == 1) & take
     sell_mask = (pred == 2) & take
     # Subtract transaction_cost per trade (round-trip spread + slippage)
@@ -225,6 +232,8 @@ def walk_forward(
     horizon: int,
     transaction_cost: float = 0.0003,
     features_mode: str = "legacy",
+    pip_threshold: float = 0.0,
+    skip_event_hours: float = 0.0,
 ) -> List[FoldResult]:
     df = load_ohlcv(pair, data_dir)
     if date_from:
@@ -241,9 +250,21 @@ def walk_forward(
                 f"({df.index.min().date()} → {df.index.max().date()})...")
     df_features = _build_features(df, symbol=pair, mode=features_mode)
 
-    target = build_target(df_features, horizon=horizon)
+    target = build_target(df_features, horizon=horizon, pip_threshold=pip_threshold)
     df_features = df_features.loc[target.dropna().index]
     target = target.loc[df_features.index]
+
+    event_mask = None
+    if skip_event_hours > 0:
+        from core.data import KnownEventsCalendar
+        calendar = KnownEventsCalendar()
+        event_mask = calendar.imminent_mask(
+            df_features.index, symbol=pair,
+            hours_before=skip_event_hours, hours_after=skip_event_hours,
+        )
+        blocked_bars = int(event_mask.sum())
+        logger.info(f"Event filter: blocking {blocked_bars} bars "
+                    f"(±{skip_event_hours}h around high-impact USD/EUR events)")
 
     if df_features.empty:
         raise ValueError(
@@ -276,7 +297,7 @@ def walk_forward(
 
         fold = run_fold(df_features, target,
                         train_start, train_end, test_start, test_end,
-                        min_confidence, fold_idx, transaction_cost)
+                        min_confidence, fold_idx, transaction_cost, event_mask)
         if fold is not None:
             results.append(fold)
             logger.info(f"  Fold {fold_idx:>2} [{fold.test_start} → {fold.test_end}]: "
@@ -326,6 +347,12 @@ def main():
     parser.add_argument('--features', choices=['legacy', 'lean'], default='legacy',
                         help='legacy = old 300+ feature engineer; '
                              'lean = new ~24-feature engineer (Phase 3)')
+    parser.add_argument('--pip-threshold', type=float, default=0.0,
+                        help='Minimum |move| as fraction of price to label as BUY/SELL. '
+                             '0.0010 = 10 pips for EUR/USD. Reduces target noise.')
+    parser.add_argument('--skip-event-hours', type=float, default=0.0,
+                        help='Skip trades within +/- N hours of high-impact macro events '
+                             '(NFP/FOMC/CPI/ECB). 2.0 is a sensible default for Forex.')
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--out', default='walkforward_results.json')
     args = parser.parse_args()
@@ -347,7 +374,7 @@ def main():
                 pair, data_dir, args.date_from, args.date_to,
                 args.train_days, args.test_days, args.step_days,
                 args.min_confidence, args.horizon, args.transaction_cost,
-                args.features,
+                args.features, args.pip_threshold, args.skip_event_hours,
             )
             summary = summarize(results)
             all_results[pair] = {
