@@ -7,7 +7,13 @@ scikit-learn>=1.3.0
 xgboost>=2.0.0
 
 # Technical Analysis
-pandas-ta>=0.3.14b
+# pandas-ta requires Python >=3.12. For Python 3.11 the project falls back to
+# pandas_ta_compat.py which uses the `ta` library instead.
+pandas-ta>=0.3.14b; python_version >= "3.12"
+ta>=0.11.0
+
+# Scientific computing (used by feature engineer)
+scipy>=1.11.0
 
 # Data Visualization
 matplotlib>=3.8.0
