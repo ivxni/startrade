@@ -89,7 +89,13 @@ def build_target(df: pd.DataFrame, horizon: int = 1, pip_threshold: float = 0.0)
 
 
 def compute_metrics(returns: pd.Series, bars_per_year: int = 252 * 24) -> dict:
-    """Sharpe, win-rate, profit-factor, max-drawdown on a returns series."""
+    """Sharpe, win-rate, profit-factor, max-drawdown on a returns series.
+
+    `returns` must include ALL bars (HOLD bars = 0.0). Sharpe is annualized
+    over the full bar period, not only the trade periods — the previous
+    'only-trades' version exploded Sharpe to >20 because it ignored the
+    fact that the strategy is flat most of the time.
+    """
     trades = returns[returns != 0.0]
     n_trades = int(len(trades))
 
@@ -101,8 +107,9 @@ def compute_metrics(returns: pd.Series, bars_per_year: int = 252 * 24) -> dict:
     losses = trades[trades < 0]
     win_rate = float(len(wins) / n_trades * 100)
 
-    std = trades.std()
-    sharpe = float(trades.mean() / std * np.sqrt(bars_per_year)) if std > 0 else 0.0
+    # Standard Sharpe: per-bar mean/std of FULL returns series, annualized
+    std_all = returns.std()
+    sharpe = float(returns.mean() / std_all * np.sqrt(bars_per_year)) if std_all > 0 else 0.0
 
     gross_profit = float(wins.sum())
     gross_loss = float(abs(losses.sum()))
@@ -128,6 +135,7 @@ def run_fold(
     test_end: pd.Timestamp,
     min_confidence: float,
     fold_idx: int,
+    transaction_cost: float = 0.0003,
 ) -> Optional[FoldResult]:
     feature_cols = [c for c in df_features.columns
                     if c not in ('open', 'high', 'low', 'close', 'volume', 'target')]
@@ -166,8 +174,11 @@ def run_fold(
 
     strategy_returns = np.zeros(len(pred))
     take = confidence >= min_confidence
-    strategy_returns[(pred == 1) & take] = forward_returns[(pred == 1) & take]
-    strategy_returns[(pred == 2) & take] = -forward_returns[(pred == 2) & take]
+    buy_mask = (pred == 1) & take
+    sell_mask = (pred == 2) & take
+    # Subtract transaction_cost per trade (round-trip spread + slippage)
+    strategy_returns[buy_mask] = forward_returns[buy_mask] - transaction_cost
+    strategy_returns[sell_mask] = -forward_returns[sell_mask] - transaction_cost
     strategy_returns = strategy_returns[:-1]  # drop last (no fwd return)
 
     metrics = compute_metrics(pd.Series(strategy_returns))
@@ -194,6 +205,7 @@ def walk_forward(
     step_days: int,
     min_confidence: float,
     horizon: int,
+    transaction_cost: float = 0.0003,
 ) -> List[FoldResult]:
     df = load_ohlcv(pair, data_dir)
     if date_from:
@@ -246,7 +258,7 @@ def walk_forward(
 
         fold = run_fold(df_features, target,
                         train_start, train_end, test_start, test_end,
-                        min_confidence, fold_idx)
+                        min_confidence, fold_idx, transaction_cost)
         if fold is not None:
             results.append(fold)
             logger.info(f"  Fold {fold_idx:>2} [{fold.test_start} → {fold.test_end}]: "
@@ -287,8 +299,12 @@ def main():
     parser.add_argument('--test-days', type=int, default=20)
     parser.add_argument('--step-days', type=int, default=7)
     parser.add_argument('--min-confidence', type=float,
-                        default=float(os.environ.get('STARTRADE_MIN_CONFIDENCE', '0.80')))
+                        default=float(os.environ.get('STARTRADE_MIN_CONFIDENCE', '0.90')),
+                        help='Probability threshold (0-1). Default 0.90 = very selective.')
     parser.add_argument('--horizon', type=int, default=1, help='Forward bars for target')
+    parser.add_argument('--transaction-cost', type=float, default=0.0003,
+                        help='Round-trip cost as fraction of price (default 0.0003 = 3bps ≈ '
+                             '2 pips spread + 1 pip slippage for EUR/USD)')
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--out', default='walkforward_results.json')
     args = parser.parse_args()
@@ -309,7 +325,7 @@ def main():
             results = walk_forward(
                 pair, data_dir, args.date_from, args.date_to,
                 args.train_days, args.test_days, args.step_days,
-                args.min_confidence, args.horizon,
+                args.min_confidence, args.horizon, args.transaction_cost,
             )
             summary = summarize(results)
             all_results[pair] = {
