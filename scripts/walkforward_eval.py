@@ -29,9 +29,27 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from production_feature_engineer import ProductionFeatureEngineer
 from xgboost import XGBClassifier
 from sklearn.preprocessing import StandardScaler
+
+
+def _build_features(df: pd.DataFrame, symbol: str, mode: str) -> pd.DataFrame:
+    """Choose between the legacy 300+ feature engineer and the lean ~24 one."""
+    if mode == "lean":
+        from core.features import LeanFeatureEngineer
+        engineer = LeanFeatureEngineer()
+        feats = engineer.create_features(df, symbol=symbol)
+        # Lean engineer returns features only — attach close so target/return logic works
+        feats["close"] = df["close"].reindex(feats.index)
+        feats["high"] = df["high"].reindex(feats.index)
+        feats["low"] = df["low"].reindex(feats.index)
+        feats["open"] = df["open"].reindex(feats.index)
+        feats["volume"] = df["volume"].reindex(feats.index)
+        return feats
+    if mode == "legacy":
+        from production_feature_engineer import ProductionFeatureEngineer
+        return ProductionFeatureEngineer().create_all_features(df.copy(), symbol=symbol)
+    raise ValueError(f"Unknown features mode: {mode!r} (expected 'lean' or 'legacy')")
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s')
@@ -206,6 +224,7 @@ def walk_forward(
     min_confidence: float,
     horizon: int,
     transaction_cost: float = 0.0003,
+    features_mode: str = "legacy",
 ) -> List[FoldResult]:
     df = load_ohlcv(pair, data_dir)
     if date_from:
@@ -218,10 +237,9 @@ def walk_forward(
     if not isinstance(df.index, pd.DatetimeIndex):
         raise TypeError(f"Index for {pair} is {type(df.index).__name__}, expected DatetimeIndex")
 
-    logger.info(f"Building features for {pair} on {len(df)} bars "
+    logger.info(f"Building features for {pair} ({features_mode} mode) on {len(df)} bars "
                 f"({df.index.min().date()} → {df.index.max().date()})...")
-    engineer = ProductionFeatureEngineer()
-    df_features = engineer.create_all_features(df.copy(), symbol=pair)
+    df_features = _build_features(df, symbol=pair, mode=features_mode)
 
     target = build_target(df_features, horizon=horizon)
     df_features = df_features.loc[target.dropna().index]
@@ -305,6 +323,9 @@ def main():
     parser.add_argument('--transaction-cost', type=float, default=0.0003,
                         help='Round-trip cost as fraction of price (default 0.0003 = 3bps ≈ '
                              '2 pips spread + 1 pip slippage for EUR/USD)')
+    parser.add_argument('--features', choices=['legacy', 'lean'], default='legacy',
+                        help='legacy = old 300+ feature engineer; '
+                             'lean = new ~24-feature engineer (Phase 3)')
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--out', default='walkforward_results.json')
     args = parser.parse_args()
@@ -326,6 +347,7 @@ def main():
                 pair, data_dir, args.date_from, args.date_to,
                 args.train_days, args.test_days, args.step_days,
                 args.min_confidence, args.horizon, args.transaction_cost,
+                args.features,
             )
             summary = summarize(results)
             all_results[pair] = {
