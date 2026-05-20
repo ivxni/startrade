@@ -158,12 +158,14 @@ class ProductionFeatureEngineer:
         df = self._add_time_features(df)
         
         # Final cleanup — no data leakage
-        # 1. Replace inf with NaN
-        # 2. Interpolate short internal gaps (max 5 bars, forward-only)
-        # 3. Forward-fill remaining gaps (uses ONLY past values)
-        # 4. Drop rows that are still NaN (mostly warmup period at start)
+        # Interpolate only numeric columns (Categorical/object can't be interpolated).
+        # Forward-fill handles categorical/text gaps and remaining numeric gaps.
         df = df.replace([np.inf, -np.inf], np.nan)
-        df = df.interpolate(method='linear', limit=5, limit_direction='forward')
+        numeric_cols = df.select_dtypes(include=[np.number]).columns
+        if len(numeric_cols) > 0:
+            df[numeric_cols] = df[numeric_cols].interpolate(
+                method='linear', limit=5, limit_direction='forward'
+            )
         df = df.ffill()
         initial_rows = len(df)
         df = df.dropna()

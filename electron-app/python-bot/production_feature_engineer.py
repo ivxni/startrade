@@ -142,12 +142,13 @@ class ProductionFeatureEngineer:
         
         # Final cleanup — no data leakage
         # CRITICAL: Removed bfill() which uses FUTURE values (lookahead bias!)
-        # 1. Replace inf with NaN
-        # 2. Interpolate short internal gaps (max 5 bars, forward-only)
-        # 3. Forward-fill remaining gaps (uses ONLY past values)
-        # 4. Drop rows that are still NaN (mostly warmup period at start)
+        # Interpolate only numeric columns (Categorical/object can't be interpolated).
         df = df.replace([np.inf, -np.inf], np.nan)
-        df = df.interpolate(method='linear', limit=5, limit_direction='forward')
+        numeric_cols = df.select_dtypes(include=[np.number]).columns
+        if len(numeric_cols) > 0:
+            df[numeric_cols] = df[numeric_cols].interpolate(
+                method='linear', limit=5, limit_direction='forward'
+            )
         df = df.ffill()
         initial_rows = len(df)
         df = df.dropna()
