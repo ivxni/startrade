@@ -73,24 +73,37 @@ class FoldResult:
     total_return: float
 
 
-def load_ohlcv(pair: str, data_dir: Path) -> pd.DataFrame:
-    """Load OHLCV CSV for a pair from data/production/<pair>/."""
+TIMEFRAME_BARS_PER_YEAR = {
+    "5m":  252 * 24 * 12,
+    "15m": 252 * 24 * 4,
+    "1h":  252 * 24,
+    "4h":  252 * 6,
+    "1d":  252,
+}
+
+
+def load_ohlcv(pair: str, data_dir: Path, timeframe: str = "1h") -> pd.DataFrame:
+    """Load OHLCV CSV for a pair, preferring the requested timeframe."""
     candidates = [
+        data_dir / "production" / pair / f"{pair}_{timeframe}_market.csv",
+        data_dir / "production" / pair / f"{timeframe}" / "market_data.csv",
+        data_dir / pair / f"{pair}_{timeframe}.csv",
+        # Fallback: any timeframe we can find
         data_dir / "production" / pair / f"{pair}_1h_market.csv",
-        data_dir / "production" / pair / f"{pair}_15m_market.csv",
-        data_dir / "production" / pair / "h1" / "market_data.csv",
-        data_dir / pair / f"{pair}_1h.csv",
+        data_dir / "production" / pair / f"{pair}_4h_market.csv",
+        data_dir / "production" / pair / f"{pair}_1d_market.csv",
     ]
     for path in candidates:
         if path.exists():
-            logger.info(f"Loading data from {path}")
+            logger.info(f"Loading {timeframe} data from {path}")
             df = pd.read_csv(path)
             time_col = next((c for c in ('time', 'timestamp', 'date') if c in df.columns), None)
             if time_col:
                 df[time_col] = pd.to_datetime(df[time_col])
                 df.set_index(time_col, inplace=True)
             return df.sort_index()
-    raise FileNotFoundError(f"No OHLCV CSV found for {pair}. Looked in: {[str(c) for c in candidates]}")
+    raise FileNotFoundError(f"No OHLCV CSV found for {pair} (timeframe={timeframe}). "
+                            f"Looked in: {[str(c) for c in candidates]}")
 
 
 def build_target(df: pd.DataFrame, horizon: int = 1, pip_threshold: float = 0.0) -> pd.Series:
@@ -108,7 +121,7 @@ def build_target(df: pd.DataFrame, horizon: int = 1, pip_threshold: float = 0.0)
     return target
 
 
-def compute_metrics(returns: pd.Series, bars_per_year: int = 252 * 24) -> dict:
+def compute_metrics(returns: pd.Series, bars_per_year: int = TIMEFRAME_BARS_PER_YEAR["1h"]) -> dict:
     """Sharpe, win-rate, profit-factor, max-drawdown on a returns series.
 
     `returns` must include ALL bars (HOLD bars = 0.0). Sharpe is annualized
@@ -157,6 +170,7 @@ def run_fold(
     fold_idx: int,
     transaction_cost: float = 0.0003,
     event_mask: Optional[pd.Series] = None,
+    bars_per_year: int = TIMEFRAME_BARS_PER_YEAR["1h"],
 ) -> Optional[FoldResult]:
     feature_cols = [c for c in df_features.columns
                     if c not in ('open', 'high', 'low', 'close', 'volume', 'target')]
@@ -206,7 +220,7 @@ def run_fold(
     strategy_returns[sell_mask] = -forward_returns[sell_mask] - transaction_cost
     strategy_returns = strategy_returns[:-1]  # drop last (no fwd return)
 
-    metrics = compute_metrics(pd.Series(strategy_returns))
+    metrics = compute_metrics(pd.Series(strategy_returns), bars_per_year=bars_per_year)
 
     return FoldResult(
         fold=fold_idx,
@@ -234,8 +248,10 @@ def walk_forward(
     features_mode: str = "legacy",
     pip_threshold: float = 0.0,
     skip_event_hours: float = 0.0,
+    timeframe: str = "1h",
 ) -> List[FoldResult]:
-    df = load_ohlcv(pair, data_dir)
+    df = load_ohlcv(pair, data_dir, timeframe=timeframe)
+    bars_per_year = TIMEFRAME_BARS_PER_YEAR.get(timeframe, TIMEFRAME_BARS_PER_YEAR["1h"])
     if date_from:
         df = df[df.index >= date_from]
     if date_to:
@@ -297,7 +313,8 @@ def walk_forward(
 
         fold = run_fold(df_features, target,
                         train_start, train_end, test_start, test_end,
-                        min_confidence, fold_idx, transaction_cost, event_mask)
+                        min_confidence, fold_idx, transaction_cost, event_mask,
+                        bars_per_year)
         if fold is not None:
             results.append(fold)
             logger.info(f"  Fold {fold_idx:>2} [{fold.test_start} → {fold.test_end}]: "
@@ -353,6 +370,8 @@ def main():
     parser.add_argument('--skip-event-hours', type=float, default=0.0,
                         help='Skip trades within +/- N hours of high-impact macro events '
                              '(NFP/FOMC/CPI/ECB). 2.0 is a sensible default for Forex.')
+    parser.add_argument('--timeframe', choices=list(TIMEFRAME_BARS_PER_YEAR.keys()), default='1h',
+                        help='OHLCV timeframe to use. 4h has stronger trends than 1h for Forex.')
     parser.add_argument('--data-dir', default='data')
     parser.add_argument('--out', default='walkforward_results.json')
     args = parser.parse_args()
@@ -375,6 +394,7 @@ def main():
                 args.train_days, args.test_days, args.step_days,
                 args.min_confidence, args.horizon, args.transaction_cost,
                 args.features, args.pip_threshold, args.skip_event_hours,
+                args.timeframe,
             )
             summary = summarize(results)
             all_results[pair] = {
