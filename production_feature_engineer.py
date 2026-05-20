@@ -363,7 +363,9 @@ class ProductionFeatureEngineer:
             df[f'volume_ratio_{period}'] = df['volume'] / df[f'volume_ma_{period}']
         
         # Volume trends
-        df['volume_trend'] = df['volume'].rolling(window=10).apply(lambda x: 1 if x[-1] > x[0] else -1)
+        df['volume_trend'] = df['volume'].rolling(window=10).apply(
+            lambda x: 1 if x[-1] > x[0] else -1, raw=True
+        )
         df['volume_spike'] = (df['volume'] > df['volume'].rolling(window=20).mean() * 2).astype(int)
         
         # Volume-price relationship
